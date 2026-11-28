@@ -236,6 +236,53 @@
         }
       }
     },
+    "5d40cf452afe48839e5ef7238cbf3d04ad3afb1162140f3e3d606d47a184b273": {
+      "information_root": "cbp_wait:cbp_wait:070101:2026-11-28:18:37:37",
+      "members": {
+        "beh:b3ea09dadd2530fb7c9143d3d729": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-28T23:48:12+00:00",
+          "geography_key": "us-border-port:070101",
+          "geography_label": "Ogdensburg",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b3ea09dadd2530fb7c9143d3d729",
+          "information_root": "cbp_wait:cbp_wait:070101:2026-11-28:18:37:37",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 pm EST",
+            "reported_local_date": "11/28/2026",
+            "reported_local_time": "18:37:37",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 1
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Ogdensburg"
+        }
+      }
+    },
     "5d412a119bd361f6a0c61fe5d7f85f47d67cd55c6df8e54a03576f81b707b4db": {
       "information_root": "official:90cdfddef60bcbf4fd55",
       "members": {
@@ -888,6 +935,120 @@
           "source_updated_at": null,
           "source_url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mkd.html",
           "title": "North Macedonia - Level 1: Exercise Normal Precautions"
+        }
+      }
+    },
+    "5df241367fc44678134fb142fd575f5c5461a54a15a1b907a0d68c5d210c648b": {
+      "information_root": "wiki_edits:wiki_edits:fr:20261128T23",
+      "members": {
+        "beh:9d7e50d4bfda8cfb41328900d7b3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-11-28T23:45:23Z",
+          "first_observed_at": "2026-11-28T23:45:23+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:9d7e50d4bfda8cfb41328900d7b3",
+          "information_root": "wiki_edits:wiki_edits:fr:20261128T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-11-28T23:45:23Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 352,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "Thomas Aeschi"
+              },
+              {
+                "count": 7,
+                "title": "Habitats floristiques du Québec"
+              },
+              {
+                "count": 7,
+                "title": "James Morris (homme politique)"
+              },
+              {
+                "count": 5,
+                "title": "Davacarus"
+              },
+              {
+                "count": 5,
+                "title": "Jean-Pierre de Batz"
+              },
+              {
+                "count": 5,
+                "title": "Notre-Dame de Montevergine"
+              },
+              {
+                "count": 5,
+                "title": "Saison 14 de Star Academy"
+              },
+              {
+                "count": 5,
+                "title": "Tournoi masculin de football aux Jeux olympiques d'été de 2000"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
+        }
+      }
+    },
+    "5df432caf4ebc9e24f870c40073616a6cd9578128650157ea42433e87666af81": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:728d40ab99523afe1c9a90a2d92e",
+      "members": {
+        "beh:cfee9f8a516235128e7d35584359": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-28T23:35:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:cfee9f8a516235128e7d35584359",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:728d40ab99523afe1c9a90a2d92e",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-11-28T23:35:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKG20261128012_alert.xml",
+          "title": "Thunderstorm This Morning in Kalimantan Tengah"
         }
       }
     },
