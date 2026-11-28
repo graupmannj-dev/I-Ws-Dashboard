@@ -351,6 +351,53 @@
         }
       }
     },
+    "748644d57b3a4112ce86dcde14968d4fff84041cbdc2a080554f2ea4eb9fa550": {
+      "information_root": "cbp_wait:cbp_wait:260801:2026-11-28:10:39:14",
+      "members": {
+        "beh:560b18773b3b9556a5752fc6bdc8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-28T17:41:29+00:00",
+          "geography_key": "us-border-port:260801",
+          "geography_label": "San Luis",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:560b18773b3b9556a5752fc6bdc8",
+          "information_root": "cbp_wait:cbp_wait:260801:2026-11-28:10:39:14",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "11/28/2026",
+            "reported_local_time": "10:39:14",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Luis / San Luis I"
+        }
+      }
+    },
     "7495a7f6f34114e0c357cd9ed1ea8d4d8a8f7492ab6ec7c37c0a4ccf1e79f89d": {
       "information_root": "ons_br:ons_br:SECO:20261124T030000Z",
       "members": {
@@ -692,6 +739,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-26T08%3A01%3A47&updatedTo=2026-11-28T08%3A01%3A47",
           "title": "NHSL424 WEST OF SCOTLAND LAUNDRY CONTINUOUS BATCH WASHER LINE REPLACEMENT · NHS Lanarkshire"
+        }
+      }
+    },
+    "74d3d03cabbbded872ce41bd1f5eca5e1cb69f0b0beaa8d5d50659057c9ac869": {
+      "information_root": "wiki_edits:wiki_edits:ko:20261128T17",
+      "members": {
+        "beh:2c0691156fddc5e862052bf993c8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-11-28T17:38:20Z",
+          "first_observed_at": "2026-11-28T17:38:20+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2c0691156fddc5e862052bf993c8",
+          "information_root": "wiki_edits:wiki_edits:ko:20261128T17",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-11-28T17:38:20Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 332,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 20,
+                "title": "패멀라 블레어"
+              },
+              {
+                "count": 13,
+                "title": "패멀라 코슨"
+              },
+              {
+                "count": 12,
+                "title": "고가 사리나"
+              },
+              {
+                "count": 11,
+                "title": "경마장"
+              },
+              {
+                "count": 8,
+                "title": "중일맹약"
+              },
+              {
+                "count": 7,
+                "title": "패멀라 아이작스"
+              },
+              {
+                "count": 6,
+                "title": "KBS 뉴스 7"
+              },
+              {
+                "count": 6,
+                "title": "커슨"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ko public article-edit activity (sampled)"
         }
       }
     },
