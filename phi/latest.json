@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-11-28T10:47:00.202717Z",
-  "source_build_generated_at": "2026-11-28T10:43:21+00:00",
+  "generated_at": "2026-11-28T16:23:40.703174Z",
+  "source_build_generated_at": "2026-11-28T16:18:14+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -406,12 +406,6 @@
               "url": "https://ioda.inetintel.cc.gatech.edu/",
               "title": "IODA detected connectivity anomaly: country CD",
               "provider": "ioda",
-              "first_observed_at": "2026-11-18T17:30:32+00:00"
-            },
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country CD",
-              "provider": "ioda",
               "first_observed_at": "2026-11-18T23:34:05+00:00"
             },
             {
@@ -424,9 +418,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "390aced076e79a94a4f19d70672086a0c026f7244d28d87af15a7aa25d3194c4",
-      "model_generated_at": "2026-11-28T08:08:19.693511Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "3f90f6e7181d2dd777bf3c336ae23ee55f8022888185713b3f43eca6a3e05b31",
+      "model_generated_at": "2026-11-28T16:19:39.317592Z",
+      "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
       "status": "provisional_complete",
@@ -500,14 +494,207 @@
       "cache_status": "reused_exact_input"
     },
     "russia_nato": {
-      "status": "model_or_validation_failed",
-      "error_code": "invalid_evidence_key",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Major conventional or limited hybrid escalation",
+          "discriminator": "Finnish military confirms detection of strike on Russian warship in Gulf of Finland"
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Defensive precautions may deter or prevent incidents; suspicious observations can be innocuous.",
+          "discriminator": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "dossier:e7078875412062856418d2fa",
+          "observation": "Poland confirms three Russian missile/drone airspace incursions and NATO defensive response",
+          "verification_step": "Monitor subsequent airspace incursions and NATO responses",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "family:b43d40b03423259fc083",
+          "observation": "Finnish military confirms detection of strike on Russian warship in Gulf of Finland",
+          "verification_step": "Confirm the occurrence of a strike on a Russian warship in the Gulf of Finland",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:6644b932511928b75e07",
+          "observation": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
+          "verification_step": "Investigate the firing exercises conducted by Denmark in the Baltic Sea",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:8e6e722e7b6cb65209b7",
+          "observation": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
+          "verification_step": "Investigate the firing exercises conducted by Denmark in the Baltic Sea",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:acfb6a1c610adc808155",
+          "observation": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
+          "verification_step": "Investigate the firing exercises conducted by Denmark in the Baltic Sea",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "cf50bc243264a55773154fa87d31649b0cb9d7569d1949802424ab1387d3c0b6",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:e7078875412062856418d2fa",
+          "family_title": "Polish sabotage/provocation warning",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://apnews.com/article/7fa8573c57627a7a2b3475ab44c5eddd",
+              "title": "Polish sabotage/provocation warning",
+              "provider": "AP",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:087124e2a731652ec6bcfa21",
+          "family_title": "NATO finds no imminent conventional threat",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://nato.int/en/news-and-events/events/transcripts/2026/10/14/joint-press-conference-with-nato-secretary-general-and-the-prime-minister-of-estonia",
+              "title": "NATO finds no imminent conventional threat",
+              "provider": "NATO",
+              "first_observed_at": "2026-10-14"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:4c6bc7a3202dcc42daf7",
+          "family_title": "russia / drone / attack",
+          "family_mechanism": "commercial_media, media_mention",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/drone-attack-causes-fire-russias-baltic-sea-port-ust-luga-governor-says-2026-11-11/",
+              "title": "Russian governor reports Ust-Luga port fire and electricity disruption after drone attack",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-11T05:10:12+00:00"
+            },
+            {
+              "url": "https://www.theguardian.com/world/2026/nov/20/russian-missiles-drone-poland-attacks-ukraine",
+              "title": "Poland confirms three Russian missile/drone airspace incursions and NATO defensive response",
+              "provider": "The Guardian",
+              "first_observed_at": "2026-11-20T16:54:31+00:00"
+            },
+            {
+              "url": "https://maritime-executive.com/article/massive-attack-on-russian-shipping-in-benghazi",
+              "title": "Massive Ukrainian Attack on Russian Shipping in Benghazi",
+              "provider": "commercial",
+              "first_observed_at": "2026-11-23T19:19:57+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:b43d40b03423259fc083",
+          "family_title": "russia / authorities / strike",
+          "family_mechanism": "media_mention, source_observation",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/europe/finland-says-it-detects-strike-russian-warship-baltic-sea-2026-11-12/",
+              "title": "Finnish military confirms detection of strike on Russian warship in Gulf of Finland",
+              "provider": "Reuters reporting Finnish Defence Forces statement",
+              "first_observed_at": "2026-11-12T16:30:35+00:00"
+            },
+            {
+              "url": "https://www.reuters.com/world/russia-says-ukraine-struck-its-bridge-crimea-second-day-biggest-drone-attack-war-2026-11-17/",
+              "title": "Russian-installed Crimean authorities report second consecutive strike and bridge traffic suspension",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-17T11:28:00+00:00"
+            },
+            {
+              "url": "https://www.reuters.com/world/middle-east/libyas-eastern-government-suspects-drone-attack-caused-explosion-russian-ship-2026-11-22/",
+              "title": "Eastern Libyan authorities report suspected drone attack on Russian ship",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-22T16:46:48+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:8e6e722e7b6cb65209b7",
+          "family_title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://niord.dma.dk/#/message/717a1c0c-8ba6-46be-a83c-a12a374c50eb",
+              "title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
+              "provider": "live_maritime",
+              "first_observed_at": "2026-11-28T03:22:31Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:6644b932511928b75e07",
+          "family_title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://niord.dma.dk/#/message/a45846ea-9ef0-4ad3-a601-e905ffec1740",
+              "title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
+              "provider": "live_maritime",
+              "first_observed_at": "2026-11-28T03:22:31Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:acfb6a1c610adc808155",
+          "family_title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://niord.dma.dk/#/message/221eacc8-b2d3-45d0-9111-2b55fcafb6a9",
+              "title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
+              "provider": "live_maritime",
+              "first_observed_at": "2026-11-27T21:07:40Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:da75b1197083ae2858bd",
+          "family_title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://niord.dma.dk/#/message/3a19c254-0393-4edb-a62b-3db07c757164",
+              "title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
+              "provider": "live_maritime",
+              "first_observed_at": "2026-11-27T21:07:40Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "bc37a8ee91bca51e32620d571422c83b8636e2d3e6a29a11ce5265c79c36876f",
+      "model_generated_at": "2026-11-28T16:19:39.317592Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -515,44 +702,50 @@
         {
           "hypothesis_index": 0,
           "meaning": "There is an ongoing armed conflict that may escalate further.",
-          "discriminator": "An increase in the frequency and intensity of attacks in the region."
+          "discriminator": "Evidence of increased frequency and intensity of attacks in the region."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "There may be targeted deterrent actions or localized strikes without a broader campaign.",
-          "discriminator": "Evidence of specific, isolated incidents rather than widespread attacks."
+          "meaning": "There may be targeted reinforcement or strikes without a broader campaign.",
+          "discriminator": "Evidence of localized attacks with specific targets, rather than widespread aggression."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "Reports of warnings to partners and force reinforcement could indicate preparation for escalated conflict or targeted actions, but not necessarily a new theater-wide campaign.",
-          "verification_step": "Monitor communications for indications of a broader campaign versus isolated incidents.",
+          "observation": "Reports of force reinforcement and warnings to partners suggest preparation for potential escalation or targeted action, but not necessarily a new theater-wide campaign.",
+          "verification_step": "Monitor subsequent reports for evidence of force reinforcement or targeted strikes.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:f6a997229fdfe081cc7b",
-          "observation": "Bahrain reports intercepting new Iranian drone attack directed at Sheikh Isa base and additional Iranian aerial attacks and defensive interceptions on November 18.",
-          "verification_step": "Assess the pattern of attacks to determine if they are isolated incidents or part of a larger campaign.",
+          "observation": "Bahrain reports intercepting new Iranian drone attack directed at Sheikh Isa base, indicating localized strikes.",
+          "verification_step": "Confirm the occurrence of the reported drone attack and its target.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "observation": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew, suggesting targeted attacks on shipping.",
+          "verification_step": "Verify the details of the vessel attack, including the date, location, and casualties.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:b70e03574702e41c4966",
-          "observation": "Bahrain reports Iranian attack caused fire at civilian industrial facility.",
-          "verification_step": "Investigate the origin and intent of the attack to ascertain if it is part of a wider conflict or a targeted action.",
+          "observation": "Bahrain reports Iranian attack caused fire at civilian industrial facility, indicating targeted attacks on infrastructure.",
+          "verification_step": "Investigate the reported attack on the civilian industrial facility for confirmation.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:b67c932e98a89ddcdb93",
+          "observation": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw, suggesting targeted attacks on shipping.",
+          "verification_step": "Confirm the reported mine attacks on tankers in the Hormuz shipping crisis.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:4477c8a58e64fb4d0fff",
-          "observation": "UKMTO reports tanker projectile incidents near Oman's Khasab.",
-          "verification_step": "Examine the context and frequency of these incidents to determine if they are isolated or part of a broader conflict.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:c4b3a74180546386bff8a645",
-          "observation": "Iranian proposal via Qatar could suggest an attempt at de-escalation or a diplomatic approach to conflict resolution.",
-          "verification_step": "Analyze the diplomatic communications for indications of a broader campaign versus isolated incidents.",
+          "observation": "UKMTO reports tanker projectile incidents near Oman's Khasab, indicating localized attacks on shipping.",
+          "verification_step": "Verify the reported tanker projectile incidents near Oman's Khasab.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -594,6 +787,27 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "family_title": "adnoc / attack / confirms / crew",
+          "family_mechanism": "commercial_media, source_observation",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://www.adnoc.ae/media-center/adnoc-operational-updates",
+              "title": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew",
+              "provider": "ADNOC",
+              "first_observed_at": "2026-11-18T10:32:02.090000+00:00"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DcGROVUd3M3pHbGJVTmFlV0FGNnJMc1FqR3g5LUNDcHZqQWUtOGZjYXJuVTBzZ29MWDI1N3pjdk9vUy03RllHdnZ2ODVieFduQVEzUmhrTE9rR0cybXlGSFRUTXBfX25FVDVr?oc=5",
+              "title": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw",
+              "provider": "commercial",
+              "first_observed_at": "2026-11-28T16:15:50+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "family:f6a997229fdfe081cc7b",
           "family_title": "bahrain · iran / attack",
           "family_mechanism": "media_mention, source_observation",
@@ -616,6 +830,21 @@
               "title": "Bahrain reports Iranian attack caused fire at civilian industrial facility",
               "provider": "Bahrain Ministry of Interior (reported by Reuters)",
               "first_observed_at": "2026-11-21T22:40:03+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b67c932e98a89ddcdb93",
+          "family_title": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DcGROVUd3M3pHbGJVTmFlV0FGNnJMc1FqR3g5LUNDcHZqQWUtOGZjYXJuVTBzZ29MWDI1N3pjdk9vUy03RllHdnZ2ODVieFduQVEzUmhrTE9rR0cybXlGSFRUTXBfX25FVDVr?oc=5",
+              "title": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw",
+              "provider": "commercial",
+              "first_observed_at": "2026-11-28T16:15:50Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -651,9 +880,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "99687220bfe88c53ed7e7e4e74ece0af6e41f369a75bb653523a8797cb008617",
-      "model_generated_at": "2026-11-28T08:08:19.693511Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "179c790c299773b695708440f123965d87538cc8c2e52f109fa11991672602ff",
+      "model_generated_at": "2026-11-28T16:19:39.317592Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -913,8 +1142,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 9,
-    "new_provisional": 0,
-    "failed": 1
+    "reused": 7,
+    "new_provisional": 3,
+    "failed": 0
   }
 }
