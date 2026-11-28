@@ -4,12 +4,12 @@
       "maritime_restriction": 5
     }
   },
-  "collected_at": "2026-11-28T17:47:53Z",
+  "collected_at": "2026-11-28T23:37:38Z",
   "coverage": "partial",
   "health": {
     "amsa": {
       "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
-      "checked_at": "2026-11-28T17:47:53Z",
+      "checked_at": "2026-11-28T23:37:38Z",
       "error": null,
       "records": 5,
       "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
@@ -18,18 +18,20 @@
     },
     "ioda": {
       "caveat": "Upstream unavailable or unsupported; NOT evidence of zero activity.",
-      "checked_at": "2026-11-28T17:47:53Z",
-      "error": "TimeoutError: The read operation timed out",
+      "checked_at": "2026-11-28T23:37:38Z",
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
       "records": null,
-      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1795873673&until=1795888073&entityType=country&limit=100&page=0&extendWindowSeconds=0",
+      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1795894658&until=1795909058&entityType=country&limit=100&page=0&extendWindowSeconds=0",
       "status": "unavailable",
       "truncated": null
     },
     "nga": {
-      "caveat": "Upstream unavailable or unsupported; NOT evidence of zero activity.",
+      "caveat": "Source still unavailable; retry cooldown. NOT zero events.",
       "checked_at": "2026-11-28T17:47:53Z",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "last_skipped_at": "2026-11-28T23:37:38Z",
       "records": null,
+      "retry_after": "2026-11-28T23:47:53Z",
       "source_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
       "status": "unavailable",
       "truncated": null
@@ -39,7 +41,7 @@
   "records": [
     {
       "case_id": null,
-      "collected_at": "2026-11-28T17:47:53Z",
+      "collected_at": "2026-11-28T23:37:38Z",
       "event_at": "2026-11-22T23:21:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-23T03:41:07Z",
@@ -57,7 +59,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-11-28T17:47:53Z",
+      "collected_at": "2026-11-28T23:37:38Z",
       "event_at": "2026-11-25T23:59:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-26T04:58:19Z",
@@ -75,7 +77,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-11-28T17:47:53Z",
+      "collected_at": "2026-11-28T23:37:38Z",
       "event_at": "2026-11-26T12:33:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-26T15:03:59Z",
@@ -93,7 +95,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-11-28T17:47:53Z",
+      "collected_at": "2026-11-28T23:37:38Z",
       "event_at": "2026-11-27T06:33:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-27T08:14:33Z",
@@ -111,7 +113,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-11-28T17:47:53Z",
+      "collected_at": "2026-11-28T23:37:38Z",
       "event_at": "2026-11-27T10:07:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-27T18:26:12Z",
