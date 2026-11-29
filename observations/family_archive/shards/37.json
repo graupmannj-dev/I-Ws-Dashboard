@@ -313,6 +313,53 @@
         }
       }
     },
+    "375d803a8da9d27e8c170e7957b12089bbfef4143f5d2985d6a6f8db47971a05": {
+      "information_root": "ons_br:ons_br:N:20261128T030000Z",
+      "members": {
+        "beh:71c4685fcbd2f5b63804c78074fe": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-11-28T03:00:00Z",
+          "first_observed_at": "2026-11-29T07:43:26+00:00",
+          "geography_key": "br-ons-loadarea:N",
+          "geography_label": "North",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:71c4685fcbd2f5b63804c78074fe",
+          "information_root": "ons_br:ons_br:N:20261128T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-11-27",
+            "historical_verified_not_live": true,
+            "load_area_code": "N",
+            "load_area_name": "North",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 10553.188
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS North verified half-hourly system load"
+        }
+      }
+    },
     "37653067b9207b6b169dd21c25e12eea23d67bdd67a9db0a72633fe96e01c46b": {
       "information_root": "niord:6d24b482-144d-4132-a360-95b2c206d6cc:0:0:0",
       "members": {
@@ -792,6 +839,81 @@
           "source_updated_at": null,
           "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQ2JmUkNJR050Sm4tcnRDeWpGS1JSbjFwVTIzYVJaRmZqYXBnZ0RMVHhEYmo2MS1iYVdPNi11QTMydTExdVZqRnV5Y3MxenVWdW5HTlRIZ2VOTWhRak0tbkljbC1ISUhicUpBMW03NGR3LU9rTGdJMEtJSzFKTVVhYW1WT1BBbExRZGhsNDhtazhMeVZkQ2ZJ?oc=5",
           "title": "Ukraine plans $3-4 bn war risk insurance fund with international partners - Beinsure"
+        }
+      }
+    },
+    "37c3ab8a479925e0e21ac984c5af06c9475715715fd0bd7d4864aaa07e132c2e": {
+      "information_root": "wiki_edits:wiki_edits:ko:20261129T07",
+      "members": {
+        "beh:05e7bf8647aad1552eb36e046aa8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-11-29T07:40:23Z",
+          "first_observed_at": "2026-11-29T07:40:23+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:05e7bf8647aad1552eb36e046aa8",
+          "information_root": "wiki_edits:wiki_edits:ko:20261129T07",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-11-29T07:40:23Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 286,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 26,
+                "title": "나의 유죄인간"
+              },
+              {
+                "count": 10,
+                "title": "문화방송"
+              },
+              {
+                "count": 10,
+                "title": "이용철 (법조인)"
+              },
+              {
+                "count": 9,
+                "title": "전두환·노태우 비자금 사건"
+              },
+              {
+                "count": 8,
+                "title": "다운블라우스"
+              },
+              {
+                "count": 7,
+                "title": "경마장"
+              },
+              {
+                "count": 6,
+                "title": "내사산과 외사산"
+              },
+              {
+                "count": 5,
+                "title": "2026년 3월 죽음"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 446
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ko public article-edit activity (sampled)"
         }
       }
     },
