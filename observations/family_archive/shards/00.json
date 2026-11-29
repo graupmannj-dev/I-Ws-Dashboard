@@ -33,6 +33,53 @@
         }
       }
     },
+    "0005f2ed1273465da68fd9ebab98d39d519e990ac22388707a0243156ea2d8af": {
+      "information_root": "cbp_wait:cbp_wait:240301:2026-11-29:11:55:02",
+      "members": {
+        "beh:8d19425d7c8251ce66cccab6be28": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-29T18:01:08+00:00",
+          "geography_key": "us-border-port:240301",
+          "geography_label": "Presidio",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:8d19425d7c8251ce66cccab6be28",
+          "information_root": "cbp_wait:cbp_wait:240301:2026-11-29:11:55:02",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "11/29/2026",
+            "reported_local_time": "11:55:02",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Presidio / PRESIDIO PORT OF ENTRY"
+        }
+      }
+    },
     "000698a444555a5b18a4be125d10f6ac0102552adc0c49126d5c12aa58ed8517": {
       "information_root": "cbp_wait:cbp_wait:230403:2026-11-26:11:00:03",
       "members": {
@@ -171,6 +218,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / Bridge II"
+        }
+      }
+    },
+    "001ae8300e44848e908837657de97ef22bb6dd4a25d5a41852364c2c0d87e3bd": {
+      "information_root": "wiki_edits:wiki_edits:fr:20261129T17",
+      "members": {
+        "beh:d444993bc1782f51698c724751f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-11-29T17:57:53Z",
+          "first_observed_at": "2026-11-29T17:57:53+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:d444993bc1782f51698c724751f5",
+          "information_root": "wiki_edits:wiki_edits:fr:20261129T17",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-11-29T17:57:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 419,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 6,
+                "title": "Lupin"
+              },
+              {
+                "count": 6,
+                "title": "Un nuage entre les dents"
+              },
+              {
+                "count": 5,
+                "title": "Championnat d'Allemagne de football de cinquième division 2026-2027"
+              },
+              {
+                "count": 5,
+                "title": "Stolnic"
+              },
+              {
+                "count": 4,
+                "title": "Corneille Lahure"
+              },
+              {
+                "count": 4,
+                "title": "Drawing Hands"
+              },
+              {
+                "count": 4,
+                "title": "Ernest Huber (résistant)"
+              },
+              {
+                "count": 4,
+                "title": "Yū Fujiwara"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
         }
       }
     },
