@@ -40,6 +40,53 @@
         }
       }
     },
+    "320f7a8ae0389528f65aed2e25e1cbb6e6a8658eeed38815e5b066b1129aeaae": {
+      "information_root": "cbp_wait:cbp_wait:535503:2026-11-30:07:50:19",
+      "members": {
+        "beh:ced5639dcc6afb4fd82ef63cc9c6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-30T14:00:56+00:00",
+          "geography_key": "us-border-port:535503",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:ced5639dcc6afb4fd82ef63cc9c6",
+          "information_root": "cbp_wait:cbp_wait:535503:2026-11-30:07:50:19",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "11/30/2026",
+            "reported_local_time": "07:50:19",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / Los Indios"
+        }
+      }
+    },
     "32104739b0363d9f1a8d778e055071d1cbd7619b3b0c7187f8a98e19c9fa2779": {
       "information_root": "niord:a8f9106f-0db5-40b7-8dae-adb29b9a2335:0:0:0",
       "members": {
@@ -819,6 +866,44 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Los Indios"
+        }
+      }
+    },
+    "32c5d3441a6fe1e81011a7eff59b026d7275222ee533a47d628a34db69f60e0d": {
+      "information_root": "usgs:us6000ueea",
+      "members": {
+        "beh:1f57425a9f1d3392e6e3d8f9de52": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-11-30T03:18:11Z",
+          "first_observed_at": "2026-11-30T03:18:11+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:1f57425a9f1d3392e6e3d8f9de52",
+          "information_root": "usgs:us6000ueea",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-11-30T05:26:41Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5.4
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueea",
+          "title": "M 5.4 - 284 km ESE of Attu Station, Alaska"
         }
       }
     },

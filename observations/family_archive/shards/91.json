@@ -1,5 +1,52 @@
 {
   "roots": {
+    "9118cbff6621fc072dc2825ea1db6ad605e17acecd457e546db9f1996c351188": {
+      "information_root": "cbp_wait:cbp_wait:250601:2026-11-30:05:50:19",
+      "members": {
+        "beh:3e907459d571905b6d8d4860a230": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-30T14:00:56+00:00",
+          "geography_key": "us-border-port:250601",
+          "geography_label": "Otay Mesa",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3e907459d571905b6d8d4860a230",
+          "information_root": "cbp_wait:cbp_wait:250601:2026-11-30:05:50:19",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "11/30/2026",
+            "reported_local_time": "05:50:19",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa / Passenger"
+        }
+      }
+    },
     "911e295ed117376dfa3bf2cf86b7f4dc71ba5fa64f21131748ad5f86e9fa8609": {
       "information_root": "nws:0951f0ca46b1b4c6fae95d7d",
       "members": {
@@ -330,6 +377,45 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "91563d0785f8933bcc620f36fcccb59df5dc2dfa0a5520c3da600908219ed91a": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:877a726e2bb489aac981b446340b",
+      "members": {
+        "beh:b5be51de1c46d2f2ba4ac43fb3f8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-30T12:41:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b5be51de1c46d2f2ba4ac43fb3f8",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:877a726e2bb489aac981b446340b",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-11-30T12:41:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CPB20261130002_alert.xml",
+          "title": "Thunderstorm Tonight in Papua Barat"
         }
       }
     },
