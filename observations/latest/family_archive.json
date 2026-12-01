@@ -2,7 +2,7 @@
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
   "automatic_topic_count_total": 307,
-  "automatic_topic_document_count_total": 900,
+  "automatic_topic_document_count_total": 901,
   "automatic_topic_index": {
     "assignment_explanations": {
       "0102f620874377081ce61da46dea": {
@@ -1586,6 +1586,20 @@
         "score": null,
         "shared_activity_roles": [],
         "shared_subject_terms": []
+      },
+      "3728370f54c1abee2edab7a9baca": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 1,
+        "method": "legacy_sparse_v1",
+        "raw_text_similarity": 1,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 1.0,
+        "shared_activity_roles": [],
+        "shared_named_subjects": [],
+        "shared_subject_terms": [],
+        "subject_geography_compatible": true
       },
       "3758de549b69540d8ccdf4eed787": {
         "independent_corroboration_proven": false,
@@ -7053,6 +7067,7 @@
       "346b40f2def055e4bd46000f3b02": "family:6e277c2d1e6ae54d936b",
       "34b202847c426402a0d5df9dd3c5": "family:a3622921ac50fbc7de1f",
       "36790284cef1906954bd00b80d48": "family:aed1da926198acc5381a",
+      "3728370f54c1abee2edab7a9baca": "family:12ac7173b9295723ae32",
       "3758de549b69540d8ccdf4eed787": "family:52cedb4649452ec96d13",
       "379fc01269c79d1549ba217bdd8a": "family:c9cfbc75b4b0c2cee5cf",
       "381b0eda62c453b17cb05a21429a": "family:3c00731ba07f4daedf9d",
@@ -7629,6 +7644,26 @@
           "title": "IODA detected connectivity anomaly: country GR"
         },
         "source": "hybrid_local_topic_embedding_v2"
+      },
+      "family:12ac7173b9295723ae32": {
+        "first_document_at": "2026-11-11T06:00:26+00:00",
+        "last_document_at": "2026-12-01T04:11:03+00:00",
+        "matched_document_count": 7,
+        "seed": {
+          "domain": "network",
+          "geo": [
+            "iso:NE"
+          ],
+          "key": "2560ce934a99101f3552a769a199",
+          "publisher": "ioda",
+          "source_family": "internet_reachability",
+          "terms": {
+            "anomaly": 1,
+            "connectivity": 1
+          },
+          "title": "IODA detected connectivity anomaly: country NE"
+        },
+        "source": "automatic_similarity_v1"
       },
       "family:1334420cb81c42cb5890": {
         "first_document_at": "2026-11-21T11:25:03+00:00",
@@ -10818,17 +10853,45 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 900,
+    "total_document_assignments": 901,
     "total_stable_topics": 307
   },
-  "generated_at": "2026-12-01T02:11:17.026002+00:00",
+  "generated_at": "2026-12-01T04:11:18.432313+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 4,
+  "new_records_added": 1,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 7012,
+  "record_count_total": 7013,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "measurement_no_attribution",
+      "collection_mode": "ioda",
+      "direct_measurement": true,
+      "event_at": "2026-11-30T21:00:00Z",
+      "first_observed_at": "2026-12-01T04:11:03+00:00",
+      "geography_key": "country:NE",
+      "geography_label": "NE",
+      "geography_precision": "provider_reported_country",
+      "id": "beh:b971a99225f5f58d918856b97782",
+      "information_root": "ioda:883fb6826f7d1cf0edcff25c",
+      "origin": "behavioral_registry",
+      "provider": "ioda",
+      "published_at": null,
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "internet_reachability",
+      "source_kind": "outage_event",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "title": "IODA detected connectivity anomaly: country NE"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -194978,70 +195041,29 @@
       "source_updated_at": null,
       "source_url": "https://bwt.cbp.gov/api/waittimes",
       "title": "CBP estimated commercial border wait — Andrade"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
-      "collection_mode": "cbp_wait",
-      "direct_measurement": false,
-      "event_at": null,
-      "first_observed_at": "2026-11-21T19:29:49+00:00",
-      "geography_key": "us-border-port:240202",
-      "geography_label": "El Paso",
-      "geography_precision": "published_crossing_not_event_location",
-      "id": "beh:812917c91241e7c56185616df007",
-      "information_root": "cbp_wait:cbp_wait:240202:2026-11-21:12:22:45",
-      "origin": "behavioral_registry",
-      "provider": "cbp_wait",
-      "published_at": null,
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "government_border_wait_estimate",
-      "source_family": "border_transport_delay",
-      "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
-      "source_measurement": {
-        "baseline_status": "not_calibrated",
-        "lane_status": "N/A",
-        "lanes_open": null,
-        "name": "published_commercial_standard_lane_wait",
-        "not_a_vehicle_throughput_measurement": true,
-        "port_status": "Open",
-        "reported_lane_clock": "",
-        "reported_local_date": "11/21/2026",
-        "reported_local_time": "12:22:45",
-        "source_declared_border": "Mexican Border",
-        "source_timezone_resolved": false,
-        "unit": "minutes",
-        "value": null
-      },
-      "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
-      "source_updated_at": null,
-      "source_url": "https://bwt.cbp.gov/api/waittimes",
-      "title": "CBP estimated commercial border wait — El Paso / Paso Del Norte (PDN)"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 7012,
+  "root_count_total": 7013,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 12.78,
-      "checked_at": "2026-11-30T13:24:29Z",
-      "missingness": "not_measured_not_zero",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-01T04:11:03Z",
+      "first_provider_baseline": false,
+      "missingness": "provider_bounded_not_exhaustive",
       "mode": "amsa",
       "provider_status": "collected",
-      "snapshot_at": "2026-11-30T13:24:29Z",
+      "snapshot_at": "2026-12-01T04:11:03Z",
       "source_scope": "AMSA NAVAREA X only",
-      "status": "stale_or_unavailable",
+      "status": "current",
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "bmkg_nowcast",
@@ -195052,7 +195074,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "bmkg_quake",
@@ -195063,7 +195085,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "cbp_wait",
@@ -195074,7 +195096,7 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 5.82,
+      "age_hours": 7.82,
       "checked_at": "2026-11-30T20:21:57Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -195086,7 +195108,7 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "coops",
@@ -195097,7 +195119,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "eonet",
@@ -195108,7 +195130,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "imd_in",
@@ -195119,7 +195141,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "inmet_br",
@@ -195130,18 +195152,19 @@
       "truncated_or_partial": true
     },
     "ioda": {
-      "age_hours": 12.78,
-      "checked_at": "2026-11-30T13:24:29Z",
-      "missingness": "not_measured_not_zero",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-01T04:11:03Z",
+      "first_provider_baseline": false,
+      "missingness": "provider_bounded_not_exhaustive",
       "mode": "ioda",
       "provider_status": "collected",
-      "snapshot_at": "2026-11-30T13:24:29Z",
+      "snapshot_at": "2026-12-01T04:11:03Z",
       "source_scope": "IODA country events (first 100 of first page, 4-hour query)",
-      "status": "stale_or_unavailable",
+      "status": "current",
       "truncated_or_partial": false
     },
     "live_airspace": {
-      "age_hours": 3.78,
+      "age_hours": 5.78,
       "checked_at": "2026-11-30T22:24:36Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_airspace",
@@ -195152,7 +195175,7 @@
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 3.78,
+      "age_hours": 5.78,
       "checked_at": "2026-11-30T22:24:36Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_maritime",
@@ -195163,18 +195186,18 @@
       "truncated_or_partial": true
     },
     "nga": {
-      "age_hours": 12.78,
-      "checked_at": "2026-11-30T13:24:29Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-01T04:11:03Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
       "provider_status": "unavailable",
-      "snapshot_at": "2026-11-30T13:24:29Z",
+      "snapshot_at": "2026-12-01T04:11:03Z",
       "source_scope": "NGA active broadcast warnings; provider availability varies",
       "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "nws",
@@ -195185,7 +195208,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 0.0,
+      "age_hours": 2.0,
       "checked_at": "2026-12-01T02:11:14Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -195197,7 +195220,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "ons_br",
@@ -195208,7 +195231,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "ripe",
@@ -195219,7 +195242,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "ris_bgp",
@@ -195230,7 +195253,7 @@
       "truncated_or_partial": true
     },
     "saws_za": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "saws_za",
@@ -195241,7 +195264,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "sg_mpa",
@@ -195252,7 +195275,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "swpc",
@@ -195263,7 +195286,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 96.4,
+      "age_hours": 98.4,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "tw_power",
@@ -195274,7 +195297,7 @@
       "truncated_or_partial": false
     },
     "uk_tenders": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "uk_tenders",
@@ -195285,7 +195308,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "usace",
@@ -195296,7 +195319,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "usgs",
@@ -195307,7 +195330,7 @@
       "truncated_or_partial": false
     },
     "watchlist": {
-      "age_hours": 0.0,
+      "age_hours": 2.0,
       "checked_at": "2026-12-01T02:11:14Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -195319,7 +195342,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 12.23,
+      "age_hours": 14.23,
       "checked_at": "2026-11-30T13:57:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "wiki_edits",
