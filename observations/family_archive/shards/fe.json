@@ -259,6 +259,52 @@
         }
       }
     },
+    "fe5f13c3c995183aca16f2689bb2553482ca0ffa570bfd73793765deac60e072": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261201T03",
+      "members": {
+        "beh:f5d34b83da9c8b436aeec4353b9c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-01T05:56:16+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:f5d34b83da9c8b436aeec4353b9c",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261201T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-01T03:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 79727,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
+        }
+      }
+    },
     "fe6367b3041b2572b00772e0debd4b0597b0eabb0a8ec2deec6d7f98229c6c53": {
       "information_root": "cbp_wait:cbp_wait:231002:2026-11-24:17:50:49",
       "members": {
@@ -350,6 +396,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Ysidro / Cross Border Express"
+        }
+      }
+    },
+    "fe65533648947499242e8f1013480449321b8093c8973e1a6b092f465992d7df": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-11-30:22:46:47",
+      "members": {
+        "beh:14c4096769c425ad8caec14d9b72": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-01T05:56:16+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:14c4096769c425ad8caec14d9b72",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-11-30:22:46:47",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "11/30/2026",
+            "reported_local_time": "22:46:47",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
         }
       }
     },
@@ -807,6 +900,78 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "feba1e74048645f8367b4852e4f8166d6c29e904a583b4549670ff78bc398943": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:028686f9dd2394bac85d9480d151",
+      "members": {
+        "beh:3d71e0e56e02492ba71cd9d07d22": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-01T04:45:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3d71e0e56e02492ba71cd9d07d22",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:028686f9dd2394bac85d9480d151",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-01T04:45:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJH20261201001_alert.xml",
+          "title": "Thunderstorm This Afternoon in Jawa Tengah"
+        }
+      }
+    },
+    "febdc8d26fa258a8f1e8bf80a4a53943d2bb6256683684dd9dd4d15307375017": {
+      "information_root": "nws:72bf7080a2e3ce543fd97410",
+      "members": {
+        "beh:46dc0f65066a0e872dc3929391fe": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-01T00:48:00Z",
+          "first_observed_at": "2026-12-01T00:48:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:46dc0f65066a0e872dc3929391fe",
+          "information_root": "nws:72bf7080a2e3ce543fd97410",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-01T00:48:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.282f441161069309ec0e2eac6bb8a52b658c03f0.001.1",
+          "title": "Flood Warning - Seminole, FL"
         }
       }
     },

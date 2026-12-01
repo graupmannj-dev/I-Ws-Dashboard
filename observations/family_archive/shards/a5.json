@@ -244,6 +244,52 @@
         }
       }
     },
+    "a51efef9ae5761a3b0d1a62001614b29390b4494aa9598c36dabff5e62f9dcd9": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261201T03",
+      "members": {
+        "beh:59033586dcab8bde2da832c954c9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-01T05:56:16+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:59033586dcab8bde2da832c954c9",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261201T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-01T03:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 395460,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "a51f3837b0dd5f5a5fad6ce5afef83d595a16bffd0a2d5b17ca95b3b3d195a57": {
       "information_root": "faa:6/7338:0:0",
       "members": {
@@ -1002,6 +1048,81 @@
         }
       }
     },
+    "a58dd93bb0a518d0e12d6d5503a62d6fa458e59dd7ee92000e99f69a05161479": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261201T05",
+      "members": {
+        "beh:380af866d1cedb49655b027ae144": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-01T05:53:12Z",
+          "first_observed_at": "2026-12-01T05:53:12+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:380af866d1cedb49655b027ae144",
+          "information_root": "wiki_edits:wiki_edits:fa:20261201T05",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-01T05:53:12Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 164,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 8,
+                "title": "پرچم قطر"
+              },
+              {
+                "count": 7,
+                "title": "شهرک غرب"
+              },
+              {
+                "count": 4,
+                "title": "حمیدرضا قربانی (خواننده ایرانی)"
+              },
+              {
+                "count": 4,
+                "title": "ماهی‌خورک‌های کوچک"
+              },
+              {
+                "count": 3,
+                "title": "بلاک‌چین"
+              },
+              {
+                "count": 3,
+                "title": "خورش قیمه"
+              },
+              {
+                "count": 3,
+                "title": "سمنان"
+              },
+              {
+                "count": 3,
+                "title": "مالی سووودول"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 204
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
     "a58e268da5d1aacfa07d135243dcbd851fc21948ab0963dee19f30db58b07e17": {
       "information_root": "niord:0d46c069-0c0b-4cd6-80cb-4e07aeaab638:0:5:0",
       "members": {
@@ -1101,6 +1222,39 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-21T13%3A10%3A09&updatedTo=2026-11-23T13%3A10%3A09",
           "title": "Steady State Time Resolved Fluorescence Spectrometer · CARDIFF UNIVERSITY"
+        }
+      }
+    },
+    "a5ac50d6e589dde47762cf128a45a94cd223027dc79c7fe3886b1e04b0a10ec1": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-06871d:113235-2026",
+      "members": {
+        "beh:5a2d1e4a9a703516f6655186be57": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-11-30T16:49:23+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:5a2d1e4a9a703516f6655186be57",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-06871d:113235-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-11-30T16:49:23Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-29T05%3A53%3A38&updatedTo=2026-12-01T05%3A53%3A38",
+          "title": "Replacement Audio‑Visual and Webcasting System · West Sussex County Council"
         }
       }
     },

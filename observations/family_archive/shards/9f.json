@@ -1,5 +1,44 @@
 {
   "roots": {
+    "9f031d18bb05c4c2cd716b3cfe0a74662ec164b015f682a0a9ec80d17a501a9d": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:14ba6ad10902b42565737b47fbf1",
+      "members": {
+        "beh:15d7c93c72ceaac3345e562c7484": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-01T05:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:15d7c93c72ceaac3345e562c7484",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:14ba6ad10902b42565737b47fbf1",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-01T05:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CGT20261201005_alert.xml",
+          "title": "Thunderstorm This Afternoon in Gorontalo"
+        }
+      }
+    },
     "9f0ffb798fe0e4fc8c174604e9cd8ae9c22117a7add415d3e188b4a9f99c0900": {
       "information_root": "cbp_wait:cbp_wait:260403:2026-11-23:19:14:19",
       "members": {
@@ -791,6 +830,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Sweetgrass"
+        }
+      }
+    },
+    "9fc7551022f8229711f8c797f310d60c1d84bbca8cbba18da39c249c7325c93a": {
+      "information_root": "ons_br:ons_br:S:20261130T030000Z",
+      "members": {
+        "beh:0cb1adb3f632d43074749410b2f1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-11-30T03:00:00Z",
+          "first_observed_at": "2026-12-01T05:56:16+00:00",
+          "geography_key": "br-ons-loadarea:S",
+          "geography_label": "South",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:0cb1adb3f632d43074749410b2f1",
+          "information_root": "ons_br:ons_br:S:20261130T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-11-29",
+            "historical_verified_not_live": true,
+            "load_area_code": "S",
+            "load_area_name": "South",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 13207.437
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS South verified half-hourly system load"
         }
       }
     },
