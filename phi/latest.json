@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-02T02:46:43.645615Z",
-  "source_build_generated_at": "2026-12-02T02:41:23+00:00",
+  "generated_at": "2026-12-02T03:09:20.631028Z",
+  "source_build_generated_at": "2026-12-02T03:06:28+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -188,7 +188,7 @@
       ],
       "input_sha256": "7bf5605d6b1d24a61bf61974112e62030b4767c214033f532cd64cfe859c8f04",
       "model_generated_at": "2026-12-02T02:42:30.045827Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "afpak": {
       "status": "provisional_complete",
@@ -422,7 +422,7 @@
       ],
       "input_sha256": "249c0f2656b5db936a5dfafe539a333022a3c517c3778284e3dddfc6a3cfd570",
       "model_generated_at": "2026-12-02T02:42:30.045827Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -430,12 +430,12 @@
         {
           "hypothesis_index": 0,
           "meaning": "Major conventional or limited hybrid escalation",
-          "discriminator": "Finnish military confirms detection of strike on Russian warship in Gulf of Finland"
+          "discriminator": "Observation of increased military activity or incidents in the region."
         },
         {
           "hypothesis_index": 1,
           "meaning": "Defensive precautions may deter or prevent incidents; suspicious observations can be innocuous.",
-          "discriminator": "Estonia implements previously announced Russian land-border closure"
+          "discriminator": "Observation of defensive measures taken by NATO or other countries."
         }
       ],
       "evaluations": [],
@@ -443,31 +443,37 @@
         {
           "evidence_key": "dossier:087124e2a731652ec6bcfa21",
           "observation": "NATO finds no imminent conventional threat",
-          "verification_step": "Monitor NATO's official statements for any change in stance regarding conventional threats.",
+          "verification_step": "Monitor subsequent NATO communiqués for any change in stance regarding conventional threats.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "family:b43d40b03423259fc083",
-          "observation": "Finnish military confirms detection of strike on Russian warship in Gulf of Finland",
-          "verification_step": "Verify the authenticity of the Finnish military's report through independent sources.",
+          "evidence_key": "dossier:e7078875412062856418d2fa",
+          "observation": "Polish sabotage/provocation warning",
+          "verification_step": "Investigate the context and timing of the warning to assess its credibility.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "family:4c6bc7a3202dcc42daf7",
+          "observation": "Russian governor reports Ust-Luga port fire and electricity disruption after drone attack",
+          "verification_step": "Cross-reference the timing of the reported incident with known Russian military exercises or operations.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:5f2e0b0d4b18291fc67c",
           "observation": "Estonia implements previously announced Russian land-border closure",
-          "verification_step": "Confirm the closure of the Russian land-border by Estonia through official announcements.",
+          "verification_step": "Confirm the closure through official government announcements or international news sources.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:a96af244f52e05cf63c5",
           "observation": "Estonia implements previously announced Russian land-border closure",
-          "verification_step": "Cross-reference Estonia's actions with historical data to confirm the closure.",
+          "verification_step": "Review historical context to understand the reasons behind the closure.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:8f8ed817e316b29a1cea",
           "observation": "Ukraine reports concrete security guarantee discussions with NATO commander",
-          "verification_step": "Seek confirmation of security discussions between Ukraine and NATO through official channels.",
+          "verification_step": "Seek official statements or confirmations from NATO regarding security discussions with Ukraine.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -527,10 +533,10 @@
               "first_observed_at": "2026-11-20T16:54:31+00:00"
             },
             {
-              "url": "https://maritime-executive.com/article/massive-attack-on-russian-shipping-in-benghazi",
-              "title": "Massive Ukrainian Attack on Russian Shipping in Benghazi",
-              "provider": "commercial",
-              "first_observed_at": "2026-11-23T19:19:57+00:00"
+              "url": "https://www.reuters.com/world/middle-east/libyas-eastern-government-suspects-drone-attack-caused-explosion-russian-ship-2026-11-22/",
+              "title": "Eastern Libyan authorities report suspected drone attack on Russian ship",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-22T16:46:48+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -561,33 +567,6 @@
               "title": "Estonia implements previously announced Russian land-border closure",
               "provider": "Reuters",
               "first_observed_at": "2026-12-01T11:09:50+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:b43d40b03423259fc083",
-          "family_title": "russia / authorities / strike",
-          "family_mechanism": "media_mention, source_observation",
-          "source_health": "stale_or_unavailable",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/europe/finland-says-it-detects-strike-russian-warship-baltic-sea-2026-11-12/",
-              "title": "Finnish military confirms detection of strike on Russian warship in Gulf of Finland",
-              "provider": "Reuters reporting Finnish Defence Forces statement",
-              "first_observed_at": "2026-11-12T16:30:35+00:00"
-            },
-            {
-              "url": "https://www.reuters.com/world/russia-says-ukraine-struck-its-bridge-crimea-second-day-biggest-drone-attack-war-2026-11-17/",
-              "title": "Russian-installed Crimean authorities report second consecutive strike and bridge traffic suspension",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-17T11:28:00+00:00"
-            },
-            {
-              "url": "https://www.reuters.com/world/middle-east/libyas-eastern-government-suspects-drone-attack-caused-explosion-russian-ship-2026-11-22/",
-              "title": "Eastern Libyan authorities report suspected drone attack on Russian ship",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-22T16:46:48+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -683,9 +662,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "a7bc282299d3b5081ab32af25da1aa93539ee11128e89fe7d1e70557b557fb35",
-      "model_generated_at": "2026-12-01T22:36:36.468994Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "453e116497dec04fc706931745c87a57c217a2a2c5ef27d0e1143d3845aebcf8",
+      "model_generated_at": "2026-12-02T03:07:55.950498Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -924,7 +903,7 @@
       ],
       "input_sha256": "96fc6b362a64bbf49e0890a64a064aca8934a83c0d11bf1197495b7454c1e6a9",
       "model_generated_at": "2026-12-02T02:42:30.045827Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -1158,13 +1137,13 @@
       ],
       "input_sha256": "7a7262d3744ef31f3c68985bdfdc1b51a1b2ddc72704c6cf55e39f7f17b75b36",
       "model_generated_at": "2026-12-02T02:42:30.045827Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     }
   },
   "summary": {
     "cases": 10,
-    "reused": 6,
-    "new_provisional": 4,
+    "reused": 9,
+    "new_provisional": 1,
     "failed": 0
   }
 }
