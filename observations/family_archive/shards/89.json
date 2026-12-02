@@ -33,6 +33,53 @@
         }
       }
     },
+    "89039ea0642721c6d514c1e702142df9b2576088caeba426e609e37d427e3911": {
+      "information_root": "cbp_wait:cbp_wait:240401:2026-12-01:19:52:02",
+      "members": {
+        "beh:3e573770f92b1c2d5fb6f40eb088": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-02T03:03:34+00:00",
+          "geography_key": "us-border-port:240401",
+          "geography_label": "Marcelino Serna",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3e573770f92b1c2d5fb6f40eb088",
+          "information_root": "cbp_wait:cbp_wait:240401:2026-12-01:19:52:02",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/1/2026",
+            "reported_local_time": "19:52:02",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Marcelino Serna / Tornillo"
+        }
+      }
+    },
     "890d2e51475f7d26d51ae4b55942b632ec32abc98b099c996a9c65bfb9fec8a1": {
       "information_root": "cbp_wait:cbp_wait:230103:2026-11-26:11:00:03",
       "members": {
@@ -407,6 +454,81 @@
           "source_updated_at": "2026-11-27T13:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/221eacc8-b2d3-45d0-9111-2b55fcafb6a9",
           "title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning."
+        }
+      }
+    },
+    "898a5de3f1bf1762187d5640bcad3bfcc6416433dbc0f9031b8863e1f6d12e2e": {
+      "information_root": "wiki_edits:wiki_edits:ja:20261202T03",
+      "members": {
+        "beh:85e3dee41570fb02e9ac243b952d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-02T03:00:27Z",
+          "first_observed_at": "2026-12-02T03:00:27+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:85e3dee41570fb02e9ac243b952d",
+          "information_root": "wiki_edits:wiki_edits:ja:20261202T03",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-02T03:00:27Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 420,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 6,
+                "title": "片山倉則"
+              },
+              {
+                "count": 5,
+                "title": "ブランドン・アダムス (ボクサー)"
+              },
+              {
+                "count": 5,
+                "title": "日東紡績"
+              },
+              {
+                "count": 4,
+                "title": "1964年"
+              },
+              {
+                "count": 4,
+                "title": "ワルシャワ杯"
+              },
+              {
+                "count": 4,
+                "title": "東京府第5区 (戦前中選挙区)"
+              },
+              {
+                "count": 3,
+                "title": "Tu-160 (航空機)"
+              },
+              {
+                "count": 3,
+                "title": "メジャー映画スタジオ"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
         }
       }
     },

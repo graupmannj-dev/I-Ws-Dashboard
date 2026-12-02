@@ -398,6 +398,39 @@
         }
       }
     },
+    "124376c0485df6e927a13e09c39fc6c925aa00b1628c0f1f90fa31ff35c796d2": {
+      "information_root": "swpc:A20F:1141:20261201T152022Z",
+      "members": {
+        "beh:4992e56f4818d953e10c592f893e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "swpc",
+          "direct_measurement": false,
+          "event_at": "2026-12-01T15:20:22Z",
+          "first_observed_at": "2026-12-01T15:20:22+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:4992e56f4818d953e10c592f893e",
+          "information_root": "swpc:A20F:1141:20261201T152022Z",
+          "origin": "behavioral_registry",
+          "provider": "swpc",
+          "published_at": "2026-12-01T15:20:22Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "issued_space_weather_bulletin",
+          "source_measurement": null,
+          "source_scope": "NOAA SWPC issued recent solar/geomagnetic warnings; explanatory context only",
+          "source_updated_at": null,
+          "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+          "title": "WATCH: Geomagnetic Storm Category G1 Predicted"
+        }
+      }
+    },
     "1246cfba9a1e05d14ea0f314cc5f45309e0d80e1f389cdadae63adaa21574636": {
       "information_root": "official:65c6793e92229a776fdd",
       "members": {
@@ -1029,6 +1062,50 @@
         }
       }
     },
+    "12e3a47bb9cfd62843de83bd279ba6960e520fabdf40bd58c88dae499435dd22": {
+      "information_root": "ripe:measurement:1001:20261202T03",
+      "members": {
+        "beh:df7888a340e8653f4fd9ef7283c9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "aggregate_ping_no_country_or_threat_attribution",
+          "collection_mode": "ripe",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-02T03:03:34+00:00",
+          "geography_key": "ripe-msm:1001",
+          "geography_label": "K-root public ping aggregate",
+          "geography_precision": "not_country_or_incident_location",
+          "id": "beh:df7888a340e8653f4fd9ef7283c9",
+          "information_root": "ripe:measurement:1001:20261202T03",
+          "origin": "behavioral_registry",
+          "provider": "ripe",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "network_aggregate_monitoring",
+          "source_family": "internet_reachability",
+          "source_kind": "aggregate_public_network_ping",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "cohort_comparable_to_prior_snapshots": false,
+            "failed_or_invalid_rtt_count": 391,
+            "individual_probe_records_published": false,
+            "measurement_id": 1001,
+            "name": "sample_median_ping_rtt",
+            "sampled_probe_count": 13520,
+            "unit": "ms",
+            "valid_rtt_count": 13129,
+            "value": 19.85
+          },
+          "source_scope": "RIPE Atlas built-in K-root ping #1001, global public-probe aggregate; not country coverage",
+          "source_updated_at": null,
+          "source_url": "https://atlas.ripe.net/measurements/1001/",
+          "title": "RIPE Atlas K-root public probe aggregate (13129 usable measurements)"
+        }
+      }
+    },
     "12ec732d842cf9198e046cc8874c143d729716c1b7270565459b615f9c9a715d": {
       "information_root": "official:cdf7957b424e4160c466",
       "members": {
@@ -1056,6 +1133,44 @@
           "source_updated_at": null,
           "source_url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
           "title": "Kuwait - Level 3: Reconsider Travel"
+        }
+      }
+    },
+    "12f215f8fb5f9dddc3d0156af069d3f96396c726a03df099f0159d2d419f5544": {
+      "information_root": "usgs:us6000uey8",
+      "members": {
+        "beh:6a258acc833e692e785f782c5042": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-02T01:06:23Z",
+          "first_observed_at": "2026-12-02T01:06:23+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:6a258acc833e692e785f782c5042",
+          "information_root": "usgs:us6000uey8",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-02T01:22:25Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.7
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uey8",
+          "title": "M 4.7 - 22 km S of Hihifo, Tonga"
         }
       }
     },
