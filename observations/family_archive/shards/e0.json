@@ -297,6 +297,44 @@
         }
       }
     },
+    "e040d8b801e17aa313c9dbcb9ab1b0ed741fde58031a9626e26ed2969a930b1c": {
+      "information_root": "usgs:us6000uf6s",
+      "members": {
+        "beh:d4e8edc07ed95554951c1f735bf4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-02T21:47:41Z",
+          "first_observed_at": "2026-12-02T21:47:41+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:d4e8edc07ed95554951c1f735bf4",
+          "information_root": "usgs:us6000uf6s",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-02T23:51:37Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.9
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf6s",
+          "title": "M 4.9 - 237 km WSW of Adak, Alaska"
+        }
+      }
+    },
     "e0435d25c977440554a643e81bc30abd4ff7983103882a5695f8b7416d3f3cd4": {
       "information_root": "cbp_wait:cbp_wait:260305:2026-11-27:04:34:48",
       "members": {
@@ -1083,6 +1121,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Detroit / Ambassador Bridge"
+        }
+      }
+    },
+    "e0c52ee4b04234f3ffcb4a8497cd488306ff430baecf136ed3cb28ac43fc8d1a": {
+      "information_root": "cbp_wait:cbp_wait:250407:2026-12-02:18:31:20",
+      "members": {
+        "beh:e18d51f6d45ed5a69aadfa30c801": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-03T02:42:08+00:00",
+          "geography_key": "us-border-port:250407",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e18d51f6d45ed5a69aadfa30c801",
+          "information_root": "cbp_wait:cbp_wait:250407:2026-12-02:18:31:20",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/2/2026",
+            "reported_local_time": "18:31:20",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / PedWest"
         }
       }
     },
