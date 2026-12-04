@@ -204,6 +204,46 @@
         }
       }
     },
+    "3b2875fa1594a156ee1025f3c029d58a5db066b882bb83dc15128534cc739598": {
+      "information_root": "coops:8724580:20261204T0424Z",
+      "members": {
+        "beh:fb2c337d98189d14b970994c59de": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-04T04:24:00Z",
+          "first_observed_at": "2026-12-04T04:24:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:fb2c337d98189d14b970994c59de",
+          "information_root": "coops:8724580:20261204T0424Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-04T04:24:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.254
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
     "3b2d2193d28d083e60b7f73f845b3ef7661bc787d1d0d310bb11c481be556081": {
       "information_root": "inmet_br:inmet_br:229f7f475762ba299abf7235d654",
       "members": {
@@ -1093,6 +1133,53 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country NL"
+        }
+      }
+    },
+    "3bf360db65cc4b2d21c9cc47e5b1763561d31766cf3daf0e782a779b5e2a04a4": {
+      "information_root": "cbp_wait:cbp_wait:250401:2026-12-03:20:26:13",
+      "members": {
+        "beh:fcf0f7edce8d6880bff93d5792e3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-04T04:35:15+00:00",
+          "geography_key": "us-border-port:250401",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fcf0f7edce8d6880bff93d5792e3",
+          "information_root": "cbp_wait:cbp_wait:250401:2026-12-03:20:26:13",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/3/2026",
+            "reported_local_time": "20:26:13",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro"
         }
       }
     },

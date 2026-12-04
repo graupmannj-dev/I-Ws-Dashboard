@@ -674,6 +674,81 @@
         }
       }
     },
+    "5a7f287b530ab8a90fd3f9b5db3c7aa643399378c44e62c6f11aefe99a17f022": {
+      "information_root": "wiki_edits:wiki_edits:id:20261204T04",
+      "members": {
+        "beh:4637c71534b0e668f44038da2de3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-04T04:30:18Z",
+          "first_observed_at": "2026-12-04T04:30:18+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:4637c71534b0e668f44038da2de3",
+          "information_root": "wiki_edits:wiki_edits:id:20261204T04",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-04T04:30:18Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 188,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 7,
+                "title": "Pemilihan kepemimpinan Kaukus Demokrat Senat 2026"
+              },
+              {
+                "count": 7,
+                "title": "Rhoma Irama"
+              },
+              {
+                "count": 6,
+                "title": "Semaoen"
+              },
+              {
+                "count": 5,
+                "title": "Raim Laode"
+              },
+              {
+                "count": 4,
+                "title": "Imperium Partia"
+              },
+              {
+                "count": 4,
+                "title": "Pasoori"
+              },
+              {
+                "count": 4,
+                "title": "Unjuk rasa Desember 2026 di Indonesia"
+              },
+              {
+                "count": 3,
+                "title": "Abdul Karim (polisi)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 258
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
+        }
+      }
+    },
     "5a868eb1ecc0278d6232da074f9c1a1dfc80824b92714a9142c727e06370d3cb": {
       "information_root": "cbp_wait:cbp_wait:230301:2026-11-21:19:22:12",
       "members": {
@@ -928,6 +1003,52 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5388ab0739e8b241fd047124c3b233920058bae3.001.2",
           "title": "Rip Current Statement - Coastal Flagler"
+        }
+      }
+    },
+    "5ac5759b7cc45656ce6ba7167bd227c3a39c51074473985bb35c126839d47ee0": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261204T01",
+      "members": {
+        "beh:b2526066063f60bcd1b6712c3d9e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-04T04:35:15+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b2526066063f60bcd1b6712c3d9e",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261204T01",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-04T01:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 107248,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
         }
       }
     },
