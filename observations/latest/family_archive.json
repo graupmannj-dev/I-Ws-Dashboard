@@ -1,8 +1,8 @@
 {
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
-  "automatic_topic_count_total": 344,
-  "automatic_topic_document_count_total": 979,
+  "automatic_topic_count_total": 345,
+  "automatic_topic_document_count_total": 980,
   "automatic_topic_index": {
     "assignment_explanations": {
       "0102f620874377081ce61da46dea": {
@@ -2504,6 +2504,15 @@
         "shared_subject_terms": [],
         "subject_geography_compatible": true
       },
+      "8e7766a9f564e6bab99aebcdb169": {
+        "independent_corroboration_proven": false,
+        "method": "new_analytical_theme",
+        "review_status": "unreviewed_automatic_topic_seed",
+        "same_incident_proven": false,
+        "score": null,
+        "shared_activity_roles": [],
+        "shared_subject_terms": []
+      },
       "8f0982c5b50e506f21b684aba6ad": {
         "independent_corroboration_proven": false,
         "latent_semantic_similarity": 1,
@@ -4716,6 +4725,7 @@
       "89c13d6068b811763f081f252db4": "family:6e277c2d1e6ae54d936b",
       "8bfd15c9066460f12d0f40fcb5d7": "family:b40297d10ba632012523",
       "8c067c5f068b86db0a3dac66b7e7": "family:110a46841aa352688519",
+      "8e7766a9f564e6bab99aebcdb169": "family:4964e42a87a7aa7e623c",
       "8f0982c5b50e506f21b684aba6ad": "family:39223941378a258449fa",
       "908d537204b1b0747a9c382e2c33": "family:16768cd11ccd8abf1ec4",
       "91bbe99c1d7b30d161a9a9e4f349": "family:39223941378a258449fa",
@@ -6034,6 +6044,29 @@
           "title": "IODA detected connectivity anomaly: country XK"
         },
         "source": "automatic_similarity_v1"
+      },
+      "family:4964e42a87a7aa7e623c": {
+        "first_document_at": "2026-12-04T17:07:33+00:00",
+        "last_document_at": "2026-12-04T17:07:33+00:00",
+        "matched_document_count": 1,
+        "seed": {
+          "domain": "generic",
+          "geo": [
+            "iran",
+            "pakistan"
+          ],
+          "key": "8e7766a9f564e6bab99aebcdb169",
+          "publisher": "Reuters (StreetInsider syndication)",
+          "source_family": "media_mention",
+          "terms": {
+            "host": 1,
+            "offer": 1,
+            "renews": 1,
+            "talks": 1
+          },
+          "title": "Pakistan renews offer to host US–Iran talks"
+        },
+        "source": "hybrid_local_topic_embedding_v2"
       },
       "family:4b766756c25715530d34": {
         "first_document_at": "2026-11-24T15:19:18+00:00",
@@ -8625,17 +8658,38 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 979,
-    "total_stable_topics": 344
+    "total_document_assignments": 980,
+    "total_stable_topics": 345
   },
-  "generated_at": "2026-12-04T16:04:46.616394+00:00",
+  "generated_at": "2026-12-04T17:13:22.497070+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
   "new_records_added": 1,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 8534,
+  "record_count_total": 8535,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": "iran_gulf",
+      "claim_level": "unreviewed_source_submission",
+      "collection_mode": "analyst",
+      "direct_measurement": false,
+      "event_at": null,
+      "first_observed_at": "2026-12-04T17:07:33+00:00",
+      "geography_key": null,
+      "geography_label": null,
+      "geography_precision": "case_hint_not_source_geolocation",
+      "id": "analyst:pakistan-islamabad-talks-offer-20261204",
+      "information_root": "pakistan-prime-minister-office-20261204-talks-offer",
+      "origin": "analyst_intake",
+      "provider": "Reuters (StreetInsider syndication)",
+      "published_at": "2026-12-04",
+      "source_family": "media_mention",
+      "source_kind": "unreviewed_analyst_report",
+      "source_url": "https://www.streetinsider.com/Reuters/Pakistan%2BPM%2Boffers%2Bto%2Bhost%2BIran%2C%2BUS%2Btalks%2Bin%2BIslamabad/27438200.html",
+      "title": "Pakistan renews offer to host US–Iran talks"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -190166,51 +190220,17 @@
       "source_updated_at": null,
       "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CRU20261124007_alert.xml",
       "title": "Thunderstorm This Evening in Riau"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "national_hazard_context_not_hostile_attribution",
-      "collection_mode": "bmkg_nowcast",
-      "direct_measurement": false,
-      "event_at": null,
-      "first_observed_at": "2026-11-24T11:40:00+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:03deef31783278aab6316ff2e472",
-      "information_root": "bmkg_nowcast:bmkg_nowcast:d4b2b6e67e93bed507122000897b",
-      "origin": "behavioral_registry",
-      "provider": "bmkg_nowcast",
-      "published_at": "2026-11-24T11:40:00Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
-      "source_family": "environmental_context",
-      "source_kind": "national_official_weather_notice_context",
-      "source_measurement": {
-        "calibration_status": "not_calibrated",
-        "issuer": "Indonesia BMKG",
-        "name": "issued_warning_document",
-        "unit": "notice",
-        "wmo_relay_not_independent_observer": false
-      },
-      "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
-      "source_updated_at": null,
-      "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSS20261124007_alert.xml",
-      "title": "Thunderstorm Tonight in Sumatera Selatan"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 8534,
+  "root_count_total": 8535,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 6.1,
+      "age_hours": 6.4,
       "checked_at": "2026-12-04T09:59:03Z",
       "missingness": "not_measured_not_zero",
       "mode": "amsa",
@@ -190221,7 +190241,7 @@
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190233,7 +190253,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190245,7 +190265,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190257,7 +190277,7 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 0.0,
+      "age_hours": 0.3,
       "checked_at": "2026-12-04T16:04:43Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190269,7 +190289,7 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190281,7 +190301,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190293,7 +190313,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190305,7 +190325,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190317,7 +190337,7 @@
       "truncated_or_partial": true
     },
     "ioda": {
-      "age_hours": 6.1,
+      "age_hours": 6.4,
       "checked_at": "2026-12-04T09:59:03Z",
       "missingness": "not_measured_not_zero",
       "mode": "ioda",
@@ -190328,29 +190348,31 @@
       "truncated_or_partial": false
     },
     "live_airspace": {
-      "age_hours": 8.64,
-      "checked_at": "2026-12-04T07:26:08Z",
-      "missingness": "not_measured_not_zero",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-04T16:22:42Z",
+      "first_provider_baseline": false,
+      "missingness": "partial_sampling_not_worldwide_exhaustive",
       "mode": "live_airspace",
       "provider_status": "partial",
-      "snapshot_at": "2026-12-04T07:26:08Z",
+      "snapshot_at": "2026-12-04T16:22:42Z",
       "source_scope": "FAA temporary flight restrictions: United States only",
-      "status": "stale_or_unavailable",
+      "status": "current_partial",
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 8.64,
-      "checked_at": "2026-12-04T07:26:08Z",
-      "missingness": "not_measured_not_zero",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-04T16:22:42Z",
+      "first_provider_baseline": false,
+      "missingness": "partial_sampling_not_worldwide_exhaustive",
       "mode": "live_maritime",
       "provider_status": "partial",
-      "snapshot_at": "2026-12-04T07:26:08Z",
+      "snapshot_at": "2026-12-04T16:22:42Z",
       "source_scope": "Danish Maritime Authority Niord notices: regional Baltic/North Sea",
-      "status": "stale_or_unavailable",
+      "status": "current_partial",
       "truncated_or_partial": true
     },
     "nga": {
-      "age_hours": 6.1,
+      "age_hours": 6.4,
       "checked_at": "2026-12-04T09:59:03Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
@@ -190361,7 +190383,7 @@
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190373,7 +190395,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 8.11,
+      "age_hours": 8.41,
       "checked_at": "2026-12-04T07:58:00Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190385,7 +190407,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190397,7 +190419,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190409,7 +190431,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190421,7 +190443,7 @@
       "truncated_or_partial": true
     },
     "saws_za": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190433,7 +190455,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190445,7 +190467,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190457,7 +190479,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 182.29,
+      "age_hours": 182.59,
       "checked_at": "2026-12-04T15:01:47Z",
       "missingness": "not_measured_not_zero",
       "mode": "tw_power",
@@ -190468,7 +190490,7 @@
       "truncated_or_partial": false
     },
     "uk_tenders": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190480,7 +190502,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190492,7 +190514,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190504,7 +190526,7 @@
       "truncated_or_partial": false
     },
     "watchlist": {
-      "age_hours": 8.11,
+      "age_hours": 8.41,
       "checked_at": "2026-12-04T07:58:01Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190516,7 +190538,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 1.05,
+      "age_hours": 1.35,
       "checked_at": "2026-12-04T15:01:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
