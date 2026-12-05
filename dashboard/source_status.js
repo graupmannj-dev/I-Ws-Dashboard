@@ -73,7 +73,7 @@ const SOURCE_META={
   ris_bgp:{role:"Global routing context, sampled non-Western operator ASNs",description:
     "RIPE RIS publishes recent BGP announcement activity for selected China, India, Korea, Vietnam, South Africa, and Argentina network ASNs. AS operator geography is not measurement location, network outage, or country-wide connectivity coverage; ASN withdrawals are unavailable."},
   ons_br:{role:"Brazil physical electricity-system measurement",description:
-    "Brazil's ONS publishes verified half-hourly system electricity load for four macroregions. CAIRN samples a two-day-old verified interval per region; load changes alone do not demonstrate power outages, infrastructure damage or malicious activity. Units MWmed, UTC source clock; no matched baseline yet."},
+    "Brazil's ONS publishes verified half-hourly system electricity load for four macroregions. CAIRN samples a two-day-old verified interval per region; load changes alone do not demonstrate power outages, infrastructure damage or malicious activity. Units MWmed, UTC source clock; see Coverage & gaps for current matched-history availability."},
   sg_mpa:{role:"Singapore physical port aggregate — lagged",description:
     "The Maritime and Port Authority of Singapore publishes monthly vessel arrivals >75 GT by vessel category. Counts are actual port statistics but are published with a lag; they are not near-live AIS or global shipping movements. Source: data.gov.sg (Singapore Open Data Licence)."},
   cbp_wait:{role:"Transportation friction proxy",description:
@@ -94,25 +94,51 @@ const SOURCE_META={
     "Wikipedia activity can reflect changes in public attention to a topic. Attention changes are indirect signals, not evidence that the underlying reported event is true."},
 };
 
-const parseTime=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))?Date.parse(v):null;
+const parseTime=v=>typeof v==="string"&&/(?:Z|[+-][0-9]{2}:[0-9]{2})$/i.test(v)&&Number.isFinite(Date.parse(v))?Date.parse(v):null;
 const format=v=>parseTime(v)===null?"Unavailable":new Date(v).toISOString().replace("T"," ").replace(".000Z"," UTC");
 const statusOf=(raw,at)=>{
-  const checked=parseTime(raw.checked_at||raw.snapshot_at);
+  const checked=parseTime(raw.checked_at);
   const age=checked===null?Infinity:(at-checked)/3600000;
   if(checked===null)return "unknown";
-  if(age < -0.1 || age > (FRESH_HOURS[raw.mode]||2))return "stale";
+  if(age < 0 || age > (FRESH_HOURS[raw.mode]||2))return "stale";
   if(raw.status==="current_partial"||raw.truncated_or_partial||raw.provider_status==="partial")return "partial";
   if(raw.status==="current"||raw.status==="collected")return "good";
   return "stale";
 };
-function draw(rows,source){
+let focus=new URLSearchParams(location.search).get("source");
+if(focus!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(focus))focus="";
+let lastRows={},lastSource="",lastChecked=null;
+function clearFocus(){
+  focus=null;
+  $("sourceSearch").value="";
+  $("sourceFilter").value="all";
+  const url=new URL(location.href);url.searchParams.delete("source");
+  history.replaceState(null,"",url);
+  draw(lastRows,lastSource,lastChecked);
+}
+function draw(rows,source,checkedAt){
+  lastRows=rows;lastSource=source;lastChecked=checkedAt;
   const host=$("sourceRows");host.replaceChildren();
   const counts={good:0,partial:0,stale:0,unknown:0};
   const now=Date.now();
+  let shown=0;
+  const filter=$("sourceFilter").value;
+  const needle=$("sourceSearch").value.trim().toLowerCase();
+  const focusNotice=$("sourceSelection");
+  focusNotice.hidden=focus===null;
+  if(focus!==null)$("sourceSelectionText").textContent=Object.hasOwn(rows,focus)?
+    "Selected source: "+(NAMES[focus]||focus):
+    "Selected source has no exact entry in this status inventory.";
   for(const [mode,item] of Object.entries(rows).sort(([a],[b])=>a.localeCompare(b))){
     const r={...item,mode};
     const code=statusOf(r,now);counts[code]++;
+    if(focus!==null&&mode!==focus)continue;
+    if(filter!=="all"&&filter!==code)continue;
+    if(needle&&![mode,NAMES[mode],r.source_scope].join(" ").toLowerCase().includes(needle))continue;
+    shown++;
     const tr=document.createElement("tr");
+    tr.dataset.sourceMode=mode;
+    if(mode===focus)tr.classList.add("selected-source-row");
     const meta=SOURCE_META[mode]||{role:"Unclassified source",description:
       "No verified description for this collector is available."};
     const name=document.createElement("td");
@@ -126,6 +152,7 @@ function draw(rows,source){
     const details=document.createElement("details");details.className="source-details";
     const detailTitle=document.createElement("summary");detailTitle.textContent="Source purpose & limitations";
     details.append(detailTitle,description);
+    if(mode===focus)details.open=true;
     name.append(nameLabel,role,details);
     const scope=document.createElement("td");scope.textContent=r.source_scope||"Coverage not characterized";
     const st=document.createElement("td"),pill=document.createElement("span");
@@ -149,7 +176,7 @@ function draw(rows,source){
   }
   if(!host.children.length){
     const tr=document.createElement("tr"),td=document.createElement("td");
-    td.colSpan=5;td.textContent="No validated source records available; status is unknown.";
+    td.colSpan=5;td.textContent="No source rows match this selection or filter.";
     tr.appendChild(td);host.appendChild(tr);
   }
   const summary=$("sourceSummary");summary.replaceChildren();
@@ -158,7 +185,9 @@ function draw(rows,source){
     item.textContent=label+": "+counts[code];
     summary.appendChild(item);
   }
-  $("sourceAsOf").textContent="Health checked "+new Date(now).toISOString().replace("T"," ").replace(".000Z"," UTC");
+  $("sourceCount").textContent=shown+" of "+Object.keys(rows).length+" source rows shown · totals above cover the full inventory";
+  $("sourceAsOf").textContent="Health checked in browser: "+format(checkedAt)+" · "+source+
+    ". Provider check and collected-snapshot clocks are listed separately.";
 }
 async function get(url){
   const response=await fetch(url,{cache:"no-store"});
@@ -167,15 +196,16 @@ async function get(url){
 }
 async function refresh(){
   $("sourceRefresh").disabled=true;
-  const rows={};let note="published Atlas snapshot";
+  const rows={};let note="Published Atlas snapshot unavailable";
   try{
     const atlas=await get("atlas.json");
+    note="Published Atlas snapshot";
     if(atlas.status?.gdelt){
       const gd=atlas.status.gdelt;
       const checked=typeof gd==="object"?(gd.checked_at||gd.collected_at||gd.fetched_at):null;
       rows.gdelt={mode:"gdelt",status:typeof gd==="object"?(gd.status||"unknown"):String(gd),
         provider_status:"historical_media_context",
-        checked_at:checked||null,snapshot_at:checked||null,
+        checked_at:checked||null,snapshot_at:typeof gd==="object"?(gd.snapshot_at||null):null,
         source_scope:"News/event-index background; not a direct physical sensor",
         missingness:"Collection timestamps are unknown unless explicitly provided"};
     }
@@ -207,7 +237,7 @@ async function refresh(){
     if(faa.status==="fulfilled"&&faa.value?.schema==="aiba.faa-nas-health.v1"){
       const f=faa.value;
       rows.faa_nas={status:f.status,provider_status:f.status,checked_at:f.checked_at,
-        snapshot_at:f.checked_at,source_scope:f.source_scope,
+        snapshot_at:null,source_scope:f.source_scope,
         missingness:"Selected airport sample; no all-clear inference",mode:"faa_nas"};
     }else{
       rows.faa_nas={status:"unavailable",provider_status:"unavailable",mode:"faa_nas",
@@ -225,9 +255,12 @@ async function refresh(){
         missingness:"not_measured_not_zero"};
     }
   }
-  draw(rows,note);
+  draw(rows,note,new Date().toISOString());
   $("sourceRefresh").disabled=false;
 }
 $("sourceRefresh").addEventListener("click",refresh);
+$("sourceClearSelection").addEventListener("click",clearFocus);
+$("sourceSearch").addEventListener("input",()=>draw(lastRows,lastSource,lastChecked));
+$("sourceFilter").addEventListener("change",()=>draw(lastRows,lastSource,lastChecked));
 refresh();
 })();

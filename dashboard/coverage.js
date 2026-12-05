@@ -13,6 +13,9 @@ let selectedSource=new URLSearchParams(location.search).get("source");
 if(selectedSource!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(selectedSource))selectedSource="";
 function clearSelection(){
   selectedSource=null;
+  $("coverageSearch").value="";
+  $("coverageClass").value="all";
+  $("coverageStatus").value="all";
   const url=new URL(location.href);url.searchParams.delete("source");
   history.replaceState(null,"",url);
   render();
@@ -62,6 +65,11 @@ function render(){
     const noteTitle=document.createElement("summary");noteTitle.textContent="Interpretation limits";
     const noteText=document.createElement("p");noteText.className="muted";
     noteText.textContent="Source age and event occurrence are separate. Missing, zero, or regional snapshots do not establish normal conditions.";
+    const statusLink=document.createElement("a");
+    statusLink.href="sources.html?"+new URLSearchParams({source:r.mode}).toString();
+    statusLink.textContent="View source health & clocks";
+    statusLink.setAttribute("aria-label","View source health and clocks for "+r.mode);
+    body.appendChild(statusLink);
     note.append(noteTitle,noteText);body.appendChild(note);card.append(title,body);host.appendChild(card);
   }
   if(!hits.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No matching source modes. This is a filtered inventory, not an all-clear.";host.appendChild(empty);}

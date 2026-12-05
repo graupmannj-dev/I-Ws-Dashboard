@@ -50,8 +50,15 @@ generalizability.
   inference of relationships. No match must be an explicit state.
 - A focus cue is visually distinct from health or severity and is perceivable
   without color alone. Provide a reset path. Test keyboard and touch access.
-- Source health to Coverage & gaps: selected mode opens the corresponding
-  existing inventory entry, or explains that it is unavailable.
+- Source health and Coverage & gaps: selected mode opens the corresponding
+  existing inventory entry in either direction, or explains that it is
+  unavailable. The reset clears the selection and filters.
+- Source health search and condition filters must preserve the full inventory
+  totals and separately report the number of displayed rows.
+- Source clocks are not interchangeable: a provider check, last collected
+  snapshot and browser status calculation are separate. Do not substitute a
+  check for a sample or a sample for a missing check. A timestamp without an
+  explicit timezone is unavailable, and future checks cannot be recent.
 - Atlas and Hypotheses: case selection continuity is tested separately from
   individual evidence and family identity; never treat those IDs as equivalent
   without a reviewed contract.
