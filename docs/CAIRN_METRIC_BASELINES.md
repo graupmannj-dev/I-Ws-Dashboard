@@ -49,3 +49,22 @@ aggregate descriptive report, not evidence of conflict, a warning, or a
 hypothesis judgment. Retention uses the existing collector commit path; no
 new network calls or paid service are required. Disk usage grows with actual
 collection runs; review retention/storage needs before adding more series.
+
+## Read-only production retention acceptance check
+
+Run from the repository root against an actual checked-out evidence branch:
+
+```sh
+python -m scripts.audit_aggregate_retention --state /path/to/evidence/observations
+```
+
+The command never creates a receipt, calls a source, or modifies the evidence
+branch. It checks the exact generation-time receipt against the latest report,
+including the canonical digest and contents. It separately reports the bounded
+history reader's valid and invalid receipt counts and cap. A missing latest
+receipt is not treated as a failed measurement or reconstructed by the audit.
+A valid latest receipt proves persistence for that computation only. Multiple
+valid receipts do not establish continuous collection or source sampling.
+Check the subsequent public publication separately before closing production
+acceptance. Synthetic fixtures and temporary-copy dry runs are not production
+receipts.

@@ -7,6 +7,8 @@ from cairn_metric_baselines import measure_archive, retain_snapshot, ARCHIVE_SCH
 from dashboard.aggregate_comparison_history import build as history
 from dashboard.family_descriptive_metrics import build_series
 from dashboard.aggregate_change_state import build as changes
+from dashboard.aggregate_series_availability import build as availability
+from dashboard.aggregate_comparison_summary import build as summary
 
 UTC = dt.timezone.utc
 START = dt.datetime(2026, 12, 5, 12, tzinfo=UTC)
@@ -46,6 +48,21 @@ class AggregatePipelineIntegrationTests(unittest.TestCase):
                 self.assertEqual(h["snapshot_count"], i+1)
                 self.assertEqual(change["warnings_approved"], 0)
                 self.assertEqual(h["warnings_approved"], 0)
+                gaps = availability(current, report, h)
+                result = summary(current, gaps, change, h)
+                self.assertEqual(result["available_series_count"], current["count_total"])
+                self.assertEqual(result["unavailable_series_count"], gaps["unavailable_count"])
+                self.assertEqual(result["retained_snapshot_count"], i+1)
+                self.assertEqual(result["warnings_approved"], 0)
+                if i == 1:
+                    self.assertEqual(result["new_source_period_count"], 0)
+                elif i == 2:
+                    self.assertEqual(result["new_source_period_count"], 1)
+                else:
+                    self.assertIsNone(result["new_source_period_count"])
+                if not healthy:
+                    self.assertEqual(gaps["unavailable_count"], 1)
+                    self.assertIsNone(gaps["series"][0]["descriptive_metric"]["robust_deviation_score"])
                 return current, change, h
 
             current, change, h = cycle(0, [oct_row])

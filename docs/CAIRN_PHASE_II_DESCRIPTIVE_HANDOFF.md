@@ -104,6 +104,32 @@ geography, alter severity or infer relationships. Unmatched selections are
 disclosed. Family-level and individual source-record linking require a separate
 identity/association audit; do not guess links from names or text similarity.
 
+## Subsequent validation checkpoint
+
+- #141: 847 regression tests passed; production deployment verified in
+  [run 47578853531](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47578853531).
+- #142: bidirectional exact case-ID selection, validated in
+  [run 47579577114](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47579577114);
+  production [run 47580525734](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47580525734)
+  completed deployment and post-deployment evaluation.
+- #143: exact source-to-coverage navigation and timed UX protocol; validated
+  in [run 47579830112](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47579830112).
+  Production [run 47580541621](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47580541621)
+  completed deployment and post-deployment evaluation.
+- #144: reciprocal source navigation, clock provenance and filters;
+  [run 47580761519](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47580761519)
+  passed all applicable checks before merge.
+- #145: reject contradictory historical summary inputs and display receipts;
+  [run 47581046773](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47581046773)
+  passed all applicable checks, including 848 regression tests, before merge.
+- The read-only retention audit is documented in
+  [CAIRN_METRIC_BASELINES.md](CAIRN_METRIC_BASELINES.md). It checks actual
+  retained receipts, not temporary copies. The five-cycle synthetic test also
+  checks the published summary and missing-series counts.
+- See [CAIRN_UX_ACCEPTANCE_PROTOCOL.md](CAIRN_UX_ACCEPTANCE_PROTOCOL.md)
+  for the human-comprehension evaluation. Browser validation does not establish
+  the 30-second UX criterion.
+
 ## Remaining limits and acceptance criteria
 
 Production history was still empty at the checkpoint; the most recent scheduled
