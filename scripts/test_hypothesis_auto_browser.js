@@ -46,6 +46,11 @@ const assert=require("node:assert/strict");
               source_mode:"live_maritime",screening_bucket:"candidate"}]}
         ]
       };
+      body.hypotheses[0].family_count=5;
+      body.hypotheses[0].reviewed_family_count=3;
+      body.hypotheses[0].balance={direction:"not_assessed",signed_ordinal_balance:null,
+        reviewed_directional_family_count:2,conflicting_dependency_groups_excluded:1,
+        support_strength:0,contradict_strength:0};
       body.hypotheses[0].automated_screen={
         status:"screened",screened_at:"2026-11-21T15:00:00Z",
         new_matching_records:1,possible_support:1,possible_counter:0,
@@ -80,8 +85,13 @@ const assert=require("node:assert/strict");
     await page.goto("http://127.0.0.1:8765/hypotheses.html",{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>document.querySelectorAll(".case-tile").length>0);
     assert.match(await page.locator("#snapshotStatus").innerText(),/Automated: screened/);
-    const activity=page.locator(".review-activity");
+    const activity=page.locator(".review-activity:not(.reviewed-accounting)");
     assert.equal(await activity.isVisible(),true);
+    const accounting=page.locator(".reviewed-accounting");
+    assert.deepEqual(await accounting.locator(".review-activity-counts strong").allTextContents(),["2","1","2","1"]);
+    assert.match(await accounting.innerText(),/Conflicting dependency groups are excluded/);
+    assert.equal(await page.locator(".balance-marker").count(),0);
+
     assert.match(await activity.innerText(),/Screen completed/);
     assert.match(await activity.innerText(),/2026-11-21T14:30:00Z/);
     assert.deepEqual(await activity.locator(".review-activity-counts strong").allTextContents(),["1","0","1","1"]);
@@ -127,9 +137,9 @@ const assert=require("node:assert/strict");
       await route.fulfill({response,json:body});
     });
     await page.reload({waitUntil:"domcontentloaded"});
-    await page.waitForFunction(()=>document.querySelector(".review-activity"));
-    assert.match(await page.locator(".review-activity").innerText(),/Screen unavailable/);
-    assert.deepEqual(await page.locator(".review-activity-counts strong").allTextContents(),["—","—","—","—"]);
+    await page.waitForFunction(()=>document.querySelector(".review-activity:not(.reviewed-accounting)"));
+    assert.match(await page.locator(".review-activity:not(.reviewed-accounting)").innerText(),/Screen unavailable/);
+    assert.deepEqual(await page.locator(".review-activity:not(.reviewed-accounting) .review-activity-counts strong").allTextContents(),["—","—","—","—"]);
     assert.equal(errors.length,0,errors.join("; "));
     console.log("CAIRN automated hypothesis screen: visible unapproved leads, source links, timestamps, filter PASS");
   }finally{await browser.close();}
