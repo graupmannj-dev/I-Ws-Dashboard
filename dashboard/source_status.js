@@ -136,6 +136,12 @@ function draw(rows,source){
     detail.textContent=(r.provider_status||r.status||"No provider health")+
       " · "+(r.missingness||"Coverage not fully characterized");
     details.appendChild(detail);
+    const coverage=document.createElement("a");
+    coverage.href="coverage.html?"+new URLSearchParams({source:mode}).toString();
+    coverage.className="source-sub";
+    coverage.textContent="View coverage & limitations";
+    coverage.setAttribute("aria-label","View coverage and limitations for "+(NAMES[mode]||mode));
+    name.appendChild(coverage);
     const check=document.createElement("td");check.textContent=format(r.checked_at);
     // A successful check is not proof that a usable sample was captured.
     const sample=document.createElement("td");sample.textContent=format(r.snapshot_at);
