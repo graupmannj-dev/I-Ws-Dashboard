@@ -216,7 +216,7 @@ function autoSection(c){
     (candidates.length?'<ol class="auto-candidates">'+links+'</ol>':
       '<p class="muted">No new eligible matching records in this window. This is NOT evidence against the hypothesis or evidence of adequate global coverage.</p>')+
     (a.candidates_truncated?'<p class="muted">Additional candidates omitted from this bounded display.</p>':'')+
-    '<p class="muted">Text signposts are investigative leads, not validated events, independent corroboration, probabilities or approved warnings. The analyst-reviewed evidence balance below remains separate.</p></section>';
+    '<p class="muted">Text signposts are investigative leads, not validated events, independent corroboration, probabilities or approved warnings. The analyst-reviewed evidence balance remains separate.</p></section>';
 }
 function pill(value,cls) {
   return '<span class="pill '+escapeHtml(cls||"")+'">'+escapeHtml(value)+'</span>';
@@ -423,6 +423,32 @@ function semanticSection(c){
        notes.length+')</summary><ul class="semantic-verdicts">'+leads+'</ul></details>':'')+
     '</section>';
 }
+/* Surface existing review receipts without assigning a new evidence weight.
+ * Counts describe the screening process, never a probability or verdict. */
+function reviewActivity(c){
+  const a=c.automated_screen||{}, d=c.competing_screen||{},
+    r=d.original_source_inspection||{};
+  const count=v=>Number.isSafeInteger(v)&&v>=0?String(v):"—";
+  const available=a.status==="screened";
+  const card=(label,value)=>'<div><small>'+escapeHtml(label)+'</small><strong>'+escapeHtml(value)+'</strong></div>';
+  const receipt=r.status==="bounded_receipts_available";
+  const screenClock=available?(a.screened_at||"Time not recorded"):"Not completed";
+  return '<section class="review-activity" aria-label="Automated review activity">'+
+    '<div class="balance-title"><h3>Latest automated review activity</h3>'+
+    pill(available?"Screen completed":"Screen unavailable","context")+'</div>'+
+    '<p class="muted">Screen: '+escapeHtml(screenClock)+' · Source snapshot: '+
+    escapeHtml(c.automated_source_snapshot_at||"Not recorded")+'</p>'+
+    '<div class="review-activity-counts">'+
+      card("Associated source roots",available?count(a.new_matching_records):"—")+
+      card("Source-health exclusions",available?count(a.unavailable_source_matches):"—")+
+      card("Document checks completed",receipt?count(r.source_rule_links_inspected):"—")+
+      card("Document checks outstanding",receipt?count(r.source_rule_links_not_inspected):"—")+
+    '</div>'+
+    '<p class="muted">These are processing counts, not verified events or independent observations. '+
+      'Missing coverage and uninspected documents are not contradictory evidence. '+
+      'The reviewed evidence balance is unchanged.</p>'+
+    '</section>';
+}
 function showCase(id){
   selected=id;listCases();const c=rows.find(x=>x.id===id);
   const host=$("caseDetail");if(!c)return;
@@ -443,7 +469,7 @@ function showCase(id){
     '<div class="ach-bluf"><span class="eyebrow">BLUF · '+title+'</span>'+
       '<h2>'+escapeHtml(c.hypothesis||"Hypothesis unspecified")+'</h2>'+
       '<p>'+escapeHtml(c.overview||"Assessment not yet available")+'</p></div>'+
-    achTable(c)+semanticSection(c)+
+    reviewActivity(c)+achTable(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     supplementary;
   host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.addEventListener("click",()=>{
