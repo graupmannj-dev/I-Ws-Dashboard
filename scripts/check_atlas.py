@@ -111,10 +111,39 @@ print("CAIRN retained aggregate history receipt:", history["status"],
       history["snapshot_count"], "snapshots;",
       history["invalid_snapshot_count"], "invalid excluded;",
       len(history["series"]), "series")
+# Verify cross-view identity and missingness, not merely total counts.
+availability = dynamic["aggregate_series_availability"]
+missing_cards = availability["series"]
+live_ids = {card["id"] for card in series_cards}
+missing_ids = {card["id"] for card in missing_cards}
+assert len(missing_ids) == len(missing_cards)
+assert not live_ids & missing_ids
+assert availability["displayed_count"] == len(missing_cards)
+assert availability["unavailable_count"] >= len(missing_cards)
+assert availability["warnings_approved"] == 0
+for card in missing_cards:
+    assert card["state"] == "unavailable"
+    assert card["descriptive_metric"]["robust_deviation_score"] is None
+    assert card["anomaly_metric"]["z_score"] is None
+    assert card["map_eligible"] is False and card["warning_approved"] is False
+entries = {row["series_id"]: row for row in changes["entries"]}
+assert len(entries) == len(changes["entries"])
+assert set(entries) == live_ids
+for card in series_cards:
+    receipt = card["descriptive_change"]
+    row = entries[card["id"]]
+    assert receipt["series_id"] == card["id"]
+    for field in ("status", "score_delta", "new_period"):
+        assert receipt[field] == row[field]
+    if receipt["status"] != "new_measurement_period":
+        assert receipt["score_delta"] is None and not receipt["new_period"]
 summary = dynamic["aggregate_comparison_summary"]
 assert summary["schema"] == "cairn.aggregate-comparison-summary.v1"
 assert summary["warnings_approved"] == 0
 assert summary["retained_snapshot_count"] == history["snapshot_count"]
+assert summary["available_series_count"] == series_view["count_total"]
+assert summary["unavailable_series_count"] == availability["unavailable_count"]
+assert sum(summary["status_counts"].values()) == len(entries)
 assert summary["displayed_current_count"] == len(changes["entries"])
 assert summary["comparable_series_count"] + summary["unresolved_current_count"] == len(changes["entries"])
 if summary["comparable_series_count"] == 0:

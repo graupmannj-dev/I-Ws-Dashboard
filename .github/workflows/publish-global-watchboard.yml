@@ -238,6 +238,8 @@ jobs:
               ("root_count_total","record_count_total","new_records_added",
                "historical_relationship_count","public_snapshot_truncated")})
           PY
+      - name: Dry-run aggregate snapshot and publication joins on actual retained report
+        run: python -m scripts.check_aggregate_publication --state ops-state/observations
   test:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
