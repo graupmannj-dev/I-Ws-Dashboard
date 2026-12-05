@@ -125,13 +125,13 @@ def build(state, now):
     series = []
     for mode, name, unit in keys[:MAX_SERIES]:
         points = []
-        last_period = None
+        seen_periods = set()
         for t, rows in accepted:
             row = rows.get((mode, name, unit), {"period": None, "score": None,
                                                 "value": None, "status": "unavailable"})
-            new_period = (row["status"] == "descriptive" and row["period"] != last_period)
+            new_period = (row["status"] == "descriptive" and row["period"] not in seen_periods)
             if row["status"] == "descriptive":
-                last_period = row["period"]
+                seen_periods.add(row["period"])
             points.append({"computed_at": t.isoformat(), **row,
                            "new_period": new_period})
         series.append({"mode": mode, "series": name, "unit": unit, "points": points})

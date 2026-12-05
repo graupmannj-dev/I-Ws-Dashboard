@@ -59,6 +59,14 @@ class AggregateHistoryTests(unittest.TestCase):
             self.assertEqual(history["snapshot_count"], 1)
             self.assertIsNone(history["series"][0]["points"][0]["score"])
 
+    def test_return_to_previously_seen_period_is_not_new(self):
+        with tempfile.TemporaryDirectory() as root:
+            write(root, NOW-dt.timedelta(hours=6), period="2026-10")
+            write(root, NOW-dt.timedelta(hours=3), period="2026-11")
+            write(root, NOW, period="2026-10")
+            points = build(root, NOW)["series"][0]["points"]
+            self.assertEqual([x["new_period"] for x in points], [True, True, False])
+
     def test_no_history_is_unknown(self):
         with tempfile.TemporaryDirectory() as root:
             history = build(root, NOW)
