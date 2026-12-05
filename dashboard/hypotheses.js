@@ -449,6 +449,29 @@ function reviewActivity(c){
       'The reviewed evidence balance is unchanged.</p>'+
     '</section>';
 }
+/* Explain accounting already performed by the reviewer-gated balance.
+ * Never interpret a count of families or exclusions as evidence strength. */
+function reviewedEvidenceAccounting(c){
+  const b=c.balance||{};
+  const valid=n=>Number.isSafeInteger(n)&&n>=0;
+  const count=n=>valid(n)?String(n):"—";
+  const total=c.family_count, reviewed=c.reviewed_family_count,
+    directional=b.reviewed_directional_family_count,
+    conflicts=b.conflicting_dependency_groups_excluded;
+  const pending=valid(total)&&valid(reviewed)&&reviewed<=total?total-reviewed:null;
+  const context=valid(reviewed)&&valid(directional)&&directional<=reviewed?reviewed-directional:null;
+  const card=(label,value)=>'<div><small>'+escapeHtml(label)+'</small><strong>'+escapeHtml(count(value))+'</strong></div>';
+  return '<section class="review-activity reviewed-accounting" aria-label="Reviewed evidence accounting">'+
+    '<h3>Reviewed evidence accounting</h3>'+
+    '<div class="review-activity-counts">'+
+      card("Unreviewed families",pending)+
+      card("Context-only reviews",context)+
+      card("Directional reviews",directional)+
+      card("Conflicting groups excluded",conflicts)+
+    '</div>'+
+    '<p class="muted">Family counts are not independent observations. Conflicting dependency groups are excluded from the existing reviewed balance, not treated as neutral or as missing collection coverage. Unknown counts are shown as a dash.</p>'+
+    '</section>';
+}
 function showCase(id){
   selected=id;listCases();const c=rows.find(x=>x.id===id);
   const host=$("caseDetail");if(!c)return;
@@ -469,7 +492,7 @@ function showCase(id){
     '<div class="ach-bluf"><span class="eyebrow">BLUF · '+title+'</span>'+
       '<h2>'+escapeHtml(c.hypothesis||"Hypothesis unspecified")+'</h2>'+
       '<p>'+escapeHtml(c.overview||"Assessment not yet available")+'</p></div>'+
-    reviewActivity(c)+achTable(c)+semanticSection(c)+
+    reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     supplementary;
   host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.addEventListener("click",()=>{
