@@ -362,6 +362,15 @@ def generate(site, generated=None, state_dir=None):
                    "warnings_approved": 0}
     (site / "metric_baselines.json").write_text(
         json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Join exact current source-period identities, keeping robust historical
+    # comparisons separate from calibrated z scores and hypothesis reviews.
+    try:
+        from dashboard.family_descriptive_metrics import attach as attach_descriptive
+    except ModuleNotFoundError:
+        from family_descriptive_metrics import attach as attach_descriptive
+    dynamic_families["descriptive_metric_status"] = attach_descriptive(
+        dynamic_families["families"], metrics, registry.get("source_health", {}),
+        render_time)
     # Cross-publisher common event candidates are NOT independent incidents.
     dependency_path = state_dir / "latest" / "source_dependency_audit.json" if state_dir else None
     dependency = read(dependency_path, {}) if dependency_path else {}
