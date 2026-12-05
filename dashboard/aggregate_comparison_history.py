@@ -105,14 +105,22 @@ def build(state, now):
     now = now.astimezone(dt.timezone.utc)
     root = Path(state) / "history" / "metric_cohort_baselines" if state else None
     candidates = []
+    invalid = 0
     if root and root.is_dir():
         for offset in range(DAYS):
             folder = root / (now.date() - dt.timedelta(days=offset)).isoformat()
             if folder.is_dir():
-                candidates.extend(p for p in folder.glob("*.json") if NAME.fullmatch(p.name))
+                for p in folder.glob("*.json"):
+                    if NAME.fullmatch(p.name):
+                        candidates.append(p)
+                    else:
+                        # This dedicated directory should contain only receipts.
+                        # A malformed filename is an integrity gap, not absence.
+                        # Do not consume the valid-receipt display budget.
+                        invalid += 1
     candidates.sort(reverse=True)
     truncated = len(candidates) > MAX_SNAPSHOTS
-    accepted, invalid = [], 0
+    accepted = []
     for p in candidates[:MAX_SNAPSHOTS]:
         try:
             t, rows = read_snapshot(p, now)
