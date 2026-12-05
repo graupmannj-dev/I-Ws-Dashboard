@@ -362,6 +362,14 @@ def generate(site, generated=None, state_dir=None):
                    "warnings_approved": 0}
     (site / "metric_baselines.json").write_text(
         json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Publish only retained as-computed aggregate comparison snapshots.
+    try:
+        from dashboard.aggregate_comparison_history import build as build_comparison_history
+    except ModuleNotFoundError:
+        from aggregate_comparison_history import build as build_comparison_history
+    history = build_comparison_history(state_dir, render_time)
+    (site / "aggregate_comparison_history.json").write_text(
+        json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
     # Join exact current source-period identities, keeping robust historical
     # comparisons separate from calibrated z scores and hypothesis reviews.
     try:

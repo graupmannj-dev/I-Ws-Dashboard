@@ -5,11 +5,25 @@ const assert=require("node:assert/strict");
  try {
   const page=await browser.newPage({viewport:{width:1380,height:850}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.route("**/aggregate_comparison_history.json",route=>route.fulfill({json:{
+    schema:"cairn.aggregate-comparison-history.v1",warnings_approved:0,status:"available",
+    snapshot_count:3,invalid_snapshot_count:0,series:[{series:"Synthetic aggregate",unit:"units",points:[
+      {computed_at:"2026-12-05T08:00:00Z",period:"2026-11",score:-1.5,value:80,status:"descriptive",new_period:true},
+      {computed_at:"2026-12-05T11:00:00Z",period:"2026-11",score:-1.5,value:80,status:"descriptive",new_period:false},
+      {computed_at:"2026-12-05T14:00:00Z",period:null,score:null,value:null,status:"unavailable",new_period:false}
+    ]}]}}));
   await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
   await page.locator("a.coverage-link").click();
   await page.waitForURL("**/coverage.html");
   await page.waitForFunction(()=>document.querySelectorAll(".source-card").length>=20);
   assert.match(await page.locator("#coverageSummary").innerText(),/Documented source modes/i);
+  await page.locator("#aggregateHistory").locator("..").locator("summary").first().click();
+  await page.locator(".aggregate-history-series summary").click();
+  assert.match(await page.locator("#aggregateHistory").innerText(),/3 retained computation receipts/);
+  assert.equal(await page.locator(".aggregate-history-table tbody tr").count(),3);
+  assert.match(await page.locator(".aggregate-history-table tbody tr").nth(0).innerText(),/Unavailable/);
+  assert.match(await page.locator(".aggregate-history-table tbody tr").nth(1).innerText(),/Same source period/);
+  assert.match(await page.locator(".aggregate-history-table tbody tr").nth(2).innerText(),/-1.50/);
   assert.equal(await page.locator(".disclaimer").isVisible(),false,"Detailed coverage limits collapsed by default");
   await page.locator(".disclaimer").locator("..").locator("summary").click();
   assert.match(await page.locator(".disclaimer").innerText(),/specific falsifiable prediction/i);
