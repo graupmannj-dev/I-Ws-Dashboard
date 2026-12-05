@@ -57,6 +57,19 @@ const assert=require("node:assert/strict");
   await page.reload({waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.querySelector("#aggregateHistory").textContent.includes("Unsupported history artifact"));
   assert.doesNotMatch(await page.locator("#aggregateHistory").textContent(),/No as-computed history retained yet/);
+  for(const fixture of [
+    {status:"available",snapshot_count:0,invalid_snapshot_count:0,series:[]},
+    {status:"not_yet_retained",snapshot_count:0,invalid_snapshot_count:2,series:[]},
+    {status:"invalid_history",snapshot_count:0,invalid_snapshot_count:0,series:[]},
+    {status:"available",snapshot_count:2,invalid_snapshot_count:0,series:[{series:"Synthetic",points:[]}]}
+  ]){
+    await page.unroute("**/aggregate_comparison_history.json");
+    await page.route("**/aggregate_comparison_history.json",route=>route.fulfill({json:{
+      schema:"cairn.aggregate-comparison-history.v1",warnings_approved:0,...fixture}}));
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.waitForFunction(()=>document.querySelector("#aggregateHistory").textContent.includes("Unsupported history artifact"));
+    assert.equal(await page.locator(".aggregate-history-series").count(),0);
+  }
   assert.equal(errors.length,0,errors.join("; "));
   console.log("CAIRN source geography and missingness browser checks PASS");
  }finally{await browser.close();}

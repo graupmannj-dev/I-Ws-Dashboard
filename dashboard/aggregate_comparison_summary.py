@@ -20,12 +20,20 @@ def build(current, availability, changes, history):
     missing = availability["unavailable_count"]
     new_count = counts["new_measurement_period"]
     invalid = history["invalid_snapshot_count"]
+    # Summaries must not assert continuity across a missing or damaged
+    # history artifact, even if an upstream status is inconsistent.
+    if invalid or not snapshots:
+        comparable = 0
+        new_count = 0
     if not snapshots and invalid:
         history_status = "invalid_retained_history"
         text = f"No valid retained history; {invalid} invalid snapshot(s) excluded."
     elif not snapshots:
         history_status = "no_retained_history"
         text = "No retained comparison history yet; measurement change is not established."
+    elif invalid:
+        history_status = "history_integrity_gap"
+        text = "Retained history has integrity gaps; comparison continuity is not established."
     elif not comparable:
         history_status = "no_comparable_prior"
         text = "No usable prior comparisons for currently displayed series."

@@ -157,7 +157,13 @@ async function showAggregateHistory(){
        !["available","invalid_history","not_yet_retained"].includes(d.status)||
        !Number.isInteger(d.snapshot_count)||d.snapshot_count<0||d.snapshot_count>120||
        !Number.isInteger(d.invalid_snapshot_count)||d.invalid_snapshot_count<0||
-       !Array.isArray(d.series)||d.series.length>32)throw Error("Unsupported history artifact");
+       !Array.isArray(d.series)||d.series.length>32||
+       (d.status==="available"&&d.snapshot_count===0)||
+       (d.status==="invalid_history"&&(d.snapshot_count!==0||d.invalid_snapshot_count===0))||
+       (d.status==="not_yet_retained"&&(d.snapshot_count!==0||d.invalid_snapshot_count!==0))||
+       (d.snapshot_count===0&&d.series.length!==0)||
+       d.series.some(s=>!s||!Array.isArray(s.points)||s.points.length!==d.snapshot_count))
+      throw Error("Unsupported history artifact");
     target.replaceChildren();
     const summary=document.createElement("p");summary.className="muted";
     summary.textContent=d.status==="available"?
