@@ -135,6 +135,28 @@ class HypothesisEvidenceTests(unittest.TestCase):
         self.assertEqual(f["health"]["status"],"stale_or_unavailable")
         self.assertEqual(f["direction"],"not_assessed")
 
+    def test_family_check_clock_range_and_missingness(self):
+        from dashboard.hypothesis_evidence import _health_for
+        family = {"sources": [{"collection_mode": "a"}, {"collection_mode": "b"}]}
+        health = {"a": {"status": "current", "checked_at": "2026-11-20T15:00:00Z"},
+                  "b": {"status": "current_partial", "checked_at": STAMP}}
+        receipt = _health_for(family, health, STAMP)
+        self.assertEqual(receipt["checked_at"], "2026-11-20T15:00:00Z")
+        self.assertEqual(receipt["latest_checked_at"], STAMP)
+        self.assertEqual(receipt["status"], "current_partial")
+        health["b"]["checked_at"] = "2026-11-20T17:00:00Z"
+        receipt = _health_for(family, health, STAMP)
+        self.assertEqual(receipt["future_check_count"], 1)
+        self.assertEqual(receipt["status"], "unknown")
+        health["b"].pop("checked_at")
+        receipt = _health_for(family, health, STAMP)
+        self.assertEqual(receipt["missing_check_count"], 1)
+        self.assertEqual(receipt["status"], "unknown")
+        health["b"]["checked_at"] = STAMP
+        family["source_list_truncated"] = True
+        self.assertEqual(_health_for(family, health, STAMP)["status"], "unknown")
+        self.assertEqual(_health_for(family, health)["status"], "unknown")
+
     def test_builder_publishes_hypothesis_page_and_json(self):
         with tempfile.TemporaryDirectory() as temp:
             site=Path(temp)/"site";site.mkdir()

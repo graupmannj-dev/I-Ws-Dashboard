@@ -128,7 +128,7 @@ def alternative_ach_annotations(config):
     return results
 
 
-def _health_for(family, health):
+def _health_for(family, health, generated_at=None):
     modes = sorted({clean(x.get("collection_mode"), 60)
                     for x in family.get("sources", []) if isinstance(x, dict)
                     and clean(x.get("collection_mode"), 60)})
@@ -139,16 +139,38 @@ def _health_for(family, health):
         return {"status": "unknown", "checked_at": None, "modes": [],
                 "coverage": "no provider status linked"}
     observed = [health.get(mode, {}) for mode in modes]
+    observed = [x if isinstance(x, dict) else {} for x in observed]
     statuses = [x.get("status") for x in observed]
-    # All contributing source mechanisms must be current before display says current.
+    published = iso(generated_at)
+    publication_time = dt.datetime.fromisoformat(published.replace("Z", "+00:00")) if published else None
+    clocks = []
+    missing = future = 0
+    for item in observed:
+        clock = iso(item.get("checked_at"))
+        if not clock:
+            missing += 1
+            continue
+        time = dt.datetime.fromisoformat(clock.replace("Z", "+00:00"))
+        if publication_time is not None and time > publication_time:
+            future += 1
+            continue
+        clocks.append(time)
+    truncated = family.get("source_list_truncated") is True
+    # This is display provenance, not an evidence-direction decision.
+    # Keep provider-specific freshness rules rather than invent a universal SLA.
     if not statuses or any(st not in ("current", "current_partial") for st in statuses):
         status = "stale_or_unavailable"
+    elif missing or future or publication_time is None or truncated:
+        status = "unknown"
     elif any(st == "current_partial" for st in statuses):
         status = "current_partial"
     else:
         status = "current"
-    clocks = [x.get("checked_at") for x in observed if iso(x.get("checked_at"))]
-    return {"status": status, "checked_at": max(clocks) if clocks else None,
+    oldest = min(clocks).isoformat().replace("+00:00", "Z") if clocks else None
+    latest = max(clocks).isoformat().replace("+00:00", "Z") if clocks else None
+    return {"status": status, "checked_at": oldest, "latest_checked_at": latest,
+            "missing_check_count": missing, "future_check_count": future,
+            "source_list_truncated": truncated,
             "modes": modes, "coverage": "provider-specific sampling; not global completeness"}
 
 
@@ -220,6 +242,7 @@ def _dynamic_families(hid, dynamic):
             "source_independence_established": family.get("source_independence_established") is True,
             "observation_verified_as_hypothesis": False,
             "sources": sources, "source_count": len(sources),
+            "source_list_truncated": bool(family.get("sources_truncated") or len(family.get("sources") or []) > 20),
         })
     return out
 
@@ -323,7 +346,7 @@ def build(dossiers, dynamic=None, source_health=None, reviews=None, generated_at
             deduplicated.setdefault(family["evidence_key"], family)
         linked = list(deduplicated.values())[:MAX_FAMILIES]
         for family in linked:
-            family["health"] = _health_for(family, health)
+            family["health"] = _health_for(family, health, generated_at)
             family["review"] = annotations.get((hid, family["evidence_key"]))
             family["direction"] = (
                 family["review"]["direction"] if family["review"] else "not_assessed")
