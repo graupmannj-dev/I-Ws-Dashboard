@@ -83,9 +83,30 @@ class CohortBaselineTests(unittest.TestCase):
         latest=NOW-dt.timedelta(days=2)
         rows=[ons(latest,111)] + [ons(latest-dt.timedelta(days=7*i),100)
                                     for i in range(1,10)]
-        x=measure_archive(package(rows),GOOD,NOW)["series"][0]
+        report=measure_archive(package(rows),GOOD,NOW)
+        x=report["series"][0]
         self.assertTrue(x["zero_mad_no_division"])
         self.assertIsNone(x["robust_deviation_score"])
+        self.assertEqual(report["series_with_matched_cohort"],1)
+        self.assertEqual(report["series_ready_for_descriptive_deviation"],0)
+
+    def test_noncanonical_measurement_identities_excluded(self):
+        fractional=ons(NOW-dt.timedelta(days=2),100)
+        fractional["event_at"]="2026-11-18T23:30:00.000001+00:00"
+        not_verified=ons(NOW-dt.timedelta(days=2),100)
+        not_verified["source_measurement"]["historical_verified_not_live"]="true"
+        noncanonical=mpa(2026)
+        noncanonical["source_measurement"]["period"]="2026-9"
+        empty=mpa(2026,kind=" ")
+        report=measure_archive(package([fractional,not_verified,noncanonical,empty]),GOOD,NOW)
+        self.assertEqual(report["series_total"],0)
+
+    def test_defined_zero_deviation_is_ready(self):
+        rows=[mpa(2026,100),mpa(2025,90),mpa(2024,100),mpa(2023,110)]
+        report=measure_archive(package(rows),GOOD,NOW)
+        self.assertEqual(report["series"][0]["robust_deviation_score"],0)
+        self.assertEqual(report["series_with_matched_cohort"],1)
+        self.assertEqual(report["series_ready_for_descriptive_deviation"],1)
 
     def test_duplicates_and_truncation_not_hidden(self):
         latest=NOW-dt.timedelta(days=2)
