@@ -52,8 +52,8 @@ def measurement(row):
         stamp=utc(row.get("event_at"))
         if (m.get("name")!="verified_half_hour_global_load" or
             area not in ("SECO","N","NE","S") or stamp is None or
-            stamp.minute not in (0,30) or stamp.second!=0 or
-            not m.get("historical_verified_not_live")):
+            stamp.minute not in (0,30) or stamp.second!=0 or stamp.microsecond!=0 or
+            m.get("historical_verified_not_live") is not True):
             return None
         return {"mode":mode,"series":"br-ons:"+area,"value":v,
                 "key":stamp.strftime("%Y-%m-%dT%H:%MZ"),
@@ -63,12 +63,13 @@ def measurement(row):
         kind=m.get("vessel_type")
         period=m.get("period")
         if (m.get("name")!="monthly_vessel_arrivals_over_75_gt"
-            or not isinstance(kind,str) or not isinstance(period,str)
+            or not isinstance(kind,str) or not kind.strip() or not isinstance(period,str)
             or not isinstance(m.get("not_live_tracking"),bool)
             or not m["not_live_tracking"]):
             return None
         try:stamp=dt.datetime.strptime(period,"%Y-%m").replace(tzinfo=UTC)
         except ValueError:return None
+        if stamp.strftime("%Y-%m")!=period:return None
         if v<0 or not v.is_integer():return None
         return {"mode":mode,"series":"sg-mpa:"+kind,"value":v,
                 "key":period,"time":stamp,
@@ -159,7 +160,8 @@ def measure_archive(archive,source_health,now):
       "schema":SCHEMA,"generated_at":now.isoformat(),
       "status":"source_measurement_history_descriptive_only",
       "series":result,"series_total":len(result),
-      "series_ready_for_descriptive_deviation":sum(x["status"]=="descriptive_matched_cohort" for x in result),
+      "series_with_matched_cohort":sum(x["status"]=="descriptive_matched_cohort" for x in result),
+      "series_ready_for_descriptive_deviation":sum(x["robust_deviation_score"] is not None for x in result),
       "eligible_anomaly_count":0,"warnings_approved":0,
       "probability_of_conflict":None,
       "interpretation":("No source anomaly is a security warning. "
