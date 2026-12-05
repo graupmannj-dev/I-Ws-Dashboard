@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-05T08:06:34.405147Z",
-  "source_build_generated_at": "2026-12-05T08:05:35+00:00",
+  "generated_at": "2026-12-05T16:33:50.580541Z",
+  "source_build_generated_at": "2026-12-05T16:28:28+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -11,39 +11,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The conflict is escalating across borders due to ongoing internal fighting in Ethiopia and Eritrea.",
-          "discriminator": "Direct border clashes alleged"
+          "meaning": "The conflict between Ethiopian federal forces and Tigrayan forces is causing the fighting and troop movements, without the need for a new Ethiopia–Eritrea war.",
+          "discriminator": "Observation of troop movements and fighting patterns that align with internal Ethiopian conflicts, rather than cross-border activities."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The conflict is primarily between Ethiopian federal forces and Tigrayan forces, without a new Ethiopia–Eritrea war.",
-          "discriminator": "Reported force movements toward Rama"
+          "meaning": "There is a cross-border escalation amid active internal fighting in Ethiopia and Eritrea.",
+          "discriminator": "Observation of direct border clashes or force movements toward border areas."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
-          "observation": "Direct border clashes alleged",
-          "verification_step": "Independent verification of reported border clashes through satellite imagery or third-party reports.",
+          "observation": "Direct border clashes alleged. Independent verification: Confirming reports of direct border clashes through multiple sources, including satellite imagery or eyewitness accounts, would support this hypothesis over the other.",
+          "verification_step": "Cross-reference reports of direct border clashes with satellite imagery or eyewitness accounts.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
-          "observation": "Reported force movements toward Rama",
-          "verification_step": "Independent verification of troop movements toward Rama through satellite imagery or third-party reports.",
+          "observation": "Reported force movements toward Rama. Independent verification: Observing troop movements toward Rama and confirming their origin and destination would help distinguish this from internal Ethiopian fighting.",
+          "verification_step": "Track troop movements toward Rama using satellite imagery or verified reports.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:09d3faf438167c40e27ff06f",
-          "observation": "Chinese mediation contacts",
-          "verification_step": "Independent verification of Chinese mediation contacts through diplomatic channels or third-party reports.",
+          "observation": "Chinese mediation contacts. Independent verification: Monitoring Chinese mediation efforts and their outcomes would not directly distinguish between the hypotheses but could indicate an attempt to de-escalate tensions.",
+          "verification_step": "Monitor Chinese mediation efforts and outcomes.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:67cbb28b697d859848306c05",
-          "observation": "Mekele nighttime curfew",
-          "verification_step": "Independent verification of the nighttime curfew in Mekele through third-party reports or satellite imagery.",
+          "observation": "Mekele nighttime curfew. Independent verification: Observing the curfew's implementation and its relation to the conflict would not directly distinguish between the hypotheses but could indicate internal unrest.",
+          "verification_step": "Monitor the implementation of the nighttime curfew in Mekele.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "observation": "IODA detected connectivity anomaly: country ET. Independent verification: Confirming the connectivity anomaly through IODA reports would not directly distinguish between the hypotheses but could indicate a broader impact on the country's infrastructure.",
+          "verification_step": "Confirm connectivity anomaly through IODA reports.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "family:34968c9af7a42fef4721",
+          "observation": "Internet reachability anomaly for country ET. Independent verification: Confirming the internet reachability anomaly through IODA reports would not directly distinguish between the hypotheses but could indicate a broader impact on the country's infrastructure.",
+          "verification_step": "Confirm internet reachability anomaly through IODA reports.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -113,11 +125,53 @@
             }
           ],
           "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:34968c9af7a42fef4721",
+          "family_title": "iso:ET · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ET",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "6ba4ce3c99416ac06ae50accc96970b935bd6fa1fd8f3e668d04607b882647ff",
-      "model_generated_at": "2026-12-05T07:53:15.602137Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "19de4bfebacd5d0bc532e90c48185f293497dfd0d3028499b883c0faf7673105",
+      "model_generated_at": "2026-12-05T16:29:51.278633Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
@@ -611,51 +665,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the Gulf region.",
-          "discriminator": "An observable independent verification step would be to monitor for an increase in military engagements or incidents in the region that are not isolated events."
+          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the region.",
+          "discriminator": "Observation of increased frequency and intensity of attacks in the region."
         },
         {
           "hypothesis_index": 1,
           "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
-          "discriminator": "An observable independent verification step would be to look for evidence of targeted strikes or defensive actions that do not escalate into a broader conflict."
+          "discriminator": "Observation of targeted strikes with limited scope and no broader campaign."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "Warnings to partners and force reinforcement could indicate preparation for a wider conflict or a localized response to an incident.",
-          "verification_step": "Monitor communications and military movements for signs of escalation or targeted action.",
+          "observation": "Warnings to partners and force reinforcement could indicate preparation for wider conflict escalation or localized action, depending on the context and nature of the reinforcement.",
+          "verification_step": "Monitor communications and military movements for signs of broader conflict escalation or targeted localized actions.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:1b8d523d1b0819128b1b",
-          "observation": "Reports of attacks on vessels in the Hormuz Strait suggest an ongoing conflict in the region.",
-          "verification_step": "Track incidents of attacks on shipping in the Strait of Hormuz for patterns indicating escalation.",
+          "observation": "Reports of attacks on vessels in the Hormuz Strait suggest ongoing tensions and potential for escalation.",
+          "verification_step": "Track incidents of attacks in the Hormuz Strait for patterns indicating escalation or localized strikes.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:63d72960df7fbc6f2c48",
-          "observation": "Intercepted drone attacks and defensive interceptions could be part of a localized conflict.",
-          "verification_step": "Investigate the nature and frequency of drone attacks and defensive measures for signs of localized conflict.",
+          "observation": "Reports of Iranian drone attacks and defensive interceptions indicate active engagement and potential for escalation.",
+          "verification_step": "Monitor drone activity and defensive responses for signs of escalation or localized actions.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:c8a46c757c150e32804a",
-          "observation": "U.S. strikes on unmanned vessels laying mines in the Strait of Hormuz may indicate a broader conflict.",
-          "verification_step": "Examine the scope and targets of U.S. strikes for indications of a wider conflict.",
+          "observation": "Historical context of U.S. strikes on unmanned vessels laying mines suggests a precedent for broader conflict involvement.",
+          "verification_step": "Examine historical patterns of U.S. military involvement for indications of broader conflict escalation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:1b7743b5d8b30be4291e",
-          "observation": "U.S. strikes on unmanned vessels laying mines in the Strait of Hormuz reported by The Maritime Executive may suggest a broader conflict.",
-          "verification_step": "Assess the reported U.S. strikes for patterns that could indicate a wider conflict.",
+          "observation": "Historical context of U.S. strikes on unmanned vessels laying mines suggests a precedent for broader conflict involvement.",
+          "verification_step": "Examine historical patterns of U.S. military involvement for indications of broader conflict escalation.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "history:b67c932e98a89ddcdb93",
-          "observation": "IRGC claims of tankers hitting mines could be part of a localized conflict.",
-          "verification_step": "Analyze the claims of IRGC regarding tankers hitting mines for evidence of localized conflict.",
+          "evidence_key": "history:fdc898391b81c148d014",
+          "observation": "Historical context of IRGC claims of tanker attacks suggests a pattern of escalating tensions.",
+          "verification_step": "Analyze historical claims of tanker attacks for patterns indicating escalation or localized actions.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -854,26 +908,11 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:b67c932e98a89ddcdb93",
-          "family_title": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DcGROVUd3M3pHbGJVTmFlV0FGNnJMc1FqR3g5LUNDcHZqQWUtOGZjYXJuVTBzZ29MWDI1N3pjdk9vUy03RllHdnZ2ODVieFduQVEzUmhrTE9rR0cybXlGSFRUTXBfX25FVDVr?oc=5",
-              "title": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw",
-              "provider": "commercial",
-              "first_observed_at": "2026-11-28T16:15:50Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "7fd19d18d7f9ff9f7dc40602a3d6ca1a21ab4c27f3d23819e05bc53700dc93fd",
-      "model_generated_at": "2026-12-04T20:57:32.955347Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "b954f826c4ddf16bb19d290fd51bdcb90ded739b3adb644f1f5bb69605ffd254",
+      "model_generated_at": "2026-12-05T16:29:51.278633Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -943,8 +982,8 @@
         }
       ],
       "input_sha256": "ce94b89878442a89e6ead5991c49b4b5c394cab1d64caf3b1ab331d78425f375",
-      "model_generated_at": "2026-12-04T15:08:29.188833Z",
-      "cache_status": "reused_exact_input"
+      "model_generated_at": "2026-12-05T16:29:51.278633Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
@@ -1091,8 +1130,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 10,
-    "new_provisional": 0,
+    "reused": 7,
+    "new_provisional": 3,
     "failed": 0
   }
 }
