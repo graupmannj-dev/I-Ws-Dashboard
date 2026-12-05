@@ -1276,6 +1276,7 @@ function descriptiveChangeHtml(c,detail=false){
   if(!c||typeof c.status!=="string")return "";
   const labels={no_prior_comparison:"No earlier retained comparison",
     prior_unavailable:"Previous comparison unavailable",
+    history_integrity_gap:"Historical integrity gap · comparison withheld",
     period_regression_or_invalid:"Source period regressed or is invalid",
     previously_retained_period:"Previously retained source period",
     unavailable:"Comparison unavailable",
