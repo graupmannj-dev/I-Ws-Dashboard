@@ -1,0 +1,67 @@
+# CAIRN — 30-second usability acceptance protocol
+
+Status: proposed evaluation design; not a passed usability test.
+
+## Owner criterion
+
+Within 30 seconds per main page, the owner wants a materially better grasp of
+the observed situation and its implications than from scrolling headlines.
+Engineering reliability, analytical fidelity, empirical performance and user
+experience are independent acceptance levels. Loading speed is not comprehension.
+
+## Test design
+
+Use a dated, frozen publication and a comparable set of source headlines from
+the same period. Record the publication revision, display size, task, start
+time, response, elapsed time, and evidence references. Keep the headline
+comparison and dashboard exposure at equal time budgets. Randomize task order
+and counterbalance which interface the participant sees first; use equivalent
+but distinct tasks to reduce recall effects. Avoid exposing answer keys first.
+Use desktop and mobile separately; do not combine them into one passing score.
+
+Give the participant 30 seconds on each page, including time to load the view.
+After the timer ends, collect a brief unaided explanation before permitting
+further browsing. Record load time, navigation failures and wrong answers
+separately. Repeat on a second publication so a single familiar snapshot is
+not taken as evidence of general usability.
+
+## Page-specific comprehension prompts
+
+| Page | Prompt | Required comprehension |
+| --- | --- | --- |
+| Atlas | What is being displayed, when was it observed, and what is uncertain? | Distinguishes observations, context, source age, and unlocated records. |
+| Hypotheses | What is the status of reviewed evidence and which claims are provisional? | Distinguishes reviewer-approved judgments, missing review, and machine-generated notes. |
+| Sources & status | Which records have recent checks and which are missing or stale? | Does not equate recent provider checks with complete coverage or a usable sample. |
+| Coverage & gaps | What is measured, where do the source's stated limits apply, and what is missing? | Distinguishes declared footprint from validated completeness and null from zero. |
+
+A blinded reviewer should compare answers against the frozen publication and
+source records. Proposed rubric: each of three required facets per page gets
+one point if correct, zero if incorrect or absent. Record unsupported claims
+separately. A candidate pass is 3/3 facets within 30 seconds on each page,
+without unsupported claims, and higher accuracy than the equal-time headline
+condition. These numerical operationalizations are proposed, not yet owner
+validated or statistically established. Report all failures and timeouts.
+Small owner-only trials establish that person's experience, not population
+generalizability.
+
+## Navigation acceptance
+
+- Explicit cross-page focus uses exact existing published IDs; no text-based
+  inference of relationships. No match must be an explicit state.
+- A focus cue is visually distinct from health or severity and is perceivable
+  without color alone. Provide a reset path. Test keyboard and touch access.
+- Source health to Coverage & gaps: selected mode opens the corresponding
+  existing inventory entry, or explains that it is unavailable.
+- Atlas and Hypotheses: case selection continuity is tested separately from
+  individual evidence and family identity; never treat those IDs as equivalent
+  without a reviewed contract.
+- Automatic browser assertions establish behavior, not human comprehension.
+
+## Recording template
+
+| Publication revision | Device / viewport | Page | Interface | Time (s) | Correct facets (0–3) | Unsupported claims | Navigation friction | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | |
+
+Report page-level outcomes and exact failure modes before changing the design.
+Do not collapse scores into a single percentage that conceals a failed page.
