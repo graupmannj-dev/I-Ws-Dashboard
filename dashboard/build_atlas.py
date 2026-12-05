@@ -386,6 +386,14 @@ def generate(site, generated=None, state_dir=None):
     dynamic_families["descriptive_series"] = build_series(
         current_rows, metrics, registry.get("source_health", {}), render_time)
     dynamic_families["descriptive_series"]["registry_status"] = current_status
+    try:
+        from dashboard.aggregate_change_state import build as build_aggregate_changes
+    except ModuleNotFoundError:
+        from aggregate_change_state import build as build_aggregate_changes
+    changes = build_aggregate_changes(dynamic_families["descriptive_series"], history, render_time)
+    (site / "aggregate_change_state.json").write_text(
+        json.dumps(changes, ensure_ascii=False, indent=2), encoding="utf-8")
+    dynamic_families["aggregate_change_state"] = changes
     # Cross-publisher common event candidates are NOT independent incidents.
     dependency_path = state_dir / "latest" / "source_dependency_audit.json" if state_dir else None
     dependency = read(dependency_path, {}) if dependency_path else {}
