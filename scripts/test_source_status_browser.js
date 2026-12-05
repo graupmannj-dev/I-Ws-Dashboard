@@ -7,6 +7,7 @@ const assert=require("node:assert/strict");
     const errors=[];page.on("pageerror",e=>errors.push(e.message));
     await page.route("**/atlas.json",async route=>{
       const res=await route.fetch(), data=await res.json();
+      data.status={...data.status,gdelt:{status:"current",checked_at:"2026-12-05T12:00:00Z"}};
       data.visibility_funnel={
         ...(data.visibility_funnel||{}),
         provider_health:[
@@ -14,7 +15,7 @@ const assert=require("node:assert/strict");
             scope:"IODA limited country sample"},
           {name:"live_maritime",status:"stale_or_unavailable",
             asof:"2020-01-01T00:00:00Z",scope:"NIORD"},
-          {name:"nga",status:"stale_or_unavailable",asof:null,scope:"NGA"},
+          {name:"nga",status:"current",asof:null,snapshot_at:new Date().toISOString(),scope:"NGA"},
         ],
       };
       await route.fulfill({response:res,json:data});
@@ -48,7 +49,23 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator(".brand").innerText(),/CAIRN/i);
     assert.ok(await page.locator(".source-description").count()>=10);
     assert.match(text,/Stale \/ unavailable/i);
-    assert.match(await page.locator("#sourceAsOf").innerText(),/Health checked/i);
+    assert.match(await page.locator("#sourceAsOf").innerText(),/Health checked in browser.*Published Atlas snapshot/i);
+    const gdelt=page.locator('[data-source-mode="gdelt"]');
+    assert.match(await gdelt.locator("td").nth(3).innerText(),/2026-12-05/);
+    assert.equal(await gdelt.locator("td").nth(4).innerText(),"Unavailable");
+    const nga=page.locator('[data-source-mode="nga"]');
+    assert.match(await nga.locator(".source-status-pill").innerText(),/Unknown/);
+    assert.equal(await nga.locator("td").nth(3).innerText(),"Unavailable");
+    assert.notEqual(await nga.locator("td").nth(4).innerText(),"Unavailable");
+    const summary=await page.locator("#sourceSummary").innerText();
+    await page.locator("#sourceSearch").fill("ioda");
+    assert.equal(await page.locator("#sourceRows tr[data-source-mode]").count(),1);
+    assert.equal(await page.locator("#sourceSummary").innerText(),summary);
+    await page.locator("#sourceSearch").fill("");
+    await page.locator("#sourceFilter").selectOption("unknown");
+    assert.ok(await page.locator("#sourceRows tr[data-source-mode]").count()>0);
+    assert.equal(await page.locator("#sourceRows .source-status-pill:not(.unknown)").count(),0);
+    await page.locator("#sourceFilter").selectOption("all");
     await page.locator("#sourceRefresh").click();
     await page.waitForFunction(()=>!document.querySelector("#sourceRefresh").disabled);
     const coverage=await (await page.request.get("http://127.0.0.1:8765/coverage.json")).json();
@@ -63,6 +80,20 @@ const assert=require("node:assert/strict");
     assert.equal(await page.locator(".source-card").count(),1);
     assert.equal(await page.locator(".selected-source").getAttribute("data-source-mode"),mode);
     assert.equal(await page.locator(".selected-source").getAttribute("open"),"");
+    await page.locator(".selected-source a[href^='sources.html?source=']").click();
+    await page.waitForFunction(()=>document.querySelectorAll(".selected-source-row").length===1);
+    assert.equal(await page.locator(".selected-source-row").getAttribute("data-source-mode"),mode);
+    assert.equal(await page.locator("#sourceRows tr[data-source-mode]").count(),1);
+    assert.equal(await page.locator(".selected-source-row .source-details").getAttribute("open"),"");
+    await page.locator("#sourceClearSelection").click();
+    assert.ok(await page.locator("#sourceRows tr[data-source-mode]").count()>1);
+    await page.goto("http://127.0.0.1:8765/sources.html?source=synthetic-nonmatching-source",{waitUntil:"domcontentloaded"});
+    await page.waitForFunction(()=>!document.querySelector("#sourceRefresh").disabled&&document.querySelector("#sourceSelectionText").textContent.includes("no exact entry"));
+    assert.equal(await page.locator("#sourceRows tr[data-source-mode]").count(),0);
+    await page.locator("#sourceClearSelection").click();
+    assert.ok(await page.locator("#sourceRows tr[data-source-mode]").count()>1);
+    await page.goto("http://127.0.0.1:8765/"+exact,{waitUntil:"domcontentloaded"});
+    await page.waitForFunction(()=>document.querySelectorAll(".selected-source").length===1);
     await page.locator("#coverageClearSelection").click();
     assert.ok(await page.locator(".source-card").count()>1);
     assert.equal(await page.locator("#coverageSelection").isVisible(),false);
