@@ -13,6 +13,9 @@ let selectedSource=new URLSearchParams(location.search).get("source");
 if(selectedSource!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(selectedSource))selectedSource="";
 function clearSelection(){
   selectedSource=null;
+  $("coverageSearch").value="";
+  $("coverageClass").value="all";
+  $("coverageStatus").value="all";
   const url=new URL(location.href);url.searchParams.delete("source");
   history.replaceState(null,"",url);
   render();
