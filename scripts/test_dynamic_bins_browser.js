@@ -64,9 +64,11 @@ const assert = require("node:assert/strict");
     });
     await page.route("**/aiba-feed-data/**",route=>route.fulfill({status:503,body:"offline PR browser test"}));
     await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded",timeout:30000});
-    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===2,{timeout:15000});
+    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===3,undefined,{timeout:15000});
     assert.equal(await page.locator("#tabFamilies").getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator(".family-quiet").count(),1);
+    assert.equal(await page.locator(".family-card.family-monitoring .family-gauge-marker").count(),1);
+    assert.match(await page.locator(".family-card.family-monitoring").innerText(),/Aggregate measurement series/);
     assert.equal(await page.locator(".family-emerging").count(),1);
     assert.equal(await page.locator(".family-card img").count(),0,"Titles must be escaped, never executed");
     assert.equal(await page.locator(".family-emerging .family-gauge-marker").count(),0,

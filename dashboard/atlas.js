@@ -1448,22 +1448,25 @@ function renderFamiliesList(){
       (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
          ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query))
     );
-    note.textContent=rows.length+" candidates · "+d.candidate_count_total+" indexed"+(d.truncated?" · capped publication":"")+
-      " · independent corroboration unverified";
+    const seriesCount=rows.filter(f=>f.kind==="descriptive_measurement_series").length;
+    note.textContent=rows.length+" entries · "+seriesCount+" descriptive measurement series · "+
+      (rows.length-seriesCount)+" visible candidate families · "+d.candidate_count_total+" indexed candidates"+
+      (d.truncated?" · capped candidate publication":"")+" · independent corroboration unverified";
     results.replaceChildren();
     for(const item of rows.slice(0,visibleLimit)){
       const b=document.createElement("button");b.type="button";
       b.className="family-card family-"+safe(item.state);
       const n=Number(item.information_root_count)||1;
       b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
-       '<span class="family-state">'+safe(item.state||"unreviewed")+'</span></div>'+
-       '<div class="family-meta"><strong>'+safe(familyEvidenceRole(item))+'</strong> · '+
+       '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"descriptive":item.state||"unreviewed")+'</span></div>'+
+       '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Aggregate measurement series":familyEvidenceRole(item))+'</strong> · '+
        safe((item.source_families||[]).join(" · ")||"unspecified source")+
-       ' · '+safe(familyEvidenceCountLabel(item))+'</div>'+
+       (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>'+
        '<small>First evidence '+safe(item.last_observed_at||"unknown")+
        ' · '+safe(item.geography_label||"No validated event location")+'</small>'+
        '<small>'+safe(item.reason||"Investigatory source only")+'</small>';
-      b.insertAdjacentHTML("beforeend",familyGaugeHtml(item.anomaly_metric)+descriptiveFamilyGaugeHtml(item.descriptive_metric)+familyFacetHtml(item.evidence_facets));
+      b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
+        descriptiveFamilyGaugeHtml(item.descriptive_metric)+familyFacetHtml(item.evidence_facets));
       b.addEventListener("click",()=>openFamilyWorkspace(item));
       results.appendChild(b);
     }
