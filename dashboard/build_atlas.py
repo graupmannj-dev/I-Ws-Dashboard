@@ -387,6 +387,14 @@ def generate(site, generated=None, state_dir=None):
         current_rows, metrics, registry.get("source_health", {}), render_time)
     dynamic_families["descriptive_series"]["registry_status"] = current_status
     try:
+        from dashboard.aggregate_change_state import build as build_aggregate_changes
+    except ModuleNotFoundError:
+        from aggregate_change_state import build as build_aggregate_changes
+    changes = build_aggregate_changes(dynamic_families["descriptive_series"], history, render_time)
+    (site / "aggregate_change_state.json").write_text(
+        json.dumps(changes, ensure_ascii=False, indent=2), encoding="utf-8")
+    dynamic_families["aggregate_change_state"] = changes
+    try:
         from dashboard.aggregate_series_availability import build as build_series_availability
     except ModuleNotFoundError:
         from aggregate_series_availability import build as build_series_availability

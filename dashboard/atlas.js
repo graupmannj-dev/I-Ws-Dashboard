@@ -1272,6 +1272,32 @@ function descriptiveFamilyGaugeHtml(m){
     '<small>'+safe(m.current_period)+' · '+safe(m.comparable_periods)+' comparable periods · '+safe(m.source_health)+
     ' · Median/MAD units, not σ or security evidence</small></div>';
 }
+function descriptiveChangeHtml(c,detail=false){
+  if(!c||typeof c.status!=="string")return "";
+  const labels={no_prior_comparison:"No earlier retained comparison",
+    prior_unavailable:"Previous comparison unavailable",
+    period_regression_or_invalid:"Source period regressed or is invalid",
+    previously_retained_period:"Previously retained source period",
+    unavailable:"Comparison unavailable",
+    unchanged_comparison:"Same source period and comparison",
+    same_period_baseline_recomputed:"Same period · baseline recomputed",
+    same_period_value_revision:"Same period · source value revised",
+    new_measurement_period:"New source period"};
+  const label=labels[c.status]||"Comparison status unknown";
+  const delta=c.status==="new_measurement_period"&&typeof c.score_delta==="number"&&
+    Number.isFinite(c.score_delta)?" · "+(c.score_delta>0?"+":"")+c.score_delta.toFixed(2)+" robust units vs prior receipt":"";
+  let out='<small class="descriptive-change">'+safe(label+delta)+'</small>';
+  if(detail&&Array.isArray(c.points)&&c.points.length){
+    out+='<h4>Retained comparisons (computation times)</h4><ul class="family-sources">';
+    for(const p of c.points.slice(-13).reverse()){
+      const measured=p.status==="descriptive"&&typeof p.score==="number"&&Number.isFinite(p.score);
+      out+='<li><small>'+safe(p.computed_at||"Unknown time")+' · '+safe(p.period||"Unknown period")+
+        ' · '+safe(measured?(p.score>0?"+":"")+p.score.toFixed(2)+" robust units":"Unavailable")+'</small></li>';
+    }
+    out+='</ul><small>Different periods may have different matched historical cohorts. These comparisons are not a security assessment.</small>';
+  }
+  return out;
+}
 function familyFacetHtml(data){
   const vals=Array.isArray(data?.values)?data.values:[];
   const keys={supported:"✓",partial:"~",not_measured:"?",not_observed:"○",contradicted:"!"};
@@ -1466,7 +1492,7 @@ function renderFamiliesList(){
        ' · '+safe(item.geography_label||"No validated event location")+'</small>'+
        '<small>'+safe(item.reason||"Investigatory source only")+'</small>';
       b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
-        descriptiveFamilyGaugeHtml(item.descriptive_metric)+familyFacetHtml(item.evidence_facets));
+        descriptiveFamilyGaugeHtml(item.descriptive_metric)+descriptiveChangeHtml(item.descriptive_change)+familyFacetHtml(item.evidence_facets));
       b.addEventListener("click",()=>openFamilyWorkspace(item));
       results.appendChild(b);
     }
@@ -1504,7 +1530,7 @@ function selectFamily(f){
        "Unreviewed; "+familyEvidenceCountLabel(f))+
     '. <b>Geography:</b> '+safe(f.geography_precision||"unverified")+'</p>';
   item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
-    descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets));
+    descriptiveFamilyGaugeHtml(f.descriptive_metric)+descriptiveChangeHtml(f.descriptive_change,true)+familyFacetHtml(f.evidence_facets));
   const hasTopicNotices=appendTopicNoticeGroups(f,item);
   if(!hasTopicNotices){
   const heading=document.createElement("h4");heading.textContent="Underlying source items";item.appendChild(heading);
@@ -1624,7 +1650,7 @@ function renderWorkspaceList(){
     entry.innerHTML='<strong>'+safe(f.title||"Unnamed source")+'</strong>'+
       '<small>'+safe(f.kind==="descriptive_measurement_series"?(f.state==="unavailable"?"Aggregate series · comparison unavailable":"Aggregate series · descriptive only"):f.state+" · "+familyEvidenceCountLabel(f))+'</small>'+
       (f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
-      descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets);
+      descriptiveFamilyGaugeHtml(f.descriptive_metric)+descriptiveChangeHtml(f.descriptive_change)+familyFacetHtml(f.evidence_facets);
     entry.addEventListener("click",()=>selectFamily(f));
     target.appendChild(entry);
   }

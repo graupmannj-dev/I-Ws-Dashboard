@@ -19,7 +19,7 @@ const assert = require("node:assert/strict");
           id:"series:fixture",kind:"descriptive_measurement_series",title:"Synthetic aggregate grid series",
           state:"monitoring",first_observed_at:"2026-11-19T19:00:00Z",last_observed_at:"2026-11-19T19:00:00Z",
           map_eligible:false,warning_approved:false,source_families:["grid_load"],providers:["Fixture"],
-          sources:[],descriptive_metric:{status:"descriptive_matched_cohort",robust_deviation_score:2.5,
+          sources:[],descriptive_change:{status:"new_measurement_period",score_delta:1.25,points:[{computed_at:"2026-11-19T19:00:00Z",period:"2026-11-18T03:00Z",score:2.5,status:"descriptive"}]},descriptive_metric:{status:"descriptive_matched_cohort",robust_deviation_score:2.5,
             current_period:"2026-11-18T03:00Z",comparable_periods:10,source_health:"current_partial"}
         }]},
         aggregate_series_availability:{series:[{id:"series:missing",kind:"descriptive_measurement_series",title:"Previously observed aggregate series",state:"unavailable",map_eligible:false,warning_approved:false,source_families:["grid_load"],sources:[],descriptive_metric:{status:"unavailable",robust_deviation_score:null}}]},
@@ -98,6 +98,7 @@ const assert = require("node:assert/strict");
     assert.match(await seriesRow.innerText(),/Synthetic aggregate grid series/);
     assert.equal(await seriesRow.locator(".family-gauge-marker").count(),1);
     assert.match(await seriesRow.innerText(),/2.50 robust units/);
+    assert.match(await seriesRow.innerText(),/New source period.*\+1.25 robust units/);
     assert.match(await page.locator(".family-detail").innerText(),/Not calibrated/i);
     assert.equal(await page.locator(".family-detail .family-gauge-marker").count(),0);
     assert.match(await page.locator(".family-detail .family-facets").getAttribute("aria-label"),/Evidence facets/i);

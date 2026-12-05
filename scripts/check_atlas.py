@@ -87,6 +87,14 @@ for card in series_cards:
     assert card["descriptive_metric"]["status"] == "descriptive_matched_cohort"
     assert card["descriptive_metric"]["source_id"] == card["sources"][0]["id"]
 assert dynamic["automatic_warning_count"] == 0
+changes = dynamic["aggregate_change_state"]
+assert changes["schema"] == "cairn.aggregate-change-state.v1"
+assert changes["warnings_approved"] == 0
+assert changes == json.loads((site/"aggregate_change_state.json").read_text())
+assert changes["series_count"] == len(series_cards)
+assert changes["new_period_count"] == sum(x["new_period"] for x in changes["entries"])
+print("CAIRN aggregate change receipt:", changes["series_count"],
+      "series;", changes["new_period_count"], "new source periods")
 print("CAIRN published aggregate-series receipt:",
       series_view["status"], "registry:", series_view["registry_status"],
       "series:", series_view["count_displayed"], "/", series_view["count_total"],
