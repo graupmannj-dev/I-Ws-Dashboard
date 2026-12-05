@@ -29,6 +29,14 @@
 #sourceRefresh{padding:9px 13px;background:#233c53;border:1px solid #7b9bb9;border-radius:7px;color:#e9f5ff}
 @media(max-width:760px){.source-page{padding:0 11px}.source-head{align-items:flex-start}.source-table{display:block;overflow:auto;white-space:normal}.source-table th,.source-table td{padding:8px;min-width:120px}.source-page h1{font-size:22px}}
 .source-details{display:block;margin-top:7px;max-width:500px}.source-details summary{cursor:pointer;color:#9ed5f2;font-size:12px}.source-details .source-description{margin:6px 0}.source-details .source-sub{margin:5px 0}.source-page .source-table td{vertical-align:middle}.source-note summary{cursor:pointer;font-weight:650;color:#c4dceb}.source-note p{margin:9px 0 0}.source-role{margin-top:3px}
+
+.source-filters{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 12px}
+.source-filters label{display:flex;flex-direction:column;gap:4px;color:#d2dfeb;font-size:12px}
+.source-filters input,.source-filters select,.source-focus button{font:inherit;color:#e9f5ff;background:#172b3d;border:1px solid #7995ae;border-radius:6px;padding:8px}
+.source-filters p{color:#b7c9d9;margin:0;font-size:12px}
+.source-focus{padding:10px;border:1px solid #7995ae;border-radius:7px;margin:10px 0}
+.source-focus p{margin:0 0 8px}
+.selected-source-row{outline:2px solid #8bbbd2;outline-offset:-2px}
 </style></head>
 <body>
 <header class="topbar cairn-topbar">
@@ -47,8 +55,14 @@
 <button type="button" id="sourceRefresh">Refresh status</button></div>
 <p class="source-asof" id="sourceAsOf" aria-live="polite">Reading published source status…</p>
 <div class="source-summary" id="sourceSummary"></div>
+<div id="sourceSelection" class="source-focus" hidden><p id="sourceSelectionText" role="status"></p><button id="sourceClearSelection" type="button">Show all sources</button></div>
+<div class="source-filters">
+<label>Find a source <input id="sourceSearch" type="search" placeholder="Name, mode, or scope"></label>
+<label>Health <select id="sourceFilter"><option value="all">All conditions</option><option value="good">Recent</option><option value="partial">Partial</option><option value="stale">Stale / unavailable</option><option value="unknown">Unknown</option></select></label>
+<p id="sourceCount" role="status">Reading inventory…</p>
+</div>
 <div style="overflow:auto"><table class="source-table">
-<thead><tr><th scope="col">Source</th><th scope="col">Coverage</th><th scope="col">Status</th><th scope="col">Last check (UTC)</th><th scope="col">Last sample (UTC)</th></tr></thead>
+<thead><tr><th scope="col">Source</th><th scope="col">Coverage</th><th scope="col">Status</th><th scope="col">Last check (UTC)</th><th scope="col">Last collected snapshot (UTC)</th></tr></thead>
 <tbody id="sourceRows"><tr><td colspan="5">Loading status…</td></tr></tbody>
 </table></div>
 <details class="source-note cairn-secondary-detail"><summary>How to interpret collection status</summary><p>A green status only means a recent and successful collection within that collector's freshness window; it does not mean its observations are complete or its region is secure. Provider-level health reflects a bounded slice of each source, not worldwide surveillance. FAA NAS measures selected U.S. airport operational records, not attribution or a national all-clear.</p></details>
