@@ -67,6 +67,16 @@ class AggregateHistoryTests(unittest.TestCase):
             points = build(root, NOW)["series"][0]["points"]
             self.assertEqual([x["new_period"] for x in points], [True, True, False])
 
+    def test_invalid_only_distinct_from_no_retention(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = write(root, NOW)
+            path.write_text("{}")
+            result = build(root, NOW)
+            self.assertEqual(result["status"], "invalid_history")
+            self.assertEqual(result["snapshot_count"], 0)
+            self.assertEqual(result["invalid_snapshot_count"], 1)
+            self.assertEqual(result["series"], [])
+
     def test_no_history_is_unknown(self):
         with tempfile.TemporaryDirectory() as root:
             history = build(root, NOW)

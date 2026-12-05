@@ -100,6 +100,12 @@ assert 0 <= history["snapshot_count"] <= 120
 assert len(history["series"]) <= 32
 if history["status"] == "not_yet_retained":
     assert history["snapshot_count"] == 0 and history["series"] == []
+    assert history["invalid_snapshot_count"] == 0
+elif history["status"] == "invalid_history":
+    assert history["snapshot_count"] == 0 and history["series"] == []
+    assert history["invalid_snapshot_count"] > 0
+else:
+    assert history["status"] == "available" and history["snapshot_count"] > 0
 for series in history["series"]:
     points = series["points"]
     assert len(points) == history["snapshot_count"]

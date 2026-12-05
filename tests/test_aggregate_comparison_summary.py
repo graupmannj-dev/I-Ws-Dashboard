@@ -1,16 +1,26 @@
 import unittest
 from dashboard.aggregate_comparison_summary import build
 
-def run(statuses, snapshots=2, missing=0):
+def run(statuses, snapshots=2, missing=0, invalid=0, bounded=False):
     return build({"count_total":len(statuses)}, {"unavailable_count":missing},
                  {"entries":[{"status":s} for s in statuses]},
-                 {"snapshot_count":snapshots,"invalid_snapshot_count":0})
+                 {"snapshot_count":snapshots,"invalid_snapshot_count":invalid,
+                  "snapshot_limit_reached":bounded})
 
 class AggregateSummaryTests(unittest.TestCase):
     def test_missing_history_not_zero_change(self):
         s=run(["no_prior_comparison"], snapshots=0)
         self.assertIsNone(s["new_source_period_count"])
         self.assertEqual(s["history_status"],"no_retained_history")
+
+    def test_invalid_only_and_partial_history_are_explicit(self):
+        x=run(["no_prior_comparison"], snapshots=0, invalid=2)
+        self.assertEqual(x["history_status"], "invalid_retained_history")
+        self.assertIsNone(x["new_source_period_count"])
+        self.assertIn("2 invalid", x["summary"])
+        x=run(["unchanged_comparison"], invalid=1, bounded=True)
+        self.assertIn("History incomplete", x["summary"])
+        self.assertIn("Published history is bounded", x["summary"])
 
     def test_partial_comparability_and_revision(self):
         s=run(["new_measurement_period","unchanged_comparison",
