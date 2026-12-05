@@ -7,7 +7,7 @@ const assert=require("node:assert/strict");
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/aggregate_comparison_history.json",route=>route.fulfill({json:{
     schema:"cairn.aggregate-comparison-history.v1",warnings_approved:0,status:"available",
-    snapshot_count:3,invalid_snapshot_count:0,series:[{series:"Synthetic aggregate",unit:"units",points:[
+    snapshot_count:3,invalid_snapshot_count:0,snapshot_limit_reached:true,series_limit_reached:true,series:[{series:"Synthetic aggregate",unit:"units",points:[
       {computed_at:"2026-12-05T08:00:00Z",period:"2026-11",score:-1.5,value:80,status:"descriptive",new_period:true},
       {computed_at:"2026-12-05T11:00:00Z",period:"2026-11",score:-1.5,value:80,status:"descriptive",new_period:false},
       {computed_at:"2026-12-05T14:00:00Z",period:null,score:null,value:null,status:"unavailable",new_period:false}
@@ -20,6 +20,8 @@ const assert=require("node:assert/strict");
   await page.locator("#aggregateHistory").locator("..").locator("summary").first().click();
   await page.locator(".aggregate-history-series summary").click();
   assert.match(await page.locator("#aggregateHistory").innerText(),/3 retained computation receipts/);
+  assert.match(await page.locator("#aggregateHistory").innerText(),/receipt display capped/);
+  assert.match(await page.locator("#aggregateHistory").innerText(),/series display capped/);
   assert.equal(await page.locator(".aggregate-history-table tbody tr").count(),3);
   assert.match(await page.locator(".aggregate-history-table tbody tr").nth(0).innerText(),/Unavailable/);
   assert.match(await page.locator(".aggregate-history-table tbody tr").nth(1).innerText(),/Same source period/);
@@ -39,6 +41,13 @@ const assert=require("node:assert/strict");
   await page.locator("#coverageSearch").fill("");
   await page.locator("#coverageClass").selectOption("all");
   assert.equal(await page.locator(".source-card").count(),total);
+  await page.unroute("**/aggregate_comparison_history.json");
+  await page.route("**/aggregate_comparison_history.json",route=>route.fulfill({json:{
+    schema:"cairn.aggregate-comparison-history.v1",warnings_approved:0,status:"unknown",
+    snapshot_count:0,invalid_snapshot_count:0,series:[]}}));
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.querySelector("#aggregateHistory").textContent.includes("Unsupported history artifact"));
+  assert.doesNotMatch(await page.locator("#aggregateHistory").textContent(),/No as-computed history retained yet/);
   assert.equal(errors.length,0,errors.join("; "));
   console.log("CAIRN source geography and missingness browser checks PASS");
  }finally{await browser.close();}
