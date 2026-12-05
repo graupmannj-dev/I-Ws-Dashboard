@@ -165,3 +165,9 @@
   .atlas-meta .header-status {display:none}
   .atlas-meta .mobile-toggle {display:block}
 }
+
+/* Common keyboard bypass: fixed position avoids shifting page geometry. */
+.cairn-skip-link{position:fixed;top:6px;left:12px;z-index:10000;padding:10px 14px;border:2px solid #b6deff;border-radius:7px;color:#fff;background:#112b40;transform:translateY(-160%)}
+.cairn-skip-link:focus{transform:none;outline:2px solid #fff;outline-offset:2px}
+#cairn-main{scroll-margin-top:105px}
+#cairn-main:focus-visible{outline:2px solid #8ec7ff;outline-offset:-2px}
