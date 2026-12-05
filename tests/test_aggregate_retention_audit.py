@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cairn_metric_baselines import retain_snapshot, REPORT_SCHEMA
+from cairn_metric_baselines import retain_snapshot, SCHEMA as REPORT_SCHEMA
 from scripts.audit_aggregate_retention import audit
 
 UTC = dt.timezone.utc
