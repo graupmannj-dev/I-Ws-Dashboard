@@ -394,6 +394,12 @@ def generate(site, generated=None, state_dir=None):
     (site / "aggregate_change_state.json").write_text(
         json.dumps(changes, ensure_ascii=False, indent=2), encoding="utf-8")
     dynamic_families["aggregate_change_state"] = changes
+    try:
+        from dashboard.aggregate_series_availability import build as build_series_availability
+    except ModuleNotFoundError:
+        from aggregate_series_availability import build as build_series_availability
+    dynamic_families["aggregate_series_availability"] = build_series_availability(
+        dynamic_families["descriptive_series"], metrics, history)
     # Cross-publisher common event candidates are NOT independent incidents.
     dependency_path = state_dir / "latest" / "source_dependency_audit.json" if state_dir else None
     dependency = read(dependency_path, {}) if dependency_path else {}
