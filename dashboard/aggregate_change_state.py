@@ -94,6 +94,13 @@ def build(series_view, history, now):
             continue
         mode = sources[0].get("collection_mode")
         receipt = describe(m, hist.get((mode, m.get("series"), m.get("unit")), []), mode)
+        # An excluded receipt may conceal an intervening computation.
+        # Preserve valid displayed values but do not claim continuity across
+        # an archive with unlocated integrity failures.
+        if history.get("invalid_snapshot_count", 0) and receipt["status"] != "unavailable":
+            receipt.update(status="history_integrity_gap", score_delta=None,
+                           value_delta=None, previous_period=None,
+                           previous_computed_at=None, new_period=False)
         receipt["series_id"] = card["id"]
         card["descriptive_change"] = receipt
         entries.append({"series_id": card["id"], "series": m.get("series"),

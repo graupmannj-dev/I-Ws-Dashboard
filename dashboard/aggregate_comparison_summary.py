@@ -5,7 +5,7 @@ SCHEMA = "cairn.aggregate-comparison-summary.v1"
 KNOWN = {"new_measurement_period", "unchanged_comparison",
          "same_period_baseline_recomputed", "same_period_value_revision",
          "previously_retained_period", "period_regression_or_invalid",
-         "prior_unavailable", "no_prior_comparison", "unavailable"}
+         "prior_unavailable", "no_prior_comparison", "unavailable", "history_integrity_gap"}
 COMPARABLE = {"new_measurement_period", "unchanged_comparison",
               "same_period_baseline_recomputed", "same_period_value_revision"}
 

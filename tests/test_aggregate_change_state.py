@@ -50,3 +50,18 @@ class ChangeStateTests(unittest.TestCase):
         self.assertEqual(x["new_period_count"], 1)
         self.assertEqual(x["entries"][0]["score_delta"], cards["series"][0]["descriptive_change"]["score_delta"])
         self.assertEqual(x["warnings_approved"], 0)
+
+    def test_invalid_receipt_blocks_comparison_without_discarding_values(self):
+        cards = {"series":[{"id":"series:fixture","descriptive_metric":dict(METRIC),
+                            "sources":[{"collection_mode":"sg_mpa"}]}]}
+        history = {"schema":HISTORY_SCHEMA,"warnings_approved":0,
+                   "invalid_snapshot_count":1,"series":[
+            {"mode":"sg_mpa","series":"sg-mpa:Fixture","unit":"arrivals_over_75_gt","points":[point()]}]}
+        state = build(cards, history, NOW)
+        receipt = cards["series"][0]["descriptive_change"]
+        self.assertEqual(receipt["status"], "history_integrity_gap")
+        self.assertIsNone(receipt["score_delta"])
+        self.assertIsNone(receipt["value_delta"])
+        self.assertIsNone(receipt["previous_period"])
+        self.assertEqual(state["new_period_count"], 0)
+        self.assertEqual(receipt["points"][-1]["score"], METRIC["robust_deviation_score"])

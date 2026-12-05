@@ -41,3 +41,9 @@ class AggregateSummaryTests(unittest.TestCase):
         s=run(["unchanged_comparison"])
         self.assertEqual(s["new_source_period_count"],0)
         self.assertEqual(s["history_status"],"comparable")
+
+    def test_integrity_gap_remains_unresolved(self):
+        x=run(["history_integrity_gap"])
+        self.assertEqual(x["status_counts"]["history_integrity_gap"],1)
+        self.assertEqual(x["comparable_series_count"],0)
+        self.assertIsNone(x["new_source_period_count"])
