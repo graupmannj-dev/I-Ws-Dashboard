@@ -22,6 +22,7 @@ const assert = require("node:assert/strict");
           sources:[],descriptive_metric:{status:"descriptive_matched_cohort",robust_deviation_score:2.5,
             current_period:"2026-11-18T03:00Z",comparable_periods:10,source_health:"current_partial"}
         }]},
+        aggregate_series_availability:{series:[{id:"series:missing",kind:"descriptive_measurement_series",title:"Previously observed aggregate series",state:"unavailable",map_eligible:false,warning_approved:false,source_families:["grid_load"],sources:[],descriptive_metric:{status:"unavailable",robust_deviation_score:null}}]},
         families:[
           {
             id:"family:fixture-new",kind:"source_root_candidate",
@@ -64,7 +65,7 @@ const assert = require("node:assert/strict");
     });
     await page.route("**/aiba-feed-data/**",route=>route.fulfill({status:503,body:"offline PR browser test"}));
     await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded",timeout:30000});
-    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===3,undefined,{timeout:15000});
+    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===4,undefined,{timeout:15000});
     assert.equal(await page.locator("#tabFamilies").getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator(".family-quiet").count(),1);
     assert.equal(await page.locator(".family-card.family-monitoring .family-gauge-marker").count(),1);
@@ -89,8 +90,10 @@ const assert = require("node:assert/strict");
     assert.equal(await page.locator("#familyWorkspace .family-detail").count(),1);
     const width=await page.locator("#familyWorkspace").evaluate(node=>node.getBoundingClientRect().width);
     assert.ok(width>1000,"Evidence analysis workspace should be substantially wider than sidebar");
-    assert.equal(await page.locator("#familyWorkspaceList .family-workspace-row").count(),3);
-    assert.match(await page.locator("#familyWorkspaceCount").innerText(),/1 descriptive measurement series/);
+    assert.equal(await page.locator("#familyWorkspaceList .family-workspace-row").count(),4);
+    assert.equal(await page.locator(".family-workspace-row.family-unavailable .family-gauge-marker").count(),0);
+    assert.match(await page.locator(".family-workspace-row.family-unavailable").innerText(),/comparison unavailable/);
+    assert.match(await page.locator("#familyWorkspaceCount").innerText(),/2 descriptive measurement series/);
     const seriesRow=page.locator("#familyWorkspaceList .family-workspace-row").first();
     assert.match(await seriesRow.innerText(),/Synthetic aggregate grid series/);
     assert.equal(await seriesRow.locator(".family-gauge-marker").count(),1);

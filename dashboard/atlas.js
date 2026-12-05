@@ -1434,7 +1434,7 @@ function renderFamiliesList(){
   search.setAttribute("aria-label","Search evidence families");
   const status=document.createElement("select");
   status.setAttribute("aria-label","Filter family lifecycle");
-  for(const [value,label] of [["all","Any lifecycle"],["emerging","Emerging"],["monitoring","Monitoring"],["quiet","Quiet / history"]]){
+  for(const [value,label] of [["all","Any lifecycle"],["emerging","Emerging"],["monitoring","Monitoring"],["quiet","Quiet / history"],["unavailable","Comparison unavailable"]]){
     const option=document.createElement("option");option.value=value;option.textContent=label;status.appendChild(option);
   }
   controls.append(search,status);list.appendChild(controls);
@@ -1496,7 +1496,7 @@ function selectFamily(f){
     '<p><b>First observed:</b> '+safe(f.first_observed_at||"unknown")+
     ' · <b>Latest new evidence:</b> '+safe(f.last_observed_at||"unknown")+'</p>'+
     '<p><b>Historical deviation:</b> '+safe(f.kind==="descriptive_measurement_series"?
-      "Matched historical cohort; robust median/MAD units, not standard deviations.":f.anomaly_metric?.status==="calibrated_metric"?
+      (f.state==="unavailable"?"Current matched comparison unavailable; no score inferred.":"Matched historical cohort; robust median/MAD units, not standard deviations.") :f.anomaly_metric?.status==="calibrated_metric"?
       "Qualified source measurement (see the signed deviation below).":
       "Not calibrated; collection novelty is not statistical abnormality.")+'</p>'+
     '<p><b>Corroboration:</b> '+safe(f.kind==="analytical_topic_family"?
@@ -1594,7 +1594,11 @@ function workspaceFamilies(){
   const series=Array.isArray(d?.descriptive_series?.series)?
     d.descriptive_series.series.filter(f=>f.kind==="descriptive_measurement_series"&&
       f.warning_approved===false&&f.map_eligible===false):[];
-  return [...series,...orderedIndicatorFamilies(Array.isArray(d?.families)?d.families:[])];
+  const missing=Array.isArray(d?.aggregate_series_availability?.series)?
+    d.aggregate_series_availability.series.filter(f=>f.kind==="descriptive_measurement_series"&&
+      f.state==="unavailable"&&f.warning_approved===false&&f.map_eligible===false):[];
+  const liveIds=new Set(series.map(f=>f.id));
+  return [...series,...missing.filter(f=>!liveIds.has(f.id)),...orderedIndicatorFamilies(Array.isArray(d?.families)?d.families:[])];
 }
 function renderWorkspaceList(){
   const rows=workspaceFamilies();
@@ -1618,7 +1622,7 @@ function renderWorkspaceList(){
     entry.type="button";entry.className="family-workspace-row family-"+safe(f.state);
     entry.setAttribute("aria-current",String(state.familyWorkspaceSelected===f.id));
     entry.innerHTML='<strong>'+safe(f.title||"Unnamed source")+'</strong>'+
-      '<small>'+safe(f.kind==="descriptive_measurement_series"?"Aggregate series · descriptive only":f.state+" · "+familyEvidenceCountLabel(f))+'</small>'+
+      '<small>'+safe(f.kind==="descriptive_measurement_series"?(f.state==="unavailable"?"Aggregate series · comparison unavailable":"Aggregate series · descriptive only"):f.state+" · "+familyEvidenceCountLabel(f))+'</small>'+
       (f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
       descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets);
     entry.addEventListener("click",()=>selectFamily(f));
