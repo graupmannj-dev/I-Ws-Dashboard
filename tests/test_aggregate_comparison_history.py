@@ -77,6 +77,27 @@ class AggregateHistoryTests(unittest.TestCase):
             self.assertEqual(result["invalid_snapshot_count"], 1)
             self.assertEqual(result["series"], [])
 
+    def test_malformed_filename_is_not_absent_history(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = write(root, NOW)
+            path.rename(path.parent / "malformed.json")
+            result = build(root, NOW)
+            self.assertEqual(result["status"], "invalid_history")
+            self.assertEqual(result["snapshot_count"], 0)
+            self.assertEqual(result["invalid_snapshot_count"], 1)
+
+    def test_malformed_filename_preserves_valid_receipts(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = write(root, NOW)
+            (path.parent / "malformed.json").write_text("{}")
+            (path.parent / "README.txt").write_text("not a receipt")
+            result = build(root, NOW)
+            self.assertEqual(result["status"], "available")
+            self.assertEqual(result["snapshot_count"], 1)
+            self.assertEqual(result["invalid_snapshot_count"], 1)
+            self.assertFalse(result["snapshot_limit_reached"])
+            self.assertEqual(result["series"][0]["points"][0]["score"], 1.349)
+
     def test_no_history_is_unknown(self):
         with tempfile.TemporaryDirectory() as root:
             history = build(root, NOW)
