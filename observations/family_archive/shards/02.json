@@ -99,6 +99,53 @@
         }
       }
     },
+    "021583ff64a1fa7b77ddd7eebca63c69b8969d69e7eec0a658733790caf8e3ac": {
+      "information_root": "cbp_wait:cbp_wait:231001:2026-12-05:12:04:20",
+      "members": {
+        "beh:e0a8cd09d89b2d4cbdb4587698b4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T18:12:37+00:00",
+          "geography_key": "us-border-port:231001",
+          "geography_label": "Roma",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e0a8cd09d89b2d4cbdb4587698b4",
+          "information_root": "cbp_wait:cbp_wait:231001:2026-12-05:12:04:20",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon CST",
+            "reported_local_date": "12/5/2026",
+            "reported_local_time": "12:04:20",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Roma"
+        }
+      }
+    },
     "0216dbaa97dd9058e4da45c07b365757ba51eae1c4f6f594c6568588a952080c": {
       "information_root": "niord:f1598c0a-45e0-4231-a9ef-2830214be50b:0:0:0",
       "members": {
@@ -558,6 +605,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Madawaska"
+        }
+      }
+    },
+    "02851c4efeb27250c84c7699085c563cb5c51276c5644d39ea85928d32f7af67": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:a4c025d1c23c81a456ed9126c899",
+      "members": {
+        "beh:6609e8f092b9a55e52a90d4dd6f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T17:30:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6609e8f092b9a55e52a90d4dd6f5",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:a4c025d1c23c81a456ed9126c899",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-05T17:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSS20261205008_alert.xml",
+          "title": "Thunderstorm Tonight in Sumatera Selatan"
         }
       }
     },

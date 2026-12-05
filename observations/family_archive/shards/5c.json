@@ -743,6 +743,53 @@
         }
       }
     },
+    "5c659d7c028296b919892ca4cd2cbb9386d5fc181320a08b3a353f39f610bf68": {
+      "information_root": "cbp_wait:cbp_wait:071201:2026-12-05:13:04:20",
+      "members": {
+        "beh:712ada0c72440e3e510705646169": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T18:12:37+00:00",
+          "geography_key": "us-border-port:071201",
+          "geography_label": "Champlain",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:712ada0c72440e3e510705646169",
+          "information_root": "cbp_wait:cbp_wait:071201:2026-12-05:13:04:20",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm EST",
+            "reported_local_date": "12/5/2026",
+            "reported_local_time": "13:04:20",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Champlain"
+        }
+      }
+    },
     "5c6e93acbc19d38507d17a89147dec8b5e1f92c690907dd52a7302587b407728": {
       "information_root": "niord:7bc5a48d-5f50-4fb6-b79c-ce85de2573eb:0:4:0",
       "members": {
@@ -1372,6 +1419,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-19T02%3A27%3A41&updatedTo=2026-11-21T02%3A27%3A41",
           "title": "Naval Architecture Services · Northern Lighthouse Board"
+        }
+      }
+    },
+    "5ccbd79273d2893d83ca375351ac7b23688c0456ace87bd9eaf8da11b43758dc": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:3e0828f333352f8afe07adcbc05c",
+      "members": {
+        "beh:39abbeab688cb74d867e6243290b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T15:40:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:39abbeab688cb74d867e6243290b",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:3e0828f333352f8afe07adcbc05c",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-05T15:40:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CNB20261205009_alert.xml",
+          "title": "Thunderstorm Tonight in Nusa Tenggara Barat"
         }
       }
     },
