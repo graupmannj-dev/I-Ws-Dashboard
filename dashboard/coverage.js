@@ -115,6 +115,51 @@ async function showPhysicalBaselines(){
       ". No uncertainty or missingness is treated as a normal condition.";
   }
 }
+async function showAggregateHistory(){
+  const target=$("aggregateHistory");
+  try{
+    const response=await fetch("aggregate_comparison_history.json",{cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const d=await response.json();
+    if(d.schema!=="cairn.aggregate-comparison-history.v1"||d.warnings_approved!==0||
+       !Array.isArray(d.series)||d.series.length>32)throw Error("Unsupported history artifact");
+    target.replaceChildren();
+    const summary=document.createElement("p");summary.className="muted";
+    summary.textContent=d.status==="available"?
+      String(d.snapshot_count)+" retained computation receipts · "+String(d.invalid_snapshot_count)+
+      " invalid receipts excluded"+(d.snapshot_limit_reached?" · display capped":""):
+      "No as-computed history retained yet. This is not a zero reading.";
+    target.appendChild(summary);
+    for(const series of d.series){
+      if(!Array.isArray(series.points)||series.points.length>120)continue;
+      const details=document.createElement("details");details.className="aggregate-history-series";
+      const label=document.createElement("summary");label.textContent=series.series||"Unknown series";
+      const table=document.createElement("table");table.className="aggregate-history-table";
+      const head=document.createElement("thead"),tr=document.createElement("tr");
+      for(const column of ["Computed UTC","Source period","Observed ("+String(series.unit||"source units")+")","Robust units","Receipt"]){
+        const th=document.createElement("th");th.scope="col";th.textContent=column;tr.appendChild(th);
+      }
+      head.appendChild(tr);table.appendChild(head);
+      const body=document.createElement("tbody");
+      for(const p of [...series.points].reverse()){
+        const row=document.createElement("tr"),usable=p.status==="descriptive"&&
+          typeof p.score==="number"&&Number.isFinite(p.score)&&
+          typeof p.value==="number"&&Number.isFinite(p.value);
+        for(const v of [p.computed_at||"Unknown",p.period||"Unknown",usable?String(p.value):"—",
+          usable?(p.score>0?"+":"")+p.score.toFixed(2):"—",
+          usable?(p.new_period?"First retained comparison of period":"Same source period"):"Unavailable"]){
+          const cell=document.createElement("td");cell.textContent=v;row.appendChild(cell);
+        }
+        body.appendChild(row);
+      }
+      table.appendChild(body);
+      const wrapper=document.createElement("div");wrapper.className="aggregate-history-scroll";
+      wrapper.appendChild(table);details.append(label,wrapper);target.appendChild(details);
+    }
+  }catch(error){
+    target.textContent="Retained comparison history unavailable: "+error.message+". No zero inferred.";
+  }
+}
 async function showSourceDependencies(){
   const target=$("dependencyDetails");
   try {
@@ -145,5 +190,6 @@ async function showSourceDependencies(){
 }
 showSourceDependencies();
 showPhysicalBaselines();
+showAggregateHistory();
 load();
 })();
