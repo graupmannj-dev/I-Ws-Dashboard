@@ -12,11 +12,20 @@ const assert=require("node:assert/strict");
       {computed_at:"2026-12-05T11:00:00Z",period:"2026-11",score:-1.5,value:80,status:"descriptive",new_period:false},
       {computed_at:"2026-12-05T14:00:00Z",period:null,score:null,value:null,status:"unavailable",new_period:false}
     ]}]}}));
+  await page.route("**/metric_baselines.json",route=>route.fulfill({json:{
+    schema:"cairn.metric-cohort-baselines.v1",series_ready_for_descriptive_deviation:2,
+    series:[
+      {series:"Synthetic defined zero",status:"descriptive_matched_cohort",robust_deviation_score:0,zero_mad_no_division:false,comparable_historical_points:5},
+      {series:"Synthetic zero dispersion",status:"descriptive_matched_cohort",robust_deviation_score:null,zero_mad_no_division:true,comparable_historical_points:5}
+    ]}}));
   await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
   await page.locator("a.coverage-link").click();
   await page.waitForURL("**/coverage.html");
   await page.waitForFunction(()=>document.querySelectorAll(".source-card").length>=20);
   assert.match(await page.locator("#coverageSummary").innerText(),/Documented source modes/i);
+  await page.waitForFunction(()=>document.querySelector("#metricDetails").textContent.includes("1 defined deviations of 2 measured series"));
+  assert.match(await page.locator("#metricDetails").textContent(),/2 matched cohorts/);
+  assert.match(await page.locator("#metricDetails").textContent(),/zero dispersion, deviation undefined/);
   await page.locator("#aggregateHistory").locator("..").locator("summary").first().click();
   await page.locator(".aggregate-history-series summary").click();
   assert.match(await page.locator("#aggregateHistory").innerText(),/3 retained computation receipts/);
