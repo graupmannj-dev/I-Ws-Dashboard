@@ -128,6 +128,7 @@ async function showAggregateHistory(){
     summary.textContent=d.status==="available"?
       String(d.snapshot_count)+" retained computation receipts · "+String(d.invalid_snapshot_count)+
       " invalid receipts excluded"+(d.snapshot_limit_reached?" · display capped":""):
+      d.status==="invalid_history"?String(d.invalid_snapshot_count)+" invalid receipts excluded; no valid retained history.":
       "No as-computed history retained yet. This is not a zero reading.";
     target.appendChild(summary);
     for(const series of d.series){

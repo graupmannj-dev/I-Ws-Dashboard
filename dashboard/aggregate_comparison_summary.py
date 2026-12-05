@@ -19,7 +19,11 @@ def build(current, availability, changes, history):
     snapshots = history["snapshot_count"]
     missing = availability["unavailable_count"]
     new_count = counts["new_measurement_period"]
-    if not snapshots:
+    invalid = history["invalid_snapshot_count"]
+    if not snapshots and invalid:
+        history_status = "invalid_retained_history"
+        text = f"No valid retained history; {invalid} invalid snapshot(s) excluded."
+    elif not snapshots:
         history_status = "no_retained_history"
         text = "No retained comparison history yet; measurement change is not established."
     elif not comparable:
@@ -31,6 +35,10 @@ def build(current, availability, changes, history):
                 f"have a new source period; {counts['unchanged_comparison']} unchanged; "
                 f"{counts['same_period_value_revision'] + counts['same_period_baseline_recomputed']} "
                 "same-period revisions.")
+    if snapshots and invalid:
+        text += f" History incomplete: {invalid} invalid snapshot(s) excluded."
+    if history.get("snapshot_limit_reached") or history.get("series_limit_reached"):
+        text += " Published history is bounded."
     return {"schema": SCHEMA, "history_status": history_status,
             "retained_snapshot_count": snapshots,
             "invalid_snapshot_count": history["invalid_snapshot_count"],

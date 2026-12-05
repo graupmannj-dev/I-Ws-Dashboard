@@ -136,7 +136,8 @@ def build(state, now):
                            "new_period": new_period})
         series.append({"mode": mode, "series": name, "unit": unit, "points": points})
     return {"schema": SCHEMA, "generated_at": now.isoformat(),
-            "status": "available" if accepted else "not_yet_retained",
+            "status": ("available" if accepted else
+                       "invalid_history" if invalid else "not_yet_retained"),
             "window_calendar_days": DAYS, "snapshot_count": len(accepted),
             "invalid_snapshot_count": invalid, "snapshot_limit_reached": truncated,
             "series_limit_reached": series_truncated,
