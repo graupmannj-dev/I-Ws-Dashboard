@@ -9,10 +9,19 @@ const friendly={national_sample:"National bounded sample",regional:"Regional sou
   narrative_only:"Narrative context",market_selected:"Selected market contracts",unknown:"Source footprint unreviewed"};
 const visibleStatus=r=>statuses.has(r.publisher_health)?r.publisher_health:"stale_or_unavailable";
 let rows=[],countries=[];
+let selectedSource=new URLSearchParams(location.search).get("source");
+if(selectedSource!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(selectedSource))selectedSource="";
+function clearSelection(){
+  selectedSource=null;
+  const url=new URL(location.href);url.searchParams.delete("source");
+  history.replaceState(null,"",url);
+  render();
+}
 function render(){
   const needle=$("coverageSearch").value.trim().toLowerCase();
   const kind=$("coverageClass").value,health=$("coverageStatus").value;
   const hits=rows.filter(r=>{
+    if(selectedSource!==null&&r.mode!==selectedSource)return false;
     if(kind!=="all"&&r.coverage_class!==kind)return false;
     if(health==="current"&&!statuses.has(r.publisher_health))return false;
     if(health==="missing"&&statuses.has(r.publisher_health))return false;
@@ -22,9 +31,19 @@ function render(){
        ...(r.declared_country_jurisdictions||[])].join(" ").toLowerCase().includes(needle);
   });
   $("coverageCount").textContent=hits.length+" / "+rows.length+" source mechanisms shown";
+  const notice=$("coverageSelection");
+  notice.hidden=selectedSource===null;
+  if(selectedSource!==null){
+    const matches=rows.some(r=>r.mode===selectedSource);
+    $("coverageSelectionText").textContent=matches?
+      "Selected source: "+selectedSource.replace(/_/g," "):
+      "Selected source has no exact entry in this published coverage inventory.";
+  }
   const host=$("sourceList");host.replaceChildren();
   for(const r of hits){
     const card=document.createElement("details");card.className="source-card";
+    card.dataset.sourceMode=r.mode;
+    if(selectedSource!==null&&r.mode===selectedSource){card.open=true;card.classList.add("selected-source");}
     const title=document.createElement("summary");
     const status=visibleStatus(r);
     title.innerHTML='<span class="source-head"><strong>'+esc(r.mode.replace(/_/g," "))+
@@ -76,6 +95,7 @@ async function load(){
       const span=document.createElement("span");span.textContent=label;
       item.append(strong,span);summary.append(item);
     }
+    $("coverageClearSelection").addEventListener("click",clearSelection);
     $("coverageSearch").addEventListener("input",render);
     $("coverageClass").addEventListener("change",render);
     $("coverageStatus").addEventListener("change",render);
