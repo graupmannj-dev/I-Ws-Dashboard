@@ -20,7 +20,16 @@ class AggregateSummaryTests(unittest.TestCase):
         self.assertIn("2 invalid", x["summary"])
         x=run(["unchanged_comparison"], invalid=1, bounded=True)
         self.assertIn("History incomplete", x["summary"])
+        self.assertEqual(x["history_status"],"history_integrity_gap")
+        self.assertEqual(x["comparable_series_count"],0)
+        self.assertIsNone(x["new_source_period_count"])
         self.assertIn("Published history is bounded", x["summary"])
+
+    def test_inconsistent_change_cannot_imply_unretained_history(self):
+        s=run(["new_measurement_period"], snapshots=0)
+        self.assertEqual(s["history_status"],"no_retained_history")
+        self.assertEqual(s["comparable_series_count"],0)
+        self.assertIsNone(s["new_source_period_count"])
 
     def test_partial_comparability_and_revision(self):
         s=run(["new_measurement_period","unchanged_comparison",
