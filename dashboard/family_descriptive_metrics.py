@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import math
+import hashlib
 
 SCHEMA = "cairn.metric-cohort-baselines.v1"
 MAX_REPORT_AGE = dt.timedelta(hours=24)
@@ -142,3 +143,91 @@ def attach(families, report, health, now):
     return {"status": "available" if valid else "missing_or_stale",
             "families_with_descriptive_comparison": matched,
             "method": "exact_source_period_value_match_no_security_inference"}
+
+
+MAX_SERIES = 32
+
+
+def build_series(rows, report, health, now):
+    """Stable aggregate series cards, independent of the capped event index.
+
+    Only normalized current-registry rows are accepted here. A monthly
+    measurement can be old by design; source-period recency remains governed
+    by the upstream cohort report. These cards are a separate descriptive
+    view of existing source evidence, never extra evidence or alerts.
+    """
+    by_key = {}
+    conflicts = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        first = stamp(row.get("first_observed_at"))
+        if first is None or first > now or not row.get("id"):
+            continue
+        key = identity(row)
+        if key is None:
+            continue
+        old = by_key.get(key)
+        if old is not None and old["source_measurement"]["value"] != row["source_measurement"]["value"]:
+            conflicts.add(key)
+        if old is None or (first, row["id"]) < (stamp(old["first_observed_at"]), old["id"]):
+            by_key[key] = row
+    candidates = [{"sources": [row]} for key, row in sorted(by_key.items())
+                  if key not in conflicts]
+    receipt = attach(candidates, report, health, now)
+    selected = {}
+    ambiguous_series = set()
+    for f in candidates:
+        metric = f.get("descriptive_metric")
+        if not metric:
+            continue
+        row = f["sources"][0]
+        key = (row["collection_mode"], metric["series"], metric["unit"])
+        if key in selected:
+            ambiguous_series.add(key)
+            continue
+        selected[key] = (row, metric)
+    cards = []
+    for key, (row, metric) in sorted(selected.items()):
+        if key in ambiguous_series:
+            continue
+        # Series identity is independent of the measurement period and source
+        # observation ID; changes in the latest measurement update one card.
+        ident = hashlib.sha256("\x1f".join(key).encode()).hexdigest()[:20]
+        first = stamp(row["first_observed_at"])
+        age = now - first
+        state = ("emerging" if age <= dt.timedelta(hours=36) else
+                 "monitoring" if age <= dt.timedelta(days=14) else "quiet")
+        cards.append({
+            "id": "series:" + ident,
+            "kind": "descriptive_measurement_series",
+            "title": row.get("title") or metric["series"],
+            "state": state, "new_activity": False,
+            "first_observed_at": first.isoformat(),
+            "last_observed_at": first.isoformat(),
+            "source_record_count": 1, "information_root_count": 1,
+            "source_families": [row["source_family"]] if row.get("source_family") else [],
+            "providers": [row["provider"]] if row.get("provider") else [],
+            "case_hints": [],
+            "geography_label": row.get("geography_label"),
+            "geography_precision": row.get("geography_precision"),
+            "map_eligible": False,
+            "source_independence_established": False,
+            "event_occurrence_verified": False,
+            "warning_approved": False,
+            "anomaly_metric": {"status": "not_calibrated", "z_score": None},
+            "descriptive_metric": metric,
+            "evidence_facets": {"profile": "general", "values": [],
+                                "independent_event_corroboration_established": False},
+            "corroboration": {"status": "not_assessed", "independent_roots": None},
+            "sources": [row], "sources_truncated": False,
+            "reason": ("Stable public aggregate measurement series; newest matched source period "
+                       "only. Descriptive comparison, not a verified disruption, security "
+                       "assessment, or additional independent evidence."),
+        })
+    return {"status": receipt["status"], "count_total": len(cards),
+            "count_displayed": min(len(cards), MAX_SERIES),
+            "truncated": len(cards) > MAX_SERIES,
+            "conflicting_source_periods": len(conflicts),
+            "ambiguous_series": len(ambiguous_series),
+            "series": cards[:MAX_SERIES]}

@@ -1448,22 +1448,25 @@ function renderFamiliesList(){
       (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
          ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query))
     );
-    note.textContent=rows.length+" candidates · "+d.candidate_count_total+" indexed"+(d.truncated?" · capped publication":"")+
-      " · independent corroboration unverified";
+    const seriesCount=rows.filter(f=>f.kind==="descriptive_measurement_series").length;
+    note.textContent=rows.length+" entries · "+seriesCount+" descriptive measurement series · "+
+      (rows.length-seriesCount)+" visible candidate families · "+d.candidate_count_total+" indexed candidates"+
+      (d.truncated?" · capped candidate publication":"")+" · independent corroboration unverified";
     results.replaceChildren();
     for(const item of rows.slice(0,visibleLimit)){
       const b=document.createElement("button");b.type="button";
       b.className="family-card family-"+safe(item.state);
       const n=Number(item.information_root_count)||1;
       b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
-       '<span class="family-state">'+safe(item.state||"unreviewed")+'</span></div>'+
-       '<div class="family-meta"><strong>'+safe(familyEvidenceRole(item))+'</strong> · '+
+       '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"descriptive":item.state||"unreviewed")+'</span></div>'+
+       '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Aggregate measurement series":familyEvidenceRole(item))+'</strong> · '+
        safe((item.source_families||[]).join(" · ")||"unspecified source")+
-       ' · '+safe(familyEvidenceCountLabel(item))+'</div>'+
+       (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>'+
        '<small>First evidence '+safe(item.last_observed_at||"unknown")+
        ' · '+safe(item.geography_label||"No validated event location")+'</small>'+
        '<small>'+safe(item.reason||"Investigatory source only")+'</small>';
-      b.insertAdjacentHTML("beforeend",familyGaugeHtml(item.anomaly_metric)+descriptiveFamilyGaugeHtml(item.descriptive_metric)+familyFacetHtml(item.evidence_facets));
+      b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
+        descriptiveFamilyGaugeHtml(item.descriptive_metric)+familyFacetHtml(item.evidence_facets));
       b.addEventListener("click",()=>openFamilyWorkspace(item));
       results.appendChild(b);
     }
@@ -1492,14 +1495,16 @@ function selectFamily(f){
     '<p>'+safe(f.reason||"Source provenance review required.")+'</p>'+
     '<p><b>First observed:</b> '+safe(f.first_observed_at||"unknown")+
     ' · <b>Latest new evidence:</b> '+safe(f.last_observed_at||"unknown")+'</p>'+
-    '<p><b>Historical deviation:</b> '+safe(f.anomaly_metric?.status==="calibrated_metric"?
+    '<p><b>Historical deviation:</b> '+safe(f.kind==="descriptive_measurement_series"?
+      "Matched historical cohort; robust median/MAD units, not standard deviations.":f.anomaly_metric?.status==="calibrated_metric"?
       "Qualified source measurement (see the signed deviation below).":
       "Not calibrated; collection novelty is not statistical abnormality.")+'</p>'+
     '<p><b>Corroboration:</b> '+safe(f.kind==="analytical_topic_family"?
        "Shared reporting topic, not a confirmed event. "+familyEvidenceCountLabel(f):
        "Unreviewed; "+familyEvidenceCountLabel(f))+
     '. <b>Geography:</b> '+safe(f.geography_precision||"unverified")+'</p>';
-  item.insertAdjacentHTML("beforeend",familyGaugeHtml(f.anomaly_metric)+descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets));
+  item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
+    descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets));
   const hasTopicNotices=appendTopicNoticeGroups(f,item);
   if(!hasTopicNotices){
   const heading=document.createElement("h4");heading.textContent="Underlying source items";item.appendChild(heading);
@@ -1523,7 +1528,7 @@ function selectFamily(f){
       const measure=document.createElement("small");
       measure.textContent="Observed "+(raw.name||"physical reading")+": "+
         Number(raw.value)+" "+(raw.unit||"source units")+
-        " · Not calibrated against a comparable source baseline";
+        (f.kind==="descriptive_measurement_series"?" · Matched historical cohort; see descriptive comparison above":" · Not calibrated against a comparable source baseline");
       li.appendChild(measure);
     }
     if(src.source_dependency_class){
@@ -1585,8 +1590,11 @@ function orderedIndicatorFamilies(rows){
   }).map(x=>x.f);
 }
 function workspaceFamilies(){
-  return orderedIndicatorFamilies(Array.isArray(state.atlas?.dynamic_bins?.families)?
-    state.atlas.dynamic_bins.families:[]);
+  const d=state.atlas?.dynamic_bins;
+  const series=Array.isArray(d?.descriptive_series?.series)?
+    d.descriptive_series.series.filter(f=>f.kind==="descriptive_measurement_series"&&
+      f.warning_approved===false&&f.map_eligible===false):[];
+  return [...series,...orderedIndicatorFamilies(Array.isArray(d?.families)?d.families:[])];
 }
 function renderWorkspaceList(){
   const rows=workspaceFamilies();
@@ -1598,8 +1606,10 @@ function renderWorkspaceList(){
     (source.value==="all"||(f.source_families||[]).includes(source.value))&&
     (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
       ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query)));
+  const seriesCount=rows.filter(f=>f.kind==="descriptive_measurement_series").length;
   $("familyWorkspaceCount").textContent=filtered.length+" visible of "+rows.length+
-    " candidate families"+(state.atlas?.dynamic_bins?.truncated?" · published result cap reached":"")+
+    " entries · "+seriesCount+" descriptive measurement series · "+(rows.length-seriesCount)+
+    " candidate families"+(state.atlas?.dynamic_bins?.truncated?" · candidate publication cap reached":"")+
     " · anomaly and corroboration are separate";
   target.replaceChildren();
   const limit=state.familyWorkspaceLimit||100;
@@ -1608,8 +1618,9 @@ function renderWorkspaceList(){
     entry.type="button";entry.className="family-workspace-row family-"+safe(f.state);
     entry.setAttribute("aria-current",String(state.familyWorkspaceSelected===f.id));
     entry.innerHTML='<strong>'+safe(f.title||"Unnamed source")+'</strong>'+
-      '<small>'+safe(f.state)+" · "+safe(familyEvidenceCountLabel(f))+'</small>'+
-      familyGaugeHtml(f.anomaly_metric)+descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets);
+      '<small>'+safe(f.kind==="descriptive_measurement_series"?"Aggregate series · descriptive only":f.state+" · "+familyEvidenceCountLabel(f))+'</small>'+
+      (f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
+      descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyFacetHtml(f.evidence_facets);
     entry.addEventListener("click",()=>selectFamily(f));
     target.appendChild(entry);
   }

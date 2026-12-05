@@ -68,6 +68,30 @@ for r in atlas["reports"]:
     if r["id"].startswith("analyst:"):
         assert r["assessment"] == "OSINT intake; not independently reverified"
 assert "not official aor boundaries" in atlas["geographic_notice"].lower()
+# Verify the exact published aggregate-series contract. This receipt is
+# intentionally counts only: no unverified event classification or warning.
+dynamic = atlas["dynamic_bins"]
+series_view = dynamic["descriptive_series"]
+series_cards = series_view["series"]
+assert series_view["count_displayed"] == len(series_cards)
+assert series_view["count_total"] >= len(series_cards)
+assert series_view["truncated"] == (series_view["count_total"] > len(series_cards))
+assert len({c["id"] for c in series_cards}) == len(series_cards)
+assert not ({c["id"] for c in series_cards} & {f["id"] for f in dynamic["families"]})
+for card in series_cards:
+    assert card["kind"] == "descriptive_measurement_series"
+    assert card["id"].startswith("series:")
+    assert card["map_eligible"] is False and card["warning_approved"] is False
+    assert card["new_activity"] is False and card["case_hints"] == []
+    assert card["anomaly_metric"]["z_score"] is None
+    assert card["descriptive_metric"]["status"] == "descriptive_matched_cohort"
+    assert card["descriptive_metric"]["source_id"] == card["sources"][0]["id"]
+assert dynamic["automatic_warning_count"] == 0
+print("CAIRN published aggregate-series receipt:",
+      series_view["status"], "registry:", series_view["registry_status"],
+      "series:", series_view["count_displayed"], "/", series_view["count_total"],
+      "conflicting periods:", series_view["conflicting_source_periods"],
+      "ambiguous series:", series_view["ambiguous_series"])
 print("Atlas validation passed:",len(atlas["hotspots"]),"theater pins,",
       len(atlas["reports"]),"dated report points,",
       len(geo["features"]),"countries.")

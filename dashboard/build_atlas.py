@@ -314,9 +314,9 @@ def generate(site, generated=None, state_dir=None):
     # the ten legacy curated theaters, they include worldwide and unlocated
     # sources from the source-separated behavioral registry.
     try:
-        from dashboard.dynamic_bins import build as build_dynamic_bins
+        from dashboard.dynamic_bins import build as build_dynamic_bins, normalize_registry
     except ModuleNotFoundError:
-        from dynamic_bins import build as build_dynamic_bins
+        from dynamic_bins import build as build_dynamic_bins, normalize_registry
     registry = read(state_dir / "latest" / "behavioral_registry.json", {}) if state_dir else {}
     archive = read(state_dir / "latest" / "family_archive.json", {}) if state_dir else {}
     archive_available = (archive.get("schema") == "aiba.family-archive.v1"
@@ -365,12 +365,19 @@ def generate(site, generated=None, state_dir=None):
     # Join exact current source-period identities, keeping robust historical
     # comparisons separate from calibrated z scores and hypothesis reviews.
     try:
-        from dashboard.family_descriptive_metrics import attach as attach_descriptive
+        from dashboard.family_descriptive_metrics import attach as attach_descriptive, build_series
     except ModuleNotFoundError:
-        from family_descriptive_metrics import attach as attach_descriptive
+        from family_descriptive_metrics import attach as attach_descriptive, build_series
     dynamic_families["descriptive_metric_status"] = attach_descriptive(
         dynamic_families["families"], metrics, registry.get("source_health", {}),
         render_time)
+    # The bounded archive and family list can omit valid current measurements.
+    # Publish a separate stable series view, outside candidate/event counts
+    # and hypothesis evidence, from the validated current observation registry.
+    current_rows, current_status = normalize_registry(registry)
+    dynamic_families["descriptive_series"] = build_series(
+        current_rows, metrics, registry.get("source_health", {}), render_time)
+    dynamic_families["descriptive_series"]["registry_status"] = current_status
     # Cross-publisher common event candidates are NOT independent incidents.
     dependency_path = state_dir / "latest" / "source_dependency_audit.json" if state_dir else None
     dependency = read(dependency_path, {}) if dependency_path else {}
