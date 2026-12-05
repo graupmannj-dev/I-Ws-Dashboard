@@ -122,12 +122,16 @@ async function showAggregateHistory(){
     if(!response.ok)throw Error("HTTP "+response.status);
     const d=await response.json();
     if(d.schema!=="cairn.aggregate-comparison-history.v1"||d.warnings_approved!==0||
+       !["available","invalid_history","not_yet_retained"].includes(d.status)||
+       !Number.isInteger(d.snapshot_count)||d.snapshot_count<0||d.snapshot_count>120||
+       !Number.isInteger(d.invalid_snapshot_count)||d.invalid_snapshot_count<0||
        !Array.isArray(d.series)||d.series.length>32)throw Error("Unsupported history artifact");
     target.replaceChildren();
     const summary=document.createElement("p");summary.className="muted";
     summary.textContent=d.status==="available"?
       String(d.snapshot_count)+" retained computation receipts · "+String(d.invalid_snapshot_count)+
-      " invalid receipts excluded"+(d.snapshot_limit_reached?" · display capped":""):
+      " invalid receipts excluded"+(d.snapshot_limit_reached?" · receipt display capped":"")+
+      (d.series_limit_reached?" · series display capped":""):
       d.status==="invalid_history"?String(d.invalid_snapshot_count)+" invalid receipts excluded; no valid retained history.":
       "No as-computed history retained yet. This is not a zero reading.";
     target.appendChild(summary);
