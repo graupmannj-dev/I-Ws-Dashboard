@@ -315,6 +315,39 @@
         }
       }
     },
+    "934e2e91fcdfc721f119936189661f8d3f1361fa7c7dac648c84d0ad61f1aabe": {
+      "information_root": "nws:4cd4ab63f1c17b7925824a24",
+      "members": {
+        "beh:ea6ae7827a9f5b22b23514eb6724": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-05T07:28:00Z",
+          "first_observed_at": "2026-12-05T07:28:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ea6ae7827a9f5b22b23514eb6724",
+          "information_root": "nws:4cd4ab63f1c17b7925824a24",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-05T07:28:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.df3cc6832fd455feddc574797885a7292575c277.001.1",
+          "title": "Dense Fog Advisory - Coffee; Dale; Henry; Geneva; Houston; North Walton; Central Walton; Holmes; Washington; Jackson; Qui"
+        }
+      }
+    },
     "93527747c1b2454c6c0e5edd5f78b2d814ad168742f24cda87f4b29f45c2bcf8": {
       "information_root": "cbp_wait:cbp_wait:230503:2026-12-03:22:26:12",
       "members": {
@@ -656,6 +689,52 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueys",
           "title": "M 4.6 - 150 km E of Kuril’sk, Russia"
+        }
+      }
+    },
+    "937e64a78ab8982fce7ecdfb3b1385e66a3f93328201e16b8f614a9f2c2bc75f": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261205T05",
+      "members": {
+        "beh:c8c00736cd7ebf6434c13142e10d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T08:03:18+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:c8c00736cd7ebf6434c13142e10d",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261205T05",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-05T05:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 1391871,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
         }
       }
     },

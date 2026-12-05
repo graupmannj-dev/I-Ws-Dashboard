@@ -1,5 +1,80 @@
 {
   "roots": {
+    "0109344f9446ac9c18bf18108b18720de3e0e3c7f665e85fd5a995974e2de9f1": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261205T08",
+      "members": {
+        "beh:35b41fd21ddb123a5fa5a480e40b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-05T07:59:59Z",
+          "first_observed_at": "2026-12-05T07:59:59+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:35b41fd21ddb123a5fa5a480e40b",
+          "information_root": "wiki_edits:wiki_edits:fa:20261205T08",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-05T07:59:59Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 419,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 7,
+                "title": "صورتواره فلکی"
+              },
+              {
+                "count": 6,
+                "title": "دب اصغر"
+              },
+              {
+                "count": 5,
+                "title": "پیمان سور"
+              },
+              {
+                "count": 4,
+                "title": "دانشگاه دامغان"
+              },
+              {
+                "count": 4,
+                "title": "فهرست سرنگونی‌ها و حوادث هوایی در طول جنگ آمریکا و اسرائیل با ایران"
+              },
+              {
+                "count": 3,
+                "title": "اختلال فاز خواب پیشرفته"
+              },
+              {
+                "count": 3,
+                "title": "حمله هوایی به مدرسه میناب"
+              },
+              {
+                "count": 3,
+                "title": "دانشگاه صنعتی ارومیه"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
     "011675822e964b7a4af14f1f28c311165b418fdf01ed44dfd22ccc16d806a4a2": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c1cd:110817-2026",
       "members": {
@@ -198,6 +273,53 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS7303"
+        }
+      }
+    },
+    "01399222a0010a695cdc5fd9897afd50cbd5be97055bbd2e662453a1e9d6767e": {
+      "information_root": "cbp_wait:cbp_wait:300901:2026-12-04:23:52:28",
+      "members": {
+        "beh:067797409b2db907a3dbc55e8979": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T08:03:18+00:00",
+          "geography_key": "us-border-port:300901",
+          "geography_label": "Sumas",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:067797409b2db907a3dbc55e8979",
+          "information_root": "cbp_wait:cbp_wait:300901:2026-12-04:23:52:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:00 am PST",
+            "reported_local_date": "12/4/2026",
+            "reported_local_time": "23:52:28",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sumas"
         }
       }
     },

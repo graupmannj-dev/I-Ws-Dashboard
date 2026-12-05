@@ -899,6 +899,39 @@
         }
       }
     },
+    "9476da31692b39ea140e78c9100df3b6691123e789a9af9155065e4a0fa8fde3": {
+      "information_root": "nws:c04c2dc015cdee57ef5e1131",
+      "members": {
+        "beh:f093182b3bdc6d76d8c29ce924ba": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-05T07:28:00Z",
+          "first_observed_at": "2026-12-05T07:28:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f093182b3bdc6d76d8c29ce924ba",
+          "information_root": "nws:c04c2dc015cdee57ef5e1131",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-05T07:28:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.df3cc6832fd455feddc574797885a7292575c277.002.1",
+          "title": "Dense Fog Advisory - Inland Bay; Calhoun; Inland Gulf; Inland Franklin; Gadsden; Leon; Inland Wakulla; Coastal Bay; Coast"
+        }
+      }
+    },
     "9478b34faaea24172692dce98cfc90f1a2abc6073094b0a73ef4ae4a678de5a4": {
       "information_root": "ioda:4204629c41324e17d4e92d08",
       "members": {
@@ -1475,6 +1508,53 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS7303"
+        }
+      }
+    },
+    "94d9b15913f8103a8faa17912267160f8cf6ce9c4f3dc28c79845977a8c4b629": {
+      "information_root": "cbp_wait:cbp_wait:010601:2026-12-05:02:52:28",
+      "members": {
+        "beh:707d1d14850361a3750702764d7b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-05T08:03:18+00:00",
+          "geography_key": "us-border-port:010601",
+          "geography_label": "Houlton",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:707d1d14850361a3750702764d7b",
+          "information_root": "cbp_wait:cbp_wait:010601:2026-12-05:02:52:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 am EST",
+            "reported_local_date": "12/5/2026",
+            "reported_local_time": "02:52:28",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 2
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Houlton"
         }
       }
     },
