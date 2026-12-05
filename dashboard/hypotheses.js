@@ -9,6 +9,13 @@ const safeUrl = value => {
   catch {return null;}
 };
 let rows = [], selected = null;
+const CASE_SELECTION_KEY="cairn.selected-case.v1";
+function rememberedCase(){
+  try{return sessionStorage.getItem(CASE_SELECTION_KEY);}catch(_){return null;}
+}
+function rememberCase(id){
+  try{sessionStorage.setItem(CASE_SELECTION_KEY,id);}catch(_){}
+}
 const labels = {supports:"Supports hypothesis", contradicts:"Contradicts hypothesis",
   context:"Context / explanation",not_assessed:"Direction not reviewed"};
 const order = {supports:0,contradicts:1,context:2,not_assessed:3};
@@ -239,11 +246,12 @@ function listCases() {
     const b=document.createElement("button");b.type="button";
     b.className="case-tile"+(selected===c.id?" active":"");
     b.setAttribute("aria-pressed",selected===c.id?"true":"false");
+    b.dataset.caseId=c.id;
     const header=document.createElement("strong");header.textContent=c.title||c.id;
     const desc=document.createElement("span");desc.textContent=c.hypothesis||"Hypothesis not specified";
     const meta=document.createElement("small");
     meta.textContent=caseLabel(c)+' · '+(c.family_count||0)+' evidence families';
-    b.append(header,desc,meta);b.addEventListener("click",()=>showCase(c.id));
+    b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
     if(analystIssues.length){
       const wrap=document.createElement("div");wrap.className="case-tile-row";
@@ -609,10 +617,13 @@ async function start(){
       (payload.generated_at||"Unknown build time")+" · Automated: "+
       (payload.automated_screen?.status==="screened"?"screened "+payload.automated_screen.screened_at:"source snapshot unavailable")+
       " · evidence updated "+(payload.generated_at||"unknown");
-    const initial=new URLSearchParams(window.location.search).get("id");
+    const explicit=new URLSearchParams(window.location.search).get("id");
+    const initial=explicit||rememberedCase();
+    if(explicit&&rows.some(c=>c.id===explicit))rememberCase(explicit);
     $("caseSearch").addEventListener("input",listCases);
     $("caseFilter").addEventListener("change",listCases);
     showCase(rows.some(c=>c.id===initial)?initial:rows[0]?.id);
+    if(initial&&!rows.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
     if(payload.phi_async_enabled===true){
       // The source view is ready without waiting for Phi. A missing/corrupt
       // sidecar is an explicit pending state, never an all-clear or cached fact.

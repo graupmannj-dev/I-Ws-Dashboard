@@ -5,6 +5,16 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
+const CASE_SELECTION_KEY="cairn.selected-case.v1";
+function rememberedCase(){
+  try{return sessionStorage.getItem(CASE_SELECTION_KEY);}catch(_){return null;}
+}
+function rememberCase(id){
+  try{sessionStorage.setItem(CASE_SELECTION_KEY,id);}catch(_){}
+}
+function forgetCase(){
+  try{sessionStorage.removeItem(CASE_SELECTION_KEY);}catch(_){}
+}
 const DEG = Math.PI / 180;
 const colors = {
   critical:"#f06570", active:"#ef6b52", high:"#f3a348", watch:"#edc852",
@@ -299,7 +309,7 @@ function drawFrame(timestamp){
         x.state!=="quiet" && Array.isArray(x.case_hints) && x.case_hints.includes(h.id));
       const archivalOpacity=hasIndex && !recentLinked && !h.new_evidence &&
         !h.new_analyst_lead && !frictionIsReview(h.id) ? .30 : 1;
-      const alpha=((historical&&!reportCount)?.55:1)*archivalOpacity;
+      const alpha=sel?1:((historical&&!reportCount)?.55:1)*archivalOpacity;
       c.save();c.globalAlpha=alpha;
       if((h.new_evidence||frictionIsReview(h.id))&&!historical&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
         for(let i=0;i<2;i++){
@@ -484,6 +494,7 @@ function select(h,type="hotspot"){
   if(type==="layer"||type==="region"){window.AtlasLayers.show(h,h.layerKey);return;}
   state.selected=h.id;state.selectionType=type;
   if(type==="hotspot"){
+    rememberCase(h.id);
     state.lon=h.lon;state.lat=clamp(h.lat*.55,-55,65);state.staticValid=false;
   }
   const panel=$("selectedDetail");panel.hidden=false;
@@ -521,7 +532,7 @@ function select(h,type="hotspot"){
       '<p>'+safe(h.detail)+'</p><p><b>Geolocation:</b> '+safe(h.location_precision)+'</p>'+
       '<p class="sub">Source: '+safe(h.source)+' · Single source root, not independent corroboration.</p>'+source;
   }
-  panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;state.selected=null;updateWatchlist();});
+  panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;if(state.selectionType==="hotspot")forgetCase();state.selected=null;updateWatchlist();});
   updateWatchlist();
 }
 function validFriction(value){
@@ -1889,6 +1900,8 @@ function updateWatchlist(){
   for(const h of hs){
     const b=document.createElement("button");b.type="button";
     b.className="watch-card"+(state.selected===h.id&&state.selectionType==="hotspot"?" selected":"");
+    b.dataset.caseId=h.id;
+    b.setAttribute("aria-pressed",String(state.selected===h.id&&state.selectionType==="hotspot"));
     const f=frictionCase(h.id);
     const review=frictionIsReview(h.id);
     b.innerHTML='<div class="watch-card-head"><strong>'+safe(h.name)+'</strong>'+
@@ -2200,6 +2213,15 @@ async function init(){
     window.AtlasLayers.init(data.layer_feed,()=>{state.staticValid=false;},focusRestriction);
     updateKpis();updateDates();resize();
     updateTabs(); // Keep ARIA state synchronized with the evidence-first default.
+    const prior=rememberedCase();
+    if(prior){
+      const match=data.hotspots.find(h=>h.id===prior);
+      if(match){
+        state.watchTab="all";updateTabs();select(match);
+      }else{
+        $("dataNotice").textContent+=" · Prior case selection has no matching published Atlas entry.";
+      }
+    }
     if(typeof ResizeObserver==="function"){
       new ResizeObserver(()=>resize()).observe($("globeWrap"));
     }else window.addEventListener("resize",resize);
