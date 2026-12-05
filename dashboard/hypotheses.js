@@ -275,7 +275,11 @@ function familyCard(f){
     '</span><span class="evidence-sub">'+escapeHtml(f.source_mechanism||"Unclassified observation")+
     ' · '+escapeHtml(providers.filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Publisher unspecified")+'</span></summary>'+
     '<div class="evidence-body">'+reasons+
-    '<dl><dt>Source check</dt><dd>'+escapeHtml(health.checked_at||"No live check")+
+    '<dl><dt>Oldest recorded source check</dt><dd>'+escapeHtml(health.checked_at||"No valid live check")+
+    '</dd><dt>Latest recorded source check</dt><dd>'+escapeHtml(health.latest_checked_at||"No valid live check")+
+    '</dd><dt>Missing / future-dated checks</dt><dd>'+escapeHtml(health.missing_check_count ?? "unknown")+
+    ' / '+escapeHtml(health.future_check_count ?? "unknown")+
+    (health.source_list_truncated?' · Source list incomplete':'')+
     '</dd><dt>Collection scope</dt><dd>'+escapeHtml(health.coverage||"Unknown")+
     '</dd><dt>Information roots</dt><dd>'+escapeHtml(f.source_root_count ?? "unknown")+
     ' (independence not assumed)</dd><dt>Links to hypotheses</dt><dd>'+
