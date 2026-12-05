@@ -441,10 +441,10 @@ function reviewActivity(c){
     '<div class="review-activity-counts">'+
       card("Associated source roots",available?count(a.new_matching_records):"—")+
       card("Source-health exclusions",available?count(a.unavailable_source_matches):"—")+
-      card("Document checks completed",receipt?count(r.source_rule_links_inspected):"—")+
-      card("Document checks outstanding",receipt?count(r.source_rule_links_not_inspected):"—")+
+      card("Source-rule links inspected",receipt?count(r.source_rule_links_inspected):"—")+
+      card("Source-rule links not inspected",receipt?count(r.source_rule_links_not_inspected):"—")+
     '</div>'+
-    '<p class="muted">These are processing counts, not verified events or independent observations. '+
+    '<p class="muted">These are processing counts, not verified events or independent observations. A document may appear under more than one rule. '+
       'Missing coverage and uninspected documents are not contradictory evidence. '+
       'The reviewed evidence balance is unchanged.</p>'+
     '</section>';
