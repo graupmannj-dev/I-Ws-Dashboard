@@ -77,6 +77,33 @@ new periods. Historical receipts are not rewritten.
 - #140 validation: [run 47577494335](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47577494335), all applicable jobs passed (844 tests).
 - #140 production: [run 47577959265](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47577959265), test, collect and deployment jobs passed.
 
+
+## Four independent acceptance levels
+
+1. Engineering: reliable collection, retention, reproducible builds and publication.
+2. Analytical: faithful measurement interpretation and transparent, qualified,
+   source-linked review; descriptive change alone does not establish an event.
+3. Empirical: independent outcome validation, including false positives,
+   missing observations and negative results; not inferred from engineering tests.
+4. User experience: within 30 seconds per main page, the owner should obtain a
+   materially better grasp of the observed situation, its interpretation and
+   remaining uncertainty than from scrolling through headlines.
+
+The fourth level is an owner-specified acceptance target, not a measured result.
+Evaluate it using a timed walkthrough of Atlas, Hypotheses, Sources & Status
+and Coverage & Gaps on desktop and mobile. Use the same dated publication and
+comparable source headlines, record what the user can accurately explain after
+30 seconds, and check comprehension of observations, evidence limits and
+missing data. Record navigation friction and errors; do not equate load time
+or browser automation with human comprehension.
+
+Cross-page selection is a convenience state, not evidence. An explicitly
+selected case can be restored across Atlas and Hypotheses within a browser tab
+only when the exact published case ID matches. It does not assign new
+geography, alter severity or infer relationships. Unmatched selections are
+disclosed. Family-level and individual source-record linking require a separate
+identity/association audit; do not guess links from names or text similarity.
+
 ## Remaining limits and acceptance criteria
 
 Production history was still empty at the checkpoint; the most recent scheduled
