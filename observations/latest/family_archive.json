@@ -2,7 +2,7 @@
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
   "automatic_topic_count_total": 349,
-  "automatic_topic_document_count_total": 987,
+  "automatic_topic_document_count_total": 988,
   "automatic_topic_index": {
     "assignment_explanations": {
       "0102f620874377081ce61da46dea": {
@@ -2366,6 +2366,20 @@
           "firing",
           "sea"
         ],
+        "subject_geography_compatible": true
+      },
+      "855ebe5a42501ea87101ca35baa5": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 1,
+        "method": "legacy_sparse_v1",
+        "raw_text_similarity": 1,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 1.0,
+        "shared_activity_roles": [],
+        "shared_named_subjects": [],
+        "shared_subject_terms": [],
         "subject_geography_compatible": true
       },
       "855f133d5343ef7a2f043b9071b9": {
@@ -4778,6 +4792,7 @@
       "812e7cb4656da69669483403127a": "family:3f450f3db3019b9fabb2",
       "82fdd6b63fafe411c7c4704a3437": "family:39223941378a258449fa",
       "8413b28df6ab33869c200975029e": "family:6e277c2d1e6ae54d936b",
+      "855ebe5a42501ea87101ca35baa5": "family:12ac7173b9295723ae32",
       "855f133d5343ef7a2f043b9071b9": "family:36c96da6e7a6c2308842",
       "86aedabf40eb9dfce2d81e516cc0": "family:7707b39b3814e0dfa49b",
       "870727ca2b37a0740b4abaa83606": "family:0e67c6658e387cd5ae1b",
@@ -5167,8 +5182,8 @@
       },
       "family:12ac7173b9295723ae32": {
         "first_document_at": "2026-11-11T06:00:26+00:00",
-        "last_document_at": "2026-12-02T17:49:24+00:00",
-        "matched_document_count": 8,
+        "last_document_at": "2026-12-05T01:44:26+00:00",
+        "matched_document_count": 9,
         "seed": {
           "domain": "network",
           "geo": [
@@ -8792,17 +8807,45 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 987,
+    "total_document_assignments": 988,
     "total_stable_topics": 349
   },
-  "generated_at": "2026-12-04T23:57:53.705978+00:00",
+  "generated_at": "2026-12-05T01:44:40.811853+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 6,
+  "new_records_added": 1,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 8768,
+  "record_count_total": 8769,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "measurement_no_attribution",
+      "collection_mode": "ioda",
+      "direct_measurement": true,
+      "event_at": "2026-12-04T21:30:00Z",
+      "first_observed_at": "2026-12-05T01:44:26+00:00",
+      "geography_key": "country:NE",
+      "geography_label": "NE",
+      "geography_precision": "provider_reported_country",
+      "id": "beh:d5eb162c73b2594eefaa458941b1",
+      "information_root": "ioda:adfaa5f568108f3d89c89771",
+      "origin": "behavioral_registry",
+      "provider": "ioda",
+      "published_at": null,
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "internet_reachability",
+      "source_kind": "outage_event",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "title": "IODA detected connectivity anomaly: country NE"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -190244,57 +190287,29 @@
       "source_updated_at": null,
       "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T23%3A56%3A51&updatedTo=2026-11-24T23%3A56%3A51",
       "title": "Trowbridge Town Council Grounds Maintenance and Cleansing · Trowbridge Town Council"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "uk_tenders",
-      "direct_measurement": false,
-      "event_at": null,
-      "first_observed_at": "2026-11-24T15:20:02+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:4c5997619edfa4fbecad5cdbb64c",
-      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-0675ea:111273-2026",
-      "origin": "behavioral_registry",
-      "provider": "uk_tenders",
-      "published_at": "2026-11-24T15:20:02Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "official_public_procurement_release",
-      "source_family": "public_procurement",
-      "source_kind": "public_tender_release_not_evidence_of_urgent_need",
-      "source_measurement": null,
-      "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
-      "source_updated_at": null,
-      "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T23%3A56%3A51&updatedTo=2026-11-24T23%3A56%3A51",
-      "title": "Integrated Community Outreach Support · Cornwall Council"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 8768,
+  "root_count_total": 8769,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 4.54,
-      "checked_at": "2026-12-04T18:58:52Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-05T01:44:26Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "amsa",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-04T18:58:52Z",
+      "snapshot_at": "2026-12-05T01:44:26Z",
       "source_scope": "AMSA NAVAREA X only",
       "status": "current",
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190306,7 +190321,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190318,7 +190333,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190330,7 +190345,7 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 7.44,
+      "age_hours": 9.66,
       "checked_at": "2026-12-04T16:04:43Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190342,7 +190357,7 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190354,7 +190369,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190366,7 +190381,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190378,7 +190393,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190390,31 +190405,30 @@
       "truncated_or_partial": true
     },
     "ioda": {
-      "age_hours": 4.54,
-      "checked_at": "2026-12-04T18:58:52Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-05T01:44:26Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "ioda",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-04T18:58:52Z",
+      "snapshot_at": "2026-12-05T01:44:26Z",
       "source_scope": "IODA country events (first 100 of first page, 4-hour query)",
       "status": "current",
       "truncated_or_partial": false
     },
     "live_airspace": {
-      "age_hours": 0.01,
+      "age_hours": 2.23,
       "checked_at": "2026-12-04T23:30:37Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "live_airspace",
       "provider_status": "partial",
       "snapshot_at": "2026-12-04T23:30:37Z",
       "source_scope": "FAA temporary flight restrictions: United States only",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 0.01,
+      "age_hours": 2.23,
       "checked_at": "2026-12-04T23:30:37Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_maritime",
@@ -190425,18 +190439,18 @@
       "truncated_or_partial": false
     },
     "nga": {
-      "age_hours": 4.54,
-      "checked_at": "2026-12-04T18:58:52Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-05T01:44:26Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
       "provider_status": "unavailable",
-      "snapshot_at": "2026-12-04T18:58:52Z",
+      "snapshot_at": "2026-12-05T01:44:26Z",
       "source_scope": "NGA active broadcast warnings; provider availability varies",
       "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190448,7 +190462,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 2.61,
+      "age_hours": 4.84,
       "checked_at": "2026-12-04T20:54:16Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190460,7 +190474,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190472,7 +190486,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190484,7 +190498,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190496,7 +190510,7 @@
       "truncated_or_partial": true
     },
     "saws_za": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190508,7 +190522,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190520,7 +190534,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190532,7 +190546,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 189.73,
+      "age_hours": 191.96,
       "checked_at": "2026-12-04T22:36:12Z",
       "missingness": "not_measured_not_zero",
       "mode": "tw_power",
@@ -190543,7 +190557,7 @@
       "truncated_or_partial": false
     },
     "uk_tenders": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190555,7 +190569,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190567,7 +190581,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -190579,7 +190593,7 @@
       "truncated_or_partial": false
     },
     "watchlist": {
-      "age_hours": 2.61,
+      "age_hours": 4.84,
       "checked_at": "2026-12-04T20:54:16Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -190591,7 +190605,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 0.91,
+      "age_hours": 3.14,
       "checked_at": "2026-12-04T22:36:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
