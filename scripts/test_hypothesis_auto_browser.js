@@ -29,6 +29,8 @@ const assert=require("node:assert/strict");
         source_baseline_readiness:[{mode:"official",current_source_status:"current",
           comparable_days:2,status:"baseline_inadequate_or_source_unavailable"}],
         gdelt_context:{status:"measured",media_coded_share_trend:"higher_coded_share"},
+        original_source_inspection:{status:"bounded_receipts_available",
+          source_rule_links_inspected:1,source_rule_links_not_inspected:1},
         discriminators:[
           {id:"direct_state_engagement",label:"Cross-border strike indicator",
             role:"escalation_candidate",candidate_count:1,ambiguous_count:0,
@@ -78,6 +80,13 @@ const assert=require("node:assert/strict");
     await page.goto("http://127.0.0.1:8765/hypotheses.html",{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>document.querySelectorAll(".case-tile").length>0);
     assert.match(await page.locator("#snapshotStatus").innerText(),/Automated: screened/);
+    const activity=page.locator(".review-activity");
+    assert.equal(await activity.isVisible(),true);
+    assert.match(await activity.innerText(),/Screen completed/);
+    assert.match(await activity.innerText(),/2026-11-21T14:30:00Z/);
+    assert.deepEqual(await activity.locator(".review-activity-counts strong").allTextContents(),["1","0","1","1"]);
+    assert.equal(await activity.locator(".balance-marker").count(),0);
+    assert.match(await activity.innerText(),/reviewed evidence balance is unchanged/i);
     assert.match(await page.locator(".semantic-panel").innerText(),/AI-assisted hypothesis comparison/i);
     await page.locator(".semantic-hypothesis > summary").first().click();
     assert.match(await page.locator(".semantic-hypothesis").first().innerText(),/does not establish operational intent/i);
@@ -109,6 +118,18 @@ const assert=require("node:assert/strict");
     assert.equal(await page.locator(".case-tile").count(),1);
     await page.locator("#caseFilter").selectOption("machine");
     assert.equal(await page.locator(".case-tile").count(),1);
+    // A second, unscreened fixture must show unknown, not zero.
+    await page.unroute("**/hypotheses.json");
+    await page.route("**/hypotheses.json",async route=>{
+      const response=await route.fetch(),body=await response.json();
+      body.hypotheses[0].automated_screen={status:"source_snapshot_stale",new_matching_records:0};
+      body.hypotheses[0].competing_screen={};
+      await route.fulfill({response,json:body});
+    });
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.waitForFunction(()=>document.querySelector(".review-activity"));
+    assert.match(await page.locator(".review-activity").innerText(),/Screen unavailable/);
+    assert.deepEqual(await page.locator(".review-activity-counts strong").allTextContents(),["—","—","—","—"]);
     assert.equal(errors.length,0,errors.join("; "));
     console.log("CAIRN automated hypothesis screen: visible unapproved leads, source links, timestamps, filter PASS");
   }finally{await browser.close();}
