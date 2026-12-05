@@ -93,6 +93,24 @@ assert changes["warnings_approved"] == 0
 assert changes == json.loads((site/"aggregate_change_state.json").read_text())
 assert changes["series_count"] == len(series_cards)
 assert changes["new_period_count"] == sum(x["new_period"] for x in changes["entries"])
+history = json.loads((site/"aggregate_comparison_history.json").read_text())
+assert history["schema"] == "cairn.aggregate-comparison-history.v1"
+assert history["warnings_approved"] == 0
+assert 0 <= history["snapshot_count"] <= 120
+assert len(history["series"]) <= 32
+if history["status"] == "not_yet_retained":
+    assert history["snapshot_count"] == 0 and history["series"] == []
+for series in history["series"]:
+    points = series["points"]
+    assert len(points) == history["snapshot_count"]
+    for point in points:
+        if point["status"] == "unavailable":
+            assert point["score"] is None and point["value"] is None
+            assert point["new_period"] is False
+print("CAIRN retained aggregate history receipt:", history["status"],
+      history["snapshot_count"], "snapshots;",
+      history["invalid_snapshot_count"], "invalid excluded;",
+      len(history["series"]), "series")
 print("CAIRN aggregate change receipt:", changes["series_count"],
       "series;", changes["new_period_count"], "new source periods")
 print("CAIRN published aggregate-series receipt:",
