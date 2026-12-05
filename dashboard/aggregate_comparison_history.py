@@ -45,8 +45,25 @@ def valid_series(s):
         return False
     return ((mode == "ons_br" and name in {"br-ons:N", "br-ons:NE", "br-ons:S", "br-ons:SECO"}
              and unit == "MWmed") or
-            (mode == "sg_mpa" and name.startswith("sg-mpa:")
+            (mode == "sg_mpa" and name.startswith("sg-mpa:") and bool(name[len("sg-mpa:"):].strip())
              and unit == "arrivals_over_75_gt"))
+
+
+def valid_period(mode, period, generated):
+    """Require the same canonical source-period identities as the producer."""
+    if not isinstance(period, str):
+        return False
+    if mode == "sg_mpa":
+        try:
+            month = dt.datetime.strptime(period, "%Y-%m").replace(tzinfo=dt.timezone.utc)
+            return month.strftime("%Y-%m") == period and month <= generated
+        except ValueError:
+            return False
+    clock = timestamp(period)
+    return (clock is not None and clock <= generated
+            and clock.minute in (0, 30) and clock.second == 0
+            and clock.microsecond == 0
+            and clock.strftime("%Y-%m-%dT%H:%MZ") == period)
 
 
 def read_snapshot(path, now):
@@ -90,11 +107,11 @@ def read_snapshot(path, now):
                   and s.get("warning_approved") is False
                   and s.get("directional_hypothesis_evidence") is None
                   and s.get("calibrated_conflict_risk") is None
-                  and isinstance(period, str) and len(period) <= 40
+                  and valid_period(s["mode"], period, t)
                   and type(count) is int and count >= minimum
                   and all(finite(v) for v in (score, value, median, mad))
                   and mad > 0 and abs(score-(value-median)/(1.4826*mad)) <= .00051)
-        by_series[key] = {"period": period if isinstance(period, str) and len(period) <= 40 else None,
+        by_series[key] = {"period": period if valid_period(s["mode"], period, t) else None,
                           "score": score if usable else None,
                           "value": value if usable else None,
                           "status": "descriptive" if usable else "unavailable"}

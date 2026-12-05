@@ -21,6 +21,9 @@ or an operational assessment system.
   measurements but withhold comparison claims when integrity failures obscure
   continuity.
 
+- PRs #139–#140: explicit display caps and unsupported-status handling;
+  malformed receipt filenames count as integrity gaps rather than absent data.
+
 ## Data interpretation
 
 The comparison is (measurement - historical median)/(1.4826 * MAD), using a
@@ -30,6 +33,16 @@ probability. A new computation is not necessarily a new measurement period.
 Unavailable values are null, never zero. No historical snapshot means no
 established prior comparison. Revisions to a source value and recomputations
 of a baseline are distinct from a new source period.
+
+A matched cohort and a defined numerical deviation are separate states.
+The report counts matched cohorts in `series_with_matched_cohort` and defined
+deviations in `series_ready_for_descriptive_deviation`. A zero MAD produces
+an undefined deviation (null); a valid deviation equal to zero remains a
+numerical result. The coverage page derives these counts from individual
+rows so that older reports are not misrepresented. Source period identities
+must be canonical UTC half-hour strings for ONS and YYYY-MM for MPA.
+Retained points with invalid or future source periods are unavailable, not
+new periods. Historical receipts are not rewritten.
 
 ## Published interfaces
 
@@ -59,6 +72,10 @@ of a baseline are distinct from a new source period.
 - At the checkpoint, #123–#135 are merged and deployed; #136 and #137 are
   merged with production deployment verification outstanding. The standalone
   test total is not a claim about the combined post-merge total.
+
+- #139 validation: [run 47575391497](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47575391497), all applicable jobs passed (842 tests).
+- #140 validation: [run 47577494335](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47577494335), all applicable jobs passed (844 tests).
+- #140 production: [run 47577959265](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47577959265), test, collect and deployment jobs passed.
 
 ## Remaining limits and acceptance criteria
 

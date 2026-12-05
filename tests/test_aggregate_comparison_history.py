@@ -59,6 +59,18 @@ class AggregateHistoryTests(unittest.TestCase):
             self.assertEqual(history["snapshot_count"], 1)
             self.assertIsNone(history["series"][0]["points"][0]["score"])
 
+    def test_noncanonical_and_future_source_periods_are_unavailable(self):
+        for period in ("2026-9", "2026-13", "", "2027-01"):
+            with self.subTest(period=period), tempfile.TemporaryDirectory() as root:
+                write(root, NOW, period=period)
+                result = build(root, NOW)
+                self.assertEqual(result["snapshot_count"], 1)
+                point = result["series"][0]["points"][0]
+                self.assertEqual(point["status"], "unavailable")
+                self.assertIsNone(point["period"])
+                self.assertIsNone(point["score"])
+                self.assertFalse(point["new_period"])
+
     def test_return_to_previously_seen_period_is_not_new(self):
         with tempfile.TemporaryDirectory() as root:
             write(root, NOW-dt.timedelta(hours=6), period="2026-10")

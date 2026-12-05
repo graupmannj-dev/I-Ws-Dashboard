@@ -97,15 +97,19 @@ async function showPhysicalBaselines(){
       throw Error("Unsupported metric baseline artifact");
     target.replaceChildren();
     const summary=document.createElement("p");summary.className="muted";
-    summary.textContent=(data.series_ready_for_descriptive_deviation||0)+
-      " descriptive cohorts ready of "+data.series.length+
-      " measured series. Historical comparison is not a conflict-warning score.";
+    const matched=data.series.filter(r=>r.status==="descriptive_matched_cohort").length;
+    const defined=data.series.filter(r=>r.status==="descriptive_matched_cohort"&&
+      typeof r.robust_deviation_score==="number"&&Number.isFinite(r.robust_deviation_score)).length;
+    summary.textContent=defined+" defined deviations of "+data.series.length+
+      " measured series · "+matched+" matched cohorts. Historical comparison is not a conflict-warning score.";
     target.append(summary);
     for(const record of data.series.slice(0,40)){
       const line=document.createElement("div");line.className="metric-row";
       const a=document.createElement("strong");a.textContent=record.series||"unknown series";
       const desc=document.createElement("span");
-      desc.textContent=(record.status||"unassessed")+
+      const status=record.zero_mad_no_division===true?
+        "matched cohort; zero dispersion, deviation undefined":(record.status||"unassessed");
+      desc.textContent=status+
         " · "+(record.comparable_historical_points??0)+" matched prior periods"+
         " · latest "+(record.source_clock||"unavailable");
       line.append(a,desc);target.append(line);
