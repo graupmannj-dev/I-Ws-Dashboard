@@ -23,7 +23,25 @@ const origin="http://127.0.0.1:8765";
       const errors=[];page.on("pageerror",e=>errors.push(e.message));
       const positions=[];
       for(const target of pages){
+        const started=performance.now();
         await page.goto(origin+target.url,{waitUntil:"domcontentloaded"});
+        const domReadyMs=Math.round(performance.now()-started);
+        // Time basic rendered-content availability, not the quality of any
+        // assessment or a human's ability to interpret it. Local fixture only.
+        const readySelector={atlas:"#watchlist button",hypotheses:".case-tile",
+          sources:"#sourceRows tr[data-source-mode]",coverage:".source-card"}[target.key];
+        await page.locator(readySelector).first().waitFor({state:"attached",timeout:15000});
+        const contentReadyMs=Math.round(performance.now()-started);
+        console.log("CAIRN offline UX timing "+JSON.stringify({
+          page:target.key,viewport:viewport.width,domReadyMs,contentReadyMs}));
+        const skip=page.locator(".cairn-skip-link");
+        assert.equal(await skip.count(),1,"One keyboard bypass");
+        assert.equal(await page.locator("main#cairn-main").count(),1,"One main landmark");
+        await page.keyboard.press("Tab");
+        assert.equal(await skip.evaluate(e=>document.activeElement===e),true,"Keyboard bypass first");
+        assert.ok(await skip.evaluate(e=>e.getBoundingClientRect().top>=0),"Focused bypass is visible");
+        await page.keyboard.press("Enter");
+        assert.equal(await page.locator("#cairn-main").evaluate(e=>document.activeElement===e),true,"Bypass focuses main");
         const links=page.locator(".cairn-topbar nav.cairn-nav a");
         assert.equal(await links.count(),4,"Four stable page destinations");
         assert.equal(await page.locator(".cairn-nav[aria-label='Primary navigation']").count(),1);
