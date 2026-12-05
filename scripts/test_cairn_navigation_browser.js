@@ -87,6 +87,34 @@ const origin="http://127.0.0.1:8765";
       assert.deepEqual(errors,[],"Browser page errors: "+errors.join("; "));
       await page.close();
     }
+    const page=await browser.newPage({viewport:{width:1440,height:850}});
+    await page.goto(origin+"/hypotheses.html",{waitUntil:"domcontentloaded"});
+    const atlas=await (await page.request.get(origin+"/atlas.json")).json();
+    const hypotheses=await (await page.request.get(origin+"/hypotheses.json")).json();
+    const shared=hypotheses.hypotheses.filter(c=>atlas.hotspots.some(h=>h.id===c.id));
+    assert.ok(shared.length>0,"No exact shared case identity to test");
+    const id=shared[shared.length-1].id;
+    await page.locator(".case-tile").first().waitFor();
+    await page.locator('.case-tile[data-case-id='+JSON.stringify(id)+']').click();
+    await page.locator(".cairn-nav [data-nav='atlas']").click();
+    await page.waitForFunction(id=>Array.from(document.querySelectorAll(".watch-card.selected")).some(x=>x.dataset.caseId===id),id);
+    assert.equal(await page.locator("#selectedDetail").isVisible(),true);
+    await page.locator(".cairn-nav [data-nav='hypotheses']").click();
+    await page.waitForFunction(id=>Array.from(document.querySelectorAll(".case-tile[aria-pressed=true]")).some(x=>x.dataset.caseId===id),id);
+    await page.locator(".cairn-nav [data-nav='atlas']").click();
+    await page.waitForFunction(id=>Array.from(document.querySelectorAll(".watch-card.selected")).some(x=>x.dataset.caseId===id),id);
+    const other=atlas.hotspots.find(h=>h.id!==id&&shared.some(c=>c.id===h.id));
+    if(other){
+      await page.locator('.watch-card[data-case-id='+JSON.stringify(other.id)+']').click();
+      await page.locator(".cairn-nav [data-nav='hypotheses']").click();
+      await page.waitForFunction(id=>Array.from(document.querySelectorAll(".case-tile[aria-pressed=true]")).some(x=>x.dataset.caseId===id),other.id);
+    }
+    await page.evaluate(()=>sessionStorage.setItem("cairn.selected-case.v1","synthetic-nonmatching-case"));
+    await page.locator(".cairn-nav [data-nav='atlas']").click();
+    await page.waitForFunction(()=>document.querySelector("#dataNotice").textContent.includes("no matching published Atlas entry"));
+    assert.equal(await page.locator(".watch-card.selected").count(),0);
+    assert.equal(await page.locator("#selectedDetail").isVisible(),false);
+    await page.close();
     console.log("CAIRN shared navigation: desktop/tablet/phone, position stable, active states, source-hypothesis links, sidebar dedup, mobile Layers PASS");
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});
