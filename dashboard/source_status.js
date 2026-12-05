@@ -110,6 +110,8 @@ if(focus!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(focus))focus="";
 let lastRows={},lastSource="",lastChecked=null;
 function clearFocus(){
   focus=null;
+  $("sourceSearch").value="";
+  $("sourceFilter").value="all";
   const url=new URL(location.href);url.searchParams.delete("source");
   history.replaceState(null,"",url);
   draw(lastRows,lastSource,lastChecked);
