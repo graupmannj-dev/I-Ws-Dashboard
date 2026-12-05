@@ -2,9 +2,12 @@
 import datetime as dt
 from pathlib import Path
 import tempfile
+import json
+from copy import deepcopy
 import unittest
 
-from cairn_metric_baselines import (SCHEMA,measure_archive,build,full_metric_archive)
+from cairn_metric_baselines import (SCHEMA,measure_archive,build,full_metric_archive,
+                                   retain_snapshot,snapshot_digest,HISTORY_SCHEMA)
 from ops_pipeline import write_json
 
 UTC=dt.timezone.utc
@@ -115,5 +118,42 @@ class CohortBaselineTests(unittest.TestCase):
             self.assertEqual(result["series_total"],1)
             self.assertEqual(result["eligible_anomaly_count"],0)
             self.assertTrue((state/"latest"/"metric_cohort_baselines.json").exists())
+
+class SnapshotHistoryTests(unittest.TestCase):
+    def test_idempotence_and_integrity(self):
+        with tempfile.TemporaryDirectory() as d:
+            report = measure_archive(package([mpa(2026)]), GOOD, NOW)
+            path = retain_snapshot(d, report)
+            self.assertEqual(retain_snapshot(d, report), path)
+            record = json.loads(path.read_text())
+            self.assertEqual(record["schema"], HISTORY_SCHEMA)
+            self.assertEqual(record["report"], report)
+            self.assertEqual(record["report_sha256"], snapshot_digest(report))
+            conflict = deepcopy(report)
+            conflict["series"][0]["current_measured_value"] += 1
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                retain_snapshot(d, conflict)
+            self.assertEqual(json.loads(path.read_text()), record)
+
+    def test_as_computed_history_and_missingness_are_preserved(self):
+        with tempfile.TemporaryDirectory() as d:
+            state = Path(d)
+            first = build(state, clock=lambda: NOW)
+            self.assertEqual(first["status"], "archive_unavailable_no_metric_scores")
+            next_clock = NOW + dt.timedelta(hours=3)
+            second = build(state, clock=lambda: next_clock)
+            snapshots = sorted((state/"history"/"metric_cohort_baselines").rglob("*.json"))
+            self.assertEqual(len(snapshots), 2)
+            self.assertEqual(json.loads(snapshots[0].read_text())["report"], first)
+            self.assertEqual(json.loads(snapshots[1].read_text())["report"], second)
+            self.assertEqual(json.loads((state/"latest"/"metric_cohort_baselines.json").read_text()), second)
+
+    def test_read_only_does_not_write_history(self):
+        with tempfile.TemporaryDirectory() as d:
+            state = Path(d)
+            build(state, clock=lambda: NOW, write=False)
+            self.assertFalse((state/"history").exists())
+            self.assertFalse((state/"latest").exists())
+
 
 if __name__=="__main__":unittest.main()
