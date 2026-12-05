@@ -111,6 +111,15 @@ print("CAIRN retained aggregate history receipt:", history["status"],
       history["snapshot_count"], "snapshots;",
       history["invalid_snapshot_count"], "invalid excluded;",
       len(history["series"]), "series")
+summary = dynamic["aggregate_comparison_summary"]
+assert summary["schema"] == "cairn.aggregate-comparison-summary.v1"
+assert summary["warnings_approved"] == 0
+assert summary["retained_snapshot_count"] == history["snapshot_count"]
+assert summary["displayed_current_count"] == len(changes["entries"])
+assert summary["comparable_series_count"] + summary["unresolved_current_count"] == len(changes["entries"])
+if summary["comparable_series_count"] == 0:
+    assert summary["new_source_period_count"] is None
+print("CAIRN descriptive summary receipt:", summary["history_status"], summary["summary"])
 print("CAIRN aggregate change receipt:", changes["series_count"],
       "series;", changes["new_period_count"], "new source periods")
 print("CAIRN published aggregate-series receipt:",

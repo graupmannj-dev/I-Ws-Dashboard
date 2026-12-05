@@ -400,6 +400,13 @@ def generate(site, generated=None, state_dir=None):
         from aggregate_series_availability import build as build_series_availability
     dynamic_families["aggregate_series_availability"] = build_series_availability(
         dynamic_families["descriptive_series"], metrics, history)
+    try:
+        from dashboard.aggregate_comparison_summary import build as summarize_aggregate
+    except ModuleNotFoundError:
+        from aggregate_comparison_summary import build as summarize_aggregate
+    dynamic_families["aggregate_comparison_summary"] = summarize_aggregate(
+        dynamic_families["descriptive_series"], dynamic_families["aggregate_series_availability"],
+        changes, history)
     # Cross-publisher common event candidates are NOT independent incidents.
     dependency_path = state_dir / "latest" / "source_dependency_audit.json" if state_dir else None
     dependency = read(dependency_path, {}) if dependency_path else {}

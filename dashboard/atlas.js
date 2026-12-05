@@ -2154,6 +2154,9 @@ function renderAggregateCoverage(data){
   const host=$("aggregateCoverageReceipt");
   if(!host)return;
   const label=host.querySelector("span");
+  const summary=$("aggregateChangeSummary");
+  const receipt=data?.dynamic_bins?.aggregate_comparison_summary;
+  if(summary) summary.textContent=receipt?.schema==="cairn.aggregate-comparison-summary.v1"&&receipt.warnings_approved===0&&typeof receipt.summary==="string"?receipt.summary:"Comparison history: unknown";
   const d=data?.dynamic_bins, current=d?.descriptive_series,
         missing=d?.aggregate_series_availability;
   const count=n=>Number.isSafeInteger(n)&&n>=0;

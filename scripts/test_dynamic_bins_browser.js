@@ -22,6 +22,7 @@ const assert = require("node:assert/strict");
           sources:[],descriptive_change:{status:"new_measurement_period",score_delta:1.25,points:[{computed_at:"2026-11-19T19:00:00Z",period:"2026-11-18T03:00Z",score:2.5,status:"descriptive"}]},descriptive_metric:{status:"descriptive_matched_cohort",robust_deviation_score:2.5,
             current_period:"2026-11-18T03:00Z",comparable_periods:10,source_health:"current_partial"}
         }]},
+        aggregate_comparison_summary:{schema:"cairn.aggregate-comparison-summary.v1",warnings_approved:0,summary:"No retained comparison history yet; measurement change is not established."},
         aggregate_series_availability:{unavailable_count:1,warnings_approved:0,series:[{id:"series:missing",kind:"descriptive_measurement_series",title:"Previously observed aggregate series",state:"unavailable",map_eligible:false,warning_approved:false,source_families:["grid_load"],sources:[],descriptive_metric:{status:"unavailable",robust_deviation_score:null}}]},
         families:[
           {
@@ -68,6 +69,7 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===4,undefined,{timeout:15000});
     assert.match(await page.locator("#aggregateCoverageReceipt").innerText(),/1 available · 1 unavailable/);
     assert.match(await page.locator("#aggregateCoverageReceipt").innerText(),/Not geographic coverage/);
+    assert.match(await page.locator("#aggregateChangeSummary").innerText(),/No retained comparison history/);
     assert.equal(await page.locator("#aggregateCoverageReceipt a").getAttribute("href"),"coverage.html");
     assert.equal(await page.locator("#tabFamilies").getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator(".family-quiet").count(),1);
