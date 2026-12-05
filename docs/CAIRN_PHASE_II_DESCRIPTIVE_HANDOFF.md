@@ -1,0 +1,81 @@
+# CAIRN Phase II — descriptive data and publication handoff
+
+Status checkpoint: 2026-12-05. This document records implemented descriptive
+measurement and publication-integrity work, not validation of strategic forecasts
+or an operational assessment system.
+
+## Implemented scope
+
+- PRs #123–#124: source-period-matched robust historical comparison cards for
+  lagged public Brazil ONS regional electricity load and Singapore MPA monthly
+  aggregate arrivals. Stable series identities are separate from event families.
+- PRs #126–#127: immutable computation receipts and a bounded history view.
+- PRs #128–#130: descriptive change receipts, continuity during collection gaps,
+  and a synthetic five-cycle integration test.
+- PRs #131–#133: front-page publication availability, descriptive summaries,
+  read-only actual-report round-trip and cross-artifact consistency checks.
+- PRs #125, #134–#135: presentation of existing automated review activity,
+  reviewed evidence accounting, and oldest/latest source-check provenance.
+  These do not modify the reviewer-gated ordinal balance.
+- PRs #136–#137: distinguish absent from rejected history; preserve valid
+  measurements but withhold comparison claims when integrity failures obscure
+  continuity.
+
+## Data interpretation
+
+The comparison is (measurement - historical median)/(1.4826 * MAD), using a
+matched provider-specific historical cohort. These are robust descriptive units,
+not standard deviations from a fitted distribution, security risk, or a
+probability. A new computation is not necessarily a new measurement period.
+Unavailable values are null, never zero. No historical snapshot means no
+established prior comparison. Revisions to a source value and recomputations
+of a baseline are distinct from a new source period.
+
+## Published interfaces
+
+- Atlas: aggregate availability and descriptive summary, with a link to Coverage
+  & Gaps; aggregate cards in the family workspace.
+- Coverage & Gaps: bounded retained-computation history.
+- Hypothesis page: review and collection provenance; existing review contract
+  remains separate from aggregate metrics.
+- Artifacts: metric_baselines.json, aggregate_comparison_history.json,
+  aggregate_change_state.json, and the corresponding dynamic_bins records in
+  atlas.json.
+
+## Validation evidence at this checkpoint
+
+- Main publication following #132:
+  [run 47567757842](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47567757842).
+  Production logs reported 12 of 12 available aggregate series, zero conflicts
+  or ambiguous series, and zero retained snapshots.
+- Actual-report temporary round-trip in #133:
+  [run 47567858755](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47567858755),
+  family-archive-real-input job. Twelve historical series and twelve exact
+  current joins; zero unavailable comparisons. One receipt retained in
+  temporary storage, no prior change inferred. This is not production history.
+- #137 standalone validation:
+  [run 47569040747](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47569040747).
+  840 tests passed, including the integrity-gap regression tests.
+- At the checkpoint, #123–#135 are merged and deployed; #136 and #137 are
+  merged with production deployment verification outstanding. The standalone
+  test total is not a claim about the combined post-merge total.
+
+## Remaining limits and acceptance criteria
+
+Production history was still empty at the checkpoint; the most recent scheduled
+aggregate collection predates the retention merge. No retrospective receipts
+were fabricated. Historical persistence is not accepted as production-verified
+until actual scheduled collection writes a valid retained snapshot and a
+subsequent publication reports it. One receipt alone does not establish a
+change. The public reader is bounded to 14 calendar days and 120 receipts;
+this is a display window, not a retention guarantee or proof of complete
+sampling. SHA-256 verifies consistency of the stored content, not external
+authenticity.
+
+The current implementation does not establish predictive validity, verified
+event occurrence, independent corroboration, directional security assessments,
+or automatic changes to geographic severity. Aggregate data availability is
+not geographic coverage. The broader dynamic assessment objectives remain
+outside this completed descriptive workstream.
+
+No new paid service was introduced.
