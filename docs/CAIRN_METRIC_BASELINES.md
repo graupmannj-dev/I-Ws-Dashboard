@@ -31,3 +31,21 @@ A key practical constraint: the original ONS ingest stores the latest historical
 - `node --check dashboard/coverage.js`
 - Collector publishes the report only **after** the family archive succeeds. Calibration failure does not suppress already collected source receipts, but it surfaces a failed workflow after the partial push.
 - Dashboard build publishes a `metric_history_not_yet_collected` placeholder when its evidence branch has not produced the report yet.
+
+## Prospective aggregate comparison snapshots
+
+Each successful baseline computation also retains the exact report at
+`observations/history/metric_cohort_baselines/YYYY-MM-DD/<UTC generation time>.json`
+under the existing evidence branch. This includes unavailable/insufficient
+baseline reports, so missingness is not reconstructed as zero. The snapshot
+has a canonical report SHA-256 and is immutable at its generation timestamp;
+identical retries are idempotent and conflicting retries fail rather than
+rewrite the historical record. The generation timestamp is distinct from the
+source measurement period. The ordinary latest report remains unchanged.
+
+This history begins prospectively when deployed; it does not claim older
+as-computed states have been recovered. The files contain only the existing
+aggregate descriptive report, not evidence of conflict, a warning, or a
+hypothesis judgment. Retention uses the existing collector commit path; no
+new network calls or paid service are required. Disk usage grows with actual
+collection runs; review retention/storage needs before adding more series.

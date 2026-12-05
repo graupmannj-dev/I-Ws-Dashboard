@@ -11,6 +11,9 @@ from collections import defaultdict
 import argparse
 import datetime as dt
 import json
+import hashlib
+import os
+import tempfile
 import math
 from pathlib import Path
 import statistics
@@ -218,6 +221,64 @@ def full_metric_archive(state):
     return {"schema":ARCHIVE_SCHEMA,"records":rows,"public_snapshot_truncated":False}
 
 
+HISTORY_SCHEMA = "cairn.metric-cohort-snapshot.v1"
+
+
+def snapshot_digest(report):
+    encoded = json.dumps(report, sort_keys=True, separators=(",", ":"),
+                         ensure_ascii=False, allow_nan=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def retain_snapshot(state, report):
+    """Keep the exact as-computed aggregate report, not a hindsight replay.
+
+    The generation clock is the collection-time computation clock, not
+    the timestamp of a measurement. Unavailable reports are retained too.
+    Existing snapshots cannot be silently overwritten.
+    """
+    generated = utc(report.get("generated_at"))
+    if (generated is None or report.get("schema") != SCHEMA
+            or report.get("warnings_approved") != 0
+            or report.get("probability_of_conflict") is not None):
+        raise ValueError("Invalid aggregate baseline snapshot")
+    day = generated.strftime("%Y-%m-%d")
+    name = generated.strftime("%Y%m%dT%H%M%S%fZ") + ".json"
+    path = Path(state) / "history" / "metric_cohort_baselines" / day / name
+    payload = {"schema": HISTORY_SCHEMA, "generated_at": generated.isoformat(),
+               "report_sha256": snapshot_digest(report), "report": report}
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    def check_existing():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing != payload:
+            raise ValueError("Conflicting aggregate snapshot at one generation time")
+
+    if path.exists():
+        check_existing()
+        return path
+    # Complete the file before publishing its immutable name. A repeated
+    # identical write is idempotent; a conflicting one fails closed.
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8",
+                                         dir=path.parent, delete=False) as handle:
+            tmp = Path(handle.name)
+            json.dump(payload, handle, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"), allow_nan=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.link(tmp, path)
+        except FileExistsError:
+            check_existing()
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+    return path
+
+
 def build(state,clock=None,write=True):
     now=(clock or (lambda:dt.datetime.now(UTC)))().astimezone(UTC)
     base=Path(state)
@@ -225,7 +286,9 @@ def build(state,clock=None,write=True):
     registry=load_json(base/"latest"/"behavioral_registry.json",{})
     out=measure_archive(archive,registry.get("source_health",{}) if
                         isinstance(registry,dict) else {},now)
-    if write:write_json(base/"latest"/"metric_cohort_baselines.json",out)
+    if write:
+        retain_snapshot(base, out)
+        write_json(base/"latest"/"metric_cohort_baselines.json",out)
     return out
 
 def main():
