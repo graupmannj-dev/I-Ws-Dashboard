@@ -3,11 +3,21 @@
 "use strict";
 const $=id=>document.getElementById(id);
 if(!$("ordinalDemo"))return;
+// Fixed educational examples only: no external inputs, no real observations,
+// no forecasts. The +2/-2 display convention is illustrative, not statistical.
 const examples=Object.freeze({
-  a:Object.freeze({description:"Fictional classroom study: a reading exercise yielded a higher quiz score.",original:2}),
-  b:Object.freeze({description:"Fictional classroom study: a comparison exercise yielded a lower quiz score.",original:-2}),
-  c:Object.freeze({description:"Fictional classroom study: an incomplete questionnaire has no result.",original:null})
+  a:Object.freeze({description:"Fictional classroom reading exercise A.",before:60,after:70}),
+  b:Object.freeze({description:"Fictional classroom reading exercise B.",before:70,after:60}),
+  c:Object.freeze({description:"Fictional incomplete classroom questionnaire.",before:60,after:null})
 });
+function classroomExample(record){
+  const example=examples[record];
+  if(example.after===null)return {original:null,reason:"No fictional follow-up result. No initial rating."};
+  const delta=example.after-example.before;
+  return {original:delta===10?2:delta===-10?-2:null,
+    reason:"Fictional quiz scores: "+example.before+" to "+example.after+
+      ". Example convention: +10 points displays +2; −10 points displays −2. Not a statistical inference."};
+}
 const history=[];
 const revisions=new Map();
 const fmt=v=>v===null?"Unassessed":v>0?"+"+v:String(v);
@@ -22,9 +32,11 @@ function preview(){
 }
 function load(){
   const example=examples[key()];
-  const value=revisions.has(key())?revisions.get(key()):example.original;
+  const initial=classroomExample(key());
+  const value=revisions.has(key())?revisions.get(key()):initial.original;
   $("demoDescription").textContent=example.description;
-  $("demoOriginal").textContent=fmt(example.original);
+  $("demoOriginal").textContent=fmt(initial.original);
+  $("demoInitialReason").textContent=initial.reason;
   $("demoUnassessed").checked=value===null;
   $("demoRating").value=value===null?0:value;
   $("demoRationale").value="";
@@ -51,7 +63,7 @@ $("demoSave").addEventListener("click",()=>{
   if(!rationale){$("demoStatus").textContent="Enter a fictional rationale before saving.";$("demoRationale").focus();return;}
   if(history.length>=50){$("demoStatus").textContent="Practice session limit reached. Reset to start a new session.";return;}
   const record=key(),after=draft();
-  const before=revisions.has(record)?revisions.get(record):examples[record].original;
+  const before=revisions.has(record)?revisions.get(record):classroomExample(record).original;
   if(after!==null&&(!Number.isInteger(after)||after < -5||after > 5))return;
   revisions.set(record,after);
   history.push({record,before,after,time:new Date().toISOString(),rationale});
