@@ -554,6 +554,53 @@
         }
       }
     },
+    "1e419b44bc648b914a2ad7809d5688ecb2cc29f14c2fd84679b2d5580287ca58": {
+      "information_root": "cbp_wait:cbp_wait:021201:2026-12-05:19:10:10",
+      "members": {
+        "beh:3c36ef32e94c7799f274e8fe569e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-06T00:17:03+00:00",
+          "geography_key": "us-border-port:021201",
+          "geography_label": "Highgate Springs",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3c36ef32e94c7799f274e8fe569e",
+          "information_root": "cbp_wait:cbp_wait:021201:2026-12-05:19:10:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 pm EST",
+            "reported_local_date": "12/5/2026",
+            "reported_local_time": "19:10:10",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Highgate Springs"
+        }
+      }
+    },
     "1e45fd4e1413c8d3b6990dca2614e21a6477c225f429ec3b68ff67ccb2403f22": {
       "information_root": "cbp_wait:cbp_wait:240215:2026-12-03:21:26:12",
       "members": {
@@ -1553,6 +1600,81 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country BB"
+        }
+      }
+    },
+    "1ef4ffb954a55a625cf144cae1fd526108b53118e72fa82fb0591d2b134f7b51": {
+      "information_root": "wiki_edits:wiki_edits:ko:20261206T00",
+      "members": {
+        "beh:3ce0595ae3e359bb7e315703a05b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-06T00:14:04Z",
+          "first_observed_at": "2026-12-06T00:14:04+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3ce0595ae3e359bb7e315703a05b",
+          "information_root": "wiki_edits:wiki_edits:ko:20261206T00",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-06T00:14:04Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 460,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "계성중학교"
+              },
+              {
+                "count": 8,
+                "title": "흰코사키"
+              },
+              {
+                "count": 6,
+                "title": "경북대학교 사범대학 부설중학교"
+              },
+              {
+                "count": 4,
+                "title": "기프트 (드라마)"
+              },
+              {
+                "count": 4,
+                "title": "신의 구슬"
+              },
+              {
+                "count": 4,
+                "title": "이호재 (배우)"
+              },
+              {
+                "count": 3,
+                "title": "굿파트너 2"
+              },
+              {
+                "count": 3,
+                "title": "익산 나들목"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ko public article-edit activity (sampled)"
         }
       }
     },

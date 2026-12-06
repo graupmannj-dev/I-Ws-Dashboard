@@ -582,6 +582,53 @@
         }
       }
     },
+    "7166715eff75bd50c730707aab660922e625c0cf6121f4dfb9361262327bedad": {
+      "information_root": "cbp_wait:cbp_wait:380301:2026-12-05:19:10:10",
+      "members": {
+        "beh:520c4d5f24bc2a5fbc254cd0c210": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-06T00:17:03+00:00",
+          "geography_key": "us-border-port:380301",
+          "geography_label": "Sault Ste. Marie",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:520c4d5f24bc2a5fbc254cd0c210",
+          "information_root": "cbp_wait:cbp_wait:380301:2026-12-05:19:10:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:00 pm EST",
+            "reported_local_date": "12/5/2026",
+            "reported_local_time": "19:10:10",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
+        }
+      }
+    },
     "716c0496933b9790c6025138dd1dbcd6a9990376c2de93ba14fd5bf97f4b37a3": {
       "information_root": "cbp_wait:cbp_wait:535502:2026-12-04:08:59:26",
       "members": {
@@ -1012,6 +1059,46 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Bridge of the Americas Port of Entry"
+        }
+      }
+    },
+    "71d9af0d2b8e6534b8357bb24eb312f5fadc0c55200b4ae9ec5e6add48b1e8a6": {
+      "information_root": "coops:9414290:20261206T0006Z",
+      "members": {
+        "beh:2465b0c2b5acf5e816c900723069": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-06T00:06:00Z",
+          "first_observed_at": "2026-12-06T00:06:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2465b0c2b5acf5e816c900723069",
+          "information_root": "coops:9414290:20261206T0006Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-06T00:06:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "9414290",
+            "unit": "meters_MLLW",
+            "value": 0.213
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290",
+          "title": "San Francisco, CA observed water level (no anomaly classification)"
         }
       }
     },
