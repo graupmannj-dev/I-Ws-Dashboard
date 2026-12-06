@@ -241,8 +241,22 @@ function listCases() {
     (!query||([c.title,c.hypothesis,c.standing_state,...c.families.map(f=>f.title)]
       .join(" ").toLowerCase().includes(query))));
   $("caseCount").textContent=shown.length+" of "+rows.length+" hypotheses";
-  const host=$("caseList");host.replaceChildren();
+  const host=$("caseList");
+  const wasOpen=host.querySelector("#unassessedDisclosure")?.open===true;
+  host.replaceChildren();
+  const compact=$("compactUnassessed").checked;
+  const unassessed=compact?shown.filter(c=>c.balance?.direction==="not_assessed"):[];
+  let group=null,groupBody=null;
+  if(unassessed.length){
+    group=document.createElement("details");group.id="unassessedDisclosure";group.className="unassessed-disclosure";
+    group.open=wasOpen||Boolean(query)||filter!=="all";
+    const summary=document.createElement("summary");
+    summary.textContent="Without reviewed direction ("+unassessed.length+")";
+    groupBody=document.createElement("div");
+    group.append(summary,groupBody);
+  }
   for(const c of shown) {
+    const destination=groupBody&&c.balance?.direction==="not_assessed"?groupBody:host;
     const b=document.createElement("button");b.type="button";
     b.className="case-tile"+(selected===c.id?" active":"");
     b.setAttribute("aria-pressed",selected===c.id?"true":"false");
@@ -257,9 +271,10 @@ function listCases() {
       const wrap=document.createElement("div");wrap.className="case-tile-row";
       wrap.appendChild(b);
       const hint=document.createElement("span");hint.innerHTML=analystCaution(analystIssues[0]);
-      wrap.appendChild(hint);host.appendChild(wrap);
-    }else host.appendChild(b);
+      wrap.appendChild(hint);destination.appendChild(wrap);
+    }else destination.appendChild(b);
   }
+  if(group)host.appendChild(group);
   if(!shown.length){const p=document.createElement("p");p.className="muted";p.textContent="No matching hypotheses.";host.appendChild(p);}
 }
 function familyCard(f){
@@ -622,6 +637,7 @@ async function start(){
     if(explicit&&rows.some(c=>c.id===explicit))rememberCase(explicit);
     $("caseSearch").addEventListener("input",listCases);
     $("caseFilter").addEventListener("change",listCases);
+    $("compactUnassessed").addEventListener("change",listCases);
     showCase(rows.some(c=>c.id===initial)?initial:rows[0]?.id);
     if(initial&&!rows.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
     if(payload.phi_async_enabled===true){
