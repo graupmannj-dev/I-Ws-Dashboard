@@ -130,6 +130,37 @@ identity/association audit; do not guess links from names or text similarity.
   for the human-comprehension evaluation. Browser validation does not establish
   the 30-second UX criterion.
 
+## First production retention and publication checkpoint
+
+The first actual retained report was computed at
+2026-12-06T00:17:10.959616+00:00 (December 5, 7:17 p.m. EST).
+The evidence branch contained its generation-time receipt at
+`observations/history/metric_cohort_baselines/2026-12-06/20261206T001710959616Z.json`.
+Direct inspection confirmed equality of the latest report and embedded
+receipt report. The receipt blob was c5a0091043c83d0fdefdcd2d79a5b50c3f4975fa.
+The publication run
+[47587103746](https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/runs/47587103746)
+completed test, collect, deploy and postdeployment checks. The collect log
+reported one retained receipt, zero invalid receipts, 12 historical series,
+eight available current descriptive comparisons and zero new source periods.
+This establishes first-pass production persistence and publication only.
+Subsequent independent computations are required for continuity checks.
+
+- #146: 852 tests; deployed in run 47582217125.
+- #147: four-page accessibility and fixture content-readiness measurements;
+  deployed in run 47585771636.
+- #148: inventory interaction controls; deployed in run 47586575985.
+- #149: read-only arithmetic and denominator audit; 860 tests; deployed
+  in run 47587103746.
+- #150: offline usability scoring kit; 867 tests and 16 applicable CI jobs
+  passed in run 47587795646. Merged; production verification pending at
+  this checkpoint.
+
+The arithmetic check and retention check are separate. Neither independently
+verifies original source observations. The local usability kit is ready
+for human trials; no human comprehension results have been collected.
+Defer optional UI polish until after the trials.
+
 ## Remaining limits and acceptance criteria
 
 Production history was still empty at the checkpoint; the most recent scheduled
