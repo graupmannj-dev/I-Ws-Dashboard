@@ -27,6 +27,33 @@
     </div>
     <div class="summary" id="snapshotStatus" aria-live="polite">Loading hypothesis index…</div>
   </div>
+  <details class="ordinal-demo" id="ordinalDemo">
+    <summary>Interactive ordinal review — synthetic research demo</summary>
+    <p class="muted">Fictional classroom examples only. Local practice ratings do not modify published cases, live evidence, or the reviewed balance.</p>
+    <label for="demoRecord">Practice record</label>
+    <select id="demoRecord">
+      <option value="a">A — fictional reading-comprehension result</option>
+      <option value="b">B — fictional reading-comprehension result</option>
+      <option value="c">C — fictional incomplete questionnaire</option>
+    </select>
+    <p id="demoDescription"></p>
+    <p id="demoInitialReason"></p>
+    <p>Initial classroom-example rating: <strong id="demoOriginal"></strong></p>
+    <p>Current practice rating: <output id="demoCurrent" aria-live="polite"></output></p>
+    <div class="demo-track" aria-hidden="true"><span class="demo-mid"></span><span id="demoMarker" class="demo-marker" hidden></span></div>
+    <div class="demo-axis"><span>−5 Contradicts</span><span>0 Nondirectional</span><span>+5 Supports</span></div>
+    <label for="demoRating">Practice revision (−5 to +5)</label>
+    <input id="demoRating" type="range" min="-5" max="5" step="1" value="0" disabled>
+    <label class="demo-unassessed"><input id="demoUnassessed" type="checkbox" checked> Unassessed (no rating)</label>
+    <label for="demoRationale">Practice rationale (fictional text only)</label>
+    <textarea id="demoRationale" maxlength="500" rows="2"></textarea>
+    <div class="demo-actions">
+      <button id="demoSave" type="button">Save practice revision</button>
+      <button id="demoReset" type="button">Reset practice session</button>
+    </div>
+    <p id="demoStatus" role="status" class="muted"></p>
+    <details><summary>Practice revision history</summary><ol id="demoHistory"></ol></details>
+  </details>
   <div class="layout">
     <aside class="case-list-pane" aria-label="Analytical hypotheses">
       <div class="case-toolbar">
@@ -50,4 +77,5 @@
   </div>
 </main>
 <script defer src="dashboard/hypotheses.js"></script>
+<script defer src="dashboard/ordinal_demo.js"></script>
 </body></html>
