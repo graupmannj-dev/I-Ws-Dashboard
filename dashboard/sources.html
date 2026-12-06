@@ -27,7 +27,7 @@
 .source-asof{font-size:12px;color:#b7c9d9}
 .source-note{font-size:12px;color:#bac8d5;background:#152637;border-left:3px solid #829caf;padding:12px 15px;margin-top:18px;line-height:1.6}
 #sourceRefresh{padding:9px 13px;background:#233c53;border:1px solid #7b9bb9;border-radius:7px;color:#e9f5ff}
-@media(max-width:760px){.source-page{padding:0 11px}.source-head{align-items:flex-start}.source-table{display:block;overflow:auto;white-space:normal}.source-table th,.source-table td{padding:8px;min-width:120px}.source-page h1{font-size:22px}}
+@media(max-width:760px){.source-page{padding:0 11px}.source-head{align-items:flex-start}.source-table{white-space:normal}.source-table th,.source-table td{padding:8px;min-width:120px}.source-page h1{font-size:22px}}
 .source-details{display:block;margin-top:7px;max-width:500px}.source-details summary{cursor:pointer;color:#9ed5f2;font-size:12px}.source-details .source-description{margin:6px 0}.source-details .source-sub{margin:5px 0}.source-page .source-table td{vertical-align:middle}.source-note summary{cursor:pointer;font-weight:650;color:#c4dceb}.source-note p{margin:9px 0 0}.source-role{margin-top:3px}
 
 .source-filters{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 12px}
@@ -60,9 +60,10 @@
 <div class="source-filters">
 <label>Find a source <input id="sourceSearch" type="search" placeholder="Name, mode, or scope"></label>
 <label>Health <select id="sourceFilter"><option value="all">All conditions</option><option value="good">Recent</option><option value="partial">Partial</option><option value="stale">Stale / unavailable</option><option value="unknown">Unknown</option></select></label>
+<button id="sourceResetFilters" class="cairn-filter-reset" type="button" disabled>Reset filters</button>
 <p id="sourceCount" role="status">Reading inventory…</p>
 </div>
-<div style="overflow:auto"><table class="source-table">
+<div class="cairn-scroll-region" tabindex="0" role="region" aria-label="Scrollable source inventory"><table class="source-table">
 <thead><tr><th scope="col">Source</th><th scope="col">Coverage</th><th scope="col">Status</th><th scope="col">Last check (UTC)</th><th scope="col">Last collected snapshot (UTC)</th></tr></thead>
 <tbody id="sourceRows"><tr><td colspan="5">Loading status…</td></tr></tbody>
 </table></div>

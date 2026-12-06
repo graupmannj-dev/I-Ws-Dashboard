@@ -80,6 +80,19 @@ regression tests. Visual polish and optional preferences can follow in a
 later revision. Do not release known data-integrity defects as unfinished
 features.
 
+## Inventory interaction acceptance
+
+On either inventory page, an active search, filter or explicit focus can be
+cleared without reloading. The reset returns keyboard focus to the search
+field. Previously opened source disclosures are preserved across filter
+changes within the page, including temporarily hidden entries. Selection and
+filter state do not change published data or inventory totals. The source
+table's scroll region is keyboard accessible and named. Coverage result
+counts are exposed as status messages.
+
+These are functional interaction tests, not evidence that a user can
+interpret the observations within 30 seconds.
+
 ## Recording template
 
 | Publication revision | Device / viewport | Page | Interface | Time (s) | Correct facets (0–3) | Unsupported claims | Navigation friction | Notes |

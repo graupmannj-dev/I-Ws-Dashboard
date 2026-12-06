@@ -9,6 +9,7 @@ const friendly={national_sample:"National bounded sample",regional:"Regional sou
   narrative_only:"Narrative context",market_selected:"Selected market contracts",unknown:"Source footprint unreviewed"};
 const visibleStatus=r=>statuses.has(r.publisher_health)?r.publisher_health:"stale_or_unavailable";
 let rows=[],countries=[];
+const expandedSources=new Map();
 let selectedSource=new URLSearchParams(location.search).get("source");
 if(selectedSource!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(selectedSource))selectedSource="";
 function clearSelection(){
@@ -23,6 +24,7 @@ function clearSelection(){
 function render(){
   const needle=$("coverageSearch").value.trim().toLowerCase();
   const kind=$("coverageClass").value,health=$("coverageStatus").value;
+  $("coverageResetFilters").disabled=selectedSource===null&&kind==="all"&&health==="all"&&!needle;
   const hits=rows.filter(r=>{
     if(selectedSource!==null&&r.mode!==selectedSource)return false;
     if(kind!=="all"&&r.coverage_class!==kind)return false;
@@ -42,11 +44,15 @@ function render(){
       "Selected source: "+selectedSource.replace(/_/g," "):
       "Selected source has no exact entry in this published coverage inventory.";
   }
-  const host=$("sourceList");host.replaceChildren();
+  const host=$("sourceList");
+  for(const card of host.querySelectorAll(".source-card[data-source-mode]"))expandedSources.set(card.dataset.sourceMode,card.open);
+  host.replaceChildren();
   for(const r of hits){
     const card=document.createElement("details");card.className="source-card";
     card.dataset.sourceMode=r.mode;
-    if(selectedSource!==null&&r.mode===selectedSource){card.open=true;card.classList.add("selected-source");}
+    const focused=selectedSource!==null&&r.mode===selectedSource;
+    card.open=expandedSources.has(r.mode)?expandedSources.get(r.mode):focused;
+    if(focused)card.classList.add("selected-source");
     const title=document.createElement("summary");
     const status=visibleStatus(r);
     title.innerHTML='<span class="source-head"><strong>'+esc(r.mode.replace(/_/g," "))+
@@ -90,6 +96,7 @@ async function load(){
     if(data.schema!=="cairn.source-geography.v1"||!Array.isArray(data.sources)||data.sources.length>400)
       throw Error("Unsupported or oversized geographic inventory");
     rows=data.sources;countries=data.country_jurisdictions||[];
+    $("coverageCount").setAttribute("role","status");
     const numbers=[
       [data.source_modes_total,"Documented source modes"],
       [data.currently_checked_modes,"Recently checked sources"],
@@ -103,7 +110,8 @@ async function load(){
       const span=document.createElement("span");span.textContent=label;
       item.append(strong,span);summary.append(item);
     }
-    $("coverageClearSelection").addEventListener("click",clearSelection);
+    $("coverageClearSelection").addEventListener("click",()=>{clearSelection();$("coverageSearch").focus();});
+    $("coverageResetFilters").addEventListener("click",()=>{clearSelection();$("coverageSearch").focus();});
     $("coverageSearch").addEventListener("input",render);
     $("coverageClass").addEventListener("change",render);
     $("coverageStatus").addEventListener("change",render);
