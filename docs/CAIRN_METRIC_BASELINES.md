@@ -68,3 +68,23 @@ valid receipts do not establish continuous collection or source sampling.
 Check the subsequent public publication separately before closing production
 acceptance. Synthetic fixtures and temporary-copy dry runs are not production
 receipts.
+
+## Independent report arithmetic audit
+
+```sh
+python -m scripts.audit_descriptive_report --report /path/to/metric_cohort_baselines.json
+```
+
+The read-only tool records the file SHA-256, report clock, row and denominator
+consistency, arithmetic agreement within the published rounding tolerance,
+and undefined/unavailable results. It neither changes the report nor reads
+source archives or triggers collection. A report without defined numerical
+values is explicitly classified as having no defined values to check, not
+as a passed arithmetic test. Older reports missing the optional matched-cohort
+counter are supported. A malformed or internally inconsistent report exits
+nonzero.
+
+Use this separately from the retention audit. The former checks published
+arithmetic; the latter checks persistence and exact report identity. Neither
+establishes independent source validity, sampling completeness, or predictive
+performance. File SHA-256 fingerprints the audited bytes, not authenticity.
