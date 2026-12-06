@@ -64,6 +64,22 @@ generalizability.
   without a reviewed contract.
 - Automatic browser assertions establish behavior, not human comprehension.
 
+## First-pass release gates
+
+All four pages must expose an accessible main landmark, stable navigation and
+keyboard bypass. The existing offline browser suite measures time from local
+navigation start to first rendered content on desktop, tablet and phone.
+These measurements are fixture timings only, not live network latency or
+human comprehension. The 15-second test timeout is a smoke-test ceiling,
+not a proposed UX acceptance target. Compare timings across revisions
+without conflating these measures with the 30-second human test.
+
+A first usable release requires working navigation, no silent false claims
+of completeness, explicit unknown and missing states, and essential
+regression tests. Visual polish and optional preferences can follow in a
+later revision. Do not release known data-integrity defects as unfinished
+features.
+
 ## Recording template
 
 | Publication revision | Device / viewport | Page | Interface | Time (s) | Correct facets (0–3) | Unsupported claims | Navigation friction | Notes |
