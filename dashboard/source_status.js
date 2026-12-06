@@ -108,6 +108,13 @@ const statusOf=(raw,at)=>{
 let focus=new URLSearchParams(location.search).get("source");
 if(focus!==null&&!/^[a-zA-Z0-9_-]{1,100}$/.test(focus))focus="";
 let lastRows={},lastSource="",lastChecked=null;
+const expandedSources=new Map();
+function rememberExpanded(host){
+  for(const row of host.querySelectorAll("tr[data-source-mode]")){
+    const details=row.querySelector(".source-details");
+    if(details)expandedSources.set(row.dataset.sourceMode,details.open);
+  }
+}
 function clearFocus(){
   focus=null;
   $("sourceSearch").value="";
@@ -118,12 +125,13 @@ function clearFocus(){
 }
 function draw(rows,source,checkedAt){
   lastRows=rows;lastSource=source;lastChecked=checkedAt;
-  const host=$("sourceRows");host.replaceChildren();
+  const host=$("sourceRows");rememberExpanded(host);host.replaceChildren();
   const counts={good:0,partial:0,stale:0,unknown:0};
   const now=Date.now();
   let shown=0;
   const filter=$("sourceFilter").value;
   const needle=$("sourceSearch").value.trim().toLowerCase();
+  $("sourceResetFilters").disabled=focus===null&&filter==="all"&&!needle;
   const focusNotice=$("sourceSelection");
   focusNotice.hidden=focus===null;
   if(focus!==null)$("sourceSelectionText").textContent=Object.hasOwn(rows,focus)?
@@ -152,7 +160,7 @@ function draw(rows,source,checkedAt){
     const details=document.createElement("details");details.className="source-details";
     const detailTitle=document.createElement("summary");detailTitle.textContent="Source purpose & limitations";
     details.append(detailTitle,description);
-    if(mode===focus)details.open=true;
+    details.open=expandedSources.has(mode)?expandedSources.get(mode):mode===focus;
     name.append(nameLabel,role,details);
     const scope=document.createElement("td");scope.textContent=r.source_scope||"Coverage not characterized";
     const st=document.createElement("td"),pill=document.createElement("span");
@@ -259,7 +267,8 @@ async function refresh(){
   $("sourceRefresh").disabled=false;
 }
 $("sourceRefresh").addEventListener("click",refresh);
-$("sourceClearSelection").addEventListener("click",clearFocus);
+$("sourceClearSelection").addEventListener("click",()=>{clearFocus();$("sourceSearch").focus();});
+$("sourceResetFilters").addEventListener("click",()=>{clearFocus();$("sourceSearch").focus();});
 $("sourceSearch").addEventListener("input",()=>draw(lastRows,lastSource,lastChecked));
 $("sourceFilter").addEventListener("change",()=>draw(lastRows,lastSource,lastChecked));
 refresh();
