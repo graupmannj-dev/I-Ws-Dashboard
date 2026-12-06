@@ -47,9 +47,14 @@ const assert=require("node:assert/strict");
   assert.equal(await page.locator(".source-card").count(),1);
   await page.locator(".source-card summary").first().click();
   assert.match(await page.locator(".source-card").first().innerText(),/Not established/i);
-  await page.locator("#coverageSearch").fill("");
-  await page.locator("#coverageClass").selectOption("all");
+  await page.locator("#coverageSearch").fill("nonmatching-ux-fixture");
+  assert.equal(await page.locator(".source-card").count(),0);
+  await page.locator("#coverageResetFilters").click();
+  assert.equal(await page.locator("#coverageSearch").evaluate(e=>document.activeElement===e),true);
+  assert.equal(await page.locator("#coverageResetFilters").isDisabled(),true);
   assert.equal(await page.locator(".source-card").count(),total);
+  assert.equal(await page.locator('.source-card[data-source-mode="sg_mpa"]').getAttribute("open"),"");
+  assert.equal(await page.locator("#coverageCount").getAttribute("role"),"status");
   await page.unroute("**/aggregate_comparison_history.json");
   await page.route("**/aggregate_comparison_history.json",route=>route.fulfill({json:{
     schema:"cairn.aggregate-comparison-history.v1",warnings_approved:0,status:"unknown",
