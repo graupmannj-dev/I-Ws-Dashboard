@@ -1162,6 +1162,53 @@
         }
       }
     },
+    "60af34904ebef6580f66c0e4c062af1dba171bb52da951220ae03ea963a71d39": {
+      "information_root": "cbp_wait:cbp_wait:230302:2026-12-06:11:58:46",
+      "members": {
+        "beh:b55139256c90beed0e99986cc0c6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-06T18:01:24+00:00",
+          "geography_key": "us-border-port:230302",
+          "geography_label": "Eagle Pass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b55139256c90beed0e99986cc0c6",
+          "information_root": "cbp_wait:cbp_wait:230302:2026-12-06:11:58:46",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon CST",
+            "reported_local_date": "12/6/2026",
+            "reported_local_time": "11:58:46",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 1
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Eagle Pass / Bridge II"
+        }
+      }
+    },
     "60afc6663ffb278ee2b740d7d9e61dbc0e49fc31cbaa71953d08c235d214c680": {
       "information_root": "niord:05f00ba9-b48c-4bfb-a910-cca2ced7e091:1:0:0",
       "members": {
@@ -1672,6 +1719,45 @@
           "source_updated_at": "2026-11-18T00:21:53Z",
           "source_url": "https://niord.dma.dk/#/message/9c9b3baf-65f3-4272-ad53-fa8839c91b2e",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "60f87bbffec253ee96195c6d3ddf4d90794971f5b0378c45f65b8a813b86bfc7": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:cd9e1918cf2c5c4fddaa4612105e",
+      "members": {
+        "beh:fce34441a7bd0d7b0a4bd7ef28a1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-06T15:30:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:fce34441a7bd0d7b0a4bd7ef28a1",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:cd9e1918cf2c5c4fddaa4612105e",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-06T15:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSS20261206006_alert.xml",
+          "title": "Thunderstorm Tonight in Sumatera Selatan"
         }
       }
     },
