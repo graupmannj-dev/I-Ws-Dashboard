@@ -101,3 +101,26 @@ interpret the observations within 30 seconds.
 
 Report page-level outcomes and exact failure modes before changing the design.
 Do not collapse scores into a single percentage that conceals a failed page.
+
+## Offline scoring kit
+
+Copy `docs/ux_trials_blank.csv` to a local trial file. Use anonymous participant
+IDs and a frozen revision, device, page and pair ID. Record two independently
+scored rows for each equivalent task pair, with interface set to `dashboard`
+and `comparison`. Assign the same 30-second exposure budget, randomize order,
+and record actual elapsed time and whether a timeout occurred. Record manually
+scored facets (0–3), unsupported claims (nonnegative count), and timed_out
+(yes/no). Do not enter confidential information or names in the sheet.
+
+Run locally:
+
+```sh
+python -m scripts.summarize_ux_trials path/to/trials.csv
+```
+
+The output retains every pair separately. It does not treat a missing
+comparison as a pass, combine devices or revisions, or infer a study result
+from an empty file. The first-pass candidate rule is three correct facets,
+no unsupported claims, higher accuracy than the comparator, and both trials
+within budget. This is a proposed usability criterion, not an empirical result.
+Record task order and scoring rationale separately in private study notes.
