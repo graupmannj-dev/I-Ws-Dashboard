@@ -567,7 +567,7 @@ def generate(site, generated=None, state_dir=None):
     asset_dir = site / "dashboard"
     asset_dir.mkdir(exist_ok=True)
     for name in ("atlas.css", "cairn-nav.css", "atlas.js", "layers.js", "countries.geojson",
-                 "hypotheses.css", "hypotheses.js", "ordinal_demo.js",
+                 "hypotheses.css", "hypotheses.js", "ordinal_demo.js", "humanitarian_research.js",
                  "coverage.css", "coverage.js"):
         shutil.copyfile(WEB / name, asset_dir / name)
     if not (site / "layers.json").exists():
@@ -583,6 +583,7 @@ def generate(site, generated=None, state_dir=None):
     shutil.copyfile(WEB / "atlas.html", prior)
     shutil.copyfile(WEB / "sources.html", site / "sources.html")
     shutil.copyfile(WEB / "hypotheses.html", site / "hypotheses.html")
+    shutil.copyfile(WEB / "humanitarian_research.html", site / "humanitarian_research.html")
     shutil.copyfile(WEB / "coverage.html", site / "coverage.html")
     shutil.copyfile(WEB / "source_status.js", asset_dir / "source_status.js")
     return payload
