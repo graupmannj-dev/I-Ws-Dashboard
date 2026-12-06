@@ -424,6 +424,53 @@
         }
       }
     },
+    "ec550969c0723f7280adf255958252d839e8af54118134a536b60f2e20376bbc": {
+      "information_root": "cbp_wait:cbp_wait:250302:2026-12-05:23:47:16",
+      "members": {
+        "beh:383e0e04182ae45bf9d5d0a69481": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-06T07:51:37+00:00",
+          "geography_key": "us-border-port:250302",
+          "geography_label": "Calexico",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:383e0e04182ae45bf9d5d0a69481",
+          "information_root": "cbp_wait:cbp_wait:250302:2026-12-05:23:47:16",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/5/2026",
+            "reported_local_time": "23:47:16",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calexico / West"
+        }
+      }
+    },
     "ec55903c35a35a9b4c73493bd8af19c4241479cb673d80ccb668d7cc42e94ad7": {
       "information_root": "cbp_wait:cbp_wait:535503:2026-11-23:20:14:19",
       "members": {
@@ -1362,6 +1409,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Veterans International"
+        }
+      }
+    },
+    "ecd686b723024e753eb3c0500fccc66e5d503a0c6119255349f4d54cb6fa34cb": {
+      "information_root": "wiki_edits:wiki_edits:ar:20261206T07",
+      "members": {
+        "beh:159875c24c61b837d370b6ec51ba": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-06T07:47:47Z",
+          "first_observed_at": "2026-12-06T07:47:47+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:159875c24c61b837d370b6ec51ba",
+          "information_root": "wiki_edits:wiki_edits:ar:20261206T07",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-06T07:47:47Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 344,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 18,
+                "title": "خلية كبدية"
+              },
+              {
+                "count": 10,
+                "title": "المجلس الدولي للتمور"
+              },
+              {
+                "count": 10,
+                "title": "لخضر بلومي"
+              },
+              {
+                "count": 9,
+                "title": "بارك تشان ووك"
+              },
+              {
+                "count": 8,
+                "title": "البروفيسور (مسلسل البروفيسور)"
+              },
+              {
+                "count": 7,
+                "title": "ألفارو مورتي"
+              },
+              {
+                "count": 6,
+                "title": "متحف ديتسونغ الوطني للتاريخ الطبيعي"
+              },
+              {
+                "count": 5,
+                "title": "فيورد (فلم)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ar.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ar public article-edit activity (sampled)"
         }
       }
     },

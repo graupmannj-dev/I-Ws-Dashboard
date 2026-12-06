@@ -169,6 +169,46 @@
         }
       }
     },
+    "99199bfccec06c94a82e00da413dc3fb492c09347069001bcd6dbd83a6aa01c4": {
+      "information_root": "bmkg_quake:bmkg_quake:ffb8f33ccec96aa46a6c3ea724f4",
+      "members": {
+        "beh:835e5880e725f9f6642e9063bcd9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_quake",
+          "direct_measurement": true,
+          "event_at": "2026-12-06T06:03:18Z",
+          "first_observed_at": "2026-12-06T07:51:37+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_earthquake_epicenter",
+          "id": "beh:835e5880e725f9f6642e9063bcd9",
+          "information_root": "bmkg_quake:bmkg_quake:ffb8f33ccec96aa46a6c3ea724f4",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_quake",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_seismic_reporting_may_represent_same_usgs_event",
+          "source_family": "environmental_context",
+          "source_kind": "national_seismic_measurement_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "depth_km": 595.0,
+            "name": "earthquake_magnitude",
+            "possible_same_physical_event_as_usgs": true,
+            "unit": "source_reported_magnitude",
+            "value": 5.1
+          },
+          "source_scope": "Indonesia BMKG 15 latest magnitude-5+ earthquakes; not global; same physical events may appear in USGS",
+          "source_updated_at": null,
+          "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+          "title": "BMKG earthquake M5.1 · 89 km TimurLaut BANGKALAN-JATIM"
+        }
+      }
+    },
     "991c71b3bbf04e3f0c41e1a4f6167ef6a462e995039760b1313116ad4843ef8b": {
       "information_root": "niord:6992c50e-3278-4d81-bd9e-4b89f93dcd51:2:0:0",
       "members": {
@@ -1420,6 +1460,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Columbus"
+        }
+      }
+    },
+    "99ebe2ac49d43c1516428b14eb22a9cbde0f35649efb44dab0f32f3b35aae4ac": {
+      "information_root": "cbp_wait:cbp_wait:021201:2026-12-06:02:47:16",
+      "members": {
+        "beh:d29e89b0188a536e1acd83184a13": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-06T07:51:37+00:00",
+          "geography_key": "us-border-port:021201",
+          "geography_label": "Highgate Springs",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d29e89b0188a536e1acd83184a13",
+          "information_root": "cbp_wait:cbp_wait:021201:2026-12-06:02:47:16",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 am EST",
+            "reported_local_date": "12/6/2026",
+            "reported_local_time": "02:47:16",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Highgate Springs"
         }
       }
     },
