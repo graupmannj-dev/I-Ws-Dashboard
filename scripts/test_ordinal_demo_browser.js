@@ -54,6 +54,19 @@ const origin="http://127.0.0.1:8765";
    assert.match(await $("demoHistory").textContent(),/No practice revisions/);
    assert.equal(errors.length,0,errors.join("; "));
    console.log("Isolated fictional ordinal practice PASS at "+viewport.width+"px");
+   requests.length=0;
+   await page.goto(origin+"/humanitarian_research.html",{waitUntil:"load"});
+   assert.equal(await page.locator("#research-status").innerText(),"3 historical claims checked automatically; 7 fixed annual observations.");
+   assert.equal(await page.locator("#research-endpoint .research-result").innerText(),"Consistent with fixed observations");
+   assert.match(await page.locator("#research-endpoint").innerText(),/\+39\.45 million/);
+   assert.equal(await page.locator("#research-annual .research-result").innerText(),"Inconsistent with fixed observations");
+   assert.match(await page.locator("#research-annual").innerText(),/5 of 6 comparisons increased/);
+   assert.equal(await page.locator("#research-decline .research-result").innerText(),"Consistent with fixed observations");
+   assert.match(await page.locator("#research-decline").innerText(),/-5\.42 million/);
+   assert.equal(await page.locator("#research-values tr").count(),7);
+   assert.ok(requests.every(url=>url.startsWith(origin+"/")&&!url.endsWith(".json")&&!url.includes("/hypotheses.js")));
+   assert.equal(errors.length,0,errors.join("; "));
+   console.log("Fixed historical humanitarian claim checks PASS at "+viewport.width+"px");
    await page.close();
   }
  }finally{await browser.close();}
