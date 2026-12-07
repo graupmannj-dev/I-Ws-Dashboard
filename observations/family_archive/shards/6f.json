@@ -1,5 +1,52 @@
 {
   "roots": {
+    "6f024513bb0912344de986f95d2be928f7d6f89f8f9208b0f009deaed2a20ba4": {
+      "information_root": "cbp_wait:cbp_wait:011502:2026-12-06:19:18:40",
+      "members": {
+        "beh:2c0b038e83a77470c099d5ccc47c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-07T00:24:25+00:00",
+          "geography_key": "us-border-port:011502",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:2c0b038e83a77470c099d5ccc47c",
+          "information_root": "cbp_wait:cbp_wait:011502:2026-12-06:19:18:40",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/6/2026",
+            "reported_local_time": "19:18:40",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Milltown"
+        }
+      }
+    },
     "6f0d40141525c5eff36f8d3655bd7b408a07a65c2d39b51c7f9749c0bfbfc925": {
       "information_root": "niord:9e345aa9-0c3b-40a4-b93d-0509beaf3267:0:7:0",
       "members": {
@@ -681,6 +728,45 @@
           "source_updated_at": null,
           "source_url": "https://ru.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia ru public article-edit activity (sampled)"
+        }
+      }
+    },
+    "6f7427d2ed9ced51c976a5b391d7bbee5d49cf4af042a6215b337c6438fe179e": {
+      "information_root": "inmet_br:inmet_br:446e802c9e84e473e17fdda87a50",
+      "members": {
+        "beh:b6d80f275cda63a3bab72d2049d4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-07T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b6d80f275cda63a3bab72d2049d4",
+          "information_root": "inmet_br:inmet_br:446e802c9e84e473e17fdda87a50",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-07T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56616",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo"
         }
       }
     },

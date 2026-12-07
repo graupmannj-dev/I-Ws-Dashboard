@@ -1269,6 +1269,46 @@
         }
       }
     },
+    "62d46d1020a5eaca31bf7a3a5c4dadbef5119145c20f1d3cc9a3c74cb6656cdd": {
+      "information_root": "coops:9414290:20261207T0018Z",
+      "members": {
+        "beh:781fd22883e5da7a98cc71ab9ea8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T00:18:00Z",
+          "first_observed_at": "2026-12-07T00:18:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:781fd22883e5da7a98cc71ab9ea8",
+          "information_root": "coops:9414290:20261207T0018Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-07T00:18:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "9414290",
+            "unit": "meters_MLLW",
+            "value": 0.111
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290",
+          "title": "San Francisco, CA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "62d4c5e38e2f329facc36a54d6745bd521aa8a4e6f01faeb7f01e010a064c44b": {
       "information_root": "niord:6e27e75b-6823-4825-9156-3cf7019fd92d:3:0:1",
       "members": {
@@ -1412,6 +1452,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-24T03%3A38%3A44&updatedTo=2026-11-26T03%3A38%3A44",
           "title": "Domestic Abuse Support Services in Herefordshire - Contract award · Herefordshire Council"
+        }
+      }
+    },
+    "62e92d6b345a34f8cfca5644891a42d5eb644b45fb4fe47256dd1d5c6d7a8bc7": {
+      "information_root": "ons_br:ons_br:SECO:20261206T030000Z",
+      "members": {
+        "beh:ecbfa86eb16d206978b13971c6fa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-06T03:00:00Z",
+          "first_observed_at": "2026-12-07T00:24:25+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:ecbfa86eb16d206978b13971c6fa",
+          "information_root": "ons_br:ons_br:SECO:20261206T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-05",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 41541.37
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
         }
       }
     },

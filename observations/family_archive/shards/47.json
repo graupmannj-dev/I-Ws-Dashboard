@@ -33,6 +33,53 @@
         }
       }
     },
+    "47017e5809e362a037a2aee65639992b15a52a830b86cb87821e818f51936aa4": {
+      "information_root": "cbp_wait:cbp_wait:260802:2026-12-06:17:18:40",
+      "members": {
+        "beh:3e8fcc181f2d82b246f4271020d1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-07T00:24:25+00:00",
+          "geography_key": "us-border-port:260802",
+          "geography_label": "San Luis",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3e8fcc181f2d82b246f4271020d1",
+          "information_root": "cbp_wait:cbp_wait:260802:2026-12-06:17:18:40",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/6/2026",
+            "reported_local_time": "17:18:40",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Luis / San Luis II"
+        }
+      }
+    },
     "47108d4e3497ce290b4d5391b3f87adfa2e7a9f2611fe82368a2b0cb0606c1db": {
       "information_root": "cbp_wait:cbp_wait:260301:2026-11-28:23:35:54",
       "members": {
@@ -1214,6 +1261,46 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Whirlpool Bridge"
+        }
+      }
+    },
+    "47eebfa88ceea2f72fa5d6be84c0309e4cd7bd0aceaff661651af3266049aba1": {
+      "information_root": "coops:8724580:20261207T0012Z",
+      "members": {
+        "beh:040e9789f29f0c05be0ed1035b0c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T00:12:00Z",
+          "first_observed_at": "2026-12-07T00:12:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:040e9789f29f0c05be0ed1035b0c",
+          "information_root": "coops:8724580:20261207T0012Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-07T00:12:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.71
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
         }
       }
     },
