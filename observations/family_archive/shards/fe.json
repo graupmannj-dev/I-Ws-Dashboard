@@ -94,6 +94,52 @@
         }
       }
     },
+    "fe173cca1336eb5a451c437b7f63f6fecc092751c087a4ac60cc3c4a82470f95": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261207T11",
+      "members": {
+        "beh:a88231eb74d22ad96361f72c24ec": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-07T13:50:42+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:a88231eb74d22ad96361f72c24ec",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261207T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-07T11:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 1609094,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "fe1a8e1a292cab6c3ada2b69b7df5f3998341e079e1dd20dd5124c8dc31dcde6": {
       "information_root": "wiki_edits:wiki_edits:hi:20261128T08",
       "members": {
@@ -429,6 +475,81 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS4766"
+        }
+      }
+    },
+    "fe62f50cb1046778debc60916a8334a408b1c9f6dce034d64fd68335a0b524de": {
+      "information_root": "wiki_edits:wiki_edits:id:20261207T13",
+      "members": {
+        "beh:4add65a0afc455dd0eaf287eba6e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-07T13:45:33Z",
+          "first_observed_at": "2026-12-07T13:45:33+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:4add65a0afc455dd0eaf287eba6e",
+          "information_root": "wiki_edits:wiki_edits:id:20261207T13",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-07T13:45:33Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 166,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 14,
+                "title": "D'Academy (musim 8)"
+              },
+              {
+                "count": 9,
+                "title": "Sinekdoke"
+              },
+              {
+                "count": 8,
+                "title": "Serangan Asmat 2026"
+              },
+              {
+                "count": 8,
+                "title": "Tecno Mobile"
+              },
+              {
+                "count": 7,
+                "title": "Daftar Menteri Sumber Daya Manusia Malaysia"
+              },
+              {
+                "count": 7,
+                "title": "Identitas (filsafat)"
+              },
+              {
+                "count": 7,
+                "title": "JAFF Indonesian Screen Awards"
+              },
+              {
+                "count": 6,
+                "title": "Unjuk rasa dan kerusuhan Papua 2026"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 259
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
         }
       }
     },

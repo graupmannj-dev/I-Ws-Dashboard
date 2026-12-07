@@ -78,6 +78,53 @@
         }
       }
     },
+    "3c28c1678609ebd475ab03857de821f3b03022a95e13d58663fd6e8b8beafca7": {
+      "information_root": "cbp_wait:cbp_wait:230701:2026-12-07:07:40:32",
+      "members": {
+        "beh:498779dafdc5dda7d5fd7273c99f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-07T13:50:42+00:00",
+          "geography_key": "us-border-port:230701",
+          "geography_label": "Rio Grande City",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:498779dafdc5dda7d5fd7273c99f",
+          "information_root": "cbp_wait:cbp_wait:230701:2026-12-07:07:40:32",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/7/2026",
+            "reported_local_time": "07:40:32",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Rio Grande City"
+        }
+      }
+    },
     "3c362aa48c24c45c058c8af921c73d2a37a5d5c5eff15e3c8450675e8bbd27e8": {
       "information_root": "eonet:EONET_26792",
       "members": {
@@ -1281,6 +1328,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Hidalgo/Pharr / Pharr"
+        }
+      }
+    },
+    "3ceafe7c353ffec592b399e7ae222c59b556b7a075771eefea196afad077df13": {
+      "information_root": "wiki_edits:wiki_edits:ar:20261207T13",
+      "members": {
+        "beh:6e5420f67fb82462fda03846f40a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-07T13:48:13Z",
+          "first_observed_at": "2026-12-07T13:48:13+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6e5420f67fb82462fda03846f40a",
+          "information_root": "wiki_edits:wiki_edits:ar:20261207T13",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-07T13:48:13Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 497,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 2,
+                "title": "الدروك-(قبيله)"
+              },
+              {
+                "count": 2,
+                "title": "ثيودور روسكو"
+              },
+              {
+                "count": 2,
+                "title": "روكي بالبوا"
+              },
+              {
+                "count": 1,
+                "title": "HTTP/3"
+              },
+              {
+                "count": 1,
+                "title": "IC 10"
+              },
+              {
+                "count": 1,
+                "title": "IC 342"
+              },
+              {
+                "count": 1,
+                "title": "NGC 1"
+              },
+              {
+                "count": 1,
+                "title": "NGC 1003"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ar.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ar public article-edit activity (sampled)"
         }
       }
     },
