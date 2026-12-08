@@ -769,6 +769,44 @@
         }
       }
     },
+    "8672d32571877220bf22dfd4c5de3cce06fc346efee0e7931fe0f7ded7d71294": {
+      "information_root": "usgs:us6000ugyx",
+      "members": {
+        "beh:77a6507597ca6f870f1eda5f2a0a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-08T11:59:43Z",
+          "first_observed_at": "2026-12-08T11:59:43+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:77a6507597ca6f870f1eda5f2a0a",
+          "information_root": "usgs:us6000ugyx",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-08T12:17:01Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugyx",
+          "title": "M 4.5 - 11 km SW of Camargo, Bolivia"
+        }
+      }
+    },
     "867fb4d65281bfe05b00cac0b63c3e3875df523cd388aba692fa434141335fa6": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:37d02a13f05ee15713ac7d45706e",
       "members": {
@@ -913,6 +951,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-30T03%3A00%3A30&updatedTo=2026-12-02T03%3A00%3A30",
           "title": "Raddlebarn Primary Catering Tender · Raddlebarn Primary"
+        }
+      }
+    },
+    "86912709edca8b0363bb57ec60e6396957aaffd187a7e4ead5c6eb49826a4c37": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-12-08:11:39:03",
+      "members": {
+        "beh:67d48436033d23a39a2df81a2b71": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-08T18:48:34+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:67d48436033d23a39a2df81a2b71",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-12-08:11:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am MST",
+            "reported_local_date": "12/8/2026",
+            "reported_local_time": "11:39:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
         }
       }
     },
