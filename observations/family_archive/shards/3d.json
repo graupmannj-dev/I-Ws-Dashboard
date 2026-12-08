@@ -75,6 +75,53 @@
         }
       }
     },
+    "3d0580e4aee52674f82ef113ca58cada4393d5790d154cb34c2a2174c74668c9": {
+      "information_root": "cbp_wait:cbp_wait:300403:2026-12-07:20:20:15",
+      "members": {
+        "beh:b365038d4431a754db7c50722a6b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-08T04:31:07+00:00",
+          "geography_key": "us-border-port:300403",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b365038d4431a754db7c50722a6b",
+          "information_root": "cbp_wait:cbp_wait:300403:2026-12-07:20:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/7/2026",
+            "reported_local_time": "20:20:15",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Point Roberts"
+        }
+      }
+    },
     "3d0e407e0f4265825059d194abbf8a123bca3908ebee68de73cd7d772c6107ba": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:7de235bd9ab94d605a8ab5841b61",
       "members": {
@@ -186,6 +233,53 @@
           "source_updated_at": null,
           "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fr public article-edit activity (sampled)"
+        }
+      }
+    },
+    "3d14ee162aa8058d371597aeae9e66281678e04142c9673dff0b4c8450461b24": {
+      "information_root": "ons_br:ons_br:SECO:20261207T030000Z",
+      "members": {
+        "beh:6e75bb98a8c1c326049efbdb52d7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T03:00:00Z",
+          "first_observed_at": "2026-12-08T04:31:07+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:6e75bb98a8c1c326049efbdb52d7",
+          "information_root": "ons_br:ons_br:SECO:20261207T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-06",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 41647.2
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
         }
       }
     },
@@ -590,6 +684,39 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "3d78fb588ca965ee6634c5f81c9bb9c93690bfb1bb4b2f7557b2504d590639fe": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ccd3:115846-2026",
+      "members": {
+        "beh:03f39b362d3d10429c8f0a17189d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-07T22:22:21+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:03f39b362d3d10429c8f0a17189d",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ccd3:115846-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-07T22:22:21Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-06T04%3A28%3A29&updatedTo=2026-12-08T04%3A28%3A29",
+          "title": "South Africa Lodge Limited 404355 · Isle of Wight Council"
         }
       }
     },

@@ -209,6 +209,53 @@
         }
       }
     },
+    "104183ef63d16163720a85556833a11265ed1f7eb4f7917daa1cb87fe5c692ff": {
+      "information_root": "ons_br:ons_br:N:20261207T030000Z",
+      "members": {
+        "beh:c372b5d65a13afe53b5a2fc1ad43": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T03:00:00Z",
+          "first_observed_at": "2026-12-08T04:31:07+00:00",
+          "geography_key": "br-ons-loadarea:N",
+          "geography_label": "North",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:c372b5d65a13afe53b5a2fc1ad43",
+          "information_root": "ons_br:ons_br:N:20261207T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-06",
+            "historical_verified_not_live": true,
+            "load_area_code": "N",
+            "load_area_name": "North",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 9371.196
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS North verified half-hourly system load"
+        }
+      }
+    },
     "104b00b5c4f2ebfeda213d64a565e8e970cfc49d1163b493aea9aad63c6affef": {
       "information_root": "cbp_wait:cbp_wait:010601:2026-11-24:08:50:02",
       "members": {
@@ -1053,6 +1100,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-02T15%3A01%3A47&updatedTo=2026-12-04T15%3A01%3A47",
           "title": "Rochdale Borough Financial Resilience Service · Rochdale Borough Council"
+        }
+      }
+    },
+    "10c042022680ac220bdbf7eafcc94dc261c79a78366f49942b73005b8e13a675": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:ee778a323656f65add313de4a143",
+      "members": {
+        "beh:3cf42edcb2f7ccbfa748606914a2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-08T03:55:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3cf42edcb2f7ccbfa748606914a2",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:ee778a323656f65add313de4a143",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-08T03:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CLG20261208002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Lampung"
         }
       }
     },

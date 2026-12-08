@@ -1385,6 +1385,45 @@
         }
       }
     },
+    "1fcc08ba7d7c0e92a1eeae16421b9f756cab62459ac241df60cb14631fcca805": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:e8fe88041fa41fabc8dce4a59393",
+      "members": {
+        "beh:62dda4f15202ac1d8b65dcdafa27": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-08T01:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:62dda4f15202ac1d8b65dcdafa27",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:e8fe88041fa41fabc8dce4a59393",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-08T01:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSU20261208001_alert.xml",
+          "title": "Thunderstorm This Morning in Sumatera Utara"
+        }
+      }
+    },
     "1fd711a96a1c5a583586390296853a6d3828b0d2fb174155d3395937f176ecf9": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c71f:113234-2026",
       "members": {
@@ -1481,6 +1520,52 @@
           "source_updated_at": "2026-11-27T00:21:53Z",
           "source_url": "https://niord.dma.dk/#/message/efda717e-b7d5-4ae8-a2d1-1af0b35b235a",
           "title": "Denmark. Skagerrak. EK R 48 Tranum S. Firing exercises. Warning."
+        }
+      }
+    },
+    "1fdd62f1ea467c737c2806e2ca042dedd86027df82d421a1b7856b086971e874": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261208T01",
+      "members": {
+        "beh:ae4d217198fb10727a352dc036ac": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-08T04:31:07+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:ae4d217198fb10727a352dc036ac",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261208T01",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-08T01:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 27500,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
         }
       }
     },
