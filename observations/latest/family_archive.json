@@ -1,8 +1,8 @@
 {
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
-  "automatic_topic_count_total": 361,
-  "automatic_topic_document_count_total": 1036,
+  "automatic_topic_count_total": 362,
+  "automatic_topic_document_count_total": 1038,
   "automatic_topic_index": {
     "assignment_explanations": {
       "0265facd0ef6eabdd50cb3069364": {
@@ -1144,6 +1144,33 @@
         "score": null,
         "shared_activity_roles": [],
         "shared_subject_terms": []
+      },
+      "473b7e0baf9d08eb0711f3e46f51": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 0.9963,
+        "method": "aiba.hybrid-local-title-embedding.v1",
+        "raw_text_similarity": 0.6138,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 0.7515,
+        "shared_activity_roles": [
+          "closure"
+        ],
+        "shared_named_subjects": [
+          "bridge",
+          "denmark",
+          "waters",
+          "zealand"
+        ],
+        "shared_subject_terms": [
+          "bridge",
+          "denmark",
+          "passage",
+          "waters",
+          "zealand"
+        ],
+        "subject_geography_compatible": true
       },
       "499836b418416cf3e038113b4002": {
         "independent_corroboration_proven": false,
@@ -3940,6 +3967,15 @@
         ],
         "subject_geography_compatible": true
       },
+      "fa4ca71ec7b2352103f8625cccee": {
+        "independent_corroboration_proven": false,
+        "method": "new_analytical_theme",
+        "review_status": "unreviewed_automatic_topic_seed",
+        "same_incident_proven": false,
+        "score": null,
+        "shared_activity_roles": [],
+        "shared_subject_terms": []
+      },
       "fb204b2475e9f5e9b1af7cc636d9": {
         "independent_corroboration_proven": false,
         "latent_semantic_similarity": 0.9181,
@@ -4183,6 +4219,7 @@
       "4663b8221a66cf573aef1926d027": "family:e5e3a603eee1f8f216f5",
       "46e5efaf74121a8465218c6a5579": "family:12ac7173b9295723ae32",
       "46f591b4b0deeb73c7ae70adc5b8": "family:b3a78bc4ab60a83f5539",
+      "473b7e0baf9d08eb0711f3e46f51": "family:8c664caedd291dbcd10f",
       "499836b418416cf3e038113b4002": "family:43e1683fecc49e349df0",
       "49cb6d1b128fadb94e1b808df4c3": "family:1c628f836d1f68918c22",
       "4a4aa28bc1984add31627b706213": "family:6e277c2d1e6ae54d936b",
@@ -4348,6 +4385,7 @@
       "f8d73e2c5945435553268edc08fd": "family:4059d8bb6991d5e16a81",
       "f91b2ddda44ef0d226519a758a9e": "family:c733ba40ded9c2fca04b",
       "f9e02a81a128704343a7ffa3f941": "family:39223941378a258449fa",
+      "fa4ca71ec7b2352103f8625cccee": "family:eaac98ebc5dd98e3e954",
       "fb204b2475e9f5e9b1af7cc636d9": "family:ef1a67844a6498ec8cc9",
       "fb2f6010b9d6b72846da19da01af": "family:2d80e2e5ef50701a551d",
       "fb4e3347a6b785d7c6258f74b35e": "family:c733ba40ded9c2fca04b",
@@ -6185,6 +6223,30 @@
         },
         "source": "hybrid_local_topic_embedding_v2"
       },
+      "family:8c664caedd291dbcd10f": {
+        "first_document_at": "2026-11-16T09:31:14+00:00",
+        "last_document_at": "2026-12-08T00:00:13+00:00",
+        "matched_document_count": 2,
+        "seed": {
+          "domain": "maritime",
+          "geo": [
+            "denmark"
+          ],
+          "key": "8ea6b01d9669742decaa03971a2c",
+          "publisher": "niord",
+          "source_family": "maritime_restriction",
+          "terms": {
+            "bridge": 1,
+            "closed": 1,
+            "guldborgsund": 1,
+            "passage": 1,
+            "waters": 1,
+            "zealand": 1
+          },
+          "title": "Denmark. The Waters South of Zealand. Guldborgsund. Bridge closed for passage."
+        },
+        "source": "automatic_similarity_v1"
+      },
       "family:909f5ed8d75cf4c7aa59": {
         "first_document_at": "2026-12-02T04:41:32+00:00",
         "last_document_at": "2026-12-02T04:41:32+00:00",
@@ -7097,6 +7159,25 @@
         },
         "source": "hybrid_local_topic_embedding_v2"
       },
+      "family:eaac98ebc5dd98e3e954": {
+        "first_document_at": "2026-12-08T00:00:13+00:00",
+        "last_document_at": "2026-12-08T00:00:13+00:00",
+        "matched_document_count": 1,
+        "seed": {
+          "domain": "aviation",
+          "geo": [],
+          "key": "fa4ca71ec7b2352103f8625cccee",
+          "publisher": "faa",
+          "source_family": "airspace_restriction",
+          "terms": {
+            "city": 1,
+            "lake": 1,
+            "salt": 1
+          },
+          "title": "FAA TFR 6/1611 · SALT LAKE CITY, UT, Thursday, December 10, 2026 UTC"
+        },
+        "source": "hybrid_local_topic_embedding_v2"
+      },
       "family:ed056823683905696d3c": {
         "first_document_at": "2026-11-30T11:50:13+00:00",
         "last_document_at": "2026-11-30T11:50:13+00:00",
@@ -7493,17 +7574,101 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 1036,
-    "total_stable_topics": 361
+    "total_document_assignments": 1038,
+    "total_stable_topics": 362
   },
-  "generated_at": "2026-12-07T21:47:23.731703+00:00",
+  "generated_at": "2026-12-08T00:48:32.046863+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 5,
+  "new_records_added": 3,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 9973,
+  "record_count_total": 9976,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "official_scheduled_restriction_not_military_preparation",
+      "collection_mode": "live_airspace",
+      "direct_measurement": false,
+      "event_at": null,
+      "first_observed_at": "2026-12-08T00:00:13+00:00",
+      "geography_key": "source-footprint:33d92181f1d3f5de2fa9038e",
+      "geography_label": "Official MultiPolygon notice area",
+      "geography_precision": "provider_defined_notice_boundary_not_event_point",
+      "id": "beh:f421247501e55896795880b2866e",
+      "information_root": "faa:6/1455:0:0",
+      "origin": "behavioral_registry",
+      "provider": "faa",
+      "published_at": null,
+      "restriction_status": "within_published_validity_window_not_verified_active",
+      "scheduled_valid_from": "2026-12-07T17:00:00Z",
+      "scheduled_valid_until": "2026-12-08T01:00:00Z",
+      "source_dependency_class": null,
+      "source_family": "airspace_restriction",
+      "source_kind": "official_restriction_notice",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://tfr.faa.gov/6_1455.html",
+      "title": "FAA TFR 6/1455 · BRIDGEPORT, CA, Monday, December 7, 2026 through Tuesday, December 8, 2026 UTC"
+    },
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "official_scheduled_restriction_not_military_preparation",
+      "collection_mode": "live_airspace",
+      "direct_measurement": false,
+      "event_at": null,
+      "first_observed_at": "2026-12-08T00:00:13+00:00",
+      "geography_key": "source-footprint:b314592ac0973bc1d4d84fa1",
+      "geography_label": "Official MultiPolygon notice area",
+      "geography_precision": "provider_defined_notice_boundary_not_event_point",
+      "id": "beh:d156b98a52c523dfa9734f1219a4",
+      "information_root": "faa:6/1611:0:0",
+      "origin": "behavioral_registry",
+      "provider": "faa",
+      "published_at": null,
+      "restriction_status": "scheduled_not_yet_effective",
+      "scheduled_valid_from": "2026-12-10T14:00:00Z",
+      "scheduled_valid_until": "2026-12-10T23:00:00Z",
+      "source_dependency_class": null,
+      "source_family": "airspace_restriction",
+      "source_kind": "official_restriction_notice",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://tfr.faa.gov/6_1611.html",
+      "title": "FAA TFR 6/1611 · SALT LAKE CITY, UT, Thursday, December 10, 2026 UTC"
+    },
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "official_scheduled_restriction_not_military_preparation",
+      "collection_mode": "live_maritime",
+      "direct_measurement": false,
+      "event_at": null,
+      "first_observed_at": "2026-12-08T00:00:13+00:00",
+      "geography_key": "source-notice-point:54.75885:11.86620",
+      "geography_label": "Official notice position",
+      "geography_precision": "provider_defined_notice_point_not_incident",
+      "id": "beh:b63ad88e0acf6aadf1ae9a792e75",
+      "information_root": "niord:1383f668-b622-40c9-af4d-0fc086e6b72e:0:0:0",
+      "origin": "behavioral_registry",
+      "provider": "niord",
+      "published_at": null,
+      "restriction_status": "within_published_validity_window_not_verified_active",
+      "scheduled_valid_from": "2026-12-07T10:29:42Z",
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "maritime_restriction",
+      "source_kind": "official_restriction_notice",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": "2026-12-07T10:29:42Z",
+      "source_url": "https://niord.dma.dk/#/message/1383f668-b622-40c9-af4d-0fc086e6b72e",
+      "title": "Denmark. The Waters South of Zealand. Guldborg Sund. Kong Frederik IX's Bro. Bridge closed for passage."
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -194706,227 +194871,17 @@
       "source_updated_at": null,
       "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
       "title": "Wikipedia sw public article-edit activity (sampled)"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "wiki_edits",
-      "direct_measurement": false,
-      "event_at": "2026-11-26T17:03:44Z",
-      "first_observed_at": "2026-11-26T17:03:44+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:97e2d72f5882ee3159a049932b75",
-      "information_root": "wiki_edits:wiki_edits:ja:20261126T17",
-      "origin": "behavioral_registry",
-      "provider": "wiki_edits",
-      "published_at": "2026-11-26T17:03:44Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "public_encyclopedia_edit_aggregate",
-      "source_family": "public_attention",
-      "source_kind": "bounded_public_edit_count_not_event_verification",
-      "source_measurement": {
-        "baseline_status": "not_calibrated",
-        "distinct_articles_in_sample": 376,
-        "maximum_returned_edits": 500,
-        "most_edited_article_counts": [
-          {
-            "count": 9,
-            "title": "サンジェイ・インターナショナル"
-          },
-          {
-            "count": 9,
-            "title": "ペク・ジホン"
-          },
-          {
-            "count": 5,
-            "title": "張凌赫"
-          },
-          {
-            "count": 5,
-            "title": "日中国境"
-          },
-          {
-            "count": 4,
-            "title": "にっぽん縦断 こころ旅"
-          },
-          {
-            "count": 4,
-            "title": "はぐれ医者・お命預かります!"
-          },
-          {
-            "count": 4,
-            "title": "カミーノ (スター・ウォーズ)"
-          },
-          {
-            "count": 4,
-            "title": "サッカースコットランド代表"
-          }
-        ],
-        "name": "sampled_edits_last_three_hours",
-        "sample_cap_reached": true,
-        "unit": "edits",
-        "value": 500
-      },
-      "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
-      "source_updated_at": null,
-      "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
-      "title": "Wikipedia ja public article-edit activity (sampled)"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "wiki_edits",
-      "direct_measurement": false,
-      "event_at": "2026-11-26T17:03:34Z",
-      "first_observed_at": "2026-11-26T17:03:34+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:c0449c3d6e81e973bdf655298699",
-      "information_root": "wiki_edits:wiki_edits:tr:20261126T17",
-      "origin": "behavioral_registry",
-      "provider": "wiki_edits",
-      "published_at": "2026-11-26T17:03:34Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "public_encyclopedia_edit_aggregate",
-      "source_family": "public_attention",
-      "source_kind": "bounded_public_edit_count_not_event_verification",
-      "source_measurement": {
-        "baseline_status": "not_calibrated",
-        "distinct_articles_in_sample": 423,
-        "maximum_returned_edits": 500,
-        "most_edited_article_counts": [
-          {
-            "count": 6,
-            "title": "1982'de Türkiye"
-          },
-          {
-            "count": 6,
-            "title": "Mizah"
-          },
-          {
-            "count": 4,
-            "title": "14 Temmuz"
-          },
-          {
-            "count": 4,
-            "title": "Mehmed: Fetihler Sultanı karakterleri listesi"
-          },
-          {
-            "count": 3,
-            "title": "2027 Avrupa Oyunları"
-          },
-          {
-            "count": 3,
-            "title": "Büyük Varneti"
-          },
-          {
-            "count": 3,
-            "title": "I'm Breathless"
-          },
-          {
-            "count": 3,
-            "title": "Küçük Varneti"
-          }
-        ],
-        "name": "sampled_edits_last_three_hours",
-        "sample_cap_reached": false,
-        "unit": "edits",
-        "value": 476
-      },
-      "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
-      "source_updated_at": null,
-      "source_url": "https://tr.wikipedia.org/wiki/Special:RecentChanges",
-      "title": "Wikipedia tr public article-edit activity (sampled)"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "wiki_edits",
-      "direct_measurement": false,
-      "event_at": "2026-11-26T17:03:33Z",
-      "first_observed_at": "2026-11-26T17:03:33+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:004d2f261fdfcc8a00a44cdd145c",
-      "information_root": "wiki_edits:wiki_edits:ko:20261126T17",
-      "origin": "behavioral_registry",
-      "provider": "wiki_edits",
-      "published_at": "2026-11-26T17:03:33Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "public_encyclopedia_edit_aggregate",
-      "source_family": "public_attention",
-      "source_kind": "bounded_public_edit_count_not_event_verification",
-      "source_measurement": {
-        "baseline_status": "not_calibrated",
-        "distinct_articles_in_sample": 308,
-        "maximum_returned_edits": 500,
-        "most_edited_article_counts": [
-          {
-            "count": 22,
-            "title": "민주 깃발 목록"
-          },
-          {
-            "count": 17,
-            "title": "호이트 액스턴"
-          },
-          {
-            "count": 15,
-            "title": "윌리엄 워커"
-          },
-          {
-            "count": 11,
-            "title": "조셉 W. 마틴 주니어"
-          },
-          {
-            "count": 9,
-            "title": "황우여"
-          },
-          {
-            "count": 6,
-            "title": "FC 빅토리아 플젠"
-          },
-          {
-            "count": 6,
-            "title": "Wild Frontier"
-          },
-          {
-            "count": 6,
-            "title": "국가기술자격"
-          }
-        ],
-        "name": "sampled_edits_last_three_hours",
-        "sample_cap_reached": true,
-        "unit": "edits",
-        "value": 500
-      },
-      "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
-      "source_updated_at": null,
-      "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
-      "title": "Wikipedia ko public article-edit activity (sampled)"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 9973,
+  "root_count_total": 9976,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 0.0,
+      "age_hours": 3.02,
       "checked_at": "2026-12-07T21:47:06Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -194938,43 +194893,40 @@
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "bmkg_nowcast",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "bmkg_quake",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Indonesia BMKG 15 latest magnitude-5+ earthquakes; not global; same physical events may appear in USGS",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "cbp_wait",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "CBP public northern/southern border commercial waits (port-local clocks; not volume)",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 0.91,
+      "age_hours": 3.93,
       "checked_at": "2026-12-07T20:52:45Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -194986,55 +194938,51 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "coops",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "NOAA CO-OPS three monitored U.S. station levels",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "eonet",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "NASA EONET open events, seven-day bounded global sample",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "imd_in",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "India Meteorological Department CAP RSS relayed by WMO Alert Hub; India-only, not a second observer",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "inmet_br",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "ioda": {
-      "age_hours": 0.0,
+      "age_hours": 3.02,
       "checked_at": "2026-12-07T21:47:06Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -195046,29 +194994,31 @@
       "truncated_or_partial": false
     },
     "live_airspace": {
-      "age_hours": 11.29,
-      "checked_at": "2026-12-07T10:29:34Z",
-      "missingness": "not_measured_not_zero",
+      "age_hours": 0.81,
+      "checked_at": "2026-12-08T00:00:08Z",
+      "first_provider_baseline": false,
+      "missingness": "partial_sampling_not_worldwide_exhaustive",
       "mode": "live_airspace",
       "provider_status": "partial",
-      "snapshot_at": "2026-12-07T10:29:34Z",
+      "snapshot_at": "2026-12-08T00:00:08Z",
       "source_scope": "FAA temporary flight restrictions: United States only",
-      "status": "stale_or_unavailable",
+      "status": "current_partial",
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 11.29,
-      "checked_at": "2026-12-07T10:29:34Z",
-      "missingness": "not_measured_not_zero",
+      "age_hours": 0.81,
+      "checked_at": "2026-12-08T00:00:08Z",
+      "first_provider_baseline": false,
+      "missingness": "partial_sampling_not_worldwide_exhaustive",
       "mode": "live_maritime",
       "provider_status": "partial",
-      "snapshot_at": "2026-12-07T10:29:34Z",
+      "snapshot_at": "2026-12-08T00:00:08Z",
       "source_scope": "Danish Maritime Authority Niord notices: regional Baltic/North Sea",
-      "status": "stale_or_unavailable",
+      "status": "current_partial",
       "truncated_or_partial": true
     },
     "nga": {
-      "age_hours": 0.0,
+      "age_hours": 3.02,
       "checked_at": "2026-12-07T21:47:06Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
@@ -195079,19 +195029,18 @@
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "nws",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "NWS marine weather alerts (bounded United States sample)",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 13.48,
+      "age_hours": 16.5,
       "checked_at": "2026-12-07T08:18:28Z",
       "missingness": "not_measured_not_zero",
       "mode": "official",
@@ -195102,103 +195051,95 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "ons_br",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "provider_bounded_not_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "ripe",
       "provider_status": "collected",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "registered, exact-ID forecast contracts only",
-      "status": "current",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "ris_bgp",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "saws_za": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "saws_za",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "South African Weather Service CAP RSS relayed by WMO Alert Hub; South Africa-only",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "sg_mpa",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Maritime & Port Authority of Singapore monthly arrivals >75 GT by vessel type; selected latest months, publication lag, Singapore-only, not live AIS",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "provider_bounded_not_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "swpc",
       "provider_status": "collected",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "registered, exact-ID forecast contracts only",
-      "status": "current",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "tw_power",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Taiwan Taipower public nationwide current load snapshot and publisher release clock, not power-station or local outage data",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "uk_tenders": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "uk_tenders",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "UK Find a Tender official two-day bounded release sample",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -195210,19 +195151,18 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "provider_bounded_not_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "usgs",
       "provider_status": "collected",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "USGS M4.5+ earthquake feed (one-day global sample)",
-      "status": "current",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "watchlist": {
-      "age_hours": 13.48,
+      "age_hours": 16.5,
       "checked_at": "2026-12-07T08:18:29Z",
       "missingness": "not_measured_not_zero",
       "mode": "watchlist",
@@ -195233,15 +195173,14 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 7.98,
+      "age_hours": 11.01,
       "checked_at": "2026-12-07T13:48:13Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "wiki_edits",
       "provider_status": "partial",
       "snapshot_at": "2026-12-07T13:48:13Z",
       "source_scope": "Wikipedia global 14-edition main-namespace edit sample (language not location)",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     }
   },
