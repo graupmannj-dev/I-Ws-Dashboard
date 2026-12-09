@@ -251,7 +251,8 @@ def assess(dossiers, registry, archive, gdelt_trends, provider_baselines, config
                 role = cfg["role"]
                 hazard = (row.get("source_family") in HAZARD_FAMILIES or
                           mode in HAZARD_MODES)
-                qualifies = bool(QUOTED_CLAIM.search(title) or NEGATED.search(title)
+                neg_check_title = re.sub(r"\bdo\s+not\s+travel\b", " ", title, flags=re.I)
+                qualifies = bool(QUOTED_CLAIM.search(title) or NEGATED.search(neg_check_title)
                                  or PLANNED.search(title)
                                  or (role != "context_candidate" and
                                      kind != "current_provider_not_event_verified")
