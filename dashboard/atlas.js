@@ -1776,6 +1776,9 @@ function renderQueueList(){
   const rows=Array.isArray(state.atlas?.intake_queue)?state.atlas.intake_queue:[];
   $("watchCount").textContent="("+rows.length+")";
   $("watchFoot").textContent="Accepted public reports · unverified.";
+  const note=document.createElement("p");note.className="behavior-empty";
+  note.textContent="UNREVIEWED SOURCE EVIDENCE · not verified warnings.";
+  list.appendChild(note);
   const filters=document.createElement("div");filters.className="queue-toolbar";
   const search=document.createElement("input");
   search.type="search";search.placeholder="Find source, event, or case";search.setAttribute("aria-label","Search source queue");
@@ -1837,6 +1840,9 @@ function renderPipelineList(){
     e.textContent="No validated visibility audit in this published build. Missing is not zero.";
     list.appendChild(e);return;
   }
+  const note=document.createElement("p");note.className="behavior-empty";
+  note.textContent="COUNTS DESCRIBE DIFFERENT FUNNELS · No counts are verified threats.";
+  list.appendChild(note);
   const metrics=[
     ["Accepted analyst reports",f.analyst_intake_accepted],
     ["New reports to review",f.new_source_reports_for_review],
