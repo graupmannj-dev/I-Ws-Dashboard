@@ -843,6 +843,52 @@
         }
       }
     },
+    "32841afd214979611f270021ca0805a9eb379df3ae291f01f31444886e8cff59": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261209T15",
+      "members": {
+        "beh:5b3f4555323f72b15110f0e63a79": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:5b3f4555323f72b15110f0e63a79",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261209T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-09T15:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 1409276,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "328466c88da7aeea3ae4594f842191d4febe9490510d05d388fe5c6a6c3de296": {
       "information_root": "nws:2b1c058616bb09371958d476",
       "members": {
@@ -1327,6 +1373,50 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueea",
           "title": "M 5.4 - 284 km ESE of Attu Station, Alaska"
+        }
+      }
+    },
+    "32c805a4b9fb7c3394fdcf213a881fcb191442dd8185da47b310823180b4606f": {
+      "information_root": "tw_power:tw_power:20261209T1740Z",
+      "members": {
+        "beh:c0acd185cc2d3ccf67a1e375a17c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_power_snapshot_not_outage_attribution",
+          "collection_mode": "tw_power",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "country:TW",
+          "geography_label": "Taiwan",
+          "geography_precision": "national_not_facility",
+          "id": "beh:c0acd185cc2d3ccf67a1e375a17c",
+          "information_root": "tw_power:tw_power:20261209T1740Z",
+          "origin": "behavioral_registry",
+          "provider": "tw_power",
+          "published_at": "2026-12-09T17:40:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_national_power_snapshot",
+          "source_family": "grid_load",
+          "source_kind": "national_grid_load_aggregate_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "measurement_clock_distinct_from_release_not_verified": true,
+            "name": "nationwide_reported_current_load",
+            "not_grid_frequency_or_outage_attribution": true,
+            "observation_coverage": "single_national_snapshot_not_24h",
+            "reported_utilization_percent": 72.0,
+            "source_published_clock": "2026-12-09T17:40:00Z",
+            "source_value_10k_kilowatts": 2622.0,
+            "unit": "MW",
+            "value": 26220.0
+          },
+          "source_scope": "Taiwan Taipower public nationwide current load snapshot and publisher release clock, not power-station or local outage data",
+          "source_updated_at": null,
+          "source_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+          "title": "Taipower nationwide publicly reported current electricity load"
         }
       }
     },

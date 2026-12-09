@@ -706,6 +706,49 @@
         }
       }
     },
+    "c685bb95a8bf85479586a5d02b8b12fe3c2e11efab8b06b486bcccc9b2a30c1d": {
+      "information_root": "ooni:ooni:telegram:IQ",
+      "members": {
+        "beh:064556ad5cc2d9842dd0ec7a55a8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T17:52:41Z",
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "country:IQ",
+          "geography_label": "IQ",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:064556ad5cc2d9842dd0ec7a55a8",
+          "information_root": "ooni:ooni:telegram:IQ",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-09T17:52:41Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 436,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 454,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "IQ",
+            "test_name": "telegram",
+            "unit": "ratio",
+            "value": 0.9604
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates by country (WhatsApp & Telegram probes); probe-sample dependent, not complete national blackout proof",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=IQ&test_name=telegram",
+          "title": "OONI IQ telegram probe anomaly 96.0% (436/454)"
+        }
+      }
+    },
     "c69165547c29eb016f6facf426964628a155f7dc3f71a922f9d830586e2f9c29": {
       "information_root": "niord:6b7064f4-fb41-4ad6-9d9f-e046b2b4cddf:1:0:1",
       "members": {
@@ -1442,6 +1485,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Champlain"
+        }
+      }
+    },
+    "c6eac7d297d1846931d28564ec4e567b32f10fc105e92eb6eaae79ad710c3bba": {
+      "information_root": "cbp_wait:cbp_wait:535502:2026-12-09:11:49:17",
+      "members": {
+        "beh:2582dcef63d2e48f9382b9930665": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:535502",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:2582dcef63d2e48f9382b9930665",
+          "information_root": "cbp_wait:cbp_wait:535502:2026-12-09:11:49:17",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am CST",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "11:49:17",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 30
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / Veterans International"
         }
       }
     }

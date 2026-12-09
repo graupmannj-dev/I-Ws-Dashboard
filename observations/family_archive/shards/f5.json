@@ -1069,6 +1069,53 @@
         }
       }
     },
+    "f5940b37e32438a1824f0139d46a80b447627b175b0ae1dbec6c3404dda07be1": {
+      "information_root": "cbp_wait:cbp_wait:240104:2026-12-09:10:49:28",
+      "members": {
+        "beh:63b50bb7247ecd8a292189059f5e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:240104",
+          "geography_label": "YSLETA",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:63b50bb7247ecd8a292189059f5e",
+          "information_root": "cbp_wait:cbp_wait:240104:2026-12-09:10:49:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "10:49:28",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
     "f59b52c10ee5373dcb9788474fa8b65a1c1522dbd99f07863e54f8b236a709b8": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-055c27:114307-2026",
       "members": {
@@ -1717,6 +1764,84 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country FI"
+        }
+      }
+    },
+    "f5f67595731c6756be4403d5acb2894a23956490ae0747f8539a5b0bb1c0f5fc": {
+      "information_root": "gpsjam:gpsjam:corridor:taiwan_strait:2026-12-07",
+      "members": {
+        "beh:a6daef1688300c3792c18155fa97": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T23:59:00Z",
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "corridor:taiwan_strait",
+          "geography_label": "Taiwan Strait / Bashi Channel corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:a6daef1688300c3792c18155fa97",
+          "information_root": "gpsjam:gpsjam:corridor:taiwan_strait:2026-12-07",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-07T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 257,
+            "bad_aircraft": 17,
+            "baseline_status": "not_calibrated",
+            "case_id": "taiwan",
+            "corridor_id": "taiwan_strait",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-07",
+            "total_aircraft": 35837,
+            "unit": "percent",
+            "value": 0.05
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-07",
+          "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)"
+        }
+      }
+    },
+    "f5faa959d69a8428a2764ce02a09c160571d6857a0a987f287e6149eab8cbd3e": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cebd:116771-2026",
+      "members": {
+        "beh:28a3a315bcaf0f0f3f92de6a7b5b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T16:19:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:28a3a315bcaf0f0f3f92de6a7b5b",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cebd:116771-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-09T16:19:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-07T17%3A52%3A41&updatedTo=2026-12-09T17%3A52%3A41",
+          "title": "X305 Office Stationery and Janitorial Products (Supply and Delivery) · NORTHERN IRELAND WATER LIMITED"
         }
       }
     }

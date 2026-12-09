@@ -739,6 +739,53 @@
         }
       }
     },
+    "287d755b350b9b84ae7ea6dead18d1c65b78e93fd3c5c58607b52ad40f28c33a": {
+      "information_root": "cbp_wait:cbp_wait:011502:2026-12-09:12:49:11",
+      "members": {
+        "beh:b30ef908849218a8c92d85fefa5e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:011502",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b30ef908849218a8c92d85fefa5e",
+          "information_root": "cbp_wait:cbp_wait:011502:2026-12-09:12:49:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "12:49:11",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Milltown"
+        }
+      }
+    },
     "28805af1b15fd7b9554f88cc0a2b42e7f30119b57d70467a3b253cb2a5a04bbe": {
       "information_root": "cbp_wait:cbp_wait:010601:2026-11-28:18:37:37",
       "members": {
@@ -783,6 +830,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Houlton"
+        }
+      }
+    },
+    "28825d087abcad019a234cf15006e96db1d02a53281922cb7935a080f351b57a": {
+      "information_root": "gpsjam:gpsjam:corridor:horn_ethiopia_sudan:2026-12-07",
+      "members": {
+        "beh:0b16061bffcc41fec2929a744f91": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T23:59:00Z",
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "corridor:horn_ethiopia_sudan",
+          "geography_label": "Horn of Africa / Sudan-Ethiopia corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:0b16061bffcc41fec2929a744f91",
+          "information_root": "gpsjam:gpsjam:corridor:horn_ethiopia_sudan:2026-12-07",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-07T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 22,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": "horn_ethiopia_sudan",
+            "corridor_id": "horn_ethiopia_sudan",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-07",
+            "total_aircraft": 325,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2026-12-07",
+          "title": "GPSJam Horn of Africa / Sudan-Ethiopia corridor: 0.0% bad aircraft (0 active hexes)"
         }
       }
     },
@@ -1982,6 +2074,51 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
           "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "28f58b618cdcbf8e3a7fb386a8fbc280f3ce3f517b47d9a2178bb87257b7ef76": {
+      "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-08",
+      "members": {
+        "beh:7d2f7a727d8489d76abb09289499": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-08T23:59:00Z",
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "corridor:hormuz_persian_gulf",
+          "geography_label": "Strait of Hormuz / Persian Gulf corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:7d2f7a727d8489d76abb09289499",
+          "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-08",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-08T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 413,
+            "bad_aircraft": 3686,
+            "baseline_status": "not_calibrated",
+            "case_id": "iran_gulf",
+            "corridor_id": "hormuz_persian_gulf",
+            "jam_hexes": 93,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-08",
+            "total_aircraft": 33576,
+            "unit": "percent",
+            "value": 10.98
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-08",
+          "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.0% bad aircraft (93 active hexes)"
         }
       }
     },

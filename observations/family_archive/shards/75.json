@@ -344,6 +344,51 @@
         }
       }
     },
+    "7545d46434e90d80cadbf3d5905f7be18406862d4ed82dc79ca3a2cd6a991c1a": {
+      "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-07",
+      "members": {
+        "beh:619c4eb88d14d85a06fcd7e58a0a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-07T23:59:00Z",
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "corridor:caribbean_essequibo",
+          "geography_label": "Southern Caribbean / Essequibo corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:619c4eb88d14d85a06fcd7e58a0a",
+          "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-07",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-07T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 725,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "caribbean_essequibo",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-07",
+            "total_aircraft": 7449,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=8.5&lon=-63.0&z=4&date=2026-12-07",
+          "title": "GPSJam Southern Caribbean / Essequibo corridor: 0.0% bad aircraft (0 active hexes)"
+        }
+      }
+    },
     "7546edf74b0b92f812384c975c780ece90efa41d7f7d85ae83646881f4ee9db5": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:b976b76558032f341cc10684f806",
       "members": {
@@ -1227,6 +1272,53 @@
           "source_updated_at": null,
           "source_url": "https://zh.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia zh public article-edit activity (sampled)"
+        }
+      }
+    },
+    "75a5682298f8687ccc66d6f6e57208c949339af4f8ad5487fd4f38e236980790": {
+      "information_root": "cbp_wait:cbp_wait:070801:2026-12-09:12:49:07",
+      "members": {
+        "beh:99e4f8f0d2c2dd4533df56a29f8d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:070801",
+          "geography_label": "Alexandria Bay",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:99e4f8f0d2c2dd4533df56a29f8d",
+          "information_root": "cbp_wait:cbp_wait:070801:2026-12-09:12:49:07",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm EST",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "12:49:07",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Alexandria Bay / Thousand Islands Bridge"
         }
       }
     },

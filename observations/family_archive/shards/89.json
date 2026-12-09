@@ -33,6 +33,44 @@
         }
       }
     },
+    "89036f91b76dad3632c09c15cedf51cd3396b5a2246b760d31654c6265e45187": {
+      "information_root": "usgs:us6000uh6v",
+      "members": {
+        "beh:ead79a6f529cf74c919ae7e80d0c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T09:08:54Z",
+          "first_observed_at": "2026-12-09T09:08:54+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:ead79a6f529cf74c919ae7e80d0c",
+          "information_root": "usgs:us6000uh6v",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-09T09:27:38Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5.1
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uh6v",
+          "title": "M 5.1 - 25 km SSW of Lae, Papua New Guinea"
+        }
+      }
+    },
     "89039ea0642721c6d514c1e702142df9b2576088caeba426e609e37d427e3911": {
       "information_root": "cbp_wait:cbp_wait:240401:2026-12-01:19:52:02",
       "members": {
@@ -1354,6 +1392,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso"
+        }
+      }
+    },
+    "89cff2e914054bb07d8884ac660a0492395a467b1a0c31224850dcb605d32590": {
+      "information_root": "cbp_wait:cbp_wait:230902:2026-12-09:11:49:25",
+      "members": {
+        "beh:3b2502f5381b8456a388c520cd80": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:230902",
+          "geography_label": "Progreso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3b2502f5381b8456a388c520cd80",
+          "information_root": "cbp_wait:cbp_wait:230902:2026-12-09:11:49:25",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "11:49:25",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Progreso / Donna International Bridge"
         }
       }
     },

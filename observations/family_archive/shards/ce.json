@@ -115,6 +115,39 @@
         }
       }
     },
+    "ce0d5edf6d9ef8690ff6b9157b6bc312df88649a3465cf53f145694c77d11bbb": {
+      "information_root": "nws:5098119336986a799b5ddbb3",
+      "members": {
+        "beh:a3fc8c1a35b48444845767d01b22": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-09T14:27:00Z",
+          "first_observed_at": "2026-12-09T14:27:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a3fc8c1a35b48444845767d01b22",
+          "information_root": "nws:5098119336986a799b5ddbb3",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-09T14:27:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b6699068b6fed68fe8f2fcb75f9df669bf42ef0a.001.1",
+          "title": "Flood Warning - Brevard, FL"
+        }
+      }
+    },
     "ce0d67241c58c290ef2401880940d5b3449ee760b4f59fbc593a8559efad714d": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c408:111849-2026",
       "members": {
@@ -331,6 +364,92 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Peace Bridge"
+        }
+      }
+    },
+    "ce3cf4ac38af42b72b8d4cc735cc3965be4880b4ae2bffed1e0fd2b328df098a": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:0d1ff933a58341ce1aa9b5a6378b",
+      "members": {
+        "beh:60fba5681fa7261a81717e023d4b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T15:30:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:60fba5681fa7261a81717e023d4b",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:0d1ff933a58341ce1aa9b5a6378b",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-09T15:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJB20261209006_alert.xml",
+          "title": "Thunderstorm Tonight in Jawa Barat"
+        }
+      }
+    },
+    "ce40130890ba712a15b9f641ac3b3bc4a02d8008191cddc4651db5d2e795668b": {
+      "information_root": "cbp_wait:cbp_wait:331001:2026-12-09:10:49:16",
+      "members": {
+        "beh:13978fb58646564e323dab9f5188": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:331001",
+          "geography_label": "Sweetgrass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:13978fb58646564e323dab9f5188",
+          "information_root": "cbp_wait:cbp_wait:331001:2026-12-09:10:49:16",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 8:00 am MST",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "10:49:16",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sweetgrass"
         }
       }
     },
@@ -1094,6 +1213,53 @@
         }
       }
     },
+    "ceb964c43beca638bfb60d8d315444cf311047ff25ab1d16d16646be5200104c": {
+      "information_root": "cbp_wait:cbp_wait:230106:2026-12-09:11:49:17",
+      "members": {
+        "beh:40084a228ebd94c4394528860fc8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T17:55:30+00:00",
+          "geography_key": "us-border-port:230106",
+          "geography_label": "B&M Bridge",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:40084a228ebd94c4394528860fc8",
+          "information_root": "cbp_wait:cbp_wait:230106:2026-12-09:11:49:17",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "11:49:17",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — B&M Bridge / B&M Bridge"
+        }
+      }
+    },
     "cebca91e8dd9e969270790c3f24e010f621b7b8febda26eabc11cc65d325d76c": {
       "information_root": "cbp_wait:cbp_wait:090104:2026-11-28:12:39:14",
       "members": {
@@ -1679,6 +1845,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Pembina"
+        }
+      }
+    },
+    "cefe8dee7e15149f4085c52e20456f4db0e3f153777c15de21e3911048a76e74": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ceca:116784-2026",
+      "members": {
+        "beh:c16ddce861292964b668e1e6347b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T16:35:15+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c16ddce861292964b668e1e6347b",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ceca:116784-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-09T16:35:15Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-07T17%3A52%3A41&updatedTo=2026-12-09T17%3A52%3A41",
+          "title": "Electronic Care Planning System · SANCTUARY HOUSING ASSOCIATION"
         }
       }
     }
