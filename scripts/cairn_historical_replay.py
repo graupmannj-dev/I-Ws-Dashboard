@@ -92,6 +92,10 @@ def _case_records_at(snapshot, case_id):
             continue
         basis = _match_case(case_id, {"title": r.get("title"),
                                      "geography": r.get("geography"),
+                                     "collection_mode": r.get("collection_mode"),
+                                     "source_family": r.get("source_family"),
+                                     "provider": r.get("provider"),
+                                     "source_url": r.get("source_url"),
                                      "case_hint": r.get("case_hint")})
         if basis:
             rows.append((r, basis))
@@ -156,6 +160,10 @@ def replay(source_snapshots, dossier, config, *, historical_archive=None,
             continue
         masked = _match_case(cid, {"title": rec.get("title"),
                                   "geography": rec.get("geography_label"),
+                                  "collection_mode": rec.get("collection_mode"),
+                                  "source_family": rec.get("source_family"),
+                                  "provider": rec.get("provider"),
+                                  "source_url": rec.get("source_url"),
                                   "case_hint": None})
         hints.append({"record_id": rec.get("id"), "case_id": cid,
                       "first_ingested": rec.get("first_observed_at"),

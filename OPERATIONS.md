@@ -98,4 +98,25 @@ The new schedule **will not run until its PR is merged**. Pull-request validatio
 
 The first network probe returned Manifold 7/7, US/UK notices 2/2, but Polymarket's sort query returned HTTP 422 and GDELT DOC 2.0 returned HTTP 429. The adapters were then changed to Polymarket's documented public-search route and direct publisher RSS. A second smoke test returned 14/14 markets and 2/2 official queries but commercial media feeds remained unavailable (one empty RSS, one HTTP 403). Commercial collection now includes a syndication fallback; a new smoke test must be checked before merging; a passing unit test alone is insufficient to claim those source endpoints operate from GitHub Actions.
 
+---
+
+## Current Operations & Workflow Architecture (December 2026 Update)
+
+The historical sections above reflect earlier AIBA Phase 1 notes preserved for audit continuity. In current production (`main`, CAIRN), behavior is governed by code and workflows as follows:
+
+- **Graceful partial-GDELT publication (`publish-global-watchboard.yml`)**: When strict 7-day recent GDELT completeness fails due to upstream UTC lag (e.g., `6` of `7` recent days available overnight before the daily ZIP is posted), the workflow automatically falls back to `--allow-partial-gdelt`, marks `discovery_status: "missing_data"` in `collection_status.json`, and publishes all remaining validated alternative and official feeds independently without fabricating zeros. When all `7` recent and `28` baseline daily ZIPs validate (typically later in the UTC day), `discovery_status` switches to `"scored"`.
+- **Live Hypotheses (`hypotheses.json` & `hypotheses.html`)**: Signed analyst balance (`data/hypothesis_reviews.json`, `reviewed_hypotheses = 0`) remains strictly separated from live collected signals. `attach_provisional_balance` and live case-matched dynamic family linking populate per-case `provisional_balance` and live `current`/`current_partial` evidence families alongside curated dossier baselines. Post-deploy Phi inference (`cairn-phi-results`) runs non-blockingly via `Nonblocking local Phi evidence-hash sidecar` with M3b grounded-citation provenance (`CAIRN_PHI_INSPECT_ORIGINALS` flag-gated).
+- **Dynamic Globe (`atlas.json` & `atlas.html`)**: Alongside the 10 curated contextual theaters (`hotspots`), `_build_globe_events` publishes live geographically anchored signals (`globe_events`) classified into `Critical`, `Active` (spatial multi-stream convergence, extreme >=5.0σ matched-cohort telemetry, M6.5+ earthquakes), `Escalation`, `Watch`, and `Other signals`, browsable via the **Live tiers** panel and severity chips.
+- **Active scheduled GitHub Actions workflows (8 scheduled of 35 total)**:
+  - `publish-global-watchboard.yml` (`schedule`, `push`, `pull_request`, `workflow_run`): tests, collection/build, Playwright `atlas-browser`, GitHub Pages deploy, post-deploy replay, and Phi sidecar.
+  - `aiba-operational-collect.yml` (`schedule`): Manifold, Polymarket, State/UK FCDO official advisories, commercial marine/air feeds.
+  - `collect-cairn-alternative-sensors.yml` (`schedule`): National grid/port/BGP/border/tender/hazard/wiki alternative sensors & `metric_cohort_baselines.json`.
+  - `collect-friction.yml` (`schedule`): IODA outage alerts + NGA MSI broadcast warnings (`unavailable` when upstream returns HTTP 503).
+  - `collect-live-restrictions.yml` (`schedule`): FAA airspace TFR & Baltic/maritime notices.
+  - `faa-nas-systemic-disruption.yml` (`schedule`, `pull_request`): FAA NAS airport disruption monitor.
+  - `gdelt-gcs-history.yml` (`schedule`): Shadow GCS historical baseline persistence.
+  - `audit-cairn-warning-performance.yml` (`schedule`, `push`): Ongoing warning/audit telemetry.
+  The remaining 27 `.github/workflows/*.yml` files are PR contract checks, smoke probes, or manual `workflow_dispatch` research audits.
+
+
 Syndicated feed URLs may redirect through Google News. They provide leads only; they must not be counted as independent confirmation or as costly behavior by an airline, insurer, or maritime operator.

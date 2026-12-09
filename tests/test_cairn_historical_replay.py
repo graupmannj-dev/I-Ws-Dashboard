@@ -98,6 +98,22 @@ class HistoricalReplayTests(unittest.TestCase):
             self.assertEqual(len(rows),1)
             self.assertEqual(rows[0][2],"later.json")
 
+    def test_official_country_advisories_and_ioda_attribute_in_replay_without_hint(self):
+        off_row = {
+            "id": "off-sd",
+            "collection_mode": "official",
+            "source_family": "protective_notice",
+            "provider": "US State Department",
+            "source_url": "https://travel.state.gov/sd",
+            "title": "Sudan - Level 4: Do Not Travel",
+            "first_observed_at": "2026-11-22T10:00:00Z",
+        }
+        state = at("2026-11-22T20:00:00Z", [off_row])
+        state[1]["source_health"] = {"official": {"status": "current", "checked_at": "2026-11-22T20:00:00Z"}}
+        r = replay([state], [{"id": "horn_ethiopia_sudan", "signals": []}], CFG)
+        self.assertEqual(r["cases"]["horn_ethiopia_sudan"]["days_with_any_case_linked_source"], 1)
+        self.assertGreaterEqual(r["asof_windows"][0]["cases"]["horn_ethiopia_sudan"]["escalation_signposts"], 1)
+
 
 if __name__=="__main__":
     unittest.main()
