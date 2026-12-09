@@ -443,7 +443,7 @@ function achTable(c){
       '</div></td></tr>';
   })();
   return '<section class="ach-panel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><span class="pill">Only reviewed directions are scored</span></div>'+
-    '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+provRow+body+'</tbody></table></div>'+
+    '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+body+provRow+'</tbody></table></div>'+
     '<p class="ach-legend">+ consistent · − inconsistent · ± mixed · ? not reviewed. ≈ marks provisional machine/source observations, never approved evidence. Other marks summarize reviewer judgments; none are probabilities.</p>'+
     '<button type="button" class="new-hypothesis" id="addHypothesis">+ Propose an analyst hypothesis</button></section>';
 }
