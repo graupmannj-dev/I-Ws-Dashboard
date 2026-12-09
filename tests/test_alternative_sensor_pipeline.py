@@ -189,7 +189,12 @@ def fake(url):
     if "gpsjam.org/data/merged/" in url:return sample("gpsjam_h3")
     if "api.frankfurter.app" in url:return sample("fx_stress")
     if "www.gdacs.org" in url:return sample("gdacs")
-    if "prop=revisions" in url:return sample("wiki_chokepoint_revs")
+    if "prop=revisions" in url:
+        from urllib.parse import parse_qs,urlsplit
+        title=(parse_qs(urlsplit(url).query).get("titles") or ["Strait_of_Hormuz"])[0]
+        d=sample("wiki_chokepoint_revs")
+        d["query"]["pages"]["12345"]["title"]=title.replace("_"," ")
+        return d
     if ".wikipedia.org" in url:return sample("wiki_edits")
     raise ValueError("Unexpected source host")
 
