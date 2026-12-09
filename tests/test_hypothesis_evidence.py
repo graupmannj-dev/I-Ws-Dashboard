@@ -170,6 +170,57 @@ class HypothesisEvidenceTests(unittest.TestCase):
             self.assertTrue((site/"dashboard"/"hypotheses.js").exists())
             self.assertTrue((site/"dashboard"/"hypotheses.css").exists())
 
+    def test_provisional_balance_moves_direction_without_forging_signed_reviews(self):
+        from dashboard.hypothesis_evidence import attach_provisional_balance, build
+
+        d = dossier("taiwan")
+        d["signals"] = [
+            {
+                "date": "2026-12-08",
+                "title": "Taiwan Coast Guard conducts routine live-fire drill notice",
+                "assessment": "Counter indicator: routine annual exercise",
+                "source": "Taiwan MPA",
+                "category": "Maritime",
+                "root": "taiwan_mpa_a",
+                "url": "https://example.org/notice",
+            },
+            {
+                "date": "2026-12-08",
+                "title": "Kaohsiung port cargo volumes remain steady",
+                "assessment": "Counter indicator: routine trade flow",
+                "source": "Taiwan MPA",
+                "category": "Maritime",
+                "root": "taiwan_mpa_b",
+                "url": "https://example.org/notice",
+            },
+        ]
+        registry = {
+            "records": [{
+                "id": "off-tw-1",
+                "collection_mode": "official",
+                "source_family": "official_advisory",
+                "provider": "US State Department",
+                "title": "Taiwan - Level 4: Do Not Travel due to regional security risk",
+                "source_url": "https://travel.state.gov/taiwan",
+                "observed_at": "2026-12-08T10:00:00Z",
+                "geography": {"key": "country:TW", "label": "Taiwan"},
+            }]
+        }
+        views = build([d], {}, {"official": {"status": "current", "checked_at": STAMP}}, reviews([]), STAMP)
+        attach_provisional_balance(views, [d], registry=registry)
+        case = views["hypotheses"][0]
+        # Signed analyst balance must stay strictly unreviewed (CI invariant).
+        self.assertEqual(case["balance"]["reviewed_directional_family_count"], 0)
+        self.assertIsNone(case["balance"]["signed_ordinal_balance"])
+        # Provisional collected-signal balance moves left/right from both routine & Do Not Travel signals.
+        pb = case["provisional_balance"]
+        self.assertFalse(pb["analyst_approved"])
+        self.assertGreaterEqual(pb["support_count"], 1)
+        self.assertGreaterEqual(pb["contradict_count"], 2)
+        self.assertIsNotNone(pb["score"])
+        self.assertTrue(any("routine" in x["title"].lower() for x in pb["contradicting_items"]))
+        self.assertTrue(any("do not travel" in x["title"].lower() for x in pb["supporting_items"]))
+
 
 if __name__=="__main__":
     unittest.main()

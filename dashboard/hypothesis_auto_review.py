@@ -28,10 +28,38 @@ CASE_CUES = {
     "afpak": ("torkham", "durand line", "spin boldak", "afghanistan–pakistan", "afghanistan-pakistan"),
     "drc_rwanda": ("north kivu", "goma", "m23", "drc–rwanda", "drc-rwanda", "rwanda–congo"),
     "thailand_cambodia": ("thailand–cambodia", "thailand-cambodia", "preah vihear", "ta moan"),
-    "russia_nato": ("nato", "baltic sea", "kaliningrad", "suwalki"),
-    "iran_gulf": ("strait of hormuz", "hormuz", "persian gulf", "iran–us", "iran-us"),
-    "taiwan": ("taiwan", "taiwan strait", "kinmen", "matsu islands"),
-    "korea": ("north korea", "south korea", "korean peninsula", "demilitarized zone", "dmz korea"),
+    "russia_nato": ("nato", "baltic sea", "kaliningrad", "suwalki", "shadow fleet", "russian military"),
+    "iran_gulf": ("strait of hormuz", "hormuz", "persian gulf", "iran–us", "iran-us", "iranian naval", "iranian missile", "iranian drone"),
+    "taiwan": ("taiwan", "taiwan strait", "kinmen", "matsu islands", "taipower"),
+    "korea": ("north korea", "south korea", "korean peninsula", "demilitarized zone", "dmz korea", "pyongyang"),
+}
+
+# Exact country-advisory prefixes for official State/FCDO feeds, avoiding
+# third-country news mentions (e.g., an unrelated headline mentioning a country).
+CASE_OFFICIAL_COUNTRIES = {
+    "horn_ethiopia_eritrea": ("ethiopia", "eritrea"),
+    "horn_ethiopia_sudan": ("ethiopia", "sudan"),
+    "horn_ethiopia_kenya_moyale": ("ethiopia", "kenya"),
+    "afpak": ("afghanistan", "pakistan"),
+    "drc_rwanda": ("democratic republic of the congo", "rwanda"),
+    "thailand_cambodia": ("thailand", "cambodia"),
+    "russia_nato": ("russia",),
+    "iran_gulf": ("iran",),
+    "taiwan": ("taiwan",),
+    "korea": ("north korea", "south korea"),
+}
+
+CASE_IODA_CODES = {
+    "horn_ethiopia_eritrea": {"ET", "ER"},
+    "horn_ethiopia_sudan": {"ET", "SD"},
+    "horn_ethiopia_kenya_moyale": {"ET", "KE"},
+    "afpak": {"AF", "PK"},
+    "drc_rwanda": {"CD", "RW"},
+    "thailand_cambodia": {"TH", "KH"},
+    "russia_nato": {"RU"},
+    "iran_gulf": {"IR"},
+    "taiwan": {"TW"},
+    "korea": {"KP", "KR"},
 }
 
 # These are *candidate signposts*, not confirmed hostile acts or likelihood ratios.
@@ -83,18 +111,37 @@ def _match_case(case_id, record):
     hint = record.get("case_hint")
     if isinstance(hint, str) and hint == case_id:
         return "explicit_case_hint"
+    mode = str(record.get("collection_mode") or "").lower()
+    family = str(record.get("source_family") or "").lower()
+    title_raw = _excerpt(record.get("title"), 240)
+    title_cf = title_raw.casefold().strip()
+    if mode == "official" or family == "protective_notice":
+        for country in CASE_OFFICIAL_COUNTRIES.get(case_id, ()):
+            if (title_cf.startswith(country + " - level ")
+                    or title_cf.startswith(country + " travel advice")
+                    or title_cf.startswith(country + " · departure")):
+                return "official_country_advisory"
+    geography = record.get("geography")
+    if mode == "ioda" or family == "internet_reachability":
+        geo_key = geography.get("key") if isinstance(geography, dict) else ""
+        geo_lbl = geography.get("label") if isinstance(geography, dict) else str(geography or "")
+        code = ""
+        if isinstance(geo_key, str) and geo_key.startswith("country:"):
+            code = geo_key.split(":", 1)[1].upper().strip()
+        elif isinstance(geo_lbl, str) and len(geo_lbl.strip()) == 2:
+            code = geo_lbl.strip().upper()
+        if code and code in CASE_IODA_CODES.get(case_id, set()):
+            return "provider_country_signal"
     cues = CASE_CUES.get(case_id, ())
     if not cues:
         return None
     # The provider's reported geography is useful context; the publisher
     # location, URL and domain are deliberately NOT geographic matches.
-    geography = record.get("geography")
     # Registry geography is normally a structured provider-reported object.
     # Only its reported geographic label is a candidate for case matching:
     # never match object metadata, collector origins or dateline URLs.
     place = geography.get("label") if isinstance(geography, dict) else geography
-    reported = (" " + _excerpt(record.get("title"), 240) + " " +
-                _excerpt(place, 180) + " ").casefold()
+    reported = (" " + title_raw + " " + _excerpt(place, 180) + " ").casefold()
     return "distinctive_case_cue" if any(cue in reported for cue in cues) else None
 
 
@@ -103,6 +150,17 @@ def _directional_hint(record):
     if mode in CONTEXT_ONLY_MODES or record.get("source_family") == "environmental_context":
         return "context", "Environmental or hazard observation; not evidence of hostile preparation"
     title = _excerpt(record.get("title"), 240).lower()
+    if mode == "official" or record.get("source_family") == "protective_notice":
+        if re.search(r"\b(?:level\s*4|do not travel|ordered departure|authorized departure|suspended operations)\b", title):
+            return "possible_support", "Official Level 4 / departure advisory indicates elevated operational risk posture"
+        if re.search(r"\blevel\s*3\b|\breconsider travel\b", title):
+            return "possible_support", "Official Level 3 advisory signals heightened travel/security caution"
+        if re.search(r"\blevel\s*1\b|\bexercise normal precautions\b", title):
+            return "possible_counter", "Official Level 1 normal-precautions advisory aligns with routine baseline"
+    if mode in ("live_maritime", "nga", "amsa") and re.search(
+        r"\b(?:firing exercises?|live[- ]fire exercise|routine drill|scheduled exercise|training area)\b", title
+    ) and not NEGATED.search(title):
+        return "possible_counter", "Scheduled/routine exercise notice aligns with alternative routine-training explanation"
     support = [name for name, rx in SUPPORT_CUES if re.search(rx, title, re.I)]
     counter = [name for name, rx in COUNTER_CUES if re.search(rx, title, re.I)]
     if NEGATED.search(title):

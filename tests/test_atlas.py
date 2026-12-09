@@ -63,5 +63,83 @@ class GlobeBuildTests(unittest.TestCase):
         self.assertGreater(len(geo["features"]),150)
         self.assertTrue(all(f["geometry"]["type"] in ("Polygon","MultiPolygon") for f in geo["features"]))
 
+    def test_globe_events_classify_tiers_and_sort_newest_first(self):
+        import datetime as dt
+        from dashboard.build_atlas import _build_globe_events, _country_centroids
+
+        centers = _country_centroids()
+        registry = {
+            "records": [
+                {
+                    "id": "off-high",
+                    "collection_mode": "official",
+                    "source_family": "official_advisory",
+                    "provider": "State Dept",
+                    "title": "Iran - Level 4: Do Not Travel",
+                    "observed_at": "2026-12-08T09:00:00Z",
+                    "source_url": "https://travel.state.gov/ir",
+                    "geography": {"key": "country:IR", "label": "Iran"},
+                },
+                {
+                    "id": "ioda-watch",
+                    "collection_mode": "ioda",
+                    "source_family": "internet_infrastructure",
+                    "provider": "IODA",
+                    "title": "BGP visibility drop in Sudan",
+                    "observed_at": "2026-12-08T08:00:00Z",
+                    "source_url": "https://ioda.inetintel.cc.gatech.edu/country/SD",
+                    "geography": {"key": "country:SD", "label": "Sudan"},
+                },
+                {
+                    "id": "low-old",
+                    "collection_mode": "official",
+                    "source_family": "official_advisory",
+                    "provider": "FCDO",
+                    "title": "Canada travel advice",
+                    "observed_at": "2026-12-01T00:00:00Z",
+                    "source_url": "https://www.gov.uk/foreign-travel-advice/canada",
+                    "geography": {"key": "country:CA", "label": "Canada"},
+                },
+                {
+                    "id": "low-new",
+                    "collection_mode": "official",
+                    "source_family": "official_advisory",
+                    "provider": "FCDO",
+                    "title": "Japan travel advice",
+                    "observed_at": "2026-12-08T10:00:00Z",
+                    "source_url": "https://www.gov.uk/foreign-travel-advice/japan",
+                    "geography": {"key": "country:JP", "label": "Japan"},
+                },
+            ]
+        }
+        series = {
+            "series": [
+                {
+                    "id": "ds-1",
+                    "title": "Port throughput anomaly",
+                    "last_observed_at": "2026-12-08T11:00:00Z",
+                    "providers": ["Singapore MPA"],
+                    "sources": [{"source_url": "https://www.mpa.gov.sg/"}],
+                    "descriptive_metric": {"series": "sg-mpa:port", "robust_deviation_score": 2.4, "current_measured_value": 120, "unit": "vessels"},
+                }
+            ]
+        }
+        events = _build_globe_events(
+            registry=registry,
+            descriptive_series=series,
+            friction={},
+            country_centers=centers,
+            render_time=dt.datetime(2026, 12, 8, 12, 0, tzinfo=dt.timezone.utc),
+        )
+        by_id = {e["id"]: e for e in events}
+        self.assertEqual(by_id["off-high"]["severity"], "high")
+        self.assertEqual(by_id["off-high"]["tier_label"], "Escalation")
+        self.assertEqual(by_id["ioda-watch"]["severity"], "watch")
+        self.assertEqual(by_id["ds-1"]["severity"], "watch")
+        self.assertEqual(by_id["low-new"]["severity"], "low")
+        self.assertEqual(by_id["low-new"]["tier_label"], "Other signals")
+        lows = [e["id"] for e in events if e["severity"] == "low"]
+        self.assertEqual(lows, ["low-new", "low-old"])
+
 if __name__=="__main__":
     unittest.main()

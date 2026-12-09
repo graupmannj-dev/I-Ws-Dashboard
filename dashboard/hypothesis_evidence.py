@@ -420,3 +420,168 @@ def build(dossiers, dynamic=None, source_health=None, reviews=None, generated_at
                 "A signed ordinal balance is not a conflict probability or calibrated likelihood.",
                 "Evidence can relate to more than one hypothesis without being duplicated as independent confirmation.",
             ]}
+
+
+def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchlist=None, friction=None):
+    """Attach deterministic provisional collected-evidence balance per case.
+
+    Never alters signed analyst reviews (`balance`) or issues automatic warnings.
+    Deduplicates repeated reports by normalized source URL / title within a case.
+    """
+    try:
+        from .hypothesis_auto_review import _directional_hint, _match_case
+    except ImportError:
+        from hypothesis_auto_review import _directional_hint, _match_case
+
+    dossier_map = {d.get("id"): d for d in (dossiers or []) if isinstance(d, dict)}
+    reg_records = (registry or {}).get("records", []) if isinstance(registry, dict) else []
+    reg_health = (registry or {}).get("source_health", {}) if isinstance(registry, dict) else {}
+    watch_records = (watchlist or {}).get("records", []) if isinstance(watchlist, dict) else []
+    friction_map = {c.get("id"): c for c in ((friction or {}).get("cases") or []) if isinstance(c, dict)}
+
+    for case in hypothesis_views.get("hypotheses", []):
+        cid = case.get("id")
+        seen = set()
+        supporting, contradicting, ambiguous = [], [], []
+
+        def add_item(bucket, *, title, source_url, origin, reason, observed_at=None, extra_key=None):
+            url = safe_url(source_url)
+            base_key = (url or "").rstrip("/").lower() or clean(title, 180).lower()
+            dedup_key = (base_key, extra_key) if extra_key else base_key
+            if not base_key or dedup_key in seen:
+                return
+            seen.add(dedup_key)
+            entry = {
+                "title": clean(title, 220) or "Source observation",
+                "source_url": url,
+                "origin": clean(origin, 80),
+                "reason": clean(reason, 280),
+                "observed_at": clean(observed_at, 40) or None,
+                "analyst_approved": False,
+            }
+            if bucket == "supports":
+                supporting.append(entry)
+            elif bucket == "contradicts":
+                contradicting.append(entry)
+            else:
+                ambiguous.append(entry)
+
+        # 1. Competing-explanation discriminator nominations (highest specificity)
+        competing = case.get("competing_screen") or {}
+        for rule in competing.get("discriminators") or []:
+            role = rule.get("role")
+            for src in rule.get("sources") or []:
+                bucket_name = src.get("screening_bucket")
+                if bucket_name == "candidate" and role == "escalation_candidate":
+                    add_item("supports", title=src.get("title"), source_url=src.get("source_url"),
+                             origin=f"Discriminator ({src.get('source_mode') or 'source'})",
+                             reason=f"{rule.get('label')}: {src.get('reason') or ''}",
+                             observed_at=src.get("first_observed_at"))
+                elif bucket_name == "candidate" and role == "alternative_candidate":
+                    add_item("contradicts", title=src.get("title"), source_url=src.get("source_url"),
+                             origin=f"Alternative ({src.get('source_mode') or 'source'})",
+                             reason=f"{rule.get('label')}: {src.get('reason') or ''}",
+                             observed_at=src.get("first_observed_at"))
+                else:
+                    add_item("ambiguous", title=src.get("title"), source_url=src.get("source_url"),
+                             origin=f"Ambiguous ({src.get('source_mode') or 'source'})",
+                             reason=src.get("reason") or rule.get("label") or "Requires source review",
+                             observed_at=src.get("first_observed_at"))
+
+        # 2. Automated incoming + 7-day rolling archive screening
+        auto = case.get("automated_screen") or {}
+        for item in (auto.get("candidates") or []) + (auto.get("historical_sources") or []):
+            d = item.get("preliminary_direction")
+            bucket = "supports" if d == "possible_support" else "contradicts" if d == "possible_counter" else "ambiguous"
+            add_item(bucket, title=item.get("title"), source_url=item.get("source_url"),
+                     origin=f"Auto screen ({item.get('source_mode') or item.get('provider') or 'feed'})",
+                     reason=item.get("rationale") or "Provisional signpost screen",
+                     observed_at=item.get("first_observed_at"))
+
+        # 3. Live active prediction-market contracts (watchlist.json)
+        for m in watch_records:
+            if not isinstance(m, dict) or m.get("case_id") != cid or m.get("status") != "eligible":
+                continue
+            price = m.get("price")
+            if type(price) not in (int, float):
+                continue
+            pct = round(float(price) * 100, 1)
+            eff = m.get("effect")
+            q = m.get("event") or m.get("market_question") or "Market contract"
+            note = f"Contract quote at {pct}% ({m.get('provider') or 'market'}; single-contract quote, not calibrated probability)"
+            if eff == "escalation":
+                bucket = "supports" if price >= 0.35 else "contradicts" if price <= 0.10 else "ambiguous"
+            elif eff == "deescalation":
+                bucket = "contradicts" if price >= 0.35 else "ambiguous"
+            else:
+                bucket = "ambiguous"
+            add_item(bucket, title=q, source_url=m.get("source_url"),
+                     origin="Market quote", reason=note, observed_at=m.get("observed_at"))
+
+        # 4. Active current behavioral registry (e.g., official travel advisories & maritime notices)
+        for row in reg_records:
+            if not isinstance(row, dict):
+                continue
+            mode = row.get("collection_mode")
+            if mode == "watchlist":
+                continue
+            if isinstance(reg_health.get(mode), dict) and reg_health[mode].get("status") not in ("current", "current_partial"):
+                continue
+            basis = _match_case(cid, row)
+            if not basis:
+                continue
+            direction, reason = _directional_hint(row)
+            bucket = "supports" if direction == "possible_support" else "contradicts" if direction == "possible_counter" else "ambiguous"
+            add_item(bucket, title=row.get("title"), source_url=row.get("source_url"),
+                     origin=f"Live feed ({mode or 'sensor'})", reason=reason,
+                     observed_at=row.get("first_observed_at") or row.get("observed_at"))
+
+        # 5. Friction early-indicator promotion (if active for this case)
+        fcase = friction_map.get(cid)
+        if fcase and fcase.get("executive_eligible") is True:
+            for ev in (fcase.get("source_evidence") or [])[:3]:
+                add_item("supports", title=ev.get("title") or fcase.get("what_changed"),
+                         source_url=ev.get("url"), origin="Friction early indicator",
+                         reason=fcase.get("materiality_rationale") or "Matched-hour or multi-stream anomaly",
+                         observed_at=ev.get("first_seen_at"))
+
+        # 6. Curated baseline dossier signals (explicitly tagged as dossier baseline)
+        dossier = dossier_map.get(cid) or {}
+        for sig in (dossier.get("signals") or []):
+            if not isinstance(sig, dict):
+                continue
+            assess_txt = str(sig.get("assessment") or "")
+            low = assess_txt.lower()
+            if "counter" in low:
+                bucket = "contradicts"
+            elif ("confirmed" in low or "observed in sourced" in low) and "unconfirmed" not in low and "disputed" not in low:
+                bucket = "supports"
+            else:
+                bucket = "ambiguous"
+            add_item(bucket, title=sig.get("title"), source_url=sig.get("url"),
+                     origin=f"Dossier baseline ({sig.get('source') or 'curated'})",
+                     reason=f"{assess_txt}: {sig.get('details') or ''}".strip(": "),
+                     observed_at=sig.get("date"),
+                     extra_key=clean(sig.get("root") or sig.get("title"), 100).lower())
+
+        sup_n, ctr_n = len(supporting), len(contradicting)
+        total = sup_n + ctr_n
+        score = round((sup_n - ctr_n) / total, 3) if total else None
+        direction = (
+            "insufficient_evidence" if score is None else
+            "mixed" if abs(score) < 0.2 else
+            "leans_support" if score > 0 else "leans_contradict"
+        )
+        case["provisional_balance"] = {
+            "direction": direction,
+            "score": score,
+            "support_count": sup_n,
+            "contradict_count": ctr_n,
+            "ambiguous_count": len(ambiguous),
+            "supporting_items": supporting[:15],
+            "contradicting_items": contradicting[:15],
+            "ambiguous_items": ambiguous[:10],
+            "analyst_approved": False,
+            "basis": "Provisional machine & collected-source screen; analyst review remains separate.",
+        }
+    return hypothesis_views
