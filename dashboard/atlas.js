@@ -547,31 +547,35 @@ function select(h,type="hotspot"){
     panel.innerHTML=
       '<div class="detail-top"><div><h3>'+safe(h.name)+'</h3><span class="severity-tag '+safe(h.severity)+'">'+safe(h.state)+'</span></div>'+
       '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.area)+' · '+safe(h.coordinate_precision)+'</p>'+
       '<p><b>Scenario:</b> '+safe(h.scenario)+'</p>'+
       (h.what_changed?'<p><b>Observed change:</b> '+safe(h.what_changed)+'</p>':'')+
-      (h.new_analyst_lead?'<p><b>New unreviewed OSINT lead:</b> '+safe(h.new_analyst_lead_summary)+' — requires independent source review; standing severity unchanged.</p>':'')+
       '<p><b>So what:</b> '+safe(h.so_what||h.description)+'</p>'+
       '<p><b>Next signpost:</b> '+safe(h.next)+'</p>'+
+      (h.new_analyst_lead?'<p><b>Unreviewed OSINT lead:</b> '+safe(h.new_analyst_lead_summary)+'</p>':'')+
+      frictionDetail+link+
+      '<a class="detail-hyp-link" href="hypotheses.html?id='+encodeURIComponent(h.id)+'">Open hypothesis workbench &amp; rate evidence →</a>'+
+      '<details class="meta-drill"><summary>Alternative explanation &amp; metadata</summary>'+
       '<p><b>Alternative:</b> '+safe(h.alternative)+'</p>'+
-      '<p class="sub">Standing evidence as of '+safe(h.baseline_asof)+'; no automated escalation classification. '+safe(h.review_status)+'</p>'+frictionDetail+link+
-      '<a class="detail-hyp-link" href="hypotheses.html?id='+encodeURIComponent(h.id)+'">Open hypothesis workbench &amp; rate evidence →</a>';
+      '<p><b>Location precision:</b> '+safe(h.area)+' · '+safe(h.coordinate_precision)+'</p>'+
+      '<p><b>Standing snapshot:</b> '+safe(h.baseline_asof)+' · '+safe(h.review_status)+'</p></details>';
   }else if(type==="globe_event"){
     const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
     const qHint=(h.title||"").replace(/^GPSJam\s+/i,"").replace(/^OONI\s+[A-Z]{2}\s+/i,"").split(/[:—-]/)[0].trim();
     const radarHref='hypotheses.html?view=radar&q='+encodeURIComponent(qHint);
     panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
       '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
       '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Cross-check in Pre-News Radar →</a></div>';
+      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Cross-check in Pre-News Radar →</a></div>'+
+      '<details class="meta-drill"><summary>Metadata &amp; timestamps</summary>'+
+      '<p><b>Category:</b> '+safe(h.category||"Live signal")+' · <b>Provider:</b> '+safe(h.provider||"source")+'</p>'+
+      '<p><b>Observed:</b> '+safe(h.observed_at||"time not supplied")+' · <b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p></details>';
   }else{
     const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
     panel.innerHTML='<div class="detail-top"><h3>'+safe(h.title)+'</h3><button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.date)+' · '+safe(h.category)+' · '+safe(h.assessment)+'</p>'+
-      '<p>'+safe(h.detail)+'</p><p><b>Geolocation:</b> '+safe(h.location_precision)+'</p>'+
-      '<p class="sub">Source: '+safe(h.source)+' · Single source root, not independent corroboration.</p>'+source;
+      '<p>'+safe(h.detail)+'</p>'+source+
+      '<details class="meta-drill"><summary>Metadata &amp; source details</summary>'+
+      '<p><b>Date:</b> '+safe(h.date)+' · <b>Category:</b> '+safe(h.category)+' · <b>Assessment:</b> '+safe(h.assessment)+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.location_precision)+' · <b>Source:</b> '+safe(h.source)+' (Single source root)</p></details>';
   }
   panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;if(state.selectionType==="hotspot")forgetCase();state.selected=null;updateWatchlist();});
   updateWatchlist();
@@ -1482,17 +1486,13 @@ function renderFamiliesList(){
   list.classList.remove("evaluation-view");
   list.replaceChildren();
   $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Alternative indicators ";
+  $("watchPanelTitle").firstChild.textContent="Indicator families ";
   $("watchDetailLink").href="behavior/";
   $("watchDetailLink").textContent="Collector details →";
   const d=state.atlas?.dynamic_bins;
   const families=workspaceFamilies();
-  $("watchCount").textContent="("+families.length+" displayed)";
-  $("watchFoot").textContent="Alternative indicators first · conventional reporting retained for context · no event confirmation.";
-  const caveat=document.createElement("p");
-  caveat.className="behavior-disclaimer";
-  caveat.textContent="ALTERNATIVE INDICATORS FIRST · Calibrated anomalies remain visible even with one source. Media, GDELT and conventional reports provide background and possible corroboration; repeated headlines are not independent confirmation.";
-  list.appendChild(caveat);
+  $("watchCount").textContent="("+families.length+")";
+  $("watchFoot").textContent="Alternative indicators first · click to inspect evidence";
   const expand=document.createElement("button");
   expand.type="button";expand.className="family-workspace-launch";
   expand.textContent="↗ Open full indicator family analysis";
@@ -1502,18 +1502,18 @@ function renderFamiliesList(){
   if(!families.length){
     const p=document.createElement("p");p.className="behavior-caution";
     p.textContent=d?.registry_status==="unavailable"
-      ?"Registry not available in this publication. This is missing coverage, not a quiet world."
-      :"No candidate families in this bounded source snapshot.";
+      ?"Registry unavailable (not an all-clear)."
+      :"No candidate families in snapshot.";
     list.appendChild(p);return;
   }
   const controls=document.createElement("div");
   controls.className="family-controls";
   const search=document.createElement("input");
-  search.type="search";search.placeholder="Search family, publisher, or source";
+  search.type="search";search.placeholder="Filter families or sources";
   search.setAttribute("aria-label","Search evidence families");
   const status=document.createElement("select");
   status.setAttribute("aria-label","Filter family lifecycle");
-  for(const [value,label] of [["all","Any lifecycle"],["emerging","Emerging"],["monitoring","Monitoring"],["quiet","Quiet / history"],["unavailable","Comparison unavailable"]]){
+  for(const [value,label] of [["all","All states"],["emerging","Emerging"],["monitoring","Monitoring"],["quiet","Quiet"],["unavailable","Unavailable"]]){
     const option=document.createElement("option");option.value=value;option.textContent=label;status.appendChild(option);
   }
   controls.append(search,status);list.appendChild(controls);
@@ -1527,23 +1527,15 @@ function renderFamiliesList(){
       (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
          ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query))
     );
-    const seriesCount=rows.filter(f=>f.kind==="descriptive_measurement_series").length;
-    note.textContent=rows.length+" entries · "+seriesCount+" descriptive measurement series · "+
-      (rows.length-seriesCount)+" visible candidate families · "+d.candidate_count_total+" indexed candidates"+
-      (d.truncated?" · capped candidate publication":"")+" · independent corroboration unverified";
+    note.textContent=rows.length+" of "+d.candidate_count_total+" families";
     results.replaceChildren();
     for(const item of rows.slice(0,visibleLimit)){
       const b=document.createElement("button");b.type="button";
       b.className="family-card family-"+safe(item.state);
-      const n=Number(item.information_root_count)||1;
       b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
        '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"descriptive":item.state||"unreviewed")+'</span></div>'+
        '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Aggregate measurement series":familyEvidenceRole(item))+'</strong> · '+
-       safe((item.source_families||[]).join(" · ")||"unspecified source")+
-       (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>'+
-       '<small>First evidence '+safe(item.last_observed_at||"unknown")+
-       ' · '+safe(item.geography_label||"No validated event location")+'</small>'+
-       '<small>'+safe(item.reason||"Investigatory source only")+'</small>';
+       safe((item.source_families||[]).join(" · ")||"source")+'</div>';
       b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
         descriptiveFamilyGaugeHtml(item.descriptive_metric)+descriptiveChangeHtml(item.descriptive_change)+familyFacetHtml(item.evidence_facets));
       b.addEventListener("click",()=>openFamilyWorkspace(item));
@@ -1569,24 +1561,21 @@ function selectFamily(f){
   const item=document.createElement("div");
   item.className="family-detail";
   item.innerHTML='<div class="detail-top"><div><h3>'+safe(f.title||"Investigatory evidence family")+'</h3>'+
-    '<span class="behavior-status">'+safe(f.state||"unreviewed")+' · NOT A VERIFIED EVENT</span></div>'+
+    '<span class="behavior-status">'+safe(f.state||"unreviewed")+'</span></div>'+
     '<button class="detail-close" type="button" aria-label="Close family detail">×</button></div>'+
     '<p>'+safe(f.reason||"Source provenance review required.")+'</p>'+
-    '<p><b>First observed:</b> '+safe(f.first_observed_at||"unknown")+
-    ' · <b>Latest new evidence:</b> '+safe(f.last_observed_at||"unknown")+'</p>'+
-    '<p><b>Historical deviation:</b> '+safe(f.kind==="descriptive_measurement_series"?
-      (f.state==="unavailable"?"Current matched comparison unavailable; no score inferred.":"Matched historical cohort; robust median/MAD units, not standard deviations.") :f.anomaly_metric?.status==="calibrated_metric"?
-      "Qualified source measurement (see the signed deviation below).":
-      "Not calibrated; collection novelty is not statistical abnormality.")+'</p>'+
-    '<p><b>Corroboration:</b> '+safe(f.kind==="analytical_topic_family"?
-       "Shared reporting topic, not a confirmed event. "+familyEvidenceCountLabel(f):
-       "Unreviewed; "+familyEvidenceCountLabel(f))+
-    '. <b>Geography:</b> '+safe(f.geography_precision||"unverified")+'</p>';
+    '<p><b>Normality:</b> '+safe(f.kind==="descriptive_measurement_series"?
+      (f.state==="unavailable"?"Comparison unavailable.":"Matched historical cohort; robust median/MAD units.") :f.anomaly_metric?.status==="calibrated_metric"?
+      "Qualified source measurement.":
+      "Not calibrated.")+
+    ' · <b>Corroboration:</b> '+safe(f.kind==="analytical_topic_family"?
+       "Shared reporting topic. "+familyEvidenceCountLabel(f):
+       "Unreviewed; "+familyEvidenceCountLabel(f))+'</p>';
   item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
     descriptiveFamilyGaugeHtml(f.descriptive_metric)+descriptiveChangeHtml(f.descriptive_change,true)+familyFacetHtml(f.evidence_facets));
   const hasTopicNotices=appendTopicNoticeGroups(f,item);
   if(!hasTopicNotices){
-  const heading=document.createElement("h4");heading.textContent="Underlying source items";item.appendChild(heading);
+  const heading=document.createElement("h4");heading.textContent="Underlying sources";item.appendChild(heading);
   const ul=document.createElement("ul");ul.className="family-sources";
   for(const src of (f.sources||[])){
     const li=document.createElement("li");
@@ -1598,32 +1587,39 @@ function selectFamily(f){
       link.removeAttribute("href");
     }
     const meta=document.createElement("small");
-    meta.textContent=[src.provider||"Source unknown",src.source_family||"unknown family",
-      "First captured "+(src.first_observed_at||"unknown"),
-      "Source published "+(src.published_at||"undated")].join(" · ");
-    li.append(link,meta);
+    meta.textContent=[src.provider||"Source unknown",src.source_family||"unknown family"].join(" · ");
+    const drill=document.createElement("details");drill.className="meta-drill";
+    const sum=document.createElement("summary");sum.textContent="Timestamps & metadata";
+    drill.appendChild(sum);
+    const ts=document.createElement("small");
+    ts.textContent="First captured "+(src.first_observed_at||"unknown")+" · Published "+(src.published_at||"undated");
+    drill.appendChild(ts);
     const raw=src.source_measurement;
     if(raw && typeof raw==="object" && Number.isFinite(Number(raw.value))){
       const measure=document.createElement("small");
-      measure.textContent="Observed "+(raw.name||"physical reading")+": "+
-        Number(raw.value)+" "+(raw.unit||"source units")+
-        (f.kind==="descriptive_measurement_series"?" · Matched historical cohort; see descriptive comparison above":" · Not calibrated against a comparable source baseline");
-      li.appendChild(measure);
+      measure.textContent="Observed "+(raw.name||"reading")+": "+Number(raw.value)+" "+(raw.unit||"units");
+      drill.appendChild(measure);
     }
     if(src.source_dependency_class){
       const dependent=document.createElement("small");
-      dependent.textContent="Measurement mechanism: "+src.source_dependency_class+
-        " · Source family does not establish independent event corroboration";
-      li.appendChild(dependent);
+      dependent.textContent="Measurement mechanism: "+src.source_dependency_class;
+      drill.appendChild(dependent);
     }
+    li.append(link,meta,drill);
     ul.appendChild(li);
   }
   item.appendChild(ul);
   if(f.sources_truncated){
-    const note=document.createElement("p");note.textContent="Some repeated source fragments omitted from this bounded preview.";
+    const note=document.createElement("p");note.textContent="Some repeated fragments omitted.";
     item.appendChild(note);
   }
   }
+  const famMeta=document.createElement("details");famMeta.className="meta-drill";
+  famMeta.innerHTML='<summary>Family timestamps &amp; geography metadata</summary>'+
+    '<p><b>First observed:</b> '+safe(f.first_observed_at||"unknown")+
+    ' · <b>Latest:</b> '+safe(f.last_observed_at||"unknown")+
+    ' · <b>Geography:</b> '+safe(f.geography_precision||"unverified")+'</p>';
+  item.appendChild(famMeta);
   panel.replaceChildren(item);
   panel.querySelector(".detail-close").addEventListener("click",()=>{
     if(modal.open)modal.close();else panel.hidden=true;
@@ -1778,12 +1774,8 @@ function renderQueueList(){
   $("watchDetailLink").href="behavior/";
   $("watchDetailLink").textContent="Other behavioral evidence →";
   const rows=Array.isArray(state.atlas?.intake_queue)?state.atlas.intake_queue:[];
-  $("watchCount").textContent="("+rows.length+" displayed)";
-  $("watchFoot").textContent="Accepted public reports · case hints and source claims unverified.";
-  const note=document.createElement("p");
-  note.className="behavior-disclaimer";
-  note.textContent="UNREVIEWED SOURCE EVIDENCE · A new report is not a new event or a verified warning.";
-  list.appendChild(note);
+  $("watchCount").textContent="("+rows.length+")";
+  $("watchFoot").textContent="Accepted public reports · unverified.";
   const filters=document.createElement("div");filters.className="queue-toolbar";
   const search=document.createElement("input");
   search.type="search";search.placeholder="Find source, event, or case";search.setAttribute("aria-label","Search source queue");
@@ -1810,10 +1802,8 @@ function renderQueueList(){
     for(const row of filtered.slice(0,120)){
       const b=document.createElement("button");b.type="button";b.className="queue-card";
       b.innerHTML='<span class="queue-row-head"><strong>'+safe(row.title||"Untitled report")+'</strong>'+
-        '<span class="behavior-status">'+(row.recent_new?"NEW TO REVIEW":"ARCHIVED")+'</span></span>'+
-        '<small>'+safe(row.publisher||"Source unknown")+' · '+safe(row.source_family||"source")+'</small>'+
-        '<small>'+safe(row.case_association==="standing_case"?(row.case_id||"Associated theater"):"UNASSIGNED / LOCATION NOT VERIFIED")+
-        ' · First captured '+safe(row.first_observed_at||"not retained")+'</small>';
+        '<span class="behavior-status">'+(row.recent_new?"NEW":"ARCHIVED")+'</span></span>'+
+        '<small>'+safe(row.publisher||"Source unknown")+' · '+safe(row.case_association==="standing_case"?(row.case_id||"Theater"):"Unassigned")+'</small>';
       b.addEventListener("click",()=>selectQueueRecord(row));results.appendChild(b);
     }
   }
@@ -1823,18 +1813,15 @@ function selectQueueRecord(r){
   const panel=$("selectedDetail");panel.hidden=false;
   const source=safeUrl(r.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+safe(r.source_url)+'">Open original source</a>':"Original source unavailable";
   panel.innerHTML='<div class="detail-top"><div><h3>'+safe(r.title||"Source observation")+'</h3>'+
-    '<span class="behavior-status">UNREVIEWED · NOT A WARNING</span></div>'+
+    '<span class="behavior-status">UNREVIEWED</span></div>'+
     '<button class="detail-close" type="button" aria-label="Close source detail">×</button></div>'+
     '<p>'+safe(r.summary||"No abstract supplied")+'</p>'+
-    '<p><b>Case association:</b> '+safe(r.case_association==="standing_case"?r.case_id:"Not assigned to standing theater")+
-    ' · <b>Publisher:</b> '+safe(r.publisher||"unknown")+'</p>'+
-    '<p><b>Published (UTC day):</b> '+safe(r.published_at||"unavailable")+
-    ' · <b>First captured:</b> '+safe(r.first_observed_at||"not retained")+'</p>'+
-    '<p><b>Visibility gates:</b> '+safe((r.visibility_reasons||[]).join(", ").replace(/_/g," "))+
-    ' · <b>Shown in:</b> '+safe((r.display_targets||[]).join(", ").replace(/_/g," "))+"</p>"+
-    '<p><b>Source family:</b> '+safe(r.source_family||"unknown")+
-    ' · <b>Information root:</b> '+safe(r.information_root||"unavailable")+'</p>'+
-    '<p>Source geography, actor intent and independent corroboration are not established by this queue. '+source+'</p>';
+    '<p><b>Association:</b> '+safe(r.case_association==="standing_case"?r.case_id:"Unassigned")+
+    ' · <b>Publisher:</b> '+safe(r.publisher||"unknown")+'</p>'+source+
+    '<details class="meta-drill"><summary>Timestamps &amp; provenance metadata</summary>'+
+    '<p><b>Published:</b> '+safe(r.published_at||"unavailable")+' · <b>Captured:</b> '+safe(r.first_observed_at||"not retained")+'</p>'+
+    '<p><b>Source family:</b> '+safe(r.source_family||"unknown")+' · <b>Root:</b> '+safe(r.information_root||"unavailable")+'</p>'+
+    '<p><b>Gates:</b> '+safe((r.visibility_reasons||[]).join(", ").replace(/_/g," "))+'</p></details>';
   panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;state.selected=null;});
 }
 function renderPipelineList(){
@@ -1850,9 +1837,6 @@ function renderPipelineList(){
     e.textContent="No validated visibility audit in this published build. Missing is not zero.";
     list.appendChild(e);return;
   }
-  const note=document.createElement("p");note.className="behavior-disclaimer";
-  note.textContent="COUNTS DESCRIBE DIFFERENT FUNNELS · No counts are verified threats or independent events.";
-  list.appendChild(note);
   const metrics=[
     ["Accepted analyst reports",f.analyst_intake_accepted],
     ["New reports to review",f.new_source_reports_for_review],
@@ -1920,8 +1904,7 @@ function renderGlobeEventsList(){
     b.setAttribute("aria-pressed",String(state.selected===ev.id&&state.selectionType==="globe_event"));
     b.innerHTML='<div class="watch-card-head"><strong>'+safe(ev.title)+'</strong>'+
       '<span class="severity-tag '+safe(ev.severity||"low")+'">'+safe(ev.tier_label||"Other signals")+'</span></div>'+
-      '<div class="watch-sub">'+safe(ev.category||"Live signal")+' · '+safe(ev.provider||"source")+'</div>'+
-      '<div class="watch-meta"><span>'+safe(ev.observed_at||"time not supplied")+'</span><span>'+safe(ev.coordinate_precision||"Centroid")+'</span></div>';
+      '<div class="watch-sub">'+safe(ev.category||"Live signal")+' · '+safe(ev.provider||"source")+'</div>';
     b.addEventListener("click",()=>{
       centerOnPosition(ev.lon,ev.lat);
       select(ev,"globe_event");
@@ -1978,11 +1961,7 @@ function updateWatchlist(){
     const review=frictionIsReview(h.id);
     b.innerHTML='<div class="watch-card-head"><strong>'+safe(h.name)+'</strong>'+
       '<span class="severity-tag '+safe(h.severity)+'">'+safe(h.state)+'</span></div>'+
-      '<p>'+safe(review?f.so_what:(h.what_changed||h.description||h.scenario))+'</p>'+
-      '<small>Curated source date: '+safe(h.baseline_asof||"unknown")+'</small>'+
-      (h.new_evidence?'<div class="card-new">NEW CASE-SPECIFIC SOURCE CHANGE</div>':'')+
-      (h.new_analyst_lead?'<div class="card-new">UNREVIEWED OSINT LEAD · INVESTIGATORY ONLY</div>':'')+
-      (review?'<small>Early indicator · '+safe(f.publication_basis||"provisional")+' · '+safe(f.baseline_context||"baseline unavailable")+'</small>':'');
+      '<p>'+safe(review?f.so_what:(h.what_changed||h.description||h.scenario))+'</p>';
     b.addEventListener("click",()=>select(h));list.appendChild(b);
   }
 }
@@ -2259,17 +2238,16 @@ function renderExecutiveBrief(){
   const preCount=sum.pre_news_divergences_count||0;
   const gdeltCount=sum.gdelt_claims_checked||0;
   host.hidden=false;
-  const pills=topEvents.slice(0,5).map((ev,i)=>
+  const pills=topEvents.slice(0,4).map((ev,i)=>
     '<button type="button" class="exec-pill '+(ev.severity==="active"||ev.severity==="critical"?"active-tier":"")+'" data-exec-idx="'+i+'">'+
-    '<i class="dot '+safe(ev.severity)+'"></i>'+safe(ev.title.split(":")[0].split(" - ")[0].slice(0,24))+'</button>'
+    '<i class="dot '+safe(ev.severity)+'"></i>'+safe(ev.title.split(":")[0].split(" - ")[0].slice(0,22))+'</button>'
   ).join("");
-  host.innerHTML='<div class="exec-brief-stats"><strong>Irregularity scan:</strong> '+
+  host.innerHTML='<div class="exec-brief-stats"><strong>Irregularity:</strong> '+
     (criticalCount?'<span>'+criticalCount+' Critical</span> · ':'')+
     '<span>'+activeCount+' Active</span> · <span>'+escCount+' Escalation</span>'+
-    (preCount?' · <span>'+preCount+' Pre-media alerts</span>':'')+
-    (gdeltCount?' · <span>'+gdeltCount+' GDELT claims tested</span>':'')+
-    (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT clusters</span>':'')+
-    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Global Pre-News &amp; Emergent Radar →</a></div>';
+    (preCount?' · <span>'+preCount+' Pre-media</span>':'')+
+    (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT</span>':'')+
+    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Radar →</a></div>';
   host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const ev=topEvents[Number(btn.dataset.execIdx)];
@@ -2331,6 +2309,8 @@ async function init(){
     setInterval(refreshFriction,300000);
     window.AtlasLayers.init(data.layer_feed,()=>{state.staticValid=false;},focusRestriction);
     updateKpis();updateDates();resize();
+    if(location.hash==="#tabFamilies")state.watchTab="families";
+    window.addEventListener("hashchange",()=>{if(location.hash==="#tabFamilies"){state.watchTab="families";updateTabs();}});
     updateTabs(); // Keep ARIA state synchronized with the evidence-first default.
     const prior=rememberedCase();
     if(prior){

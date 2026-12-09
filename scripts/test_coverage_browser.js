@@ -19,6 +19,7 @@ const assert=require("node:assert/strict");
       {series:"Synthetic zero dispersion",status:"descriptive_matched_cohort",robust_deviation_score:null,zero_mad_no_division:true,comparable_historical_points:5}
     ]}}));
   await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
+  await page.locator(".cairn-nav [data-nav-group='health'] summary").click();
   await page.locator("a.coverage-link").click();
   await page.waitForURL("**/coverage.html");
   await page.waitForFunction(()=>document.querySelectorAll(".source-card").length>=20);

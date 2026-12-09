@@ -116,8 +116,7 @@ function unifiedBalanceSection(c){
     ('Collected signals: +'+escapeHtml(pb.support_count||0)+' supporting · −'+escapeHtml(pb.contradict_count||0)+' contradicting · Published signed state: Awaiting analyst-reviewed direction'):
     'Awaiting analyst-reviewed direction';
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
-    '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3>'+
-      '<p class="muted" style="margin:2px 0 0">Single hypothesis scale: green right = supports hypothesis, red left = contradicts or favors alternative. Click Open evidence below to inspect sources or rate items (−2 to +2).</p></div>'+
+    '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3></div>'+
       '<div>'+statusPill+'</div></div>'+
     '<div class="balance-track" role="img" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+signedScore:"No approved directional review")+'">'+
       '<span class="balance-mid"></span>'+markerHtml+
@@ -129,9 +128,9 @@ function unifiedBalanceSection(c){
       (iw.rated>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset analyst weights</button>'+
         '<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
     '</div>'+
-    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected machine &amp; sensor signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+')</summary>'+
-      '<div class="provisional-columns"><div><h4>Supporting signals (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
-      '<div><h4>Contradicting / alternative signals (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
+    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+')</summary>'+
+      '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
+      '<div><h4>Contradicting / alternative (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
     '</section>';
 }
 
@@ -359,8 +358,8 @@ function listCases() {
     const meta=document.createElement("small");
     const pb=c.provisional_balance;
     const pbTxt=(pb&&typeof pb.score==="number")?
-      ("Provisional: +"+(pb.support_count||0)+" / −"+(pb.contradict_count||0)+" · "):"";
-    meta.textContent=pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' evidence families';
+      ("+"+(pb.support_count||0)+" / −"+(pb.contradict_count||0)+" · "):"";
+    meta.textContent=pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' families';
     b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
     if(analystIssues.length){
@@ -390,8 +389,12 @@ function familyCard(f, caseId, cw){
   const direction=f.direction||"not_assessed";
   const providers=sources.map(s=>s.provider).filter(Boolean);
   const wVal=cw&&typeof cw[f.evidence_key]==="number"?cw[f.evidence_key]:null;
-  const reasons=review.rationale?'<p class="review-reason"><strong>Reviewer rationale:</strong> '+escapeHtml(review.rationale)+'</p>':
-    '<p class="muted">No pre-signed assessment on file. Use the rating buttons above or inspect original sources below.</p>';
+  const reasons=review.rationale?'<p class="review-reason"><strong>Rationale:</strong> '+escapeHtml(review.rationale)+'</p>':'';
+  const tier2Links=sources.slice(0,4).map(s=>{
+    const u=safeUrl(s.source_url);
+    return u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||"Original source")+'</a>':
+      '<span>'+escapeHtml(s.title||"Unlinked source")+'</span>';
+  }).join("");
   const links=sources.map(s=>{
     const u=safeUrl(s.source_url);
     return '<li>'+ (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+
@@ -400,14 +403,17 @@ function familyCard(f, caseId, cw){
       ' · '+escapeHtml(s.observed_at||"Date not verified")+
       ' · '+escapeHtml(s.assessment||"No event validation")+'</span></li>';
   }).join("");
-  return '<details class="evidence-card"><summary><span class="evidence-heading">'+
-    '<strong>'+escapeHtml(f.title||f.evidence_key)+'</strong>'+
-    '<span>'+pill(labels[direction]||"Unassessed","direction "+direction)+
+  return '<div class="evidence-item-tier2">'+
+    '<div class="evidence-item-head"><strong>'+escapeHtml(f.title||f.evidence_key)+'</strong>'+
+    '<div class="evidence-item-pills">'+pill(labels[direction]||"Unassessed","direction "+direction)+
     (wVal!==null?pill("Rated: "+(wVal>0?"+":"")+wVal,wVal>0?"supports":wVal<0?"contradicts":"context"):"")+
-    pill(health.status||"unknown","health "+(health.status||"unknown"))+'</span>'+
-    '</span><span class="evidence-sub">'+escapeHtml(f.source_mechanism||"Unclassified observation")+
-    ' · '+escapeHtml(providers.filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Publisher unspecified")+'</span></summary>'+
-    '<div class="evidence-body">'+(caseId?rateBarHtml(caseId,f.evidence_key,wVal):"")+reasons+
+    pill(health.status||"unknown","health "+(health.status||"unknown"))+'</div></div>'+
+    '<div class="evidence-item-sub">'+escapeHtml(f.source_mechanism||"Observation")+
+    ' · '+escapeHtml(providers.filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Publisher unspecified")+'</div>'+
+    (tier2Links?'<div class="evidence-item-links">'+tier2Links+'</div>':'')+
+    (caseId?rateBarHtml(caseId,f.evidence_key,wVal):"")+
+    '<details class="evidence-card"><summary>Metadata &amp; source checks ('+sources.length+')</summary>'+
+    '<div class="evidence-body">'+reasons+
     '<dl><dt>Oldest recorded source check</dt><dd>'+escapeHtml(health.checked_at||"No valid live check")+
     '</dd><dt>Latest recorded source check</dt><dd>'+escapeHtml(health.latest_checked_at||"No valid live check")+
     '</dd><dt>Missing / future-dated checks</dt><dd>'+escapeHtml(health.missing_check_count ?? "unknown")+
@@ -420,7 +426,7 @@ function familyCard(f, caseId, cw){
     (review?'<p class="review-meta">Ordinal strength '+escapeHtml(review.strength)+
       '/3 · dependency group '+escapeHtml(review.dependency_group)+
       ' · reviewed '+escapeHtml(review.reviewed_at)+'</p>':'')+
-    '<h4>Source records ('+sources.length+')</h4><ul class="source-links">'+links+'</ul></div></details>';
+    '<h4>Source records ('+sources.length+')</h4><ul class="source-links">'+links+'</ul></div></details></div>';
 }
 
 function achGroup(f){
@@ -610,8 +616,7 @@ function reviewActivity(c){
       card("Source-rule links inspected",receipt?count(r.source_rule_links_inspected):"—")+
       card("Source-rule links not inspected",receipt?count(r.source_rule_links_not_inspected):"—")+
     '</div>'+
-    '<p class="muted">These are processing counts, not verified events or independent observations. A document may appear under more than one rule. '+
-      'Missing coverage and uninspected documents are not contradictory evidence. '+
+    '<p class="muted">Processing counts (unverified events); missing coverage is not counterevidence. '+
       'The reviewed evidence balance is unchanged.</p>'+
     '</section>';
 }
@@ -635,7 +640,7 @@ function reviewedEvidenceAccounting(c){
       card("Directional reviews",directional)+
       card("Conflicting groups excluded",conflicts)+
     '</div>'+
-    '<p class="muted">Family counts are not independent observations. Conflicting dependency groups are excluded from the existing reviewed balance, not treated as neutral or as missing collection coverage. Unknown counts are shown as a dash.</p>'+
+    '<p class="muted">Conflicting dependency groups are excluded from the existing reviewed balance.</p>'+
     '</section>';
 }
 function caseKeywordsFor(c){
@@ -678,7 +683,6 @@ function caseScopedPreNewsSection(c){
   ];
   return '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
     '<button type="button" class="btn-ghost-small" data-open-radar="1">Open Global Pre-News Radar →</button></header>'+
-    '<p class="muted">Filtered exclusively to '+escapeHtml(c.title||c.id)+' so unrelated regions stay off this view.</p>'+
     '<ul class="provisional-list">'+listItems.join("")+'</ul></section>';
 }
 function bindInteractiveActions(c){
@@ -716,7 +720,7 @@ function bindInteractiveActions(c){
       dirHost.replaceWith(tmp.firstElementChild);
       bindInteractiveActions(c);
     }
-    const card=btn.closest(".evidence-card");
+    const card=btn.closest(".evidence-item-tier2,.evidence-card");
     if(card){
       const cw=getCaseWeights(c.id),w=cw[k];
       card.querySelectorAll("[data-rate-key]").forEach(b=>{
@@ -984,10 +988,9 @@ function renderPreNewsWorkbench(syn){
     }).join("")+'</tbody></table></div>':'';
 
   const s=syn.summary||{};
-  host.innerHTML='<div class="pre-news-head"><div><h2>Global pre-news &amp; emergent hypotheses radar</h2>'+
-    '<p class="muted">World-wide emerging hotspots outside the 10 standing scenarios, plus full GDELT vs. sensor testing and Bluesky/Telegram/RSS clusters. Rate items (−2 to +2) to test direction.</p></div>'+
+  host.innerHTML='<div class="pre-news-head"><div><h2>Global pre-news &amp; emergent hypotheses radar</h2></div>'+
     '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
-    '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter world radar:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Filter by country, maritime corridor, GDELT or OSINT...">'+
+    '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter radar:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Country, corridor, GDELT or OSINT...">'+
     (radarFilterText?'<button type="button" class="btn-ghost-small" id="clearRadarFilterBtn">Clear</button>':"")+'</div>'+
     emergentHtml+claimsHtml+divHtml+osintHtml;
   const rf=$("radarFilter");

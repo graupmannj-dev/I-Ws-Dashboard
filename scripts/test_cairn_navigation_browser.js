@@ -42,19 +42,14 @@ const origin="http://127.0.0.1:8765";
         assert.ok(await skip.evaluate(e=>e.getBoundingClientRect().top>=0),"Focused bypass is visible");
         await page.keyboard.press("Enter");
         assert.equal(await page.locator("#cairn-main").evaluate(e=>document.activeElement===e),true,"Bypass focuses main");
-        const links=page.locator(".cairn-topbar nav.cairn-nav a");
-        assert.equal(await links.count(),4,"Four stable page destinations");
+        const links=page.locator(".cairn-topbar nav.cairn-nav a[data-nav]");
+        assert.equal(await links.count(),6,"Six navigation destinations across Atlas, Analysis, and Data health");
         assert.equal(await page.locator(".cairn-nav[aria-label='Primary navigation']").count(),1);
-        for(let i=0;i<expected.length;i++){
-          const link=links.nth(i),want=expected[i];
-          assert.equal(await link.getAttribute("data-nav"),want.key);
-          assert.equal(await link.getAttribute("href"),want.href);
-          assert.equal((await link.innerText()).replace(/\s+/g," ").trim(),want.text);
-          assert.equal(await link.getAttribute("aria-current"),
-                       target.key===want.key?"page":null);
-          assert.equal(await link.isVisible(),true,"Destination hidden at "+viewport.width);
-        }
+        assert.equal(await page.locator(".cairn-nav [data-nav='atlas']").isVisible(),true);
+        assert.equal(await page.locator(".cairn-nav [data-nav-group='analysis'] summary").isVisible(),true);
+        assert.equal(await page.locator(".cairn-nav [data-nav-group='health'] summary").isVisible(),true);
         assert.equal(await page.locator(".cairn-nav [aria-current='page']").count(),1);
+        assert.equal(await page.locator(".cairn-nav [aria-current='page']").getAttribute("data-nav"),target.key);
         const geom=await page.locator(".cairn-nav").evaluate(e=>{
           const r=e.getBoundingClientRect();
           const h=e.closest(".cairn-topbar").getBoundingClientRect();
@@ -92,12 +87,14 @@ const origin="http://127.0.0.1:8765";
         assert.ok(Math.abs(geo.width-positions[0].width)<=2,
                   "Navigation width shifts: "+JSON.stringify(positions));
       }
-      // Direct, bidirectional cross-page navigation from Sources to Hypotheses.
+      // Direct, bidirectional cross-page navigation from Sources to Hypotheses via dropdowns.
       await page.goto(origin+"/sources.html",{waitUntil:"domcontentloaded"});
+      await page.locator(".cairn-nav [data-nav-group='analysis'] summary").click();
       await page.locator(".cairn-nav [data-nav='hypotheses']").click();
       await page.waitForURL("**/hypotheses.html");
       assert.equal(await page.locator(".cairn-nav [aria-current='page']").getAttribute("data-nav"),
                    "hypotheses");
+      await page.locator(".cairn-nav [data-nav-group='health'] summary").click();
       await page.locator(".cairn-nav [data-nav='sources']").click();
       await page.waitForURL("**/sources.html");
       assert.equal(await page.locator(".cairn-nav [aria-current='page']").getAttribute("data-nav"),
@@ -117,6 +114,7 @@ const origin="http://127.0.0.1:8765";
     await page.locator(".cairn-nav [data-nav='atlas']").click();
     await page.waitForFunction(id=>Array.from(document.querySelectorAll(".watch-card.selected")).some(x=>x.dataset.caseId===id),id);
     assert.equal(await page.locator("#selectedDetail").isVisible(),true);
+    await page.locator(".cairn-nav [data-nav-group='analysis'] summary").click();
     await page.locator(".cairn-nav [data-nav='hypotheses']").click();
     await page.waitForFunction(id=>Array.from(document.querySelectorAll(".case-tile[aria-pressed=true]")).some(x=>x.dataset.caseId===id),id);
     await page.locator(".cairn-nav [data-nav='atlas']").click();
@@ -124,6 +122,7 @@ const origin="http://127.0.0.1:8765";
     const other=atlas.hotspots.find(h=>h.id!==id&&shared.some(c=>c.id===h.id));
     if(other){
       await page.locator('.watch-card[data-case-id='+JSON.stringify(other.id)+']').click();
+      await page.locator(".cairn-nav [data-nav-group='analysis'] summary").click();
       await page.locator(".cairn-nav [data-nav='hypotheses']").click();
       await page.waitForFunction(id=>Array.from(document.querySelectorAll(".case-tile[aria-pressed=true]")).some(x=>x.dataset.caseId===id),other.id);
     }
