@@ -141,7 +141,6 @@ def sample(mode):
         rates["2026-11-20"]={"TRY":35.8,"BRL":5.71,"KRW":1381.0,"PLN":4.01}
         return {"amount":1.0,"base":"USD","rates":rates}
     if mode=="gdacs":
-        from cairn_national_sensors import xml_parse
         xml=('<?xml version="1.0"?><rss version="2.0" xmlns:gdacs="http://www.gdacs.org"><channel>'
              '<title>GDACS</title><item><guid>EQ1581999</guid>'
              '<title>Orange earthquake (Magnitude 6.2M) in Synthetic Trench</title>'
