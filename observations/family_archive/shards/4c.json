@@ -378,6 +378,53 @@
         }
       }
     },
+    "4c4c5fd4cff7beda1d0c2e503d02ceec796af298c51de5eb18241e81515fa431": {
+      "information_root": "cbp_wait:cbp_wait:240104:2026-12-09:12:47:49",
+      "members": {
+        "beh:5f056d27fc6b99ae70bba41d4799": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "us-border-port:240104",
+          "geography_label": "YSLETA",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5f056d27fc6b99ae70bba41d4799",
+          "information_root": "cbp_wait:cbp_wait:240104:2026-12-09:12:47:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "12:47:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
     "4c4d940be5199b5972d04087c8b1a5d1c7906453865846a01681e2670e6fe0a5": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb96:115307-2026",
       "members": {
@@ -1163,6 +1210,49 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-23T19%3A25%3A03&updatedTo=2026-11-25T19%3A25%3A03",
           "title": "BHA26010 - Salary Benchmarking Exercise · Barcud Cyf"
+        }
+      }
+    },
+    "4ccaae02ad14ba76c370236686d608f5cca047372304156eaa00f5f3ce013d5c": {
+      "information_root": "ooni:ooni:signal:KH",
+      "members": {
+        "beh:ecbf87a7b786584efd7c1721fbc6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T19:49:16Z",
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "country:KH",
+          "geography_label": "KH",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:ecbf87a7b786584efd7c1721fbc6",
+          "information_root": "ooni:ooni:signal:KH",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-09T19:49:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 82,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 219,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "KH",
+            "test_name": "signal",
+            "unit": "ratio",
+            "value": 0.3744
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=KH&test_name=signal",
+          "title": "OONI KH signal probe anomaly 37.4% (82/219)"
         }
       }
     },

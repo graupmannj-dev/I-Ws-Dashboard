@@ -1133,6 +1133,53 @@
         }
       }
     },
+    "45c155b331843a997da3206d5f4a5968ae4ed8bb65bc543369f1414132b101c3": {
+      "information_root": "cbp_wait:cbp_wait:230701:2026-12-09:13:47:49",
+      "members": {
+        "beh:4ac8a550a7d2adf160887a805f3f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "us-border-port:230701",
+          "geography_label": "Rio Grande City",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:4ac8a550a7d2adf160887a805f3f",
+          "information_root": "cbp_wait:cbp_wait:230701:2026-12-09:13:47:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm CST",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "13:47:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Rio Grande City"
+        }
+      }
+    },
     "45c77e7ac49adc4fe12321494aef9eb00ecd4d5e3aa063ce8268eaf59543aad4": {
       "information_root": "eonet:EONET_6320",
       "members": {
@@ -1163,6 +1210,49 @@
           "source_updated_at": null,
           "source_url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_6320",
           "title": "Iceberg A81"
+        }
+      }
+    },
+    "45caed2487bf447802ccd96088012cc15c6daf802fa78383bfb45fc9a7276682": {
+      "information_root": "ooni:ooni:signal:TZ",
+      "members": {
+        "beh:b8b640b554b2290b0b995404c6da": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T19:49:16Z",
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "country:TZ",
+          "geography_label": "TZ",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:b8b640b554b2290b0b995404c6da",
+          "information_root": "ooni:ooni:signal:TZ",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-09T19:49:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 121,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 247,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "TZ",
+            "test_name": "signal",
+            "unit": "ratio",
+            "value": 0.4899
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=TZ&test_name=signal",
+          "title": "OONI TZ signal probe anomaly 49.0% (121/247)"
         }
       }
     },

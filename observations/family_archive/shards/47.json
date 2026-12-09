@@ -484,6 +484,53 @@
         }
       }
     },
+    "4754b4344d03fee366f8f06ab7b63ff39bf7fec0932e2be32fc6558749d9fd19": {
+      "information_root": "cbp_wait:cbp_wait:202401:2026-12-09:13:47:49",
+      "members": {
+        "beh:e4b2af13af6bd8fb8bd9c9115215": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "us-border-port:202401",
+          "geography_label": "Paso Del Norte",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e4b2af13af6bd8fb8bd9c9115215",
+          "information_root": "cbp_wait:cbp_wait:202401:2026-12-09:13:47:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "13:47:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Paso Del Norte"
+        }
+      }
+    },
     "4760697ebb770c646f714e4bc2aba10ba07e2b75da863219307b53c03d57cf46": {
       "information_root": "cbp_wait:cbp_wait:230501:2026-11-29:11:55:02",
       "members": {
@@ -1223,6 +1270,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Ogdensburg"
+        }
+      }
+    },
+    "47d41a19e1fa255cecf787e4d1762509bcb1cc0cc2b76252ca0ebf52c55d7d19": {
+      "information_root": "wiki_edits:wiki_edits:ja:20261209T19",
+      "members": {
+        "beh:35ccee0cf860777696a6149b06d5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-09T19:49:14Z",
+          "first_observed_at": "2026-12-09T19:49:14+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:35ccee0cf860777696a6149b06d5",
+          "information_root": "wiki_edits:wiki_edits:ja:20261209T19",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-09T19:49:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 426,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 13,
+                "title": "「架見崎」シリーズ"
+              },
+              {
+                "count": 8,
+                "title": "東証グロース市場250指数"
+              },
+              {
+                "count": 5,
+                "title": "2026年の地域リーグ (ラグビー)"
+              },
+              {
+                "count": 5,
+                "title": "笹生実久"
+              },
+              {
+                "count": 4,
+                "title": "このマンガがすごい!"
+              },
+              {
+                "count": 4,
+                "title": "眠り猫"
+              },
+              {
+                "count": 3,
+                "title": "ベティ・パーソンズ"
+              },
+              {
+                "count": 3,
+                "title": "特別注意銘柄に指定された企業一覧"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
         }
       }
     },

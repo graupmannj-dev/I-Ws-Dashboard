@@ -1,5 +1,48 @@
 {
   "roots": {
+    "760239c1c08810c5be310ec241136bece598ea61e1c393418aff65a53ea0c91a": {
+      "information_root": "ooni:ooni:signal:AE",
+      "members": {
+        "beh:e342d6857ad94eefc62f1236dda2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T19:49:16Z",
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "country:AE",
+          "geography_label": "AE",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:e342d6857ad94eefc62f1236dda2",
+          "information_root": "ooni:ooni:signal:AE",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-09T19:49:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 147,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 213,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "AE",
+            "test_name": "signal",
+            "unit": "ratio",
+            "value": 0.6901
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=AE&test_name=signal",
+          "title": "OONI AE signal probe anomaly 69.0% (147/213)"
+        }
+      }
+    },
     "760aa4bf55564c6dd0e0f288b26f3cb2739eab355f4a4f6678e4cf7023889abf": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-078f1c:115752-2026",
       "members": {
@@ -687,6 +730,46 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS7552"
+        }
+      }
+    },
+    "767aa0506b6f746f43a548b3379ed9480c546b2a6d97fc75817e67c7fb063115": {
+      "information_root": "coops:8724580:20261209T1942Z",
+      "members": {
+        "beh:080df1af5eea12a8726a96788d56": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T19:42:00Z",
+          "first_observed_at": "2026-12-09T19:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:080df1af5eea12a8726a96788d56",
+          "information_root": "coops:8724580:20261209T1942Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-09T19:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.298
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
         }
       }
     },

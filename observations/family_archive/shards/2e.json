@@ -956,6 +956,53 @@
         }
       }
     },
+    "2e8acdecd57ae00c4fc60209f80981ad95f5e0722384212e2273e7896596c265": {
+      "information_root": "cbp_wait:cbp_wait:250501:2026-12-09:11:47:49",
+      "members": {
+        "beh:427993de814a483090385c373fcb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "us-border-port:250501",
+          "geography_label": "Tecate",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:427993de814a483090385c373fcb",
+          "information_root": "cbp_wait:cbp_wait:250501:2026-12-09:11:47:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am PST",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "11:47:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 15
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Tecate"
+        }
+      }
+    },
     "2e8f552d087fe25ec087f5a8a78ae362926da8286f7235203400c019a900bcc0": {
       "information_root": "wiki_edits:wiki_edits:zh:20261207T00",
       "members": {
@@ -1067,6 +1114,49 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKG20261208009_alert.xml",
           "title": "Thunderstorm Tonight in Kalimantan Tengah"
+        }
+      }
+    },
+    "2e96355211917c5c49e9d0b551d626e46fd3b43ccff5be2e436386a554b99fd8": {
+      "information_root": "ooni:ooni:signal:MM",
+      "members": {
+        "beh:c68c2646e6bc9876ad068edc18b9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T19:49:16Z",
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "country:MM",
+          "geography_label": "MM",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:c68c2646e6bc9876ad068edc18b9",
+          "information_root": "ooni:ooni:signal:MM",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-09T19:49:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 140,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 187,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "MM",
+            "test_name": "signal",
+            "unit": "ratio",
+            "value": 0.7487
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=MM&test_name=signal",
+          "title": "OONI MM signal probe anomaly 74.9% (140/187)"
         }
       }
     },

@@ -483,6 +483,49 @@
         }
       }
     },
+    "995a1444d4534e86d8a0436f62e8308937ee0a95e689548443f59427681e6e2d": {
+      "information_root": "ooni:ooni:signal:PK",
+      "members": {
+        "beh:a0f3fbb2443a2fe8bb57514c8b3d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T19:49:16Z",
+          "first_observed_at": "2026-12-09T19:51:31+00:00",
+          "geography_key": "country:PK",
+          "geography_label": "PK",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:a0f3fbb2443a2fe8bb57514c8b3d",
+          "information_root": "ooni:ooni:signal:PK",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-09T19:49:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 516,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 535,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "PK",
+            "test_name": "signal",
+            "unit": "ratio",
+            "value": 0.9645
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=PK&test_name=signal",
+          "title": "OONI PK signal probe anomaly 96.4% (516/535)"
+        }
+      }
+    },
     "9960cbd4f9c1667b20129b4d9d0c300dace86e404983ecae95af98f67602e454": {
       "information_root": "cbp_wait:cbp_wait:240204:2026-12-08:11:39:03",
       "members": {
@@ -1550,6 +1593,81 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
           "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "99cafa5be82518eec648adcaf6aab4990df48143343fcd153356a3d95fd8eb06": {
+      "information_root": "wiki_edits:wiki_edits:fr:20261209T19",
+      "members": {
+        "beh:9b88825d46b632b3d294fef32d7a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-09T19:49:16Z",
+          "first_observed_at": "2026-12-09T19:49:16+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:9b88825d46b632b3d294fef32d7a",
+          "information_root": "wiki_edits:wiki_edits:fr:20261209T19",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-09T19:49:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 425,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 14,
+                "title": "Mosaïque de l'Ecclesia Mater"
+              },
+              {
+                "count": 10,
+                "title": "Championnat d'Asie féminin de handball 2026"
+              },
+              {
+                "count": 5,
+                "title": "Makbule Atadan"
+              },
+              {
+                "count": 4,
+                "title": "Maillot de bain"
+              },
+              {
+                "count": 4,
+                "title": "Pépé le putois"
+              },
+              {
+                "count": 3,
+                "title": "Anglo-Québécois"
+              },
+              {
+                "count": 3,
+                "title": "Bons Baisers de Russie (jeu vidéo)"
+              },
+              {
+                "count": 3,
+                "title": "Championnat de France de football de quatrième division 2026-2027"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
         }
       }
     },
