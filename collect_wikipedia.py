@@ -11,13 +11,17 @@ from preconvergence import trailing_robust_z
 HERE=Path(__file__).resolve().parent
 PAGES=['Iran','Taiwan','Ethiopia','Eritrea','Sudan','Kenya','Pakistan','Afghanistan',
        'Democratic_Republic_of_the_Congo','Rwanda','Thailand','Cambodia','South_Korea','North_Korea','Canada']
+CHOKEPOINT_PAGES=['Strait_of_Hormuz','Bab-el-Mandeb','Suwałki_Gap','Kinmen','Kaliningrad',
+                  'Taiwan_Strait','Second_Thomas_Shoal','Panmunjom','Torkham','Port_Sudan',
+                  'Bandar_Abbas','Scarborough_Shoal','Kerch_Strait','Preah_Vihear']
 URL='https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/{title}/daily/{start}00/{end}00'
 
-def collect(asof:dt.date, days=90,fetch=None):
+def collect(asof:dt.date, days=90,fetch=None, include_chokepoints=False):
     """Request ~90 consecutive days ending at last completed day (source can lag)."""
     begin=asof-dt.timedelta(days=days-1); start=begin.strftime('%Y%m%d');end=asof.strftime('%Y%m%d')
     records={};statuses={};fetch=fetch or _fetch
-    for title in PAGES:
+    targets = PAGES + (CHOKEPOINT_PAGES if include_chokepoints else [])
+    for title in targets:
         url=URL.format(title=urllib.parse.quote(title,safe=''),start=start,end=end)
         try:
             result=fetch(url);items=result['items']
@@ -38,7 +42,8 @@ def _fetch(url):
 
 def score_attention(records, asof, threshold=3.0):
     control=records.get('Canada',{})
-    out=[];daily=[]
+    out=[];daily=[];choke=[]
+    choke_set=set(CHOKEPOINT_PAGES)
     for title,series in records.items():
         if title=='Canada':continue
         dates=sorted(set(series).intersection(control));hist=[]
@@ -50,23 +55,33 @@ def score_attention(records, asof, threshold=3.0):
             if z is None:continue
             daily.append({'date':date,'page':title,'ratio':ratio,'z':round(z,3),'source':'Wikimedia Analytics API'})
             if z>=threshold:
-                out.append({'date':date,'name':title.replace('_',' '),'type':'Attention anomaly (not paired forecast divergence)',
+                item={'date':date,'name':title.replace('_',' '),'type':'Chokepoint attention anomaly' if title in choke_set else 'Attention anomaly (not paired forecast divergence)',
                    'robust_z':round(z,2),'interpretation':'Global English Wikipedia audience attention increased versus Canada control; news-driven responses are common.',
                    'source':f'https://en.wikipedia.org/wiki/{title}',
-                   'dataset_date':date,'validation':'Unverified behavioral relevance; requires independent AIBA corroboration'})
+                   'dataset_date':date,'validation':'Unverified behavioral relevance; requires independent AIBA corroboration'}
+                if title in choke_set:
+                    choke.append(item)
+                else:
+                    out.append(item)
     # Only recent window results are surfaced, historical ones retained in JSON.
     recent=(asof-dt.timedelta(days=7)).isoformat()
-    return {'method':'Trailing 42-observation median/MAD, min 21; only positive 3.0 robust-sigma anomalies','all_flags':out,
+    res={'method':'Trailing 42-observation median/MAD, min 21; only positive 3.0 robust-sigma anomalies','all_flags':out,
             'recent_flags':[f for f in out if f['date']>=recent],
             'daily':daily,
             'note':'Public attention is downstream of information exposure and not a validated conflict precursor.'}
+    if choke:
+        res['chokepoint_flags']=choke
+        res['chokepoint_recent_flags']=[f for f in choke if f['date']>=recent]
+    return res
 
 def write_outputs(asof,days=90,output=None):
-    records,statuses=collect(asof,days)
+    records,statuses=collect(asof,days,include_chokepoints=True)
+    base_statuses={k:v for k,v in statuses.items() if k in PAGES}
+    choke_statuses={k:v for k,v in statuses.items() if k in CHOKEPOINT_PAGES}
     scored=score_attention(records,asof)
     out={'collected_utc':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),
-         'requested_through':asof.isoformat(),'pages':statuses,'results':scored,
-         'completeness':{'success':sum(x['status']=='collected' for x in statuses.values()),'attempted':len(statuses)}}
+         'requested_through':asof.isoformat(),'pages':base_statuses,'chokepoint_pages':choke_statuses,'results':scored,
+         'completeness':{'success':sum(x['status']=='collected' for x in base_statuses.values()),'attempted':len(base_statuses)}}
     if output is not None:
         Path(output).write_text(json.dumps(out,indent=2),encoding='utf-8')
     print('Wikipedia collection:',out['completeness'],'recent anomalies:',len(scored['recent_flags']))

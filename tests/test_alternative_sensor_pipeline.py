@@ -118,6 +118,28 @@ def sample(mode):
         return {"metadata":{"id":"9414290","name":"San Francisco"},
           "data":[{"t":"2026-11-20 16:30","v":"0.82","s":"0.02",
                    "f":"0,0,0,0","q":"v"}]}
+    if mode=="ooni":
+        return {"result":[
+            {"probe_cc":"IR","measurement_count":120,"anomaly_count":96,"confirmed_count":4,"failure_count":0,"ok_count":20},
+            {"probe_cc":"US","measurement_count":200,"anomaly_count":2,"confirmed_count":0,"failure_count":0,"ok_count":198},
+        ]}
+    if mode=="gpsjam":
+        return ("date,suspect,num_bad_aircraft_hexes,source\n"
+                "2026-11-18,false,410,merged\n"
+                "2026-11-19,false,520,merged\n")
+    if mode=="gpsjam_h3":
+        return ("hex,count_good_aircraft,count_bad_aircraft\n"
+                "842c933ffffffff,80,40\n"
+                "842c937ffffffff,40,20\n")
+    if mode=="fx_stress":
+        rates={}
+        base=dt.date(2026,10,25)
+        for i in range(22):
+            d=(base+dt.timedelta(days=i)).isoformat()
+            rates[d]={"TRY":34.0+(0.05*i),"BRL":5.70,"KRW":1380.0,"PLN":4.0}
+        rates["2026-11-19"]={"TRY":34.1,"BRL":5.70,"KRW":1380.0,"PLN":4.0}
+        rates["2026-11-20"]={"TRY":35.8,"BRL":5.71,"KRW":1381.0,"PLN":4.01}
+        return {"amount":1.0,"base":"USD","rates":rates}
 
 
 def fake(url):
@@ -147,6 +169,10 @@ def fake(url):
         area=parse_qs(urlsplit(url).query)["cod_areacarga"][0]
         return [{**r,"cod_areacarga":area} for r in sample("ons_br")]
     if "data.gov.sg" in url:return sample("sg_mpa")
+    if "api.ooni.io" in url:return sample("ooni")
+    if "gpsjam.org/data/manifest.csv" in url:return sample("gpsjam")
+    if "gpsjam.org/data/merged/" in url:return sample("gpsjam_h3")
+    if "api.frankfurter.app" in url:return sample("fx_stress")
     if ".wikipedia.org" in url:return sample("wiki_edits")
     raise ValueError("Unexpected source host")
 

@@ -62,7 +62,7 @@ ISO2_TO_COUNTRY = {
     "IL": "israel", "IN": "india", "IQ": "iraq", "IR": "iran", "JP": "japan",
     "KE": "kenya", "KH": "cambodia", "KP": "north korea", "KR": "south korea",
     "LB": "lebanon", "LT": "lithuania", "LV": "latvia", "LY": "libya",
-    "ML": "mali", "MM": "myanmar", "MX": "mexico", "NA": "namibia",
+    "ML": "mali", "MM": "myanmar", "MX": "mexico", "HU": "hungary", "NA": "namibia",
     "NE": "niger", "NG": "nigeria", "NO": "norway", "PK": "pakistan",
     "PL": "poland", "PS": "palestine", "RU": "russia", "RW": "rwanda",
     "SA": "saudi arabia", "SD": "sudan", "SO": "somalia", "SS": "south sudan",
@@ -83,6 +83,19 @@ CASE_COUNTRY_MAP = {
     "iran_gulf": ("iran",),
     "taiwan": ("taiwan",),
     "korea": ("north korea", "south korea"),
+}
+CORRIDOR_COUNTRY_MAP = {
+    "baltic_kaliningrad": "russia",
+    "black_sea": "ukraine",
+    "levant_eastern_med": "israel",
+    "hormuz_persian_gulf": "iran",
+    "red_sea_babelmandeb": "yemen",
+    "taiwan_strait": "taiwan",
+    "korean_peninsula": "south korea",
+    "horn_ethiopia_sudan": "sudan",
+    "afpak_border": "pakistan",
+    "caspian_caucasus": "azerbaijan",
+    "caribbean_essequibo": "venezuela",
 }
 
 
@@ -121,6 +134,10 @@ def _record_country(row):
         if iso2 in ISO2_TO_COUNTRY:
             return ISO2_TO_COUNTRY[iso2]
     mode = str(row.get("collection_mode") or "").lower()
+    if mode == "gpsjam":
+        cid = str((row.get("source_measurement") or {}).get("corridor_id") or "")
+        if cid in CORRIDOR_COUNTRY_MAP:
+            return CORRIDOR_COUNTRY_MAP[cid]
     title = str(row.get("title") or "")
     if mode == "official":
         head = title.split(" - ", 1)[0].split(" travel advice", 1)[0].split(" · ", 1)[0].strip().lower()
@@ -176,9 +193,30 @@ def _collect_country_observations(registry):
 def _alt_entry_direction(row):
     mode = str(row.get("collection_mode") or "")
     title = _clean(row.get("title"), 200)
-    direction, reason = _directional_hint(row)
+    meas = row.get("source_measurement") or {}
     if mode == "ioda":
         return "supports", f"IODA connectivity outage detected: {title}"
+    if mode == "ooni":
+        val = meas.get("value")
+        cnt = meas.get("measurement_count") or 0
+        if isinstance(val, (int, float)) and val >= 0.40 and cnt >= 25:
+            return "supports", f"OONI messaging censorship surge: {title}"
+        return "context", f"OONI moderate anomalies: {title}"
+    if mode == "gpsjam":
+        pct = meas.get("value")
+        bad = meas.get("bad_aircraft") or 0
+        if isinstance(pct, (int, float)) and pct >= 3.5 and bad >= 50:
+            return "supports", f"GNSS interference elevated: {title}"
+        if isinstance(pct, (int, float)) and pct < 1.0 and (meas.get("total_aircraft") or 0) >= 100:
+            return "contradicts", f"GNSS corridor quiet (baseline flight traffic): {title}"
+        return "context", f"GNSS telemetry: {title}"
+    if mode == "fx_stress":
+        pct = abs(meas.get("value") or 0)
+        rz = abs(meas.get("robust_z") or 0)
+        if pct >= 2.0 or rz >= 2.5:
+            return "supports", f"Acute FX market stress: {title}"
+        return "context", f"FX telemetry: {title}"
+    direction, reason = _directional_hint(row)
     if direction == "possible_support":
         return "supports", reason
     if direction == "possible_counter":
@@ -383,16 +421,28 @@ def build(
         if ev.get("severity") not in ("critical", "active", "high"):
             continue
         title = _clean(ev.get("title"), 200)
-        is_conv = str(ev.get("id") or "").startswith("convergence:")
+        ev_id = str(ev.get("id") or "")
+        prov = str(ev.get("provider") or "").lower()
+        is_conv = ev_id.startswith("convergence:")
         is_series = "matched-cohort" in str(ev.get("category") or "").lower()
+        is_high_sensor = prov in ("gpsjam", "ooni", "fx_stress") and ev.get("severity") == "high"
         if is_series and "singapore" in title.lower():
             country_norm = "singapore"
-        elif is_series and "br-ons" in str(ev.get("id") or "").lower():
+        elif is_series and "br-ons" in ev_id.lower():
             country_norm = "brazil"
+        elif prov == "gpsjam" and ":corridor:" in ev_id:
+            zid = ev_id.split(":corridor:", 1)[1].split(":", 1)[0]
+            country_norm = CORRIDOR_COUNTRY_MAP.get(zid, zid.replace("_", " "))
+        elif prov == "ooni" and title.startswith("OONI "):
+            iso2 = title[5:7].upper()
+            country_norm = ISO2_TO_COUNTRY.get(iso2, iso2.lower())
+        elif prov == "fx_stress" and " — " in title:
+            cname = title.rsplit(" — ", 1)[-1].strip().lower()
+            country_norm = GDELT_COUNTRY_ALIASES.get(cname, "turkey" if "türkiye" in cname or "turkiye" in cname else cname)
         else:
             country_key = title.split(":", 1)[0].split(" - ", 1)[0].strip().lower()
             country_norm = GDELT_COUNTRY_ALIASES.get(country_key, country_key)
-        if not (is_conv or is_series or ev.get("severity") == "active"):
+        if not (is_conv or is_series or is_high_sensor or ev.get("severity") in ("active", "critical")):
             continue
 
         news_quiet = country_norm not in gdelt_surge_countries
