@@ -421,9 +421,15 @@ def generate(site, generated=None, state_dir=None):
     # Hypothesis center: explicit case IDs and reviewer-tagged evidence only.
     # Historical dossier source items are visible, not reverified as live data.
     try:
-        from dashboard.hypothesis_evidence import build as build_hypothesis_views
+        from dashboard.hypothesis_evidence import (
+            attach_provisional_balance,
+            build as build_hypothesis_views,
+        )
     except ModuleNotFoundError:
-        from hypothesis_evidence import build as build_hypothesis_views
+        from hypothesis_evidence import (
+            attach_provisional_balance,
+            build as build_hypothesis_views,
+        )
     hypothesis_views = build_hypothesis_views(
         records, dynamic_families, registry.get("source_health", {}),
         read(ROOT / "data" / "hypothesis_reviews.json", {}),
@@ -485,6 +491,12 @@ def generate(site, generated=None, state_dir=None):
         "original_source_inspection", {})
     for case in hypothesis_views["hypotheses"]:
         case["competing_screen"] = discriminator_review["cases"].get(case["id"])
+    watchlist_snapshot = (
+        read(state_dir / "latest" / "watchlist.json", {})
+        if state_dir else {})
+    attach_provisional_balance(
+        hypothesis_views, records, registry=registry,
+        watchlist=watchlist_snapshot, friction=friction)
     (site / "hypotheses.json").write_text(
         json.dumps(hypothesis_views, ensure_ascii=False, indent=2), encoding="utf-8")
     # Only safe source monitoring context is included publicly. The private
@@ -503,12 +515,22 @@ def generate(site, generated=None, state_dir=None):
     provisional = [v for v in current.get("hotspots", [])
                    if v.get("scope") == "Algorithmic lead"]
     dates = sorted({r["date"] for r in reports} | {asof})
+    # Compute real country polygon centroids from vendored countries.geojson
+    # for country-level live feeds that declare a country without incident GPS.
+    country_centers = _country_centroids()
+    globe_events = _build_globe_events(
+        registry=registry,
+        descriptive_series=dynamic_families.get("descriptive_series"),
+        friction=friction,
+        country_centers=country_centers,
+        render_time=render_time,
+    )
     payload = {
         "version": 1, "generated_at": now, "asof": asof,
         "layer_feed": {"url": os.environ.get("AIBA_LAYER_FEED_URL", "layers.json"),
                        "live_url": "https://raw.githubusercontent.com/graupmannj-dev/I-Ws-Dashboard/aiba-feed-data/observations/latest/live_layers.json"},
         "title": "CAIRN — Alternative Indicator Early Warning",
-        "hotspots": hotspots, "reports": reports, "report_dates": dates,
+        "hotspots": hotspots, "globe_events": globe_events, "reports": reports, "report_dates": dates,
         "friction_briefs": friction,
         "behavioral_discovery": behavioral,
         "intake_queue": queue,
@@ -586,6 +608,163 @@ def generate(site, generated=None, state_dir=None):
     shutil.copyfile(WEB / "coverage.html", site / "coverage.html")
     shutil.copyfile(WEB / "source_status.js", asset_dir / "source_status.js")
     return payload
+
+_ISO_COUNTRY_ALIASES = {
+    "AF": "afghanistan", "AR": "argentina", "AU": "australia", "BI": "burundi",
+    "BR": "brazil", "BW": "botswana", "CA": "canada", "CD": "democratic republic of the congo",
+    "CN": "china", "DE": "germany", "ER": "eritrea", "ET": "ethiopia", "FR": "france",
+    "GB": "united kingdom", "ID": "indonesia", "IL": "israel", "IN": "india",
+    "IR": "iran", "JP": "japan", "KE": "kenya", "KH": "cambodia", "KP": "north korea",
+    "KR": "south korea", "ML": "mali", "MX": "mexico", "NA": "namibia", "NG": "nigeria",
+    "PK": "pakistan", "PL": "poland", "RU": "russia", "RW": "rwanda", "SD": "sudan",
+    "SS": "south sudan", "TH": "thailand", "TR": "turkey", "TW": "taiwan",
+    "TZ": "united republic of tanzania", "UA": "ukraine", "US": "united states of america",
+    "VE": "venezuela", "VN": "vietnam", "ZA": "south africa",
+}
+_COUNTRY_NAME_ALIASES = {
+    "united states": "united states of america", "tanzania": "united republic of tanzania",
+    "republic of congo": "republic of the congo", "dr congo": "democratic republic of the congo",
+    "turkiye": "turkey", "czechia": "czech republic",
+}
+_STATION_COORDS = {
+    "9414290": (37.806, -122.465), "8724580": (24.551, -81.808), "8638610": (36.947, -76.330),
+    "br-ons:N": (-3.1, -60.0), "br-ons:NE": (-8.0, -39.0),
+    "br-ons:S": (-27.5, -51.0), "br-ons:SECO": (-21.0, -46.0),
+    "sg-mpa": (1.29, 103.85),
+}
+_TIER_LABELS = {
+    "critical": "Critical", "active": "Active", "high": "Escalation",
+    "watch": "Watch", "low": "Other signals",
+}
+
+
+def _country_centroids():
+    geo = read(WEB / "countries.geojson", {})
+    centers = {"singapore": (1.35, 103.82)}
+    for feat in geo.get("features") or []:
+        name = str((feat.get("properties") or {}).get("name") or "").strip().lower()
+        geom = feat.get("geometry") or {}
+        polys = (geom.get("coordinates") if geom.get("type") == "MultiPolygon"
+                 else [geom.get("coordinates")] if geom.get("type") == "Polygon" else [])
+        best_ring = None
+        for poly in polys:
+            if poly and isinstance(poly[0], list) and (best_ring is None or len(poly[0]) > len(best_ring)):
+                best_ring = poly[0]
+        if name and best_ring:
+            lons = [pt[0] for pt in best_ring if isinstance(pt, list) and len(pt) >= 2]
+            lats = [pt[1] for pt in best_ring if isinstance(pt, list) and len(pt) >= 2]
+            if lons and lats:
+                centers[name] = (round(sum(lats) / len(lats), 2), round(sum(lons) / len(lons), 2))
+    return centers
+
+
+def _build_globe_events(*, registry, descriptive_series, friction, country_centers, render_time):
+    events = []
+    seen = set()
+    tier_rank = {"critical": 0, "active": 1, "high": 2, "watch": 3, "low": 4}
+
+    def resolve_country(text):
+        key = str(text or "").strip().lower()
+        key = _COUNTRY_NAME_ALIASES.get(key, key)
+        return country_centers.get(key)
+
+    for s in (descriptive_series or {}).get("series") or []:
+        dm = s.get("descriptive_metric") or {}
+        score = dm.get("robust_deviation_score")
+        sid = dm.get("series") or ""
+        coords = _STATION_COORDS.get(sid) or (_STATION_COORDS["sg-mpa"] if sid.startswith("sg-mpa:") else None)
+        if not coords:
+            continue
+        az = abs(score) if isinstance(score, (int, float)) else 0.0
+        sev = "high" if az >= 3.0 else "watch" if az >= 2.0 else "low"
+        events.append({
+            "id": s.get("id") or f"series:{sid}",
+            "title": s.get("title") or sid,
+            "lat": coords[0], "lon": coords[1],
+            "severity": sev, "tier_label": _TIER_LABELS[sev],
+            "category": "Matched-cohort sensor",
+            "provider": (s.get("providers") or ["Official telemetry"])[0],
+            "observed_at": s.get("last_observed_at"),
+            "url": sanitize_url(((s.get("sources") or [{}])[0]).get("source_url")),
+            "detail": f"Descriptive cohort deviation: {score:+.2f} robust units ({dm.get('current_measured_value')} {dm.get('unit') or ''}).",
+            "coordinate_precision": "Source-declared regional/port centroid; NOT incident GPS",
+            "fresh": sev in ("high", "watch"),
+        })
+
+    for row in (registry or {}).get("records") or []:
+        if not isinstance(row, dict):
+            continue
+        mode = row.get("collection_mode")
+        geo = row.get("geography") if isinstance(row.get("geography"), dict) else {}
+        lat, lon = geo.get("latitude"), geo.get("longitude")
+        precision = "Source-supplied sensor coordinates"
+        if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
+            gkey = str(geo.get("key") or "")
+            if gkey.startswith("country:"):
+                iso2 = gkey.split(":", 1)[1].upper().strip()
+                cname = _ISO_COUNTRY_ALIASES.get(iso2)
+                coords = resolve_country(cname) if cname else None
+                if coords:
+                    lat, lon = coords
+                    precision = "Source-declared country centroid; NOT incident GPS"
+            elif mode == "official":
+                title = str(row.get("title") or "")
+                cname = title.split(" - ", 1)[0].split(" travel advice", 1)[0].split(" · ", 1)[0].strip()
+                coords = resolve_country(cname)
+                if coords:
+                    lat, lon = coords
+                    precision = "Source-declared country centroid; NOT incident GPS"
+            elif mode == "coops":
+                st = (row.get("source_measurement") or {}).get("station")
+                if st in _STATION_COORDS:
+                    lat, lon = _STATION_COORDS[st]
+                    precision = "Official NOAA tide-gauge station"
+        if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
+            continue
+        title = str(row.get("title") or "")
+        low_title = title.lower()
+        sev = "low"
+        if mode == "official":
+            if "level 4" in low_title or "do not travel" in low_title or "ordered departure" in low_title:
+                sev = "high"
+            elif "level 3" in low_title or "reconsider travel" in low_title:
+                sev = "watch"
+        elif mode == "ioda":
+            sev = "watch"
+        elif mode in ("usgs", "bmkg_quake"):
+            mag = (row.get("source_measurement") or {}).get("value")
+            if isinstance(mag, (int, float)) and mag >= 6.0:
+                sev = "watch"
+        rid = str(row.get("id") or f"{mode}:{title[:40]}")
+        if rid in seen:
+            continue
+        seen.add(rid)
+        obs = row.get("first_observed_at") or row.get("observed_at")
+        fresh = False
+        try:
+            if obs:
+                t = dt.datetime.fromisoformat(str(obs).replace("Z", "+00:00"))
+                if t.tzinfo is None:
+                    t = t.replace(tzinfo=dt.timezone.utc)
+                fresh = dt.timedelta(0) <= (render_time - t) <= dt.timedelta(hours=36)
+        except ValueError:
+            pass
+        events.append({
+            "id": rid, "title": title[:180],
+            "lat": round(float(lat), 3), "lon": round(float(lon), 3),
+            "severity": sev, "tier_label": _TIER_LABELS[sev],
+            "category": str(row.get("source_family") or mode or "signal").replace("_", " "),
+            "provider": str(row.get("provider") or mode or "source"),
+            "observed_at": obs,
+            "url": sanitize_url(row.get("source_url")),
+            "detail": str(row.get("claim_level") or row.get("source_scope") or "Unreviewed source observation").replace("_", " "),
+            "coordinate_precision": precision,
+            "fresh": fresh,
+        })
+    events.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
+    events.sort(key=lambda e: (tier_rank.get(e["severity"], 4), 0 if e.get("fresh") else 1))
+    return events[:250]
+
 
 def main():
     parser = argparse.ArgumentParser()

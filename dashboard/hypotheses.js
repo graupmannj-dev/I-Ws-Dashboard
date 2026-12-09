@@ -28,6 +28,51 @@ function caseLabel(c) {
     "Review balance: mixed";
 }
 
+function provisionalLabel(pb){
+  const d=pb?.direction;
+  return d==="leans_support"?"Provisional: leans supporting":
+    d==="leans_contradict"?"Provisional: leans contradicting":
+    d==="mixed"?"Provisional: mixed evidence":
+    "No directional signals collected";
+}
+
+function provisionalSection(c){
+  const pb=c.provisional_balance;
+  if(!pb||typeof pb!=="object")return "";
+  const score=pb.score;
+  const hasScore=typeof score==="number"&&Number.isFinite(score);
+  const at=hasScore?Math.max(4,Math.min(96,50+score*46)):50;
+  const sup=Array.isArray(pb.supporting_items)?pb.supporting_items:[];
+  const ctr=Array.isArray(pb.contradicting_items)?pb.contradicting_items:[];
+  const pillCls=hasScore?(score>=0.2?"supports":score<=-0.2?"contradicts":"context"):"not_assessed";
+  const renderList=(items,emptyText)=>{
+    if(!items.length)return '<p class="muted">'+escapeHtml(emptyText)+'</p>';
+    return '<ul class="provisional-list">'+items.slice(0,8).map(it=>{
+      const u=safeUrl(it.source_url);
+      return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
+        (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
+        (it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+
+        '</li>';
+    }).join("")+'</ul>';
+  };
+  return '<section class="provisional-balance" aria-label="Provisional collected evidence direction">'+
+    '<div class="balance-title"><h3>Direction of collected evidence <span class="pill context">Provisional · machine &amp; source screen</span></h3>'+
+      pill(provisionalLabel(pb),pillCls)+'</div>'+
+    '<div class="balance-track provisional-track" role="img" aria-label="'+escapeHtml(hasScore?"Provisional evidence balance "+score:"No directional signals")+'">'+
+      '<span class="balance-mid"></span>'+
+      (hasScore?'<span class="provisional-balance-marker '+pillCls+'" style="left:'+at+'%"></span>':'')+
+    '</div>'+
+    '<div class="balance-axis"><span>Contradicting / Alternative</span><span>Mixed / Neutral</span><span>Supporting</span></div>'+
+    '<p class="balance-summary"><strong>+'+escapeHtml(pb.support_count||0)+'</strong> supporting · <strong>−'+
+      escapeHtml(pb.contradict_count||0)+'</strong> contradicting · '+
+      escapeHtml(pb.ambiguous_count||0)+' ambiguous/context · '+
+      escapeHtml(pb.basis||"Provisional screen; analyst review remains separate.")+'</p>'+
+    '<div class="provisional-columns">'+
+      '<div><h4>Supporting signals (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
+      '<div><h4>Contradicting / alternative signals (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative-explanation signposts matched.")+'</div>'+
+    '</div></section>';
+}
+
 const machineLabels = {possible_support:"Possible supporting signpost — unverified",
   possible_counter:"Possible counter-indicator — unverified",
   requires_interpretation:"Ambiguous / source reading required", context:"Context only"};
@@ -250,7 +295,10 @@ function listCases() {
     const header=document.createElement("strong");header.textContent=c.title||c.id;
     const desc=document.createElement("span");desc.textContent=c.hypothesis||"Hypothesis not specified";
     const meta=document.createElement("small");
-    meta.textContent=caseLabel(c)+' · '+(c.family_count||0)+' evidence families';
+    const pb=c.provisional_balance;
+    const pbTxt=(pb&&typeof pb.score==="number")?
+      ("Provisional: +"+(pb.support_count||0)+" / −"+(pb.contradict_count||0)+" · "):"";
+    meta.textContent=pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' evidence families';
     b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
     if(analystIssues.length){
@@ -369,9 +417,34 @@ function achTable(c){
       '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+' — original evidence</h4>'+
       families.map(familyCard).join("")+'</div></td></tr>';
   }).join("");
+  const pb=c.provisional_balance;
+  const provRow=(()=>{
+    if(!pb||((pb.support_count||0)+(pb.contradict_count||0)+(pb.ambiguous_count||0)===0))return "";
+    const sup=pb.support_count||0,ctr=pb.contradict_count||0;
+    const h1Mark=(sup&&ctr)?"≈±":sup?"≈+":ctr?"≈−":"?";
+    const h1Cls=(sup&&!ctr)?"has-support":(ctr&&!sup)?"has-counter":"";
+    const h2Mark=(sup&&ctr)?"≈±":ctr?"≈+":sup?"≈−":"?";
+    const h2Cls=(ctr&&!sup)?"has-support":(sup&&!ctr)?"has-counter":"";
+    const itemList=(title,items)=>items.length?'<h5>'+escapeHtml(title)+'</h5><ul class="source-links">'+
+      items.map(it=>{
+        const u=safeUrl(it.source_url);
+        return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
+          (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
+          '<span class="source-meta">'+escapeHtml(it.reason||"")+'</span></li>';
+      }).join("")+'</ul>':"";
+    return '<tr><th scope="row"><button class="ach-family" type="button" data-ach-group="provisional" aria-expanded="false">Collected source signals (provisional) <span>+'+
+      escapeHtml(sup)+' supporting · −'+escapeHtml(ctr)+' contradicting · '+escapeHtml(pb.ambiguous_count||0)+' ambiguous</span></button></th>'+
+      '<td><button type="button" class="ach-cell ach-provisional '+h1Cls+'" data-ach-group="provisional" title="Provisional H1 balance: +'+escapeHtml(sup)+' / −'+escapeHtml(ctr)+'">'+h1Mark+'</button></td>'+
+      hypotheses.slice(1).map((h,j)=>'<td><button type="button" class="ach-cell ach-provisional '+(j===0?h2Cls:"")+'" data-ach-group="provisional" title="Provisional competing explanation screen">'+(j===0?h2Mark:"?")+'</button></td>').join("")+'</tr>'+
+      '<tr class="ach-drill" data-ach-details="provisional" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>Collected source signals — provisional H1 vs alternative breakdown</h4>'+
+      itemList("Supporting H1 ("+sup+")",pb.supporting_items||[])+
+      itemList("Contradicting H1 / Supporting alternative ("+ctr+")",pb.contradicting_items||[])+
+      itemList("Ambiguous / context ("+(pb.ambiguous_count||0)+")",pb.ambiguous_items||[])+
+      '</div></td></tr>';
+  })();
   return '<section class="ach-panel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><span class="pill">Only reviewed directions are scored</span></div>'+
-    '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
-    '<p class="ach-legend">+ consistent · − inconsistent · ± mixed · ? not reviewed. ≈ marks provisional AI observations, never approved evidence. Other marks summarize reviewer judgments; none are probabilities.</p>'+
+    '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+provRow+body+'</tbody></table></div>'+
+    '<p class="ach-legend">+ consistent · − inconsistent · ± mixed · ? not reviewed. ≈ marks provisional machine/source observations, never approved evidence. Other marks summarize reviewer judgments; none are probabilities.</p>'+
     '<button type="button" class="new-hypothesis" id="addHypothesis">+ Propose an analyst hypothesis</button></section>';
 }
 function semanticSection(c){
@@ -504,7 +577,7 @@ function showCase(id){
     '<div class="ach-bluf"><span class="eyebrow">BLUF · '+title+'</span>'+
       '<h2>'+escapeHtml(c.hypothesis||"Hypothesis unspecified")+'</h2>'+
       '<p>'+escapeHtml(c.overview||"Assessment not yet available")+'</p></div>'+
-    reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
+    provisionalSection(c)+reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     supplementary;
   host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.addEventListener("click",()=>{

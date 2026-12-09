@@ -229,7 +229,9 @@ def assess(dossiers, registry, archive, gdelt_trends, provider_baselines, config
             association = _match_case(cid, {
                 "title": row.get("title"),
                 "case_hint": row.get("case_hint"),
-                "geography": _scope(row),
+                "collection_mode": row.get("collection_mode"),
+                "source_family": row.get("source_family"),
+                "geography": row.get("geography") if isinstance(row.get("geography"), dict) else _scope(row),
             })
             if not association:
                 continue

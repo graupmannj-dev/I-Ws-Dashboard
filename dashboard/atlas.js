@@ -141,6 +141,14 @@ function drawSourceGeometry(ctx,feature,fill,stroke,key,row,hits){
       hits.push({type:"region",key,segment:[xy(points[i-1]),xy(points[i])],
         record:{...row,layerKey:key}});
     }
+  }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
   }else{
     const polygons=geometry.type==="Polygon"?[geometry.coordinates]:
                    geometry.type==="MultiPolygon"?geometry.coordinates:[];
@@ -267,6 +275,11 @@ function selectedHotspots(){
   return a.filter(h=>(state.severity==="all"||h.severity===state.severity)
                    &&(!$("changedOnly").checked||h.new_evidence||frictionIsReview(h.id)));
 }
+function selectedGlobeEvents(){
+  const list=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
+  return list.filter(e=>(state.severity==="all"||e.severity===state.severity)
+                      &&(!$("changedOnly").checked||e.fresh||e.severity==="high"||e.severity==="active"||e.severity==="critical"));
+}
 function drawFrame(timestamp){
   if(!state.canvas||!state.atlas||!state.countries)return;
   if(timestamp-state.lastFrame<30){state.animationId=requestAnimationFrame(drawFrame);return;}
@@ -288,6 +301,29 @@ function drawFrame(timestamp){
       c.fillStyle="#bccbd8cf";c.strokeStyle="#eef4fae0";c.lineWidth=.95;
       c.beginPath();c.arc(x,y,3.9,0,2*Math.PI);c.fill();c.stroke();
       hits.push({type:"report",x,y,r:7.5,record:report});
+    }
+  }
+  if($("layerGlobalSignals")?.checked){
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for(const ev of selectedGlobeEvents()){
+      const p=visible(ev.lon,ev.lat);if(!p)continue;
+      const col=colors[ev.severity]||colors.low;
+      const sel=state.selected===ev.id&&state.selectionType==="globe_event";
+      const j=pointJitter(ev.id);
+      const x=p.x+(ev.coordinate_precision?.includes("centroid")?j.x*0.35:0);
+      const y=p.y+(ev.coordinate_precision?.includes("centroid")?j.y*0.35:0);
+      const r=sel?8.5:(ev.severity==="low"?4.3:(ev.severity==="watch"?5.8:7));
+      c.save();
+      if((ev.fresh||ev.severity==="high"||ev.severity==="active"||ev.severity==="critical")&&ev.severity!=="low"&&!reduced){
+        const phase=((timestamp/2000)%1);
+        c.beginPath();c.arc(x,y,r+2+phase*14,0,2*Math.PI);
+        c.strokeStyle=col;c.globalAlpha=.48*(1-phase);c.lineWidth=1.3;c.stroke();
+        c.globalAlpha=1;
+      }
+      c.fillStyle=col;c.strokeStyle="#091826";c.lineWidth=sel?2.2:1.1;
+      c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();c.stroke();
+      c.restore();
+      hits.push({type:"globe_event",x,y,r:Math.max(8,r+3),record:ev});
     }
   }
   const occupied=[];
@@ -352,8 +388,9 @@ function drawFrame(timestamp){
       hits.push({type:"hotspot",x:p.x,y:p.y,r:16,record:h});
     }
   }
-  // Hit-test hotspots first even if overlapping sourced-report grey dots.
+  // Hit-test hotspots and live global signals before grey report dots.
   state.hitTargets=hits.filter(h=>h.type==="hotspot").concat(
+    hits.filter(h=>h.type==="globe_event"),
     hits.filter(h=>h.type==="report"),hits.filter(h=>h.type==="layer"),
     hits.filter(h=>h.type==="region"));
   state.animationId=requestAnimationFrame(drawFrame);
@@ -419,6 +456,14 @@ function setWindow(w){
   if(w==="all"){
     state.startDay=state.minDay;
     state.endDay=state.maxDay;
+  }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
   }else{
     const days=Math.max(1,Math.floor(Number(w)||1));
     state.startDay=Math.max(state.minDay,state.endDay-days+1);
@@ -525,6 +570,14 @@ function select(h,type="hotspot"){
       '<p><b>Next signpost:</b> '+safe(h.next)+'</p>'+
       '<p><b>Alternative:</b> '+safe(h.alternative)+'</p>'+
       '<p class="sub">Standing evidence as of '+safe(h.baseline_asof)+'; no automated escalation classification. '+safe(h.review_status)+'</p>'+frictionDetail+link;
+  }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
   }else{
     const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
     panel.innerHTML='<div class="detail-top"><h3>'+safe(h.title)+'</h3><button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
@@ -566,6 +619,14 @@ function renderFriction(){
   if(!shown.length){
     list.innerHTML='<div class="friction-highlight"><span class="sub">No source signal yet clears the executive materiality gate. '+
       investigatory.length+' investigatory leads retained below; absence of promotion is not an all-clear.</span></div>';
+  }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
   }else{
     list.innerHTML=shown.map(c=>
       '<div class="friction-highlight"><strong>'+safe(c.title)+'</strong>'+
@@ -599,7 +660,15 @@ async function refreshFriction(){
       state.friction=fresh;
       state.frictionRemoteStatus="public evidence branch snapshot";
       renderFriction();updateWatchlist();updateKpis();
-    }else{
+    }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
+  }else{
       state.frictionRemoteStatus="site snapshot is newer than public branch";
       renderFriction();
     }
@@ -887,7 +956,15 @@ async function refreshBehavior(){
       state.behaviorRemoteStatus="public evidence branch snapshot";
       updateBehaviorTabCount();
       if(state.watchTab==="behavior"||state.watchTab==="evaluation")updateWatchlist();
-    }else{
+    }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
+  }else{
       state.behaviorRemoteStatus="published site snapshot retained";
       if(state.watchTab==="behavior"||state.watchTab==="evaluation")updateWatchlist();
     }
@@ -1553,7 +1630,15 @@ function selectFamily(f){
     link.textContent=src.title||src.source_family||"Original source";
     if(safeUrl(src.source_url)){
       link.href=src.source_url;link.target="_blank";link.rel="noopener noreferrer";
-    }else{
+    }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
+  }else{
       link.removeAttribute("href");
     }
     const meta=document.createElement("small");
@@ -1597,6 +1682,7 @@ function selectFamily(f){
 const ALTERNATIVE_FAMILIES=new Set([
   "maritime_restriction","airspace_restriction","internet_reachability",
   "aviation_operations","market_expectation","waterway_restriction","port_conditions",
+  "port_throughput","grid_load","internet_routing","border_transport_delay","public_procurement",
 ]);
 function familyEvidenceRole(f){
   const kinds=f.source_families||[];
@@ -1952,6 +2038,8 @@ function attachCanvas(){
       const obj=found.record;
       tip.innerHTML=found.type==="hotspot"
         ?'<b>'+safe(obj.name)+'</b><span>'+safe(obj.state)+' · Approximate theater</span>'
+        :found.type==="globe_event"
+          ?'<b>'+safe(obj.title)+'</b><span>'+safe(obj.tier_label||"Signal")+' · '+safe(obj.provider||"source")+'</span>'
         :'<b>'+safe(obj.title)+'</b><span>'+safe(obj.observed_at||obj.date||obj.valid_from||"")+
           ' · '+(found.type==="region"?"Source-defined restriction area":found.type==="layer"?"Source observation":"Theater-associated report")+'</span>';
     }
@@ -2068,8 +2156,8 @@ function bindControls(){
     state.frictionShowAll=!state.frictionShowAll;
     renderFriction();
   });
-  for(const id of ["layerHotspots","layerReports","layerCommands","layerLabels","changedOnly"]){
-    $(id).addEventListener("change",()=>{state.staticValid=false;updateWatchlist();});
+  for(const id of ["layerGlobalSignals","layerHotspots","layerReports","layerCommands","layerLabels","changedOnly"]){
+    $(id)?.addEventListener("change",()=>{state.staticValid=false;updateWatchlist();});
   }
   $("autoRotate").addEventListener("change",()=>{});
   document.querySelectorAll("#severityControls [data-severity]").forEach(button=>{
@@ -2114,7 +2202,15 @@ function bindControls(){
     if(window.innerWidth<=690){
       $("sidebar").classList.remove("mobile-open");
       $("openControls").setAttribute("aria-expanded","false");
-    }else{
+    }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
+  }else{
       const collapsed=$("sidebar").classList.toggle("sidebar-minimized");
       document.querySelector(".workspace").classList.toggle("sidebar-collapsed",collapsed);
       $("collapseControls").textContent=collapsed?"»":"«";
@@ -2218,7 +2314,15 @@ async function init(){
       const match=data.hotspots.find(h=>h.id===prior);
       if(match){
         state.watchTab="all";updateTabs();select(match);
-      }else{
+      }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
+  }else{
         $("dataNotice").textContent+=" · Prior case selection has no matching published Atlas entry.";
       }
     }
@@ -2282,7 +2386,15 @@ async function refreshFaaNas() {
       title="FAA NAS: simultaneous ground-stop records at "+data.active_ground_stop_airports+" monitored airports";
     }else if(data.status==="no_systemic_disruption_in_monitored_sample"){
       title="No cross-airport disruption pattern in this FAA sample (not a national all-clear)";
-    }else{
+    }else if(type==="globe_event"){
+    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
+      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
+      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
+      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
+      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
+      source;
+  }else{
       throw Error("unknown systemic disruption category");
     }
     set(title,"Observed "+String(data.checked_at)+
