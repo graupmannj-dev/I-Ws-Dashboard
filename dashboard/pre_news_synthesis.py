@@ -1,0 +1,531 @@
+"""Deterministic pre-news synthesis, GDELT claim checking, and emergent hypotheses.
+
+Connects CAIRN's non-news irregular indicators (official advisories, IODA
+connectivity outages, BGP routing, maritime/airspace notices, matched-cohort
+port/grid telemetry, and prediction contracts) directly against GDELT
+media-coded discovery surges and standing case trends:
+  1. Tests circulating GDELT claims against live non-news evidence.
+  2. Flags pre-media silent divergences (alternative signals active while news is quiet).
+  3. Synthesizes emergent hypotheses with provisional left/right directional scores
+     from today's top irregular events outside the 10 fixed historical dossiers.
+
+Never infers incident GPS from country names and never fabricates analyst reviews.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import re
+from urllib.parse import urlsplit
+
+try:
+    from .hypothesis_auto_review import _directional_hint, _match_case
+except ImportError:
+    from hypothesis_auto_review import _directional_hint, _match_case
+
+SCHEMA = "cairn.pre-news-synthesis.v1"
+
+# Common GDELT CAMEO / ISO-3 country labels mapped to normalized country names.
+GDELT_COUNTRY_ALIASES = {
+    "afg": "afghanistan", "afr": "africa", "aus": "australia", "aze": "azerbaijan",
+    "bdi": "burundi", "bfa": "burkina faso", "blr": "belarus", "bra": "brazil",
+    "can": "canada", "chn": "china", "cod": "democratic republic of the congo",
+    "drc": "democratic republic of the congo", "egy": "egypt", "eri": "eritrea",
+    "est": "estonia", "eth": "ethiopia", "fra": "france", "gbr": "united kingdom",
+    "geo": "georgia", "guy": "guyana", "idn": "indonesia", "ind": "india",
+    "irn": "iran", "irq": "iraq", "isr": "israel", "jpn": "japan", "ken": "kenya",
+    "khm": "cambodia", "kor": "south korea", "lbn": "lebanon", "lby": "libya",
+    "ltu": "lithuania", "lva": "latvia", "mex": "mexico", "mli": "mali",
+    "mmr": "myanmar", "mya": "myanmar", "ner": "niger", "nga": "nigeria",
+    "nor": "norway", "pak": "pakistan", "phl": "philippines", "pol": "poland",
+    "prk": "north korea", "pse": "palestine", "rus": "russia", "rwa": "rwanda",
+    "sau": "saudi arabia", "sdn": "sudan", "som": "somalia", "ssd": "south sudan",
+    "sud": "sudan", "syr": "syria", "tha": "thailand", "tur": "turkey",
+    "twn": "taiwan", "ukr": "ukraine", "usa": "united states of america",
+    "ven": "venezuela", "vnm": "vietnam", "yem": "yemen", "zaf": "south africa",
+    "ethiopia": "ethiopia", "eritrea": "eritrea", "sudan": "sudan",
+    "pakistan": "pakistan", "afghanistan": "afghanistan", "rwanda": "rwanda",
+    "thailand": "thailand", "cambodia": "cambodia", "russia": "russia",
+    "iran": "iran", "taiwan": "taiwan", "israel": "israel", "mali": "mali",
+    "burundi": "burundi", "venezuela": "venezuela", "ukraine": "ukraine",
+    "lebanon": "lebanon", "syria": "syria", "saudi arabia": "saudi arabia",
+    "south africa": "south africa", "australia": "australia", "china": "china",
+    "united states": "united states of america", "dr congo": "democratic republic of the congo",
+    "south korea": "south korea", "north korea": "north korea",
+}
+
+ISO2_TO_COUNTRY = {
+    "AF": "afghanistan", "AU": "australia", "BD": "bangladesh", "BI": "burundi",
+    "BF": "burkina faso", "BR": "brazil", "BY": "belarus", "CA": "canada",
+    "CD": "democratic republic of the congo", "CN": "china", "DE": "germany",
+    "EE": "estonia", "EG": "egypt", "ER": "eritrea", "ET": "ethiopia",
+    "FI": "finland", "FR": "france", "GB": "united kingdom", "ID": "indonesia",
+    "IL": "israel", "IN": "india", "IQ": "iraq", "IR": "iran", "JP": "japan",
+    "KE": "kenya", "KH": "cambodia", "KP": "north korea", "KR": "south korea",
+    "LB": "lebanon", "LT": "lithuania", "LV": "latvia", "LY": "libya",
+    "ML": "mali", "MM": "myanmar", "MX": "mexico", "NA": "namibia",
+    "NE": "niger", "NG": "nigeria", "NO": "norway", "PK": "pakistan",
+    "PL": "poland", "PS": "palestine", "RU": "russia", "RW": "rwanda",
+    "SA": "saudi arabia", "SD": "sudan", "SO": "somalia", "SS": "south sudan",
+    "SY": "syria", "TH": "thailand", "TR": "turkey", "TW": "taiwan",
+    "UA": "ukraine", "US": "united states of america", "VE": "venezuela",
+    "VN": "vietnam", "YE": "yemen", "ZA": "south africa",
+}
+
+HAZARD_MODES = frozenset({"usgs", "bmkg_quake", "eonet", "nws", "imd_in", "inmet_br", "saws_za", "bmkg_nowcast"})
+CASE_COUNTRY_MAP = {
+    "horn_ethiopia_eritrea": ("ethiopia", "eritrea"),
+    "horn_ethiopia_sudan": ("ethiopia", "sudan"),
+    "horn_ethiopia_kenya_moyale": ("ethiopia", "kenya"),
+    "afpak": ("afghanistan", "pakistan"),
+    "drc_rwanda": ("democratic republic of the congo", "rwanda"),
+    "thailand_cambodia": ("thailand", "cambodia"),
+    "russia_nato": ("russia", "ukraine", "belarus", "poland", "estonia", "latvia", "lithuania"),
+    "iran_gulf": ("iran",),
+    "taiwan": ("taiwan",),
+    "korea": ("north korea", "south korea"),
+}
+
+
+def _safe_url(value):
+    if not isinstance(value, str) or len(value) > 1800:
+        return None
+    try:
+        parsed = urlsplit(value)
+        return value if parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password else None
+    except ValueError:
+        return None
+
+
+def _clean(value, cap=240):
+    return str(value or "").strip()[:cap]
+
+
+def _extract_countries_from_gdelt_label(label):
+    """Resolve country names from a GDELT bilateral or domestic lead label."""
+    raw = str(label or "").replace("(domestic activity)", "").strip()
+    parts = [p.strip().lower() for p in re.split(r"[–—\-/]+", raw) if p.strip()]
+    countries = []
+    for p in parts:
+        mapped = GDELT_COUNTRY_ALIASES.get(p)
+        if mapped and mapped != "africa" and mapped not in countries:
+            countries.append(mapped)
+    return countries
+
+
+def _record_country(row):
+    """Identify country association cleanly from geography key or official title."""
+    geo = row.get("geography") if isinstance(row.get("geography"), dict) else {}
+    gkey = str(geo.get("key") or "")
+    if gkey.startswith("country:"):
+        iso2 = gkey.split(":", 1)[1].upper().strip()
+        if iso2 in ISO2_TO_COUNTRY:
+            return ISO2_TO_COUNTRY[iso2]
+    mode = str(row.get("collection_mode") or "").lower()
+    title = str(row.get("title") or "")
+    if mode == "official":
+        head = title.split(" - ", 1)[0].split(" travel advice", 1)[0].split(" · ", 1)[0].strip().lower()
+        return GDELT_COUNTRY_ALIASES.get(head, head if len(head) >= 3 else None)
+    label = str(geo.get("label") or "").strip().lower()
+    if label in GDELT_COUNTRY_ALIASES:
+        return GDELT_COUNTRY_ALIASES[label]
+    return None
+
+
+def _score_bucket(support_items, contradict_items):
+    sup_n, ctr_n = len(support_items), len(contradict_items)
+    total = sup_n + ctr_n
+    score = round((sup_n - ctr_n) / total, 3) if total else None
+    direction = (
+        "insufficient_evidence" if score is None else
+        "mixed" if abs(score) < 0.2 else
+        "leans_support" if score > 0 else "leans_contradict"
+    )
+    return {
+        "score": score,
+        "direction": direction,
+        "support_count": sup_n,
+        "contradict_count": ctr_n,
+        "analyst_approved": False,
+    }
+
+
+def _collect_country_observations(registry):
+    """Index current/partial non-hazard and hazard observations by normalized country."""
+    alt_by_country = {}
+    hazards_by_country = {}
+    reg_health = (registry or {}).get("source_health") or {}
+    for row in (registry or {}).get("records") or []:
+        if not isinstance(row, dict):
+            continue
+        mode = str(row.get("collection_mode") or "")
+        if mode == "watchlist":
+            continue
+        h_entry = reg_health.get(mode) if isinstance(reg_health, dict) else None
+        if isinstance(h_entry, dict) and h_entry.get("status") not in ("current", "current_partial"):
+            continue
+        country = _record_country(row)
+        if not country:
+            continue
+        if mode in HAZARD_MODES or row.get("source_family") == "environmental_context":
+            hazards_by_country.setdefault(country, []).append(row)
+        else:
+            alt_by_country.setdefault(country, []).append(row)
+    return alt_by_country, hazards_by_country
+
+
+def _alt_entry_direction(row):
+    mode = str(row.get("collection_mode") or "")
+    title = _clean(row.get("title"), 200)
+    direction, reason = _directional_hint(row)
+    if mode == "ioda":
+        return "supports", f"IODA connectivity outage detected: {title}"
+    if direction == "possible_support":
+        return "supports", reason
+    if direction == "possible_counter":
+        return "contradicts", reason
+    return "context", f"{mode}: {title}"
+
+
+def build(
+    *,
+    collected=None,
+    gdelt_trends=None,
+    registry=None,
+    descriptive_series=None,
+    watchlist=None,
+    globe_events=None,
+    country_centers=None,
+    generated_at=None,
+):
+    """Build unified pre-news divergence checks, GDELT claim verification, and emergent hypotheses."""
+    now = generated_at or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    centers = country_centers or {}
+    alt_by_country, hazards_by_country = _collect_country_observations(registry)
+    watch_rows = (watchlist or {}).get("records") or []
+    events = globe_events or []
+    discovery_leads = [
+        h for h in ((collected or {}).get("hotspots") or [])
+        if isinstance(h, dict) and h.get("scope") == "Algorithmic lead"
+    ]
+    gdelt_cases = (gdelt_trends or {}).get("cases") if isinstance(gdelt_trends, dict) else {}
+
+    # Track countries already represented in GDELT discovery spikes so we can detect quiet divergences.
+    gdelt_surge_countries = set()
+    narrative_checks = []
+    pre_news_divergences = []
+    seen_div = set()
+
+    # 1A. Test GDELT Discovery Surges against live non-news observations.
+    for lead in discovery_leads[:20]:
+        label = _clean(lead.get("name"), 140)
+        countries = _extract_countries_from_gdelt_label(label)
+        gdelt_surge_countries.update(countries)
+        metrics = lead.get("metrics") or {}
+        ratio = metrics.get("ratio")
+        recent_n = metrics.get("recent")
+        base_n = metrics.get("baseline")
+        sample_urls = [u for u in (lead.get("sample_article_urls") or [])[:4] if _safe_url(u)]
+
+        supporting, contradicting, contexts = [], [], []
+        seen_urls = set()
+        alt_modes = set()
+        for c in countries:
+            for row in alt_by_country.get(c, []):
+                u = _safe_url(row.get("source_url")) or row.get("id")
+                if u in seen_urls:
+                    continue
+                seen_urls.add(u)
+                bucket, reason = _alt_entry_direction(row)
+                item = {
+                    "title": _clean(row.get("title"), 180),
+                    "source_url": _safe_url(row.get("source_url")),
+                    "origin": f"Alternative feed ({row.get('collection_mode') or 'sensor'})",
+                    "reason": _clean(reason, 220),
+                }
+                if bucket == "supports":
+                    supporting.append(item)
+                    alt_modes.add(str(row.get("collection_mode") or ""))
+                elif bucket == "contradicts":
+                    contradicting.append(item)
+                else:
+                    contexts.append(item)
+            for hrow in hazards_by_country.get(c, [])[:2]:
+                contradicting.append({
+                    "title": _clean(hrow.get("title"), 180),
+                    "source_url": _safe_url(hrow.get("source_url")),
+                    "origin": f"Hazard confounder ({hrow.get('collection_mode')})",
+                    "reason": "Natural hazard activity may drive regional attention without conflict escalation.",
+                })
+        if not supporting:
+            contradicting.append({
+                "title": "No elevated official warning, IODA blackout, or maritime/airspace anomaly matched",
+                "source_url": None,
+                "origin": "Alternative-sensor cross-check",
+                "reason": "GDELT media share surged without corroborating elevation in non-news telemetry.",
+            })
+
+        distinct_streams = len(alt_modes) + (1 if len(supporting) >= 2 and len(alt_modes) == 1 else 0)
+        verdict = (
+            "corroborated_by_alternative" if len(alt_modes) >= 2 or (len(supporting) >= 2) else
+            "partially_corroborated" if len(supporting) == 1 else
+            "media_only_uncorroborated"
+        )
+        pb = _score_bucket(supporting, contradicting)
+        lat_lon = next((centers[c] for c in countries if c in centers), (None, None))
+        narrative_checks.append({
+            "id": _clean(lead.get("id"), 100),
+            "label": label,
+            "kind": "gdelt_discovery_surge",
+            "countries": countries,
+            "lat": lat_lon[0],
+            "lon": lat_lon[1],
+            "media_share_ratio": ratio,
+            "recent_count": recent_n,
+            "baseline_count": base_n,
+            "summary": _clean(lead.get("summary"), 320),
+            "sample_article_urls": sample_urls,
+            "verdict": verdict,
+            "alternative_stream_count": distinct_streams,
+            "supporting_items": supporting[:8],
+            "contradicting_items": contradicting[:8],
+            "context_items": contexts[:5],
+            "provisional_balance": pb,
+            "analyst_approved": False,
+        })
+
+    # 1B. Test standing GDELT case share trends against non-news alternative telemetry.
+    if isinstance(gdelt_cases, dict):
+        for cid, trend in gdelt_cases.items():
+            if not isinstance(trend, dict) or trend.get("status") != "measured":
+                continue
+            ratio = trend.get("media_share_ratio")
+            countries = list(CASE_COUNTRY_MAP.get(cid, ()))
+            if isinstance(ratio, (int, float)) and ratio >= 1.1:
+                gdelt_surge_countries.update(countries)
+            supporting, contradicting = [], []
+            alt_modes = set()
+            for c in countries:
+                for row in alt_by_country.get(c, []):
+                    bucket, reason = _alt_entry_direction(row)
+                    item = {
+                        "title": _clean(row.get("title"), 180),
+                        "source_url": _safe_url(row.get("source_url")),
+                        "origin": f"Alternative feed ({row.get('collection_mode') or 'sensor'})",
+                        "reason": _clean(reason, 220),
+                    }
+                    if bucket == "supports":
+                        supporting.append(item)
+                        alt_modes.add(str(row.get("collection_mode") or ""))
+                    elif bucket == "contradicts":
+                        contradicting.append(item)
+            for m in watch_rows:
+                if isinstance(m, dict) and m.get("case_id") == cid and m.get("status") == "eligible":
+                    p = m.get("price")
+                    if isinstance(p, (int, float)):
+                        pct = round(float(p) * 100, 1)
+                        bucket = "supports" if (m.get("effect") == "escalation" and p >= 0.35) else "contradicts" if (p <= 0.10 or (m.get("effect") == "deescalation" and p >= 0.35)) else None
+                        if bucket == "supports":
+                            supporting.append({"title": _clean(m.get("event"), 180), "source_url": _safe_url(m.get("source_url")), "origin": "Market contract", "reason": f"Priced at {pct}%"})
+                            alt_modes.add("watchlist")
+                        elif bucket == "contradicts":
+                            contradicting.append({"title": _clean(m.get("event"), 180), "source_url": _safe_url(m.get("source_url")), "origin": "Market contract", "reason": f"Priced at {pct}%"})
+            if not supporting and not contradicting:
+                continue
+            verdict = (
+                "pre_media_alternative_lead" if (isinstance(ratio, (int, float)) and ratio < 1.0 and len(supporting) > len(contradicting)) else
+                "corroborated_by_alternative" if len(alt_modes) >= 2 else
+                "partially_corroborated" if len(supporting) >= 1 else
+                "media_only_uncorroborated"
+            )
+            if verdict == "pre_media_alternative_lead" and cid not in seen_div:
+                seen_div.add(cid)
+                first_sig = supporting[0]
+                pre_news_divergences.append({
+                    "id": f"pre:case:{cid}",
+                    "title": f"{cid.replace('_', ' ').title()}: {first_sig['title']}",
+                    "country": countries[0] if countries else cid,
+                    "severity": "high",
+                    "tier_label": "Pre-media lead",
+                    "provider": first_sig.get("origin") or "Alternative feeds",
+                    "lat": None, "lon": None,
+                    "coordinate_precision": "Case theater scope",
+                    "observed_at": now,
+                    "source_url": _safe_url(first_sig.get("source_url")),
+                    "reason": f"{len(supporting)} supporting non-news indicator(s) while GDELT 7d share is below baseline ({ratio}×).",
+                    "gdelt_status": f"GDELT 7d share ratio {ratio}× (< 1.0 baseline); alternative sensors lead news",
+                })
+            narrative_checks.append({
+                "id": f"case:{cid}",
+                "label": cid.replace("_", " ").title(),
+                "kind": "standing_case_trend",
+                "countries": countries,
+                "lat": None, "lon": None,
+                "media_share_ratio": ratio,
+                "recent_count": trend.get("recent_coded_records"),
+                "baseline_count": trend.get("baseline_coded_records"),
+                "summary": f"GDELT 7d share ratio {ratio}× ({trend.get('recent_coded_records')} recent vs {trend.get('baseline_coded_records')} baseline records).",
+                "sample_article_urls": [],
+                "verdict": verdict,
+                "alternative_stream_count": len(alt_modes),
+                "supporting_items": supporting[:8],
+                "contradicting_items": contradicting[:8],
+                "context_items": [],
+                "provisional_balance": _score_bucket(supporting, contradicting),
+                "analyst_approved": False,
+            })
+
+    # 2. Detect Pre-Media Silent Divergences & 3. Generate Emergent Hypotheses.
+    emergent_hypotheses = []
+    seen_emergent = set()
+
+    # 2A. Active multi-stream convergence & high/watch infrastructure signals from globe_events
+    for ev in events:
+        if ev.get("severity") not in ("critical", "active", "high"):
+            continue
+        title = _clean(ev.get("title"), 200)
+        is_conv = str(ev.get("id") or "").startswith("convergence:")
+        is_series = "matched-cohort" in str(ev.get("category") or "").lower()
+        if is_series and "singapore" in title.lower():
+            country_norm = "singapore"
+        elif is_series and "br-ons" in str(ev.get("id") or "").lower():
+            country_norm = "brazil"
+        else:
+            country_key = title.split(":", 1)[0].split(" - ", 1)[0].strip().lower()
+            country_norm = GDELT_COUNTRY_ALIASES.get(country_key, country_key)
+        if not (is_conv or is_series or ev.get("severity") == "active"):
+            continue
+
+        news_quiet = country_norm not in gdelt_surge_countries
+        div_key = f"{country_norm}:{is_series}"
+        if news_quiet and div_key not in seen_div:
+            seen_div.add(div_key)
+            pre_news_divergences.append({
+                "id": f"pre:{ev.get('id')}",
+                "title": title,
+                "country": country_norm,
+                "severity": ev.get("severity"),
+                "tier_label": ev.get("tier_label"),
+                "provider": ev.get("provider"),
+                "lat": ev.get("lat"),
+                "lon": ev.get("lon"),
+                "coordinate_precision": ev.get("coordinate_precision"),
+                "observed_at": ev.get("observed_at"),
+                "source_url": _safe_url(ev.get("url")),
+                "reason": ev.get("detail") or "Alternative / multi-stream anomaly detected while GDELT discovery alerts remain absent or quiet.",
+                "gdelt_status": "No matching GDELT discovery spike; pre-media signal candidate",
+            })
+
+        # Build Emergent Hypothesis for non-standing or active multi-stream anomalies
+        ekey = f"ev:{country_norm}:{is_series}"
+        if ekey not in seen_emergent and len(emergent_hypotheses) < 8:
+            seen_emergent.add(ekey)
+            supporting = [{
+                "title": title,
+                "source_url": _safe_url(ev.get("url")),
+                "origin": _clean(ev.get("provider") or ev.get("category"), 80),
+                "reason": _clean(ev.get("detail"), 240),
+            }]
+            if is_series:
+                for other_ev in events:
+                    if other_ev is not ev and "matched-cohort" in str(other_ev.get("category") or "").lower():
+                        ot = _clean(other_ev.get("title"), 200)
+                        if country_norm and country_norm in ot.lower() and other_ev.get("severity") in ("active", "high"):
+                            supporting.append({
+                                "title": ot,
+                                "source_url": _safe_url(other_ev.get("url")),
+                                "origin": _clean(other_ev.get("provider") or "Matched-cohort sensor", 80),
+                                "reason": _clean(other_ev.get("detail"), 220),
+                            })
+            for row in alt_by_country.get(country_norm, [])[:4]:
+                b, r = _alt_entry_direction(row)
+                if b == "supports" and _clean(row.get("title"), 160) != title:
+                    supporting.append({
+                        "title": _clean(row.get("title"), 180),
+                        "source_url": _safe_url(row.get("source_url")),
+                        "origin": f"Live feed ({row.get('collection_mode')})",
+                        "reason": _clean(r, 220),
+                    })
+            contradicting = []
+            for hrow in hazards_by_country.get(country_norm, [])[:2]:
+                contradicting.append({
+                    "title": _clean(hrow.get("title"), 180),
+                    "source_url": _safe_url(hrow.get("source_url")),
+                    "origin": f"Environmental confounder ({hrow.get('collection_mode')})",
+                    "reason": "Environmental event in the same country may account for connectivity/operational disruption.",
+                })
+            if news_quiet and not contradicting:
+                contradicting.append({
+                    "title": "GDELT mainstream reporting volume remains unremarkable",
+                    "source_url": "https://data.gdeltproject.org/events/",
+                    "origin": "GDELT baseline check",
+                    "reason": "Broad news media has not spiked yet; alternative anomaly could be an early lead OR localized technical/administrative change.",
+                })
+            pb = _score_bucket(supporting, contradicting)
+            emergent_hypotheses.append({
+                "id": f"emergent:{country_norm or ev.get('id')}",
+                "title": f"{country_norm.title() if country_norm else title} — {ev.get('tier_label') or 'Active'} Irregular Cluster",
+                "trigger_source": "Multi-stream alternative convergence" if is_conv else "Extreme matched-cohort telemetry" if is_series else "Elevated irregular signal",
+                "tier": ev.get("severity"),
+                "tier_label": ev.get("tier_label"),
+                "lat": ev.get("lat"),
+                "lon": ev.get("lon"),
+                "coordinate_precision": ev.get("coordinate_precision"),
+                "hypothesis_primary": f"Emergent operational, connectivity, or security stress in {country_norm.title() if country_norm else 'this corridor'} requiring escalation monitoring.",
+                "hypothesis_alternative": "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise.",
+                "supporting_items": supporting[:8],
+                "contradicting_items": contradicting[:8],
+                "provisional_balance": pb,
+                "analyst_approved": False,
+            })
+
+    # 3B. Add top GDELT discovery surges into Emergent Hypotheses (testing whether alternative evidence backs or denies news claims)
+    for nc in narrative_checks:
+        if nc["kind"] != "gdelt_discovery_surge" or len(emergent_hypotheses) >= 12:
+            continue
+        countries = nc["countries"]
+        tag = countries[0] if countries else nc["id"]
+        if f"ev:{tag}:False" in seen_emergent:
+            continue
+        seen_emergent.add(f"ev:{tag}:False")
+        emergent_hypotheses.append({
+            "id": f"emergent:{nc['id']}",
+            "title": f"{nc['label']} — GDELT Narrative Surge ({nc.get('media_share_ratio')}×)",
+            "trigger_source": f"GDELT discovery surge ({nc.get('verdict', '').replace('_', ' ')})",
+            "tier": "high" if nc["verdict"] == "corroborated_by_alternative" else "watch",
+            "tier_label": "Escalation" if nc["verdict"] == "corroborated_by_alternative" else "Watch",
+            "lat": nc.get("lat"),
+            "lon": nc.get("lon"),
+            "coordinate_precision": "Source-declared country centroid (GDELT lead); NOT incident GPS" if nc.get("lat") else "Unlocated country-pair lead",
+            "hypothesis_primary": f"Elevated coercion/conflict activity involving {nc['label']} corroborated beyond news cycles.",
+            "hypothesis_alternative": "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption.",
+            "supporting_items": nc["supporting_items"] + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else []),
+            "contradicting_items": nc["contradicting_items"],
+            "provisional_balance": nc["provisional_balance"],
+            "analyst_approved": False,
+        })
+
+    # Rank narrative_checks so highest ratio & strongest corroboration rise first.
+    narrative_checks.sort(
+        key=lambda x: (
+            0 if x["kind"] == "gdelt_discovery_surge" else 1,
+            -(x.get("alternative_stream_count") or 0),
+            -(float(x.get("media_share_ratio") or 0)),
+        )
+    )
+
+    return {
+        "schema": SCHEMA,
+        "generated_at": now,
+        "analyst_approved": False,
+        "probability_claimed": False,
+        "summary": {
+            "gdelt_claims_checked": len(narrative_checks),
+            "gdelt_corroborated_count": sum(1 for x in narrative_checks if x["verdict"] == "corroborated_by_alternative"),
+            "gdelt_media_only_count": sum(1 for x in narrative_checks if x["verdict"] == "media_only_uncorroborated"),
+            "pre_news_divergences_count": len(pre_news_divergences),
+            "emergent_hypotheses_count": len(emergent_hypotheses),
+        },
+        "emergent_hypotheses": emergent_hypotheses,
+        "narrative_checks": narrative_checks,
+        "pre_news_divergences": pre_news_divergences[:25],
+    }

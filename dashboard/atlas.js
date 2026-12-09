@@ -304,8 +304,9 @@ function drawFrame(timestamp){
       const j=pointJitter(ev.id);
       const x=p.x+(ev.coordinate_precision?.includes("centroid")?j.x*0.35:0);
       const y=p.y+(ev.coordinate_precision?.includes("centroid")?j.y*0.35:0);
-      const r=sel?8.5:(ev.severity==="low"?4.3:(ev.severity==="watch"?5.8:7));
+      const r=sel?8.5:(ev.severity==="low"?(state.severity==="low"?5.2:3.0):(ev.severity==="watch"?5.8:7.4));
       c.save();
+      if(ev.severity==="low"&&!sel&&state.severity!=="low")c.globalAlpha=.32;
       if((ev.fresh||ev.severity==="high"||ev.severity==="active"||ev.severity==="critical")&&ev.severity!=="low"&&!reduced){
         const phase=((timestamp/2000)%1);
         c.beginPath();c.arc(x,y,r+2+phase*14,0,2*Math.PI);
@@ -2237,6 +2238,44 @@ function updateKpis(){
   if(a.algorithmic_unlocated_count) $("dataNotice").textContent+=" ("+a.algorithmic_unlocated_count+" unlocated GDELT leads).";
   if(state.priorCaseNotice) $("dataNotice").textContent+=state.priorCaseNotice;
   renderEvidenceIntake();
+  renderExecutiveBrief();
+}
+function renderExecutiveBrief(){
+  const host=$("executiveBrief");
+  if(!host)return;
+  const ge=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
+  const syn=state.atlas?.pre_news_synthesis||{};
+  const sum=syn.summary||{};
+  const topEvents=ge.filter(e=>e.severity==="critical"||e.severity==="active"||e.severity==="high");
+  if(!topEvents.length&&!(sum.emergent_hypotheses_count||0)&&!(sum.gdelt_claims_checked||0)){
+    host.hidden=true;return;
+  }
+  const criticalCount=ge.filter(e=>e.severity==="critical").length;
+  const activeCount=ge.filter(e=>e.severity==="active").length;
+  const escCount=ge.filter(e=>e.severity==="high").length;
+  const preCount=sum.pre_news_divergences_count||0;
+  const gdeltCount=sum.gdelt_claims_checked||0;
+  host.hidden=false;
+  const pills=topEvents.slice(0,5).map((ev,i)=>
+    '<button type="button" class="exec-pill '+(ev.severity==="active"||ev.severity==="critical"?"active-tier":"")+'" data-exec-idx="'+i+'">'+
+    '<i class="dot '+safe(ev.severity)+'"></i>'+safe(ev.title.split(":")[0].split(" - ")[0].slice(0,24))+'</button>'
+  ).join("");
+  host.innerHTML='<div class="exec-brief-stats"><strong>Irregularity scan:</strong> '+
+    (criticalCount?'<span>'+criticalCount+' Critical</span> · ':'')+
+    '<span>'+activeCount+' Active</span> · <span>'+escCount+' Escalation</span>'+
+    (preCount?' · <span>'+preCount+' Pre-media alerts</span>':'')+
+    (gdeltCount?' · <span>'+gdeltCount+' GDELT claims tested</span>':'')+
+    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html#preNewsWorkbench">Emergent hypotheses &amp; GDELT claims →</a></div>';
+  host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const ev=topEvents[Number(btn.dataset.execIdx)];
+      if(!ev)return;
+      state.watchTab="globe_events";updateTabs();
+      centerOnPosition(ev.lon,ev.lat);
+      select(ev,"globe_event");
+      updateWatchlist();
+    });
+  });
 }
 /* Publication receipt only: aggregate comparisons are not plotted or
  * interpreted as incidents, regional coverage, risk or warning changes. */
