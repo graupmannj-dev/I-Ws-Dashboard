@@ -704,6 +704,75 @@ async function retrievePhiSidecar(){
   return response.json();
 }
 
+function renderPreNewsWorkbench(syn){
+  const host=$("preNewsWorkbench");
+  if(!host||!syn)return;
+  const emergent=Array.isArray(syn.emergent_hypotheses)?syn.emergent_hypotheses:[];
+  const claims=Array.isArray(syn.narrative_checks)?syn.narrative_checks:[];
+  const divergences=Array.isArray(syn.pre_news_divergences)?syn.pre_news_divergences:[];
+  if(!emergent.length&&!claims.length&&!divergences.length){host.hidden=true;return;}
+  host.hidden=false;
+  const renderList=(items,emptyMsg)=>items.length?'<ul class="provisional-list">'+items.map(it=>{
+    const u=safeUrl(it.source_url);
+    return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
+      (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
+      (it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
+  }).join("")+'</ul>':'<p class="muted">'+escapeHtml(emptyMsg)+'</p>';
+
+  const emergentHtml=emergent.length?'<div class="pre-news-grid">'+emergent.map(eh=>{
+    const pb=eh.provisional_balance||{};
+    const score=pb.score;
+    const pct=typeof score==="number"&&Number.isFinite(score)?Math.max(0,Math.min(100,((score+1)/2)*100)):null;
+    const cls=pb.direction==="leans_support"?"supports":pb.direction==="leans_contradict"?"contradicts":"context";
+    return '<article class="emergent-card"><header><h3>'+escapeHtml(eh.title)+'</h3>'+
+      '<span class="pill '+escapeHtml(eh.tier==="active"?"supports":eh.tier==="high"?"contradicts":"context")+'">'+escapeHtml(eh.tier_label||"Watch")+'</span></header>'+
+      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Auto-generated")+' · '+escapeHtml(eh.coordinate_precision||"Unlocated")+'</p>'+
+      '<p class="emergent-pair"><strong>H1:</strong> '+escapeHtml(eh.hypothesis_primary)+'</p>'+
+      '<p class="emergent-pair"><strong>H2 (Alternative):</strong> '+escapeHtml(eh.hypothesis_alternative)+'</p>'+
+      '<div class="track provisional-track"><span class="mid"></span>'+
+      (pct!==null?'<span class="provisional-balance-marker '+cls+'" style="left:'+pct.toFixed(1)+'%"></span>':'')+
+      '</div><div class="axis"><span>−1 Favors H2 / routine</span><span>0 Mixed</span><span>+1 Supports H1 ('+
+      escapeHtml(pb.support_count||0)+' vs '+escapeHtml(pb.contradict_count||0)+')</span></div>'+
+      '<details class="technical-details"><summary>Inspect supporting ('+escapeHtml(pb.support_count||0)+') &amp; contradicting ('+escapeHtml(pb.contradict_count||0)+') items</summary>'+
+      '<div class="provisional-columns"><div><h4>Supporting H1</h4>'+renderList(eh.supporting_items||[],"None matched")+'</div>'+
+      '<div><h4>Contradicting / Alternative</h4>'+renderList(eh.contradicting_items||[],"None matched")+'</div></div></details></article>';
+  }).join("")+'</div>':'';
+
+  const verdictLabel={
+    corroborated_by_alternative:["Corroborated by alt feeds","corroborated"],
+    partially_corroborated:["Partially corroborated","partial"],
+    media_only_uncorroborated:["Media-only / alt quiet","media_only"],
+    pre_media_alternative_lead:["Pre-media alt lead","pre_media"],
+  };
+  const claimsHtml=claims.length?'<h3>GDELT major news claims vs. alternative evidence</h3>'+
+    '<p class="muted">Tests circulating news spikes and GDELT case share trends directly against non-news physical, official, connectivity, maritime, and prediction-market indicators.</p>'+
+    '<div class="claim-table-wrap"><table class="claim-table"><thead><tr><th>GDELT claim / trend</th><th>Media share</th><th>Alternative verdict</th><th>Supporting vs. contradicting indicators</th></tr></thead><tbody>'+
+    claims.map(nc=>{
+      const [vText,vCls]=verdictLabel[nc.verdict]||["Unclassified","partial"];
+      const sup=(nc.supporting_items||[]).slice(0,2).map(x=>escapeHtml(x.origin+": "+x.title)).join("<br>");
+      const ctr=(nc.contradicting_items||[]).slice(0,2).map(x=>escapeHtml(x.origin+": "+x.title)).join("<br>");
+      const articles=(nc.sample_article_urls||[]).map((u,i)=>safeUrl(u)?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">News '+(i+1)+'</a>':"").filter(Boolean).join(" · ");
+      return '<tr><td><strong>'+escapeHtml(nc.label)+'</strong><br><small class="muted">'+escapeHtml(nc.summary||"")+'</small>'+
+        (articles?'<div><small>'+articles+'</small></div>':'')+'</td>'+
+        '<td>'+escapeHtml(nc.media_share_ratio!=null?nc.media_share_ratio+"×":"—")+'<br><small class="muted">'+escapeHtml((nc.recent_count??"—")+" vs "+(nc.baseline_count??"—"))+'</small></td>'+
+        '<td><span class="verdict-pill '+vCls+'">'+escapeHtml(vText)+'</span></td>'+
+        '<td>'+(sup?'<div><strong>Supports:</strong> '+sup+'</div>':'')+(ctr?'<div class="muted"><strong>Counters / gap:</strong> '+ctr+'</div>':'')+'</td></tr>';
+    }).join("")+'</tbody></table></div>':'';
+
+  const divHtml=divergences.length?'<h3>Pre-media silent divergences (alternative feeds active while news is quiet)</h3>'+
+    '<ul class="provisional-list">'+divergences.map(d=>{
+      const u=safeUrl(d.source_url);
+      return '<li><span class="provisional-origin">'+escapeHtml(d.tier_label||"Watch")+' · '+escapeHtml(d.provider||"sensor")+'</span> '+
+        (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(d.title)+'</a>':escapeHtml(d.title))+
+        '<small>'+escapeHtml(d.reason||"")+' · '+escapeHtml(d.gdelt_status||"")+'</small></li>';
+    }).join("")+'</ul>':'';
+
+  const s=syn.summary||{};
+  host.innerHTML='<div class="pre-news-head"><div><h2>Emergent hypotheses &amp; pre-news synthesis</h2>'+
+    '<p class="muted">Auto-generated hypotheses from live irregular events alongside GDELT claim verification. Unreviewed provisional signals only.</p></div>'+
+    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent hypotheses · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT claims tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media alerts</span></div>'+
+    emergentHtml+claimsHtml+divHtml;
+}
 async function start(){
   try{
     const res=await fetch("hypotheses.json",{cache:"no-store"});
@@ -727,6 +796,7 @@ async function start(){
     $("caseFilter").addEventListener("change",listCases);
     showCase(rows.some(c=>c.id===initial)?initial:rows[0]?.id);
     if(initial&&!rows.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
+    renderPreNewsWorkbench(payload.pre_news_synthesis);
     if(payload.phi_async_enabled===true){
       // The source view is ready without waiting for Phi. A missing/corrupt
       // sidecar is an explicit pending state, never an all-clear or cached fact.

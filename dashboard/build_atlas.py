@@ -494,9 +494,34 @@ def generate(site, generated=None, state_dir=None):
     watchlist_snapshot = (
         read(state_dir / "latest" / "watchlist.json", {})
         if state_dir else {})
+    country_centers = _country_centroids()
+    globe_events = _build_globe_events(
+        registry=registry,
+        descriptive_series=dynamic_families.get("descriptive_series"),
+        friction=friction,
+        country_centers=country_centers,
+        render_time=render_time,
+    )
+    try:
+        from dashboard.pre_news_synthesis import build as build_pre_news
+    except ModuleNotFoundError:
+        from pre_news_synthesis import build as build_pre_news
+    synthesis = build_pre_news(
+        collected=current,
+        gdelt_trends=gdelt_trends,
+        registry=registry,
+        descriptive_series=dynamic_families.get("descriptive_series"),
+        watchlist=watchlist_snapshot,
+        globe_events=globe_events,
+        country_centers=country_centers,
+        generated_at=now,
+    )
+    (site / "pre_news_synthesis.json").write_text(
+        json.dumps(synthesis, ensure_ascii=False, indent=2), encoding="utf-8")
     attach_provisional_balance(
         hypothesis_views, records, registry=registry,
         watchlist=watchlist_snapshot, friction=friction)
+    hypothesis_views["pre_news_synthesis"] = synthesis
     (site / "hypotheses.json").write_text(
         json.dumps(hypothesis_views, ensure_ascii=False, indent=2), encoding="utf-8")
     # Only safe source monitoring context is included publicly. The private
@@ -515,22 +540,21 @@ def generate(site, generated=None, state_dir=None):
     provisional = [v for v in current.get("hotspots", [])
                    if v.get("scope") == "Algorithmic lead"]
     dates = sorted({r["date"] for r in reports} | {asof})
-    # Compute real country polygon centroids from vendored countries.geojson
-    # for country-level live feeds that declare a country without incident GPS.
-    country_centers = _country_centroids()
-    globe_events = _build_globe_events(
-        registry=registry,
-        descriptive_series=dynamic_families.get("descriptive_series"),
-        friction=friction,
-        country_centers=country_centers,
-        render_time=render_time,
-    )
     payload = {
         "version": 1, "generated_at": now, "asof": asof,
         "layer_feed": {"url": os.environ.get("AIBA_LAYER_FEED_URL", "layers.json"),
                        "live_url": "https://raw.githubusercontent.com/graupmannj-dev/I-Ws-Dashboard/aiba-feed-data/observations/latest/live_layers.json"},
         "title": "CAIRN — Alternative Indicator Early Warning",
         "hotspots": hotspots, "globe_events": globe_events, "reports": reports, "report_dates": dates,
+        "pre_news_synthesis": {
+            "summary": synthesis["summary"],
+            "emergent_hypotheses": synthesis["emergent_hypotheses"][:8],
+            "pre_news_divergences": synthesis["pre_news_divergences"][:8],
+            "narrative_checks": [
+                {k: v for k, v in n.items() if k not in ("supporting_items", "contradicting_items", "context_items")}
+                for n in synthesis["narrative_checks"][:8]
+            ],
+        },
         "friction_briefs": friction,
         "behavioral_discovery": behavioral,
         "intake_queue": queue,
