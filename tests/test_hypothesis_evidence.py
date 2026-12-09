@@ -221,6 +221,33 @@ class HypothesisEvidenceTests(unittest.TestCase):
         self.assertTrue(any("routine" in x["title"].lower() for x in pb["contradicting_items"]))
         self.assertTrue(any("do not travel" in x["title"].lower() for x in pb["supporting_items"]))
 
+    def test_live_matched_registry_families_append_after_historical_dossier(self):
+        from dashboard.hypothesis_evidence import build
+
+        d = dossier("russia_nato")
+        registry = {
+            "records": [{
+                "id": "fcdo-ua",
+                "collection_mode": "official",
+                "source_family": "protective_notice",
+                "provider": "UK FCDO",
+                "title": "Ukraine",
+                "source_url": "https://www.gov.uk/foreign-travel-advice/ukraine",
+                "observed_at": STAMP,
+            }]
+        }
+        views = build(
+            [d], {}, {"official": {"status": "current", "checked_at": STAMP}},
+            reviews([]), STAMP, registry=registry,
+        )
+        case = views["hypotheses"][0]
+        self.assertEqual(case["families"][0]["origin"], "curated_dossier")
+        live = [f for f in case["families"] if f["origin"] == "dynamic_family_case_matched_not_verified_event"]
+        self.assertEqual(len(live), 1)
+        self.assertEqual(live[0]["health"]["status"], "current")
+        self.assertEqual(live[0]["direction"], "not_assessed")
+        self.assertEqual(views["reviewed_hypotheses"], 0)
+
 
 if __name__=="__main__":
     unittest.main()

@@ -227,16 +227,44 @@ def _select(config, registry, archive, at, maximum):
                     "rule": rule["id"], "first_observed_at": x["first_observed_at"],
                     "source_mode": x["source_mode"],
                 })
-        # Prioritize a source-specific official/analyst article over a
-        # current provider landing page or recurrent navigation warning.
+        # Supplement with matched official GOV.UK advisories when country titles
+        # lack Level 3/4 text in Atom summaries so original narrative text is inspected.
+        from dashboard.hypothesis_auto_review import _match_case as _case_match
+        if isinstance(registry, dict):
+            for rec in registry.get("records") or []:
+                if not isinstance(rec, dict) or rec.get("collection_mode") != "official":
+                    continue
+                url = rec.get("source_url")
+                if url in seen or not _safe_source_url(url):
+                    continue
+                if urllib.parse.urlsplit(url).hostname != "www.gov.uk":
+                    continue
+                if not _case_match(case_id, rec):
+                    continue
+                seen.add(url)
+                options.append({
+                    "case_id": case_id, "source_url": url, "title": rec.get("title"),
+                    "source_document_key": "url:" + url.rstrip("/"),
+                    "source_record_id": str(rec.get("id") or url),
+                    "rule": "civilian_protection",
+                    "first_observed_at": rec.get("first_observed_at") or rec.get("observed_at"),
+                    "source_mode": "official",
+                })
+        # Prioritize accessible open official portals before WAF/paywalled hosts.
         def rank(o):
             url = o["source_url"]
             host = urllib.parse.urlsplit(url).hostname
-            primary = host in ("www.gov.uk", "www.valitsus.ee", "www.adnoc.ae",
-                               "www.arnnewscentre.ae", "www.nato.int",
-                               "www.defense.gov", "www.state.gov", "travel.state.gov")
-            is_document = "/news/" in url or "/world/" in url or "/government/" in url
-            return (0 if primary else 1, 0 if is_document else 1,
+            if host == "www.gov.uk":
+                tier = 0
+            elif host in ("www.valitsus.ee", "www.adnoc.ae", "www.arnnewscentre.ae",
+                          "www.nato.int", "www.defense.gov", "www.state.gov"):
+                tier = 1
+            elif host == "travel.state.gov":
+                tier = 2
+            else:
+                tier = 3
+            is_document = "/news/" in url or "/world/" in url or "/government/" in url or "/foreign-travel-advice/" in url
+            return (tier, 0 if is_document else 1,
                     0 if o["source_mode"] == "analyst" else 1,
                     o["source_url"])
         by_case[case_id] = sorted(options, key=rank)

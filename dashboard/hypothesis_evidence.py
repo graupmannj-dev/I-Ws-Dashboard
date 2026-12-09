@@ -210,22 +210,47 @@ def _dossier_families(dossier):
     return families
 
 
-def _dynamic_families(hid, dynamic):
+def _dynamic_families(hid, dynamic, registry=None):
     candidates = dynamic.get("families", []) if isinstance(dynamic, dict) else []
+    try:
+        from .hypothesis_auto_review import _match_case
+    except ImportError:
+        from hypothesis_auto_review import _match_case
+
     out = []
+    seen_ids = set()
+    seen_urls = set()
+
+    def build_entry(ident, title, kind, origin, families_list, root_count, independence, sources, truncated):
+        return {
+            "evidence_key": ident, "title": clean(title, 240),
+            "kind": clean(kind, 80),
+            "origin": origin,
+            "source_mechanism": ", ".join((families_list or [])[:4]),
+            "source_root_count": root_count,
+            "source_independence_established": independence is True,
+            "observation_verified_as_hypothesis": False,
+            "sources": sources, "source_count": len(sources),
+            "source_list_truncated": bool(truncated),
+        }
+
+    # 1. Explicit case_hints links first (preserves many-to-many contract).
     for family in candidates[:800]:
         if not isinstance(family, dict) or hid not in (family.get("case_hints") or []):
             continue
         ident = clean(family.get("id"), 100)
-        if not ident:
+        if not ident or ident in seen_ids:
             continue
+        seen_ids.add(ident)
         sources = []
         for row in (family.get("sources") or [])[:20]:
             if not isinstance(row, dict) or not safe_url(row.get("source_url")):
                 continue
+            url = safe_url(row.get("source_url"))
+            seen_urls.add(url.rstrip("/").lower())
             sources.append({
                 "title": clean(row.get("title"), 240),
-                "source_url": safe_url(row.get("source_url")),
+                "source_url": url,
                 "provider": clean(row.get("provider"), 140),
                 "observed_at": clean(row.get("first_observed_at"), 42),
                 "assessment": "unreviewed_observation",
@@ -233,17 +258,101 @@ def _dynamic_families(hid, dynamic):
                 "collection_mode": clean(row.get("collection_mode"), 60),
                 "source_dependency_class": clean(row.get("source_dependency_class"), 100),
             })
-        out.append({
-            "evidence_key": ident, "title": clean(family.get("title"), 240),
-            "kind": clean(family.get("kind"), 80),
-            "origin": "dynamic_family_case_hint_not_verified_event",
-            "source_mechanism": ", ".join(family.get("source_families", [])[:4]),
-            "source_root_count": family.get("information_root_count"),
-            "source_independence_established": family.get("source_independence_established") is True,
-            "observation_verified_as_hypothesis": False,
-            "sources": sources, "source_count": len(sources),
-            "source_list_truncated": bool(family.get("sources_truncated") or len(family.get("sources") or []) > 20),
-        })
+        out.append(build_entry(
+            ident, family.get("title"), family.get("kind"),
+            "dynamic_family_case_hint_not_verified_event",
+            family.get("source_families", []), family.get("information_root_count"),
+            family.get("source_independence_established"), sources,
+            family.get("sources_truncated") or len(family.get("sources") or []) > 20,
+        ))
+
+    # 2. Conservative deterministic matching across live non-dossier families & registry feeds.
+    live_added = 0
+    for family in candidates[:800]:
+        if live_added >= 12:
+            break
+        if not isinstance(family, dict) or family.get("kind") == "analytical_topic_family":
+            continue
+        ident = clean(family.get("id"), 100)
+        if not ident or ident in seen_ids:
+            continue
+        matched_rows = []
+        for row in (family.get("sources") or [])[:20]:
+            if not isinstance(row, dict) or not safe_url(row.get("source_url")):
+                continue
+            probe = {
+                "title": row.get("title"),
+                "case_hint": row.get("case_hint"),
+                "collection_mode": row.get("collection_mode"),
+                "source_family": row.get("source_family"),
+                "provider": row.get("provider"),
+                "source_url": row.get("source_url"),
+                "geography": {"label": row.get("geography_label"), "key": row.get("geography_key")},
+            }
+            if _match_case(hid, probe):
+                matched_rows.append(row)
+        if not matched_rows:
+            continue
+        seen_ids.add(ident)
+        sources = []
+        for row in matched_rows:
+            url = safe_url(row.get("source_url"))
+            seen_urls.add(url.rstrip("/").lower())
+            sources.append({
+                "title": clean(row.get("title"), 240),
+                "source_url": url,
+                "provider": clean(row.get("provider"), 140),
+                "observed_at": clean(row.get("first_observed_at"), 42),
+                "assessment": "unreviewed_observation",
+                "category": clean(row.get("source_family"), 90),
+                "collection_mode": clean(row.get("collection_mode"), 60),
+                "source_dependency_class": clean(row.get("source_dependency_class"), 100),
+            })
+        entry = build_entry(
+            ident, family.get("title"), family.get("kind"),
+            "dynamic_family_case_matched_not_verified_event",
+            family.get("source_families", []), family.get("information_root_count"),
+            family.get("source_independence_established"), sources,
+            family.get("sources_truncated") or len(family.get("sources") or []) > 20,
+        )
+        if isinstance(family.get("descriptive_metric"), dict):
+            entry["descriptive_metric"] = family["descriptive_metric"]
+        out.append(entry)
+        live_added += 1
+
+    for row in (registry or {}).get("records") or []:
+        if live_added >= 15:
+            break
+        if not isinstance(row, dict) or not safe_url(row.get("source_url")):
+            continue
+        url = safe_url(row.get("source_url"))
+        norm_u = url.rstrip("/").lower()
+        if norm_u in seen_urls or not _match_case(hid, row):
+            continue
+        ident = clean(row.get("id") or f"reg:{row.get('collection_mode')}:{norm_u[-24:]}", 100)
+        if not ident or ident in seen_ids:
+            continue
+        seen_ids.add(ident)
+        seen_urls.add(norm_u)
+        out.append(build_entry(
+            ident, row.get("title"), "live_source_observation",
+            "dynamic_family_case_matched_not_verified_event",
+            [clean(row.get("source_family"), 90) or clean(row.get("collection_mode"), 60)],
+            1, False,
+            [{
+                "title": clean(row.get("title"), 240),
+                "source_url": url,
+                "provider": clean(row.get("provider"), 140),
+                "observed_at": clean(row.get("first_observed_at") or row.get("observed_at"), 42),
+                "assessment": "unreviewed_observation",
+                "category": clean(row.get("source_family"), 90),
+                "collection_mode": clean(row.get("collection_mode"), 60),
+                "source_dependency_class": clean(row.get("source_dependency_class"), 100),
+            }],
+            False,
+        ))
+        live_added += 1
+
     return out
 
 
@@ -282,7 +391,7 @@ def _balance(families):
             "interpretation": "Reviewer-tagged ordinal evidence only; not a probability or live threat score"}
 
 
-def build(dossiers, dynamic=None, source_health=None, reviews=None, generated_at=None):
+def build(dossiers, dynamic=None, source_health=None, reviews=None, generated_at=None, registry=None):
     """Build a bounded non-probabilistic hypothesis index from reviewed case IDs.
 
     A source family can appear under multiple explicit case hints. No text
@@ -316,7 +425,7 @@ def build(dossiers, dynamic=None, source_health=None, reviews=None, generated_at
         if not hid or hid in used_keys:
             raise ValueError("Missing or duplicate hypothesis case ID")
         used_keys.add(hid)
-        linked = _dossier_families(dossier) + _dynamic_families(hid, dynamic)
+        linked = _dossier_families(dossier) + _dynamic_families(hid, dynamic, registry=registry)
         # One-time analyst backfill joins the same source-family ACH matrix.
         # No direction is inferred; retained history is explicitly historical.
         for entry in analyst_by_case.get(hid, []):
