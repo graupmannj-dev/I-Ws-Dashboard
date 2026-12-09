@@ -94,9 +94,8 @@ function unifiedBalanceSection(c){
   const hasMarker=typeof activeScore==="number"&&Number.isFinite(activeScore);
   const at=hasMarker?Math.max(4,Math.min(96,50+activeScore*45)):50;
   const statusPill=assessed?pill(caseLabel(c),signedScore>0?"supports":signedScore<0?"contradicts":"context"):
-    iw.rated>0?pill("Interactive analyst score: "+(iw.score>=0?"+":"")+iw.score.toFixed(2),iw.cls):
-    pbScore!==null?pill(provisionalLabel(pb),pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context"):
-    pill(caseLabel(c),"not_assessed");
+    pill(caseLabel(c),"not_assessed")+(iw.rated>0?" "+pill("Interactive analyst score: "+(iw.score>=0?"+":"")+iw.score.toFixed(2),iw.cls):
+    pbScore!==null?" "+pill(provisionalLabel(pb),pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context"):"");
   const markerHtml=assessed?'<span class="balance-marker" style="left:'+at.toFixed(1)+'%"></span>':
     iw.rated>0?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="Interactive analyst working score"></span>':
     pbScore!==null?'<span class="provisional-balance-marker '+(pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context")+'" style="left:'+at.toFixed(1)+'%" title="Provisional collected signal position"></span>':"";
@@ -117,9 +116,9 @@ function unifiedBalanceSection(c){
     ('Collected signals: +'+escapeHtml(pb.support_count||0)+' supporting · −'+escapeHtml(pb.contradict_count||0)+' contradicting · Published signed state: Awaiting analyst-reviewed direction'):
     'Awaiting analyst-reviewed direction';
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
-    '<div class="balance-title"><div><h3>Direction of evidence for this hypothesis</h3>'+
+    '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3>'+
       '<p class="muted" style="margin:2px 0 0">Single hypothesis scale: green right = supports hypothesis, red left = contradicts or favors alternative. Click Open evidence below to inspect sources or rate items (−2 to +2).</p></div>'+
-      statusPill+'</div>'+
+      '<div>'+statusPill+'</div></div>'+
     '<div class="balance-track" role="img" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+signedScore:"No approved directional review")+'">'+
       '<span class="balance-mid"></span>'+markerHtml+
     '</div>'+
