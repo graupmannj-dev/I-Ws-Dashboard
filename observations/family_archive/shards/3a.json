@@ -374,6 +374,53 @@
         }
       }
     },
+    "3a2bf4a405ebcfaafd20a194d661b4ba99f087911627f78b7da143dc1a341b0f": {
+      "information_root": "cbp_wait:cbp_wait:250501:2026-12-09:13:19:35",
+      "members": {
+        "beh:a3a588ee18217755c4b8ce91537a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T21:23:03+00:00",
+          "geography_key": "us-border-port:250501",
+          "geography_label": "Tecate",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a3a588ee18217755c4b8ce91537a",
+          "information_root": "cbp_wait:cbp_wait:250501:2026-12-09:13:19:35",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm PST",
+            "reported_local_date": "12/9/2026",
+            "reported_local_time": "13:19:35",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 15
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Tecate"
+        }
+      }
+    },
     "3a44d4904aa17719b32518d62a4200550e5f4ccd65ddfd4747d33cfd38d109fa": {
       "information_root": "niord:f9f1bcf8-583a-4fd2-a2f3-b1ee8338e8e0:0:0:0",
       "members": {
@@ -1164,6 +1211,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-07T17%3A52%3A41&updatedTo=2026-12-09T17%3A52%3A41",
           "title": "Specialist Short Stay Beds for Adults with Physical Disabilities · Somerset Council"
+        }
+      }
+    },
+    "3aadad5971b1ca071591b9fce2b7d3afe696246a8dea751a13cffcf11f7d1f7a": {
+      "information_root": "wiki_edits:wiki_edits:fr:20261209T21",
+      "members": {
+        "beh:4bc4787b3afd6eb08ff5416765b0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-09T21:20:36Z",
+          "first_observed_at": "2026-12-09T21:20:36+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:4bc4787b3afd6eb08ff5416765b0",
+          "information_root": "wiki_edits:wiki_edits:fr:20261209T21",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-09T21:20:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 410,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 8,
+                "title": "Guerre d'Algérie"
+              },
+              {
+                "count": 8,
+                "title": "Élections municipales de 2026 à Nîmes"
+              },
+              {
+                "count": 5,
+                "title": "Elle m'a sauvée"
+              },
+              {
+                "count": 5,
+                "title": "Slash (guitariste)"
+              },
+              {
+                "count": 4,
+                "title": "Beyond the Limits"
+              },
+              {
+                "count": 4,
+                "title": "Critique textuelle du Nouveau Testament"
+              },
+              {
+                "count": 4,
+                "title": "Léonard III Tocco"
+              },
+              {
+                "count": 4,
+                "title": "One More Chance (chanson de Michael Jackson)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
         }
       }
     },
