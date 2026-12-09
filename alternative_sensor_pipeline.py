@@ -33,6 +33,10 @@ from cairn_brazil_power import (urls as ONS_URLS, SCOPE as ONS_SCOPE,
                                 adapt as adapt_ons)
 from cairn_grid_and_bgp import (urls as GRID_NET_URLS, SCOPE as GRID_NET_SCOPE,
                                 taiwan as adapt_tw_power, ris as adapt_ris_bgp)
+from cairn_prenews_indicators import (PRENEWS_MODES, PRENEWS_SCOPE, urls as prenews_urls,
+                                      adapt_ooni, adapt_gpsjam, adapt_fx_stress)
+
+CSV_MODES=frozenset(("gpsjam",))
 
 UTC=dt.timezone.utc
 SCHEMA="cairn.alternative-sensors.v1"
@@ -41,7 +45,7 @@ MAX_RECORDS=110
 USER_AGENT="CAIRN-Public-Alternative-Sensors/1.0 (github.com/graupmannj-dev/I-Ws-Dashboard)"
 WIKI_LANGS=("en","fr","es","ar","ru","zh","hi","id","ja","pt","tr","sw","ko","fa")
 WIKI_HOSTS=frozenset(lang+".wikipedia.org" for lang in WIKI_LANGS)
-MODES=("usgs","eonet","nws","usace","coops","swpc","ripe","uk_tenders","wiki_edits","cbp_wait","sg_mpa","ons_br","tw_power","ris_bgp")+NATIONAL_MODES
+MODES=("usgs","eonet","nws","usace","coops","swpc","ripe","uk_tenders","wiki_edits","cbp_wait","sg_mpa","ons_br","tw_power","ris_bgp")+PRENEWS_MODES+NATIONAL_MODES
 SCOPE={
     "usgs":"USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
     "eonet":"NASA EONET open natural event catalog, recent 7 days; limit 110",
@@ -56,6 +60,7 @@ SCOPE={
     "sg_mpa":SG_MPA_SCOPE,
     "ons_br":ONS_SCOPE,
     **GRID_NET_SCOPE,
+    **PRENEWS_SCOPE,
     **NATIONAL_SCOPE,
 }
 PORT_STATIONS={
@@ -73,6 +78,7 @@ HOST_ALLOW={
  "cbp_wait":"bwt.cbp.gov","sg_mpa":"data.gov.sg",
  "ons_br":"apicarga.ons.org.br",
  "tw_power":"service.taipower.com.tw","ris_bgp":"stat.ripe.net",
+ "ooni":"api.ooni.io","gpsjam":"gpsjam.org","fx_stress":"api.frankfurter.app",
  "bmkg_quake":"data.bmkg.go.id","bmkg_nowcast":"www.bmkg.go.id",
  "inmet_br":"apiprevmet3.inmet.gov.br",
  "imd_in":"cap-sources.s3.amazonaws.com",
@@ -81,6 +87,7 @@ HOST_ALLOW={
 MAX_URLS={"usgs":1,"eonet":1,"nws":1,"usace":3,"coops":3,"swpc":1,"ripe":1,
           "uk_tenders":1,"wiki_edits":len(WIKI_LANGS),"cbp_wait":1,"sg_mpa":1,
           "ons_br":4,"tw_power":1,"ris_bgp":6,
+          "ooni":2,"gpsjam":3,"fx_stress":1,
           **{mode:1 for mode in NATIONAL_MODES}}
 MAX_RIPE_PROBES=60000
 
@@ -120,6 +127,7 @@ def source_url(url,mode):
                                                   "www.swpc.noaa.gov",
                                                   "fr.wikipedia.org","es.wikipedia.org",
                                                   "avisos.inmet.gov.br",
+                                                  "explorer.ooni.org","www.frankfurter.app",
                                                   "dados.ons.org.br",*WIKI_HOSTS):
         return None
     if p.username or p.password or len(url)>1500:return None
@@ -139,6 +147,21 @@ def xml_get(url):
         if kind=="text/html":
             raise ValueError("HTML challenge, not source RSS")
     return xml_parse(raw)
+
+
+def csv_get(url):
+    p=urllib.parse.urlsplit(url)
+    if p.scheme!="https" or p.username or p.password:
+        raise ValueError("HTTPS source and no credentials required")
+    req=urllib.request.Request(url,headers={
+        "User-Agent":USER_AGENT,"Accept":"text/csv, text/plain"
+    })
+    with urllib.request.urlopen(req,timeout=18) as res:
+        raw=res.read(MAX_BYTES+1)
+        if len(raw)>MAX_BYTES:raise ValueError("Response exceeds bounded size")
+        kind=res.headers.get("content-type","").split(";")[0].lower()
+        if kind.startswith("text/html"):raise ValueError("HTML challenge, not source CSV")
+        return raw.decode("utf-8",errors="replace")
 
 
 def json_get(url):
@@ -161,6 +184,7 @@ def urls(mode,now):
     if mode=="sg_mpa":return [SG_MPA_FEED]
     if mode=="ons_br":return ONS_URLS(now)
     if mode in ("tw_power","ris_bgp"):return GRID_NET_URLS(mode)
+    if mode in PRENEWS_MODES:return prenews_urls(mode,now)
     if mode=="usgs":
         return ["https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson"]
     if mode=="eonet":
@@ -218,6 +242,9 @@ def entry(mode,rid,title,url,checked,*,event_at=None,published=None,kind="source
                      else "sampled_asn_routes_not_country_outage" if mode=="ris_bgp"
                      else "verified_grid_load_not_outage_or_intent" if mode=="ons_br"
                      else "monthly_historical_port_throughput_not_current_disruption" if mode=="sg_mpa"
+                     else "probe_reported_messaging_anomaly_not_complete_blackout" if mode=="ooni"
+                     else "adsb_gnss_interference_ratio_not_military_intent" if mode=="gpsjam"
+                     else "official_fx_reference_move_not_crisis_prediction" if mode=="fx_stress"
                      else "national_environmental_context_not_conflict_attribution" if mode in NATIONAL_MODES
                      else "estimated_border_waits_not_vehicle_volume_or_mobilization" if mode=="cbp_wait"
                      else "official_tender_release_not_fulfillment_or_intent" if mode=="uk_tenders"
@@ -613,6 +640,9 @@ ADAPTERS={"usgs":adapt_usgs,"eonet":adapt_eonet,"nws":adapt_nws,
           "ons_br":lambda data,checked,url:adapt_ons(data,checked,url,entry),
           "tw_power":lambda data,checked,url:adapt_tw_power(data,checked,url,entry),
           "ris_bgp":lambda data,checked,url:adapt_ris_bgp(data,checked,url,entry),
+          "ooni":lambda data,checked,url:adapt_ooni(data,checked,url,entry),
+          "gpsjam":lambda data,checked,url:adapt_gpsjam(data,checked,url,entry),
+          "fx_stress":lambda data,checked,url:adapt_fx_stress(data,checked,url,entry),
           **{mode:adapter_for(mode,entry) for mode in NATIONAL_MODES}}
 
 
@@ -637,7 +667,7 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
                 if urllib.parse.urlsplit(url).hostname not in (WIKI_HOSTS
                                                              if mode=="wiki_edits" else (HOST_ALLOW[mode],)):
                     raise ValueError("Unapproved data-host endpoint")
-                national_fetch=(xml_get if mode in RSS_MODES else json_get)
+                national_fetch=(xml_get if mode in RSS_MODES else csv_get if mode in CSV_MODES else json_get)
                 # The injected fetcher is used in offline fixtures; production
                 # uses XML only for declared national CAP/RSS modes.
                 getter=national_fetch if fetcher is json_get else fetcher
@@ -658,7 +688,7 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
                 errors.append(clean(type(exc).__name__+": "+str(exc),180))
         # Provider responses are bounded and explicitly marked partial;
         # collection never silently truncates and claims exhaustive coverage.
-        truncated=len(success)>MAX_RECORDS or len(errors)>0 or mode in ("usace","nws","eonet","coops","uk_tenders","wiki_edits","cbp_wait","sg_mpa","ons_br","tw_power","ris_bgp")+NATIONAL_MODES
+        truncated=len(success)>MAX_RECORDS or len(errors)>0 or mode in ("usace","nws","eonet","coops","uk_tenders","wiki_edits","cbp_wait","sg_mpa","ons_br","tw_power","ris_bgp")+PRENEWS_MODES+NATIONAL_MODES
         kept=success[:MAX_RECORDS]
         ok=len(errors)<len(source_urls)
         status="partial" if ok and truncated else "collected" if ok else "unavailable"
@@ -677,6 +707,9 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
                 else "ris_bgp_sampled_asn_updates_not_country_outage" if mode=="ris_bgp"
                 else "official_regional_grid_load_not_outage" if mode=="ons_br"
                 else "official_monthly_port_aggregate_not_real_time" if mode=="sg_mpa"
+                else "ooni_messaging_probe_censorship_measurement" if mode=="ooni"
+                else "gpsjam_adsb_gnss_interference_telemetry" if mode=="gpsjam"
+                else "ecb_daily_fx_reference_rate_series" if mode=="fx_stress"
                 else "national_official_hazard_bulletin_not_independent_incident" if mode in NATIONAL_MODES
                 else "environmental_hazard_reporting" if mode in ("usgs","eonet","nws","swpc")
                 else "official_navigation_notice" if mode=="usace"

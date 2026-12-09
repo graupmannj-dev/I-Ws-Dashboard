@@ -48,6 +48,9 @@ CATALOG={
  "ons_br":("BR",["BR"],"national_sample","Brazil ONS verified half-hour electricity load, four macroregions, two-day historical lag; not outages","physical_grid_load_lagged"),
  "tw_power":("TW",["TW"],"national_sample","Taiwan Taipower reported national load; publisher release clock, not localized power disturbance","physical_national_grid_snapshot"),
  "ris_bgp":("NL",[],"global_unlocated","RIPE RIS route activity for six selected non-Western operator ASNs; AS location is NOT affected event site","public_routing_measurement"),
+ "ooni":("IT",[],"global_bounded","OONI 7-day WhatsApp and Telegram probe anomaly counts by country; probe-sample dependent, not complete shutdown proof","network_censorship_measurement"),
+ "gpsjam":("US",[],"regional","GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic maritime/border corridors and global manifest","gnss_interference_telemetry"),
+ "fx_stress":("DE",[],"global_bounded","ECB/Frankfurter daily USD exchange-rate moves for 12 emerging/strategic currencies vs 20-day robust baseline","currency_reference_market"),
 }
 
 def build(registry,generated_at=None):

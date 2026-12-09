@@ -639,7 +639,7 @@ _ISO_COUNTRY_ALIASES = {
     "CN": "china", "DE": "germany", "ER": "eritrea", "ET": "ethiopia", "FR": "france",
     "GB": "united kingdom", "ID": "indonesia", "IL": "israel", "IN": "india",
     "IR": "iran", "JP": "japan", "KE": "kenya", "KH": "cambodia", "KP": "north korea",
-    "KR": "south korea", "ML": "mali", "MX": "mexico", "NA": "namibia", "NG": "nigeria",
+    "KR": "south korea", "MM": "myanmar", "ML": "mali", "MX": "mexico", "HU": "hungary", "NA": "namibia", "NG": "nigeria",
     "PK": "pakistan", "PL": "poland", "RU": "russia", "RW": "rwanda", "SD": "sudan",
     "SS": "south sudan", "TH": "thailand", "TR": "turkey", "TW": "taiwan",
     "TZ": "united republic of tanzania", "UA": "ukraine", "US": "united states of america",
@@ -759,11 +759,34 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 sev = "watch"
         elif mode == "ioda":
             sev = "watch"
+        elif mode == "ooni":
+            meas = row.get("source_measurement") or {}
+            ratio = meas.get("value")
+            cnt = meas.get("measurement_count") or 0
+            sev = "high" if isinstance(ratio, (int, float)) and ratio >= 0.70 and cnt >= 50 else "watch"
+        elif mode == "gpsjam":
+            meas = row.get("source_measurement") or {}
+            pct = meas.get("value")
+            bad = meas.get("bad_aircraft") or 0
+            sev = (
+                "high" if isinstance(pct, (int, float)) and pct >= 8.0 and bad >= 250 else
+                "watch" if isinstance(pct, (int, float)) and pct >= 3.5 and bad >= 50 else
+                "low"
+            )
+        elif mode == "fx_stress":
+            meas = row.get("source_measurement") or {}
+            pct = abs(meas.get("value") or 0)
+            rz = abs(meas.get("robust_z") or 0)
+            sev = "high" if pct >= 3.5 or rz >= 5.0 else "watch" if pct >= 2.0 or rz >= 2.5 else "low"
         elif mode in ("usgs", "bmkg_quake"):
             mag = (row.get("source_measurement") or {}).get("value")
             if isinstance(mag, (int, float)):
                 sev = "critical" if mag >= 7.0 else "active" if mag >= 6.5 else "watch" if mag >= 6.0 else "low"
-        rid = str(row.get("id") or f"{mode}:{title[:40]}")
+        rid = (
+            f"gpsjam:corridor:{(row.get('source_measurement') or {}).get('corridor_id')}"
+            if mode == "gpsjam" and (row.get("source_measurement") or {}).get("corridor_id")
+            else str(row.get("id") or f"{mode}:{title[:40]}")
+        )
         if rid in seen:
             continue
         seen.add(rid)
@@ -784,7 +807,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             )
             if mode == "official" and bucket["official"] is None:
                 bucket["official"] = row
-            elif mode in ("ioda", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
+            elif mode in ("ioda", "ooni", "gpsjam", "fx_stress", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
                 bucket["other"] = row
         events.append({
             "id": rid, "title": title[:180],
