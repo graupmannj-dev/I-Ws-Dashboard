@@ -14,16 +14,35 @@ import math
 import re
 import statistics
 import urllib.parse
+from statistics import median
 from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from cairn_national_sensors import _element_text, _entries, _iso, _stamp
 
 ROOT = Path(__file__).resolve().parent
 CORRIDORS_PATH = ROOT / "data" / "gpsjam_corridors.json"
 
-PRENEWS_MODES = ("ooni", "gpsjam", "fx_stress")
+PRENEWS_MODES = ("ooni", "gpsjam", "fx_stress", "gdacs", "wiki_chokepoint_revs")
 PRENEWS_SCOPE = {
-    "ooni": "OONI 7-day aggregated censorship anomaly rates by country (WhatsApp & Telegram probes); probe-sample dependent, not complete national blackout proof",
+    "ooni": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
     "gpsjam": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
     "fx_stress": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
+    "gdacs": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+    "wiki_chokepoint_revs": "English Wikipedia revision velocity on 10 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+}
+
+CHOKEPOINT_ARTICLES = {
+    "Strait_of_Hormuz": ("iran", 26.57, 56.25),
+    "Bab-el-Mandeb": ("yemen", 12.58, 43.33),
+    "Suwałki_Gap": ("poland", 54.10, 22.93),
+    "Kinmen": ("taiwan", 24.44, 118.38),
+    "Kaliningrad": ("russia", 54.71, 20.45),
+    "Taiwan_Strait": ("taiwan", 24.00, 119.50),
+    "Second_Thomas_Shoal": ("philippines", 9.75, 115.86),
+    "Panmunjom": ("south korea", 37.96, 126.68),
+    "Kerch_Strait": ("ukraine", 45.30, 36.60),
+    "Port_Sudan": ("sudan", 19.62, 37.22),
 }
 
 _FX_COUNTRY = {
@@ -69,15 +88,25 @@ def urls(mode: str, now: dt.datetime) -> list[str]:
         since = (today - dt.timedelta(days=7)).isoformat()
         until = (today + dt.timedelta(days=1)).isoformat()
         base = "https://api.ooni.io/api/v1/aggregation?"
-        return [
+        urls_list = [
             base + urllib.parse.urlencode({
                 "test_name": test_name,
                 "since": since,
                 "until": until,
                 "axis_x": "probe_cc",
             })
-            for test_name in ("whatsapp", "telegram")
+            for test_name in ("whatsapp", "telegram", "signal")
         ]
+        urls_list.append(
+            base + urllib.parse.urlencode({
+                "test_name": "web_connectivity",
+                "category_code": "NEWS",
+                "since": since,
+                "until": until,
+                "axis_x": "probe_cc",
+            })
+        )
+        return urls_list
     if mode == "gpsjam":
         d1 = (today - dt.timedelta(days=1)).isoformat()
         d2 = (today - dt.timedelta(days=2)).isoformat()
@@ -91,12 +120,30 @@ def urls(mode: str, now: dt.datetime) -> list[str]:
         end = today.isoformat()
         ccys = ",".join(sorted(_FX_COUNTRY))
         return [f"https://api.frankfurter.app/{start}..{end}?from=USD&to={ccys}"]
+    if mode == "gdacs":
+        return ["https://www.gdacs.org/xml/rss.xml"]
+    if mode == "wiki_chokepoint_revs":
+        out = []
+        for title in CHOKEPOINT_ARTICLES:
+            qs = urllib.parse.urlencode({
+                "action": "query",
+                "titles": title,
+                "prop": "revisions",
+                "rvprop": "timestamp|ids|size",
+                "rvlimit": 30,
+                "format": "json",
+            })
+            out.append("https://en.wikipedia.org/w/api.php?" + qs)
+        return out
     raise ValueError(f"Unsupported pre-news mode: {mode}")
 
 
 def _test_name_from_url(url: str) -> str:
     qs = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
     val = (qs.get("test_name") or ["whatsapp"])[0]
+    cat = (qs.get("category_code") or [""])[0]
+    if val == "web_connectivity" and cat == "NEWS":
+        return "news_web"
     return val if val in ("whatsapp", "telegram", "signal", "web_connectivity") else "whatsapp"
 
 
@@ -420,3 +467,162 @@ def adapt_fx_stress(data, checked, url, entry):
         if row:
             out.append(row)
     return out
+
+
+def adapt_gdacs(data, checked, url, entry):
+    if not isinstance(data, ET.Element):
+        raise ValueError("GDACS adapter expected parsed RSS Element")
+    items = _entries(data)
+    cutoff = checked - dt.timedelta(days=7)
+    rank_map = {"Red": 0, "Orange": 1, "Green": 2}
+    candidates = []
+    for item in items:
+        title = _element_text(item, "title")
+        guid = _element_text(item, "guid") or _element_text(item, "eventid") or title[:40]
+        published = _stamp(
+            _element_text(item, "datemodified")
+            or _element_text(item, "pubDate")
+            or _element_text(item, "fromdate")
+        )
+        if not title or not guid or published is None:
+            continue
+        if published > checked + dt.timedelta(minutes=5) or published < cutoff:
+            continue
+        alert = _element_text(item, "alertlevel") or "Green"
+        etype = _element_text(item, "eventtype") or "HZ"
+        country = _element_text(item, "country")
+        point_txt = _element_text(item, "point")
+        lat, lon = None, None
+        if point_txt and " " in point_txt:
+            parts = point_txt.split()
+            try:
+                la, lo = float(parts[0]), float(parts[1])
+                if -90 <= la <= 90 and -180 <= lo <= 180 and math.isfinite(la) and math.isfinite(lo):
+                    lat, lon = round(la, 4), round(lo, 4)
+            except ValueError:
+                pass
+        cap_url = _element_text(item, "cap")
+        link_url = _element_text(item, "link")
+        src_url = url
+        for cand in (cap_url, link_url):
+            if cand.startswith("https://www.gdacs.org/"):
+                src_url = cand
+                break
+            if cand.startswith("http://www.gdacs.org/"):
+                src_url = "https://" + cand[len("http://"):]
+                break
+        candidates.append((rank_map.get(alert, 3), -published.timestamp(), {
+            "guid": guid, "title": title, "published": published, "alert": alert,
+            "etype": etype, "country": country, "lat": lat, "lon": lon, "url": src_url,
+        }))
+
+    if items and not candidates:
+        raise ValueError("GDACS RSS contained no validated current hazard items")
+
+    candidates.sort(key=lambda x: (x[0], x[1]))
+    out = []
+    for _, _, item in candidates[:35]:
+        geo = {
+            "kind": "source_reported_hazard_centroid",
+            "latitude": item["lat"],
+            "longitude": item["lon"],
+            "precision": "source_supplied_point_only" if item["lat"] is not None else "unlocated",
+            "label": item["country"] or None,
+            "key": None,
+            "verified_iso": False,
+        }
+        row = entry(
+            "gdacs",
+            item["guid"],
+            f"GDACS {item['alert']} {item['etype']}: {item['title']}",
+            item["url"],
+            checked,
+            event_at=_iso(item["published"]),
+            published=_iso(item["published"]),
+            kind="natural_hazard_control",
+            geo=geo,
+            source_scope=PRENEWS_SCOPE["gdacs"],
+            measurement={
+                "name": "gdacs_alert_level",
+                "value": 3 if item["alert"] == "Red" else 2 if item["alert"] == "Orange" else 1,
+                "unit": "gdacs_severity_tier",
+                "alert_level": item["alert"],
+                "event_type": item["etype"],
+                "country": item["country"],
+                "baseline_status": "not_calibrated",
+            },
+        )
+        if row:
+            out.append(row)
+    return out
+
+
+def adapt_wiki_chokepoint_revs(data, checked, url, entry):
+    if not isinstance(data, dict) or not isinstance((data.get("query") or {}).get("pages"), dict):
+        raise ValueError("Wikipedia revisions API schema mismatch")
+    qs = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    req_title = (qs.get("titles") or [""])[0]
+    pages = data["query"]["pages"]
+    page = next(iter(pages.values()), {})
+    revs = page.get("revisions") if isinstance(page, dict) else None
+    if not isinstance(revs, list):
+        raise ValueError("Wikipedia revisions missing revision list")
+
+    c24 = checked - dt.timedelta(hours=24)
+    c72 = checked - dt.timedelta(hours=72)
+    c30 = checked - dt.timedelta(days=30)
+    edits_24h = 0
+    edits_72h = 0
+    edits_30d = 0
+    latest_ts = None
+    for rev in revs:
+        if not isinstance(rev, dict):
+            continue
+        ts = _stamp(rev.get("timestamp"))
+        if ts is None or ts > checked + dt.timedelta(minutes=5):
+            continue
+        if latest_ts is None or ts > latest_ts:
+            latest_ts = ts
+        if ts >= c24:
+            edits_24h += 1
+        if ts >= c72:
+            edits_72h += 1
+        if ts >= c30:
+            edits_30d += 1
+
+    canonical_title = str(page.get("title") or req_title or "Chokepoint").replace(" ", "_")
+    meta = CHOKEPOINT_ARTICLES.get(req_title) or CHOKEPOINT_ARTICLES.get(canonical_title) or (None, None, None)
+    country, lat, lon = meta
+    wiki_url = f"https://en.wikipedia.org/wiki/{urllib.parse.quote(canonical_title, safe='()_-')}"
+    row = entry(
+        "wiki_chokepoint_revs",
+        f"{canonical_title}:{checked.date().isoformat()}",
+        f"Wiki edits ({canonical_title.replace('_', ' ')}): {edits_24h} in 24h ({edits_72h} in 72h)",
+        wiki_url,
+        checked,
+        event_at=_iso(latest_ts) if latest_ts else _iso(checked),
+        published=_iso(latest_ts) if latest_ts else _iso(checked),
+        kind="encyclopedia_chokepoint_edit_velocity",
+        geo={
+            "key": f"chokepoint:{canonical_title.lower()}",
+            "kind": "strategic_chokepoint_article",
+            "label": canonical_title.replace("_", " "),
+            "country": country,
+            "precision": "strategic_chokepoint_centroid",
+            "latitude": lat,
+            "longitude": lon,
+            "verified_iso": False,
+        },
+        source_scope=PRENEWS_SCOPE["wiki_chokepoint_revs"],
+        measurement={
+            "name": "wikipedia_article_edits_24h",
+            "value": edits_24h,
+            "unit": "revisions_24h",
+            "edits_24h": edits_24h,
+            "edits_72h": edits_72h,
+            "edits_30d_sample": edits_30d,
+            "country": country,
+            "baseline_status": "not_calibrated",
+        },
+    )
+    return [row] if row else []

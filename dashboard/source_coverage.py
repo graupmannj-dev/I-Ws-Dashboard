@@ -51,6 +51,8 @@ CATALOG={
  "ooni":("IT",[],"global_bounded","OONI 7-day WhatsApp and Telegram probe anomaly counts by country; probe-sample dependent, not complete shutdown proof","network_censorship_measurement"),
  "gpsjam":("US",[],"regional","GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic maritime/border corridors and global manifest","gnss_interference_telemetry"),
  "fx_stress":("DE",[],"global_bounded","ECB/Frankfurter daily USD exchange-rate moves for 12 emerging/strategic currencies vs 20-day robust baseline","currency_reference_market"),
+ "gdacs":("EU",[],"global_bounded","UN/EC JRC GDACS global natural-hazard RSS alerts (quakes, cyclones, floods, fires); environmental control only","environmental_catalog"),
+ "wiki_chokepoint_revs":(None,[],"global_bounded","English Wikipedia edit counts (24h/72h) on 10 strategic chokepoint/border articles; attention proxy, not military intent","attention_proxy"),
 }
 
 def build(registry,generated_at=None):

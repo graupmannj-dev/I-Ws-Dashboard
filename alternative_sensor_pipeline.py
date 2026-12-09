@@ -33,10 +33,12 @@ from cairn_brazil_power import (urls as ONS_URLS, SCOPE as ONS_SCOPE,
                                 adapt as adapt_ons)
 from cairn_grid_and_bgp import (urls as GRID_NET_URLS, SCOPE as GRID_NET_SCOPE,
                                 taiwan as adapt_tw_power, ris as adapt_ris_bgp)
-from cairn_prenews_indicators import (PRENEWS_MODES, PRENEWS_SCOPE, urls as prenews_urls,
-                                      adapt_ooni, adapt_gpsjam, adapt_fx_stress)
+from cairn_prenews_indicators import (PRENEWS_MODES, PRENEWS_SCOPE, CHOKEPOINT_ARTICLES,
+                                      urls as prenews_urls, adapt_ooni, adapt_gpsjam,
+                                      adapt_fx_stress, adapt_gdacs, adapt_wiki_chokepoint_revs)
 
 CSV_MODES=frozenset(("gpsjam",))
+XML_MODES=RSS_MODES | {"gdacs"}
 
 UTC=dt.timezone.utc
 SCHEMA="cairn.alternative-sensors.v1"
@@ -79,6 +81,7 @@ HOST_ALLOW={
  "ons_br":"apicarga.ons.org.br",
  "tw_power":"service.taipower.com.tw","ris_bgp":"stat.ripe.net",
  "ooni":"api.ooni.io","gpsjam":"gpsjam.org","fx_stress":"api.frankfurter.app",
+ "gdacs":"www.gdacs.org","wiki_chokepoint_revs":"en.wikipedia.org",
  "bmkg_quake":"data.bmkg.go.id","bmkg_nowcast":"www.bmkg.go.id",
  "inmet_br":"apiprevmet3.inmet.gov.br",
  "imd_in":"cap-sources.s3.amazonaws.com",
@@ -87,7 +90,7 @@ HOST_ALLOW={
 MAX_URLS={"usgs":1,"eonet":1,"nws":1,"usace":3,"coops":3,"swpc":1,"ripe":1,
           "uk_tenders":1,"wiki_edits":len(WIKI_LANGS),"cbp_wait":1,"sg_mpa":1,
           "ons_br":4,"tw_power":1,"ris_bgp":6,
-          "ooni":2,"gpsjam":3,"fx_stress":1,
+          "ooni":4,"gpsjam":3,"fx_stress":1,"gdacs":1,"wiki_chokepoint_revs":len(CHOKEPOINT_ARTICLES),
           **{mode:1 for mode in NATIONAL_MODES}}
 MAX_RIPE_PROBES=60000
 
@@ -245,6 +248,8 @@ def entry(mode,rid,title,url,checked,*,event_at=None,published=None,kind="source
                      else "probe_reported_messaging_anomaly_not_complete_blackout" if mode=="ooni"
                      else "adsb_gnss_interference_ratio_not_military_intent" if mode=="gpsjam"
                      else "official_fx_reference_move_not_crisis_prediction" if mode=="fx_stress"
+                     else "natural_hazard_control_not_conflict_indicator" if mode=="gdacs"
+                     else "wikipedia_chokepoint_edit_velocity_not_event_confirmation" if mode=="wiki_chokepoint_revs"
                      else "national_environmental_context_not_conflict_attribution" if mode in NATIONAL_MODES
                      else "estimated_border_waits_not_vehicle_volume_or_mobilization" if mode=="cbp_wait"
                      else "official_tender_release_not_fulfillment_or_intent" if mode=="uk_tenders"
@@ -643,6 +648,8 @@ ADAPTERS={"usgs":adapt_usgs,"eonet":adapt_eonet,"nws":adapt_nws,
           "ooni":lambda data,checked,url:adapt_ooni(data,checked,url,entry),
           "gpsjam":lambda data,checked,url:adapt_gpsjam(data,checked,url,entry),
           "fx_stress":lambda data,checked,url:adapt_fx_stress(data,checked,url,entry),
+          "gdacs":lambda data,checked,url:adapt_gdacs(data,checked,url,entry),
+          "wiki_chokepoint_revs":lambda data,checked,url:adapt_wiki_chokepoint_revs(data,checked,url,entry),
           **{mode:adapter_for(mode,entry) for mode in NATIONAL_MODES}}
 
 
@@ -663,11 +670,13 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
             # Never bypass a 429; its source health stays partial/unavailable.
             if mode=="wiki_edits" and i and fetcher is json_get:
                 time.sleep(7)
+            if mode=="wiki_chokepoint_revs" and i and fetcher is json_get:
+                time.sleep(0.35)
             try:
                 if urllib.parse.urlsplit(url).hostname not in (WIKI_HOSTS
                                                              if mode=="wiki_edits" else (HOST_ALLOW[mode],)):
                     raise ValueError("Unapproved data-host endpoint")
-                national_fetch=(xml_get if mode in RSS_MODES else csv_get if mode in CSV_MODES else json_get)
+                national_fetch=(xml_get if mode in XML_MODES else csv_get if mode in CSV_MODES else json_get)
                 # The injected fetcher is used in offline fixtures; production
                 # uses XML only for declared national CAP/RSS modes.
                 getter=national_fetch if fetcher is json_get else fetcher
@@ -710,6 +719,8 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
                 else "ooni_messaging_probe_censorship_measurement" if mode=="ooni"
                 else "gpsjam_adsb_gnss_interference_telemetry" if mode=="gpsjam"
                 else "ecb_daily_fx_reference_rate_series" if mode=="fx_stress"
+                else "gdacs_global_natural_hazard_rss" if mode=="gdacs"
+                else "wikipedia_chokepoint_revision_sample" if mode=="wiki_chokepoint_revs"
                 else "national_official_hazard_bulletin_not_independent_incident" if mode in NATIONAL_MODES
                 else "environmental_hazard_reporting" if mode in ("usgs","eonet","nws","swpc")
                 else "official_navigation_notice" if mode=="usace"
