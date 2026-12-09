@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-09T06:12:53.804728Z",
-  "source_build_generated_at": "2026-12-09T05:59:44+00:00",
+  "generated_at": "2026-12-09T11:41:27.514614Z",
+  "source_build_generated_at": "2026-12-09T11:30:47+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -130,7 +130,7 @@
           "evidence_key": "family:34968c9af7a42fef4721",
           "family_title": "iso:ET · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -157,7 +157,7 @@
           "evidence_key": "family:f3c000f5d4ff2dd71268",
           "family_title": "iso:ER · anomaly / connectivity",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -229,8 +229,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "6c436cdc96f9e8593d73d4201eb53813f1aef8c7d81820bd5080db370f9a4a20",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
+      "input_sha256": "ebd8e01d1342e60beb3f0f233d717a952b240296c582f00c8abc33f3a9580156",
+      "model_generated_at": "2026-12-09T11:32:20.290446Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
@@ -238,45 +238,39 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The situation may escalate into a conflict between Ethiopia and Sudan, possibly involving military action or other forms of violence.",
-          "discriminator": "Evidence of increased military activity or border skirmishes between Ethiopia and Sudan."
+          "meaning": "The situation may escalate into a conflict between Ethiopia and Sudan, possibly affecting neighboring countries.",
+          "discriminator": "Monitor for any increase in military activity or border skirmishes between Ethiopia and Sudan."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The tensions between Ethiopia and Sudan are likely being managed through diplomatic channels, with possible information campaigns aimed at influencing public opinion rather than direct military confrontation.",
-          "discriminator": "Evidence of diplomatic communications or public statements aimed at de-escalation."
+          "meaning": "The tensions between Ethiopia and Sudan are likely rooted in internal conflicts, with diplomatic actions serving as a response rather than a direct cause for interstate war.",
+          "discriminator": "Investigate the internal conflicts within Ethiopia and Sudan to see if they are the primary drivers of the diplomatic tensions."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:839d260ba55ede052dcd377d",
-          "observation": "If there are reports of reciprocal consular closures, this could indicate a diplomatic response to tensions, supporting the second hypothesis over the first one.",
-          "verification_step": "Check for official statements or press releases from both Ethiopian and Sudanese consulates regarding consular closures.",
+          "observation": "Check for any official announcements or actions taken by both countries regarding consular services and diplomatic relations, indicating a reciprocal closure of consulates as a response to tensions or accusations between the nations.",
+          "verification_step": "Review official government statements or press releases from both Ethiopia and Sudan regarding consular services.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:07ef2400009e244b5b965566",
-          "observation": "If there are accusations about drone support, this could suggest a more aggressive stance, potentially supporting the first hypothesis.",
-          "verification_step": "Investigate any official claims or counterclaims regarding drone support between Ethiopia and Sudan.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:bb1cee21f5d3d8a71dc679599a4b",
-          "observation": "An anomaly in internet connectivity for Ethiopia could indicate an attempt to control information flow, possibly supporting the second hypothesis.",
-          "verification_step": "Analyze reports from international organizations monitoring internet access in Ethiopia.",
+          "observation": "Examine any public accusations or diplomatic communications that suggest one country is blaming the other for supporting insurgent groups or rebels, potentially through drone strikes or other means.",
+          "verification_step": "Search for official statements or diplomatic communiqués that contain accusations of drone support or other forms of military aid.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
-          "observation": "A protective notice advising against travel to Ethiopia could be a response to perceived threats, possibly supporting the first hypothesis.",
-          "verification_step": "Review travel advisories issued by foreign governments to Ethiopia.",
+          "observation": "Look for travel advisories issued by Ethiopia that may indicate a heightened level of concern for citizens traveling to Sudan, suggesting a protective measure rather than an aggressive stance.",
+          "verification_step": "Review Ethiopia's official travel advisory notices for any mention of Sudan.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:126e71c214b5b73731b76651a60b",
-          "observation": "A protective notice advising against travel to Sudan could be a response to perceived threats, possibly supporting the first hypothesis.",
-          "verification_step": "Review travel advisories issued by foreign governments to Sudan.",
+          "observation": "Search for travel advisories issued by Sudan that may indicate a heightened level of concern for citizens traveling to Ethiopia, suggesting a protective measure rather than an aggressive stance.",
+          "verification_step": "Review Sudan's official travel advisory notices for any mention of Ethiopia.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -318,21 +312,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:bb1cee21f5d3d8a71dc679599a4b",
-          "family_title": "IODA detected connectivity anomaly: country ET",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country ET",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-09T04:43:54Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
           "family_title": "Ethiopia - Level 3: Reconsider Travel",
           "family_mechanism": "protective_notice",
@@ -363,8 +342,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "d7b283c1ec83bee40a67b9fc4a2027f6b633378c242cbb652acde00833ffd652",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
+      "input_sha256": "d69158e19c4cf6650541ded7b211b274f5c0c07c988f09faae0a9570bdcd3a67",
+      "model_generated_at": "2026-12-09T11:32:20.290446Z",
       "cache_status": "fresh_inference"
     },
     "afpak": {
@@ -461,7 +440,7 @@
           "evidence_key": "family:b5a9a71b3f21e78be30d",
           "family_title": "iso:AF · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -530,8 +509,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "cda9e4adb9bcd63723baa46c3b8328ecf2831326dec46865edbb051c59de2e19",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
+      "input_sha256": "d307ed1cbd42106a94e8ef1c771f0f64ecefbd81961b4f637c62e233c1c63597",
+      "model_generated_at": "2026-12-09T11:32:20.290446Z",
       "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
@@ -643,7 +622,7 @@
           "evidence_key": "family:28bb6025e5e43c9de56c",
           "family_title": "iso:CD · anomaly / connectivity",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -700,8 +679,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "7dc9f8a7d2e27280747df2ec07ee85d39dda24ac48c64f0ba1c8cb6d69cd4af7",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
+      "input_sha256": "24e5899c11a39de571d04faf428d9c0fc5d6a10253df91d4d798d2fe264d603c",
+      "model_generated_at": "2026-12-09T11:32:20.290446Z",
       "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
@@ -1162,7 +1141,7 @@
       ],
       "input_sha256": "36a12e62f5b2c39478d7bf854a5f87c21fab3a96e72d66c4efc0b0f893794fb6",
       "model_generated_at": "2026-12-09T06:00:44.830856Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -1557,45 +1536,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The situation at the border between North and South Korea is escalating to a major conflict or there is a significant increase in tensions.",
-          "discriminator": "Observation: Monitor for increased military activity or hostile exchanges at the border."
+          "meaning": "The situation at the border is escalating into a major conflict between North and South Korea.",
+          "discriminator": "Observation: Increased military activity and troop movements near the border."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The actions taken by North Korea are primarily for testing and exerting political pressure rather than executing an attack.",
-          "discriminator": "Observation: Look for evidence of communication or diplomatic engagement between North and South Korea."
+          "meaning": "The observed events are part of a routine exercise or political maneuvering rather than an actual attack.",
+          "discriminator": "Observation: Official statements from both North and South Korea indicating the events are part of a planned exercise."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:099584c782d6318a83638d3767c7",
-          "observation": "South Korea is exercising normal precautions, which could indicate a heightened state of alert but not necessarily an imminent attack or escalation.",
-          "verification_step": "Monitor South Korea's military movements and public statements for any deviation from normal precautionary measures.",
+          "observation": "South Korea has issued a Level 1 protective notice, suggesting normal precautions are being taken, possibly indicating a non-escalatory situation.",
+          "verification_step": "Monitor subsequent protective notices for changes in level or tone.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:c97a277d04cf98913381",
+          "observation": "Historical context of South Korea's responses to similar situations may provide insight into the current situation.",
+          "verification_step": "Review historical protective notices and responses to similar incidents.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "family:224456a6624d310698b6",
+          "observation": "Another protective notice issued by South Korea, reinforcing the notion of normal precautions being taken.",
+          "verification_step": "Compare the language and level of protective notices over time.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:052579e88488ff8f251db7cda0ff",
-          "observation": "North Korea has issued a Level 4 protective notice advising against travel, which may suggest a heightened security concern but not necessarily an imminent attack.",
-          "verification_step": "Assess the context and timing of North Korea's protective notice to determine if it correlates with any specific events or escalations.",
+          "observation": "North Korea has issued a Level 4 protective notice advising against travel, which could indicate a heightened sense of threat or preparation for conflict.",
+          "verification_step": "Assess the timing and context of North Korea's protective notice in relation to South Korea's actions.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:b7d94feb9c985aef27c8",
-          "observation": "An anomaly in connectivity with North Korea was detected, which could be related to the situation but does not confirm an attack or escalation.",
-          "verification_step": "Investigate the nature of the connectivity anomaly and its potential impact on North Korea's communications and operations.",
+          "observation": "An anomaly in connectivity detected by IODA for North Korea, which may suggest unusual activity or preparation for an event.",
+          "verification_step": "Investigate the nature of the connectivity anomaly and its correlation with other events.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:1bffb3f7c49edb6fa702cf72",
-          "observation": "Multiple weapons launches in one month could indicate preparation for an attack or escalation, but it could also be part of testing activities.",
-          "verification_step": "Examine the timing, location, and nature of the weapons launches to discern patterns that may suggest an imminent attack.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "family:e773422e68943318b913",
-          "observation": "An anomaly in internet reachability with North Korea was detected, which could be related to the situation but does not confirm an attack or escalation.",
-          "verification_step": "Analyze the anomaly in internet reachability to understand its implications for North Korea's communications and operations.",
+          "observation": "Reports of multiple weapons launches in one month could indicate a buildup for conflict or a series of unrelated events.",
+          "verification_step": "Correlate the timing of the weapons launches with other protective notices and military movements.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1625,13 +1610,28 @@
           "evidence_key": "family:e773422e68943318b913",
           "family_title": "iso:KP · anomaly / connectivity",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
               "title": "IODA detected connectivity anomaly: country KP",
               "provider": "ioda",
               "first_observed_at": "2026-12-09T04:43:54+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:224456a6624d310698b6",
+          "family_title": "South Korea",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/south-korea",
+              "title": "South Korea",
+              "provider": "official",
+              "first_observed_at": "2026-12-09T11:28:17+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1667,6 +1667,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:c97a277d04cf98913381",
+          "family_title": "South Korea",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/south-korea",
+              "title": "South Korea",
+              "provider": "official",
+              "first_observed_at": "2026-12-09T11:28:17Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:b7d94feb9c985aef27c8",
           "family_title": "IODA detected connectivity anomaly: country KP",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1682,8 +1697,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "c8fb3bd24cfb265aa8d1ad85be90b1a3c6b8966b51f81370c98e327bfa91bb1d",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
+      "input_sha256": "5227fde3813214d2281e5589caf4fb53bca52b0ed69a918a2d2965699b8360f8",
+      "model_generated_at": "2026-12-09T11:32:20.290446Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -1692,50 +1707,44 @@
         {
           "hypothesis_index": 0,
           "meaning": "Civil conflict spillover and refugee movement across Ethiopia–Kenya border",
-          "discriminator": "Observation: Increased refugee movement detected by UNHCR reports."
+          "discriminator": "Observe the number of refugees crossing the border and compare it with the UNHCR reports on substantial cross-border movement."
         },
         {
           "hypothesis_index": 1,
           "meaning": "Population flight may reflect localized intra-Ethiopian fighting and civilian risk avoidance without expansion into an interstate confrontation. Reporting and registrations lag actual movements.",
-          "discriminator": "Observation: Reports of fighting around Ethiopian Moyale may indicate localized conflict."
+          "discriminator": "Investigate the timing and scale of reported fighting around Ethiopian Moyale compared to the protective travel notices issued by Ethiopia and Kenya."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:573ea3cf0ee2775d0dd009f1",
-          "observation": "UNHCR reports substantial cross-border movement, indicating potential refugee movement across Ethiopia–Kenya border due to conflict spillover.",
-          "verification_step": "Monitor UNHCR reports for changes in refugee movement patterns.",
+          "observation": "Compare the UNHCR reports on substantial cross-border movement with actual refugee numbers at border crossings to verify the hypothesis of spillover and refugee movement across Ethiopia–Kenya border.",
+          "verification_step": "Cross-border refugee count verification.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:158a60e30077a96d4064ca6c",
-          "observation": "Fighting reported around Ethiopian Moyale, suggesting localized conflict that could lead to refugee movement.",
-          "verification_step": "Verify reports of fighting around Ethiopian Moyale through independent sources.",
+          "observation": "Assess the reported fighting around Ethiopian Moyale against the protective travel notices issued by Ethiopia and Kenya to determine if there is a correlation with the hypothesis of localized intra-Ethiopian fighting.",
+          "verification_step": "Correlation analysis between fighting reports and protective travel notices.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
-          "observation": "Ethiopia - Level 3: Reconsider Travel, indicating a protective notice that may reflect increased risk of conflict spillover.",
-          "verification_step": "Assess the impact of protective notices on travel patterns.",
+          "observation": "Examine the timing and issuance of Ethiopia's Level 3: Reconsider Travel notice to see if it aligns with the hypothesis of spillover and refugee movement across Ethiopia–Kenya border.",
+          "verification_step": "Timing analysis of protective travel notice issuance.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:26e66d26883aec8a9b4975589ca3",
-          "observation": "Kenya - Level 3: Reconsider Travel, indicating a protective notice that may reflect increased risk of conflict spillover.",
-          "verification_step": "Assess the impact of protective notices on travel patterns.",
+          "observation": "Examine the timing and issuance of Kenya's Level 3: Reconsider Travel notice to see if it aligns with the hypothesis of spillover and refugee movement across Ethiopia–Kenya border.",
+          "verification_step": "Timing analysis of protective travel notice issuance.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:f99d9f308c505c10fd4e2bdf",
-          "observation": "Kenyan police announce border security measures, suggesting a response to potential refugee movement across Ethiopia–Kenya border.",
-          "verification_step": "Monitor Kenyan police announcements for changes in border security measures.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:bb1cee21f5d3d8a71dc679599a4b",
-          "observation": "IODA detected connectivity anomaly: country ET, which may indicate disruptions in communication that could affect reporting and registration of movements.",
-          "verification_step": "Investigate connectivity anomalies in Ethiopia to understand their impact on movement reporting.",
+          "observation": "Investigate the Kenyan police's announcement of border security measures to determine if it correlates with the hypothesis of localized intra-Ethiopian fighting and civilian risk avoidance.",
+          "verification_step": "Correlation analysis between border security measures and fighting reports.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1792,21 +1801,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:bb1cee21f5d3d8a71dc679599a4b",
-          "family_title": "IODA detected connectivity anomaly: country ET",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country ET",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-09T04:43:54Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
           "family_title": "Ethiopia - Level 3: Reconsider Travel",
           "family_mechanism": "protective_notice",
@@ -1837,15 +1831,15 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "8f6328594fc4433e608a4ac83ed6439ce31b388461c653472c54e01a903270a1",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
+      "input_sha256": "ebcb4d6bc5a86f9f752e56c940c7c560f18260ca5de528b5b157f9d4429ff113",
+      "model_generated_at": "2026-12-09T11:32:20.290446Z",
       "cache_status": "fresh_inference"
     }
   },
   "summary": {
     "cases": 10,
-    "reused": 3,
-    "new_provisional": 7,
+    "reused": 4,
+    "new_provisional": 6,
     "failed": 0
   }
 }
