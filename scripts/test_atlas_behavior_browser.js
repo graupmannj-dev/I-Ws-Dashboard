@@ -147,8 +147,8 @@ function mockBehavior(stamp){
     const originalWatchCount=await page.locator("#watchlist .watch-card").count();
     assert(originalWatchCount>0);
     assert.equal(await page.locator("#tabBehavior").count(),1);
-    assert.match(await page.locator("#behaviorTabCount").innerText(),/2/);
     await page.locator(".panel-more-tabs summary").click();
+    assert.match(await page.locator("#behaviorTabCount").innerText(),/2/);
     await page.locator("#tabBehavior").click();
     assert.equal(await page.locator("#tabBehavior").getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#frictionBriefing").isHidden(),true);
