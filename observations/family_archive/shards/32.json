@@ -1475,6 +1475,53 @@
         }
       }
     },
+    "32dfac6a7acc317f8c04b020cbc10a0904ad71912686b882a768862546691c9f": {
+      "information_root": "ons_br:ons_br:SECO:20261208T030000Z",
+      "members": {
+        "beh:084d70ec08c0a024b13f5ad6c96d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-08T03:00:00Z",
+          "first_observed_at": "2026-12-09T05:57:21+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:084d70ec08c0a024b13f5ad6c96d",
+          "information_root": "ons_br:ons_br:SECO:20261208T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-07",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 46120.42
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
+        }
+      }
+    },
     "32e48644f9fcd2df61a2881c0e882c95cba32e38bf922d96bb99b41fa9c0a5c1": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:ef655dd4ef19939575e4cca05259",
       "members": {
@@ -1666,6 +1713,45 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.32fd73030dcf93205e667f92f19d4238141e6064.001.1",
           "title": "Coastal Flood Advisory - Inland Flagler; Eastern Putnam"
+        }
+      }
+    },
+    "32fdd00f3c5e7032012bdfd0426770c2150f085c3098aec8e2c002e786435720": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:29067b9548ff2c183209ffc5f3de",
+      "members": {
+        "beh:1440824b210441c4cccf0043ab9a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-09T03:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1440824b210441c4cccf0043ab9a",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:29067b9548ff2c183209ffc5f3de",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-09T03:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CNT20261209002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Nusa Tenggara Timur"
         }
       }
     }
