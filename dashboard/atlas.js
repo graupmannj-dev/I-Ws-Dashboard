@@ -141,14 +141,6 @@ function drawSourceGeometry(ctx,feature,fill,stroke,key,row,hits){
       hits.push({type:"region",key,segment:[xy(points[i-1]),xy(points[i])],
         record:{...row,layerKey:key}});
     }
-  }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
   }else{
     const polygons=geometry.type==="Polygon"?[geometry.coordinates]:
                    geometry.type==="MultiPolygon"?geometry.coordinates:[];
@@ -456,14 +448,6 @@ function setWindow(w){
   if(w==="all"){
     state.startDay=state.minDay;
     state.endDay=state.maxDay;
-  }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
   }else{
     const days=Math.max(1,Math.floor(Number(w)||1));
     state.startDay=Math.max(state.minDay,state.endDay-days+1);
@@ -619,14 +603,6 @@ function renderFriction(){
   if(!shown.length){
     list.innerHTML='<div class="friction-highlight"><span class="sub">No source signal yet clears the executive materiality gate. '+
       investigatory.length+' investigatory leads retained below; absence of promotion is not an all-clear.</span></div>';
-  }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
   }else{
     list.innerHTML=shown.map(c=>
       '<div class="friction-highlight"><strong>'+safe(c.title)+'</strong>'+
@@ -660,15 +636,7 @@ async function refreshFriction(){
       state.friction=fresh;
       state.frictionRemoteStatus="public evidence branch snapshot";
       renderFriction();updateWatchlist();updateKpis();
-    }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
-  }else{
+    }else{
       state.frictionRemoteStatus="site snapshot is newer than public branch";
       renderFriction();
     }
@@ -956,15 +924,7 @@ async function refreshBehavior(){
       state.behaviorRemoteStatus="public evidence branch snapshot";
       updateBehaviorTabCount();
       if(state.watchTab==="behavior"||state.watchTab==="evaluation")updateWatchlist();
-    }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
-  }else{
+    }else{
       state.behaviorRemoteStatus="published site snapshot retained";
       if(state.watchTab==="behavior"||state.watchTab==="evaluation")updateWatchlist();
     }
@@ -1630,15 +1590,7 @@ function selectFamily(f){
     link.textContent=src.title||src.source_family||"Original source";
     if(safeUrl(src.source_url)){
       link.href=src.source_url;link.target="_blank";link.rel="noopener noreferrer";
-    }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
-  }else{
+    }else{
       link.removeAttribute("href");
     }
     const meta=document.createElement("small");
@@ -2202,15 +2154,7 @@ function bindControls(){
     if(window.innerWidth<=690){
       $("sidebar").classList.remove("mobile-open");
       $("openControls").setAttribute("aria-expanded","false");
-    }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
-  }else{
+    }else{
       const collapsed=$("sidebar").classList.toggle("sidebar-minimized");
       document.querySelector(".workspace").classList.toggle("sidebar-collapsed",collapsed);
       $("collapseControls").textContent=collapsed?"»":"«";
@@ -2314,15 +2258,7 @@ async function init(){
       const match=data.hotspots.find(h=>h.id===prior);
       if(match){
         state.watchTab="all";updateTabs();select(match);
-      }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
-  }else{
+      }else{
         $("dataNotice").textContent+=" · Prior case selection has no matching published Atlas entry.";
       }
     }
@@ -2386,15 +2322,7 @@ async function refreshFaaNas() {
       title="FAA NAS: simultaneous ground-stop records at "+data.active_ground_stop_airports+" monitored airports";
     }else if(data.status==="no_systemic_disruption_in_monitored_sample"){
       title="No cross-airport disruption pattern in this FAA sample (not a national all-clear)";
-    }else if(type==="globe_event"){
-    const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
-    panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
-      '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
-      '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
-      '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
-  }else{
+    }else{
       throw Error("unknown systemic disruption category");
     }
     set(title,"Observed "+String(data.checked_at)+
