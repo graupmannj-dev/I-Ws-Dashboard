@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-09T17:58:45.394644Z",
-  "source_build_generated_at": "2026-12-09T17:54:17+00:00",
+  "generated_at": "2026-12-09T18:07:30.987584Z",
+  "source_build_generated_at": "2026-12-09T18:01:10+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -351,54 +351,38 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The conflict is expanding beyond its original borders, involving neighboring countries in a conventional war.",
-          "discriminator": "Evidence of cross-border conventional warfare activities, such as border mortar and drone strikes."
+          "meaning": "New expansion of an existing cross-border war",
+          "discriminator": "An observable independent verification step would be to monitor and document any new military engagements or escalations along the Afghanistan-Pakistan border. This could involve tracking troop movements, weapon deployments, or any new incidents of violence that indicate a new phase of conflict."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The conflict is characterized by cross-border actions that are primarily counterinsurgency efforts, without escalating into a sustained conventional interstate war.",
-          "discriminator": "Evidence of protective travel notices for Afghanistan and Pakistan, indicating a heightened security concern without direct evidence of conventional warfare."
+          "meaning": "Counterinsurgency-driven cross-border actions that do not develop into sustained conventional interstate war.",
+          "discriminator": "An observable independent verification step would be to analyze the nature and frequency of cross-border actions. If these actions are primarily targeted at insurgent groups and do not escalate into large-scale conventional warfare, it would support this hypothesis. This could involve examining the types of military engagements, their objectives, and their outcomes."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
-          "observation": "Presence of border mortar and drone strike accusations suggests conventional warfare activities across borders, supporting hypothesis 1 over hypothesis 2.",
-          "verification_step": "Independent verification of cross-border conventional warfare activities through satellite imagery or third-party reports.",
+          "evidence_key": "beh:ee13d80cfb2143d99ea9edf5d40f",
+          "observation": "The presence of GPSJam interference in the Afghanistan-Pakistan border corridor could indicate attempts to disrupt military operations, which may be part of counterinsurgency efforts rather than a new conventional war. This GPSJam interference data could help distinguish between the two hypotheses by showing whether th",
+          "verification_step": "Monitor and document the GPSJam interference patterns over time to see if they correlate with known insurgent activities or if they are more random, which could indicate a broader range of military operations.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "observation": "Travel advisories for Afghanistan indicate a concern for safety without direct evidence of conventional warfare, supporting hypothesis 2 over hypothesis 1.",
-          "verification_step": "Cross-reference with other sources to confirm the nature of the travel advisories and their relation to the conflict.",
+          "evidence_key": "history:85bd286e8529c0bb3817",
+          "observation": "The historical GPSJam interference data could provide context for the current situation. If there is a pattern of interference that aligns with past counterinsurgency efforts, it could support the hypothesis that the current actions are part of a sustained counterinsurgency campaign rather than a new conventional war.",
+          "verification_step": "Compare historical GPSJam interference data with current patterns to identify any similarities or changes that might indicate a shift in military strategy.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:ad91751fcec87bbd7b0bea0d",
-          "observation": "Emergency rule in Khyber Pakhtunkhwa may indicate internal security concerns rather than cross-border conventional warfare, supporting hypothesis 2 over hypothesis 1.",
-          "verification_step": "Investigate the reasons behind the emergency rule and its impact on cross-border relations.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:f484cbeac74a33ff4c3f2c3b25ac",
-          "observation": "Travel advisories for Pakistan suggest a heightened security concern without direct evidence of conventional warfare, supporting hypothesis 2 over hypothesis 1.",
-          "verification_step": "Analyze the content of the travel advisories to determine if they pertain to conventional warfare or other security concerns.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:b7d94feb9c985aef27c8",
-          "observation": "Connectivity anomaly detected in Afghanistan may indicate disruptions in communication infrastructure, not necessarily related to conventional warfare, supporting hypothesis 2 over hypothesis 1.",
-          "verification_step": "Assess the nature of the connectivity anomaly and its correlation with conventional warfare activities.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "family:b5a9a71b3f21e78be30d",
-          "observation": "Internet reachability anomaly in Afghanistan may suggest disruptions in communication infrastructure, not necessarily related to conventional warfare, supporting hypothesis 2 over hypothesis 1.",
-          "verification_step": "Investigate the cause of the internet reachability anomaly and its relation to conventional warfare activities.",
+          "observation": "The emergency rule in Khyber Pakhtunkhwa could be a response to cross-border actions that are part of counterinsurgency efforts. If the emergency rule is specifically aimed at addressing insurgent activities, it could support the hypothesis that the cross-border actions are counterinsurgency-driven.",
+          "verification_step": "Investigate the objectives and outcomes of the emergency rule in Khyber Pakhtunkhwa to determine if it is focused on counterinsurgency activities.",
           "status": "unverified_source_title_lead"
         }
       ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -464,6 +448,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:d7821de268d667687f39f9f8e7b2",
+          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 5.8% bad aircraft (44 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-08",
+              "title": "GPSJam Afghanistan-Pakistan border corridor: 5.8% bad aircraft (44 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:ee13d80cfb2143d99ea9edf5d40f",
+          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 8.1% bad aircraft (56 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-07",
+              "title": "GPSJam Afghanistan-Pakistan border corridor: 8.1% bad aircraft (56 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
           "family_title": "Afghanistan - Level 4: Do Not Travel",
           "family_mechanism": "protective_notice",
@@ -494,6 +508,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:8667d2d770aca3f4cfed",
+          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 8.1% bad aircraft (56 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-07",
+              "title": "GPSJam Afghanistan-Pakistan border corridor: 8.1% bad aircraft (56 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:85bd286e8529c0bb3817",
+          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 5.8% bad aircraft (44 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-08",
+              "title": "GPSJam Afghanistan-Pakistan border corridor: 5.8% bad aircraft (44 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:b7d94feb9c985aef27c8",
           "family_title": "IODA detected connectivity anomaly: country AF",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -509,9 +553,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "d307ed1cbd42106a94e8ef1c771f0f64ecefbd81961b4f637c62e233c1c63597",
-      "model_generated_at": "2026-12-09T11:32:20.290446Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "e650fe698a8c2cb431b1973052e904ea4eb3254aaa4ad555e063dc9fbd383c4d",
+      "model_generated_at": "2026-12-09T18:02:15.505767Z",
+      "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -802,53 +846,31 @@
         {
           "hypothesis_index": 0,
           "meaning": "Major conventional or limited hybrid escalation",
-          "discriminator": "A sudden increase in hostile military activity or provocations in the region would be observable. Independent verification could involve monitoring for unusual troop movements or military exercises near the border areas."
+          "discriminator": "Independent verification step: Confirm the occurrence of the reported missile/drone crashes in Poland through satellite imagery or radar tracking data to establish if there was an actual airspace incursion by Russian forces."
         },
         {
           "hypothesis_index": 1,
           "meaning": "Defensive precautions may deter or prevent incidents; suspicious observations can be innocuous.",
-          "discriminator": "A consistent pattern of defensive exercises or protective measures by neighboring countries could indicate a defensive posture rather than an aggressive one. Independent verification could involve observing the frequency and scale of these exercises compared to historical data."
+          "discriminator": "Independent verification step: Verify the NATO response by checking for official NATO communications or press releases confirming the scrambling of jets in response to the reported incursions."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "dossier:087124e2a731652ec6bcfa21",
-          "observation": "NATO finds no imminent conventional threat. Independent verification: Monitor NATO's official statements and reports for any changes in the assessment of conventional threats in the region over time.",
-          "verification_step": "Monitor NATO's official statements and reports for any changes in the assessment of conventional threats in the region over time.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:9b9b732e9f1e4d9a1e51095d88aa",
-          "observation": "Poland - Level 1: Exercise Normal Precautions. Independent verification: Compare the scale and frequency of Poland's military exercises with previous years to determine if there is an unusual increase that could indicate a threat.",
-          "verification_step": "Compare the scale and frequency of Poland's military exercises with previous years to determine if there is an unusual increase that could indicate a threat.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:a45b1bbdb996b537eb61b7e70e0b",
-          "observation": "Latvia - Level 1: Exercise Normal Precautions. Independent verification: Assess Latvia's military exercises in the context of regional security dynamics and historical patterns.",
-          "verification_step": "Assess Latvia's military exercises in the context of regional security dynamics and historical patterns.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:cb73ff1bcb0892283f406e02b8f6",
-          "observation": "Finland - Level 1: Exercise Normal Precautions. Independent verification: Evaluate Finland's military exercises against the backdrop of regional tensions and historical precedents.",
-          "verification_step": "Evaluate Finland's military exercises against the backdrop of regional tensions and historical precedents.",
+          "evidence_key": "dossier:e7078875412062856418d2fa",
+          "observation": "Independent verification step: Confirm the occurrence of the reported missile/drone crashes in Poland through satellite imagery or radar tracking data to establish if there was an actual airspace incursion by Russian forces.",
+          "verification_step": "Satellite imagery or radar tracking data",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:d8787ea55ac795e88cd132cf32d1",
-          "observation": "Estonia - Level 1: Exercise Normal Precautions. Independent verification: Analyze Estonia's military exercises in relation to the broader security environment and past trends.",
-          "verification_step": "Analyze Estonia's military exercises in relation to the broader security environment and past trends.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:e7078875412062856418d2fa",
-          "observation": "Polish sabotage/provocation warning. Independent verification: Investigate the context and credibility of the warning, and cross-reference with other intelligence sources.",
-          "verification_step": "Investigate the context and credibility of the warning, and cross-reference with other intelligence sources.",
+          "observation": "Independent verification step: Verify the NATO response by checking for official NATO communications or press releases confirming the scrambling of jets in response to the reported incursions.",
+          "verification_step": "Official NATO communications or press releases",
           "status": "unverified_source_title_lead"
         }
       ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -888,7 +910,7 @@
         },
         {
           "evidence_key": "family:4c6bc7a3202dcc42daf7",
-          "family_title": "russia / drone / attack",
+          "family_title": "russia / attack / drone",
           "family_mechanism": "commercial_media, media_mention",
           "source_health": "stale_or_unavailable",
           "sources": [
@@ -924,6 +946,36 @@
               "title": "Russia Expedites Vessel Registrations as EU Cracks Down on Shadow Fleet",
               "provider": "commercial",
               "first_observed_at": "2026-12-05T16:26:58Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0084448dc78cc3e40f1dbdea526b",
+          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (93 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-07",
+              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (93 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3c286fef2f1cbe6030c5d3d23ab9",
+          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.7% bad aircraft (86 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-08",
+              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.7% bad aircraft (86 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1064,6 +1116,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:b26a25a3a555f41fdd0a",
+          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.7% bad aircraft (86 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-08",
+              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.7% bad aircraft (86 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:81dec29132bbac375797",
+          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (93 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-07",
+              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (93 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:d511f1330bf7333cab3e",
           "family_title": "Russia Expedites Vessel Registrations as EU Cracks Down on Shadow Fleet",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1122,26 +1204,11 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:9e65815a225c45be9ba8",
-          "family_title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://niord.dma.dk/#/message/a1515e87-de5c-494d-ad81-f993d2b1eab2",
-              "title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
-              "provider": "live_maritime",
-              "first_observed_at": "2026-12-03T11:46:44Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "36a12e62f5b2c39478d7bf854a5f87c21fab3a96e72d66c4efc0b0f893794fb6",
-      "model_generated_at": "2026-12-09T06:00:44.830856Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "58e04fab2c4bdd05d47552d0d108b53c9da0758eb75010fb17c3611bd9bc1468",
+      "model_generated_at": "2026-12-09T18:02:15.505767Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -1149,53 +1216,55 @@
         {
           "hypothesis_index": 0,
           "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the region.",
-          "discriminator": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew"
+          "discriminator": "Evidence of increased military activity or new conflict zones emerging."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "There may be a deterrent reinforcement or localized strikes without a new theater-wide campaign.",
-          "discriminator": "Warnings to partners and force reinforcement"
+          "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
+          "discriminator": "Evidence of targeted strikes or reinforcement of existing deterrence measures without broader conflict escalation."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "family:1b8d523d1b0819128b1b",
-          "observation": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew",
-          "verification_step": "Monitor subsequent reports for additional vessel attacks or escalations in the region.",
+          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
+          "observation": "Increased military activity or new conflict zones emerging would support the hypothesis of wider escalation in ongoing armed conflict.",
+          "verification_step": "Monitor for new reports of military engagements or conflict zones in the region.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "Warnings to partners and force reinforcement",
-          "verification_step": "Assess whether partners are taking defensive measures or if there are signs of force reinforcement.",
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "observation": "Reports of attacks on vessels laying mines in the Strait of Hormuz could indicate localized strikes rather than a wider campaign.",
+          "verification_step": "Track incidents of attacks on vessels in the Strait of Hormuz.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "U.S.–Iran Hormuz agreement by December 31",
-          "verification_step": "Track diplomatic communications for any indication of an agreement being reached.",
+          "observation": "A U.S.–Iran Hormuz agreement by December 31 could indicate a move towards de-escalation, conflicting with the hypothesis of wider escalation.",
+          "verification_step": "Monitor for official announcements or agreements related to the U.S.–Iran Hormuz situation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "observation": "U.S.–Iran Hormuz agreement by November 30",
-          "verification_step": "Monitor market expectations and diplomatic channels for signs of an agreement.",
+          "observation": "A U.S.–Iran Hormuz agreement by November 30 could indicate a move towards de-escalation, conflicting with the hypothesis of wider escalation.",
+          "verification_step": "Monitor for official announcements or agreements related to the U.S.–Iran Hormuz situation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:b6b201849cc5c24c851b",
-          "observation": "Pakistan renews offer to host US–Iran talks",
-          "verification_step": "Investigate whether the offer is accepted and if talks are scheduled.",
+          "observation": "Pakistan's offer to host US–Iran talks could indicate efforts to de-escalate tensions, conflicting with the hypothesis of wider escalation.",
+          "verification_step": "Monitor for developments in US–Iran talks hosted by Pakistan.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:48b076aabceb5bcc39a68615eb2e",
-          "observation": "U.S. ground invasion of Iran by end-2026",
-          "verification_step": "Examine defense budgets and military movements for indications of an impending invasion.",
+          "observation": "A U.S. ground invasion of Iran by end-2026 could indicate a move towards wider escalation, conflicting with the hypothesis of localized strikes.",
+          "verification_step": "Monitor for official announcements or plans related to a U.S. ground invasion of Iran.",
           "status": "unverified_source_title_lead"
         }
       ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -1250,7 +1319,7 @@
         },
         {
           "evidence_key": "family:1b8d523d1b0819128b1b",
-          "family_title": "hormuz / mines / hit / irgc",
+          "family_title": "hormuz / laying / mines / strait",
           "family_mechanism": "commercial_media, source_observation",
           "source_health": "stale_or_unavailable",
           "sources": [
@@ -1261,16 +1330,46 @@
               "first_observed_at": "2026-11-18T10:32:02.090000+00:00"
             },
             {
-              "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DcGROVUd3M3pHbGJVTmFlV0FGNnJMc1FqR3g5LUNDcHZqQWUtOGZjYXJuVTBzZ29MWDI1N3pjdk9vUy03RllHdnZ2ODVieFduQVEzUmhrTE9rR0cybXlGSFRUTXBfX25FVDVr?oc=5",
-              "title": "IRGC says two more tankers hit mines as Hormuz shipping crisis deepens - Rudaw",
-              "provider": "commercial",
-              "first_observed_at": "2026-11-28T16:15:50+00:00"
-            },
-            {
               "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaDFrYWNoUXZMSDFnTkdQem9pcVM3WE5MOGQ0U19OQkMwYW5JR2NUMmxYdm9KRXotVDEwcm1MY0FHWUJJSXMtaVNjVWdZNnFiZTNFS2VtMW1NclhjMjdrS2FRQ05TcFktaG42UktVT1l1bWhRNm1yVmNqbVhhUEp2RWZWbGk3dzFoQ1VDaEtuYjRJbkRxT1NGa0V6RG1GTTF2U3NkOFZ3?oc=5",
               "title": "U.S. Strikes Unmanned Vessel Laying Mines in the Strait of Hormuz - The Maritime Executive",
               "provider": "commercial",
               "first_observed_at": "2026-11-30T20:21:59+00:00"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNTNodEREYUtEVVVCY2phLVBLSkU2aWExZGZ5a0xjUktMR2xGR01mZEdPdWs2MjE2ZGxnU0hka3FSVmNyb2c5MlZNTV9mTU94VDBmYXQ4VjJfZHRLbzd5VGxYRWNKX3dDMkZLOUFMMFFMQWRzbzlPOHpYTEpwLUttdXVLZXJWVDlYbXNLRjJ4TkhWLWZL?oc=5",
+              "title": "IRGC Claims Third Tanker Hit Mine, Unsettling Hormuz Shipping - Discovery Alert",
+              "provider": "commercial",
+              "first_observed_at": "2026-11-30T20:21:59+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:77ff629fa5d49e8c1b4fbea13183",
+          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 9.9% bad aircraft (94 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-07",
+              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 9.9% bad aircraft (94 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:7d2f7a727d8489d76abb09289499",
+          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.0% bad aircraft (93 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-08",
+              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.0% bad aircraft (93 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1336,6 +1435,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:289a674b37d22682a822",
+          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.0% bad aircraft (93 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-08",
+              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.0% bad aircraft (93 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:eb59317cf95d327c4172",
+          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 9.9% bad aircraft (94 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-07",
+              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 9.9% bad aircraft (94 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:b6b201849cc5c24c851b",
           "family_title": "Pakistan renews offer to host US–Iran talks",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1351,39 +1480,65 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "e63d2a28addf75397a8886d54f002152f83b29a84be9df5af7b5e79521a7c531",
-      "model_generated_at": "2026-12-09T02:44:19.960375Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "6010abb36535658b9df81e37855c4e345fba57db1479651ec823c8bbe572978d",
+      "model_generated_at": "2026-12-09T18:02:15.505767Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Taiwan is preparing for a blockade, quarantine, or major armed attack.",
-          "discriminator": "An increase in protective measures such as a protective notice issued by Taiwan."
+          "meaning": "The first hypothesis suggests that Taiwan is facing a blockade, quarantine, or a major armed attack. This implies a significant threat to Taiwan's security and sovereignty, potentially involving military action or severe restrictions on movement and trade.",
+          "discriminator": "An observable independent verification step would be to monitor international diplomatic communications and military movements in the region. Specifically, observing any official declarations or actions by neighboring countries or international bodies that indicate a blockade or military engagement with Taiwan."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade.",
-          "discriminator": "A decrease in PLA aircraft sorties could indicate a reduction in coercive activity."
+          "meaning": "The second hypothesis posits that Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade. This suggests ongoing pressure or interference, possibly through economic, political, or cyber means, without an overt military blockade.",
+          "discriminator": "An observable independent verification step would be to analyze economic data, cyber activity logs, and political communications for signs of coercive activity. Specifically, looking for unusual patterns in trade, cyber-attacks, or political pressure that do not correlate with a formal blockade."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
-          "observation": "Taiwan has issued a protective notice, which could be a preparatory action for a blockade or quarantine scenario.",
-          "verification_step": "Monitor for any official announcements or changes in Taiwan's protective measures.",
+          "observation": "Taiwan - Level 1: Exercise Normal Precautions. This suggests that Taiwan is taking standard protective measures, which could indicate a lower level of threat or coercive activity compared to a blockade scenario.",
+          "verification_step": "Monitor Taiwan's protective measures for any escalation that could indicate a transition from normal precautions to a response to a blockade or coercive activity.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "dossier:d9c4d75b7362652cdbc4f0fc",
-          "observation": "A decrease in PLA aircraft sorties may suggest a reduction in coercive activity, not necessarily a blockade or quarantine.",
-          "verification_step": "Track the frequency and intensity of PLA aircraft sorties over time.",
+          "evidence_key": "history:1f0ec735ccdce667b971",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). This indicates a minor GPS disruption, which could be related to coercive activity but not necessarily indicative of a blockade.",
+          "verification_step": "Investigate the GPS disruptions for patterns that could suggest a coordinated effort to interfere with Taiwan's navigation systems, potentially as part of coercive activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:b51e740c43e206cffcac",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). Similar to the previous note, this suggests minor GPS interference, which could be part of coercive activity but not necessarily indicative of a blockade.",
+          "verification_step": "Examine the GPS interference for any escalation or patterns that could indicate a transition from minor disruptions to a more significant interference that could be part of a blockade.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:78d5020eeb43e1cf06c7",
+          "observation": "Taipower nationwide publicly reported current electricity load. This indicates normal operations and does not provide evidence for either hypothesis.",
+          "verification_step": "Monitor electricity load and other utility data for any sudden changes that could indicate a blockade or coercive activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:a6daef1688300c3792c18155fa97",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). This suggests minor GPS interference, which could be part of coercive activity but not necessarily indicative of a blockade.",
+          "verification_step": "Investigate the GPS disruptions for patterns that could suggest a coordinated effort to interfere with Taiwan's navigation systems, potentially as part of coercive activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:d8d7545a042d4e9c44c38292362b",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). This suggests minor GPS interference, which could be part of coercive activity but not necessarily indicative of a blockade.",
+          "verification_step": "Examine the GPS interference for any escalation or patterns that could indicate a transition from minor disruptions to a more significant interference that could be part of a blockade.",
           "status": "unverified_source_title_lead"
         }
       ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -1422,10 +1577,25 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:c0c09a035ae093ea36fd",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "grid_load",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-09T17:55:30+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "family:4304de38ab9795df474c",
           "family_title": "Taipower nationwide publicly reported current electricity load",
           "family_mechanism": "grid_load",
-          "source_health": "stale_or_unavailable",
+          "source_health": "current_partial",
           "sources": [
             {
               "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
@@ -1437,16 +1607,31 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "family:a04bd1fd620e29705917",
-          "family_title": "Taipower nationwide publicly reported current electricity load",
-          "family_mechanism": "grid_load",
-          "source_health": "stale_or_unavailable",
+          "evidence_key": "beh:a6daef1688300c3792c18155fa97",
+          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
-              "title": "Taipower nationwide publicly reported current electricity load",
-              "provider": "tw_power",
-              "first_observed_at": "2026-12-07T13:50:42+00:00"
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-07",
+              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:d8d7545a042d4e9c44c38292362b",
+          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-08",
+              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1512,6 +1697,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:b51e740c43e206cffcac",
+          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-08",
+              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:78d5020eeb43e1cf06c7",
           "family_title": "Taipower nationwide publicly reported current electricity load",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1521,69 +1721,62 @@
               "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
               "title": "Taipower nationwide publicly reported current electricity load",
               "provider": "tw_power",
-              "first_observed_at": "2026-12-08T04:31:07Z"
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:1f0ec735ccdce667b971",
+          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-07",
+              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "2b28e07139de79a97fe319a215d10ea19987f5c356291f0dcc4b9d1805743414",
-      "model_generated_at": "2026-12-09T02:44:19.960375Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "f9b691dd567f969fc597c221ef1f19a4ec2ca4a7e0b68339a3c87924928ae33f",
+      "model_generated_at": "2026-12-09T18:02:15.505767Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The situation at the border is escalating into a major conflict between North and South Korea.",
-          "discriminator": "Observation: Increased military activity and troop movements near the border."
+          "meaning": "The situation involves a border clash or major inter-Korean escalation, leading to widespread travel disruption, including airspace closures, delayed and cancelled flights.",
+          "discriminator": "Observe the number of flights cancelled or delayed in South Korea compared to the average for the same period."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The observed events are part of a routine exercise or political maneuvering rather than an actual attack.",
-          "discriminator": "Observation: Official statements from both North and South Korea indicating the events are part of a planned exercise."
+          "meaning": "The situation involves testing and political coercion rather than an actual attack execution, with essential cookies being used to make the website work.",
+          "discriminator": "Monitor the frequency and context of essential cookies being used on South Korea's official travel advice website."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:099584c782d6318a83638d3767c7",
-          "observation": "South Korea has issued a Level 1 protective notice, suggesting normal precautions are being taken, possibly indicating a non-escalatory situation.",
-          "verification_step": "Monitor subsequent protective notices for changes in level or tone.",
+          "observation": "South Korea - Level 1: Exercise Normal Precautions indicates a protective notice, suggesting a heightened alert status that could be related to either hypothesis.",
+          "verification_step": "Compare the current protective notice level with historical data to determine if there is an unusual increase that correlates with the hypotheses.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:c97a277d04cf98913381",
-          "observation": "Historical context of South Korea's responses to similar situations may provide insight into the current situation.",
-          "verification_step": "Review historical protective notices and responses to similar incidents.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "family:224456a6624d310698b6",
-          "observation": "Another protective notice issued by South Korea, reinforcing the notion of normal precautions being taken.",
-          "verification_step": "Compare the language and level of protective notices over time.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:052579e88488ff8f251db7cda0ff",
-          "observation": "North Korea has issued a Level 4 protective notice advising against travel, which could indicate a heightened sense of threat or preparation for conflict.",
-          "verification_step": "Assess the timing and context of North Korea's protective notice in relation to South Korea's actions.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:b7d94feb9c985aef27c8",
-          "observation": "An anomaly in connectivity detected by IODA for North Korea, which may suggest unusual activity or preparation for an event.",
-          "verification_step": "Investigate the nature of the connectivity anomaly and its correlation with other events.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:1bffb3f7c49edb6fa702cf72",
-          "observation": "Reports of multiple weapons launches in one month could indicate a buildup for conflict or a series of unrelated events.",
-          "verification_step": "Correlate the timing of the weapons launches with other protective notices and military movements.",
+          "observation": "South Korea's history suggests a provisional association with the hypotheses, indicating that there may be a background context relevant to the situation.",
+          "verification_step": "Review the historical context of South Korea's protective notices and travel advisories to identify patterns that may support one hypothesis over the other.",
           "status": "unverified_source_title_lead"
         }
       ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -1637,6 +1830,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:a135eb81cc4f832611ff1e4e7f78",
+          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-07",
+              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:d3b71dadd7355f62780b957cd2bd",
+          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-08",
+              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:052579e88488ff8f251db7cda0ff",
           "family_title": "North Korea - Level 4: Do Not Travel",
           "family_mechanism": "protective_notice",
@@ -1662,6 +1885,36 @@
               "title": "South Korea - Level 1: Exercise Normal Precautions",
               "provider": "official",
               "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:4060842d4c40a6f3dedb",
+          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-08",
+              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:04b319ba71ea1043ce73",
+          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-07",
+              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-09T17:55:30Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1697,9 +1950,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "5227fde3813214d2281e5589caf4fb53bca52b0ed69a918a2d2965699b8360f8",
-      "model_generated_at": "2026-12-09T11:32:20.290446Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "821c4e6fb89e079bfe02d3928cdd45073c66546433dbef4295af93a43ba773e2",
+      "model_generated_at": "2026-12-09T18:02:15.505767Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "provisional_complete",
@@ -1838,8 +2091,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 10,
-    "new_provisional": 0,
+    "reused": 5,
+    "new_provisional": 5,
     "failed": 0
   }
 }
