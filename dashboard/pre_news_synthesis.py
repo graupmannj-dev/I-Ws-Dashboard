@@ -71,7 +71,7 @@ ISO2_TO_COUNTRY = {
     "VN": "vietnam", "YE": "yemen", "ZA": "south africa",
 }
 
-HAZARD_MODES = frozenset({"usgs", "bmkg_quake", "eonet", "nws", "imd_in", "inmet_br", "saws_za", "bmkg_nowcast"})
+HAZARD_MODES = frozenset({"usgs", "bmkg_quake", "eonet", "nws", "imd_in", "inmet_br", "saws_za", "bmkg_nowcast", "gdacs"})
 CASE_COUNTRY_MAP = {
     "horn_ethiopia_eritrea": ("ethiopia", "eritrea"),
     "horn_ethiopia_sudan": ("ethiopia", "sudan"),
@@ -138,6 +138,10 @@ def _record_country(row):
         cid = str((row.get("source_measurement") or {}).get("corridor_id") or "")
         if cid in CORRIDOR_COUNTRY_MAP:
             return CORRIDOR_COUNTRY_MAP[cid]
+    if mode == "wiki_chokepoint_revs":
+        c = str((row.get("source_measurement") or {}).get("country") or geo.get("country") or "").strip().lower()
+        if c:
+            return GDELT_COUNTRY_ALIASES.get(c, c)
     title = str(row.get("title") or "")
     if mode == "official":
         head = title.split(" - ", 1)[0].split(" travel advice", 1)[0].split(" · ", 1)[0].strip().lower()
@@ -216,6 +220,11 @@ def _alt_entry_direction(row):
         if pct >= 2.0 or rz >= 2.5:
             return "supports", f"Acute FX market stress: {title}"
         return "context", f"FX telemetry: {title}"
+    if mode == "wiki_chokepoint_revs":
+        edits = meas.get("edits_24h") or 0
+        if edits >= 3:
+            return "supports", f"Chokepoint Wikipedia edit surge: {title}"
+        return "context", f"Chokepoint wiki velocity: {title}"
     direction, reason = _directional_hint(row)
     if direction == "possible_support":
         return "supports", reason
@@ -233,12 +242,19 @@ def build(
     watchlist=None,
     globe_events=None,
     country_centers=None,
+    social_clusters=None,
     generated_at=None,
 ):
     """Build unified pre-news divergence checks, GDELT claim verification, and emergent hypotheses."""
     now = generated_at or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     centers = country_centers or {}
     alt_by_country, hazards_by_country = _collect_country_observations(registry)
+    social_list = [c for c in ((social_clusters or {}).get("clusters") or []) if isinstance(c, dict)]
+    social_by_country = {}
+    for sc in social_list:
+        cn = str(sc.get("country") or "").strip().lower()
+        if cn:
+            social_by_country.setdefault(cn, []).append(sc)
     watch_rows = (watchlist or {}).get("records") or []
     events = globe_events or []
     discovery_leads = [
@@ -293,6 +309,13 @@ def build(
                     "source_url": _safe_url(hrow.get("source_url")),
                     "origin": f"Hazard confounder ({hrow.get('collection_mode')})",
                     "reason": "Natural hazard activity may drive regional attention without conflict escalation.",
+                })
+            for sc in social_by_country.get(c, [])[:2]:
+                contexts.append({
+                    "title": _clean(sc.get("headline"), 180),
+                    "source_url": _safe_url(sc.get("lead_url")),
+                    "origin": f"Social OSINT ({', '.join(sc.get('platforms') or [])}; {sc.get('independent_claims_count', 1)} claims)",
+                    "reason": "Root-deduplicated social/blog chatter (unverified discovery context).",
                 })
         if not supporting:
             contradicting.append({
@@ -554,6 +577,114 @@ def build(
             "analyst_approved": False,
         })
 
+    # 2B. Cross-examine clustered multi-platform Social OSINT leads vs Physical Sensors & GDELT.
+    osint_early_leads = []
+    for sc in social_list[:20]:
+        country_norm = str(sc.get("country") or "").strip().lower()
+        if not country_norm:
+            continue
+        sensor_matches = []
+        seen_sm = set()
+        for row in alt_by_country.get(country_norm, []):
+            b, reason = _alt_entry_direction(row)
+            if b == "supports":
+                sig_id = row.get("id") or row.get("title")
+                if sig_id not in seen_sm:
+                    seen_sm.add(sig_id)
+                    sensor_matches.append({
+                        "title": _clean(row.get("title"), 160),
+                        "mode": row.get("collection_mode"),
+                        "source_url": _safe_url(row.get("source_url")),
+                        "reason": _clean(reason, 200),
+                    })
+        in_gdelt = country_norm in gdelt_surge_countries
+        has_sensor = bool(sensor_matches)
+        cross_verdict = (
+            "corroborated_ahead_of_news" if has_sensor and not in_gdelt else
+            "corroborated_with_sensors" if has_sensor else
+            "social_chatter_ahead_of_news" if not in_gdelt else
+            "social_chatter_with_news"
+        )
+        lead_entry = {
+            "id": _clean(sc.get("id"), 80),
+            "country": country_norm,
+            "domain": sc.get("domain"),
+            "headline": _clean(sc.get("headline"), 190),
+            "lead_url": _safe_url(sc.get("lead_url")),
+            "platforms": sc.get("platforms") or [],
+            "signal_quality": sc.get("signal_quality"),
+            "independent_claims_count": sc.get("independent_claims_count", 1),
+            "raw_mentions_collapsed": sc.get("raw_mentions_collapsed", 1),
+            "latest_at": sc.get("latest_at"),
+            "cross_verdict": cross_verdict,
+            "sensor_matches": sensor_matches[:4],
+            "analyst_approved": False,
+        }
+        osint_early_leads.append(lead_entry)
+
+        if cross_verdict == "corroborated_ahead_of_news" and (
+            sc.get("platform_count", 1) >= 2 or sc.get("independent_claims_count", 1) >= 2
+        ):
+            div_key = f"osint:{country_norm}"
+            if div_key not in seen_div:
+                seen_div.add(div_key)
+                pre_news_divergences.append({
+                    "id": f"pre:{sc.get('id')}",
+                    "title": _clean(sc.get("headline"), 180),
+                    "country": country_norm,
+                    "severity": "high",
+                    "tier_label": "OSINT + Sensor Lead",
+                    "provider": " + ".join(sc.get("platforms") or ["osint"]) + f" + {sensor_matches[0].get('mode')}",
+                    "lat": centers.get(country_norm, (None, None))[0],
+                    "lon": centers.get(country_norm, (None, None))[1],
+                    "coordinate_precision": "Country theater centroid; root-deduplicated social + sensor match",
+                    "observed_at": sc.get("latest_at"),
+                    "source_url": _safe_url(sc.get("lead_url")),
+                    "reason": f"{sc.get('independent_claims_count', 1)} independent social claims corroborated by {sensor_matches[0].get('mode')}: {sensor_matches[0].get('title')}.",
+                    "gdelt_status": "Quiet in GDELT discovery surges; social + physical telemetry lead",
+                })
+            ekey = f"ev:{country_norm}:False"
+            if ekey not in seen_emergent and len(emergent_hypotheses) < 10:
+                seen_emergent.add(ekey)
+                sup_items = [
+                    {
+                        "title": m["title"],
+                        "source_url": m["source_url"],
+                        "origin": f"Alternative feed ({m['mode']})",
+                        "reason": m["reason"],
+                    }
+                    for m in sensor_matches[:4]
+                ]
+                sup_items.append({
+                    "title": _clean(sc.get("headline"), 160),
+                    "source_url": _safe_url(sc.get("lead_url")),
+                    "origin": f"Social OSINT ({', '.join(sc.get('platforms') or [])}; {sc.get('independent_claims_count', 1)} claims)",
+                    "reason": f"Collapsed from {sc.get('raw_mentions_collapsed', 1)} raw social posts.",
+                })
+                ctr_items = [{
+                    "title": "GDELT mainstream discovery share remains below surge threshold",
+                    "source_url": "https://data.gdeltproject.org/events/",
+                    "origin": "GDELT baseline check",
+                    "reason": "Pre-media divergence: alternative sensor + social OSINT active ahead of news.",
+                }]
+                lat_lon = centers.get(country_norm, (None, None))
+                emergent_hypotheses.append({
+                    "id": f"emergent:osint:{country_norm}",
+                    "title": f"{country_norm.title()} — Pre-Media OSINT & Sensor Cluster",
+                    "trigger_source": "Multi-platform OSINT + physical sensor",
+                    "tier": "high",
+                    "tier_label": "Escalation",
+                    "lat": lat_lon[0],
+                    "lon": lat_lon[1],
+                    "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
+                    "hypothesis_primary": f"Emerging {(sc.get('domain') or 'security').replace('_', ' ')} developments in {country_norm.title()} reflected in both non-news telemetry and OSINT channels.",
+                    "hypothesis_alternative": "Localized incident amplification or routine non-news baseline fluctuation.",
+                    "supporting_items": sup_items[:8],
+                    "contradicting_items": ctr_items,
+                    "provisional_balance": _score_bucket(sup_items, ctr_items),
+                    "analyst_approved": False,
+                })
+
     # Rank narrative_checks so highest ratio & strongest corroboration rise first.
     narrative_checks.sort(
         key=lambda x: (
@@ -574,8 +705,11 @@ def build(
             "gdelt_media_only_count": sum(1 for x in narrative_checks if x["verdict"] == "media_only_uncorroborated"),
             "pre_news_divergences_count": len(pre_news_divergences),
             "emergent_hypotheses_count": len(emergent_hypotheses),
+            "osint_clusters_count": len(osint_early_leads[:15]),
+            "osint_corroborated_count": sum(1 for x in osint_early_leads[:15] if x["cross_verdict"].startswith("corroborated_")),
         },
         "emergent_hypotheses": emergent_hypotheses,
         "narrative_checks": narrative_checks,
         "pre_news_divergences": pre_news_divergences[:25],
+        "osint_early_leads": osint_early_leads[:15],
     }

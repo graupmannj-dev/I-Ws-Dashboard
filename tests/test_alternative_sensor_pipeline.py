@@ -140,6 +140,22 @@ def sample(mode):
         rates["2026-11-19"]={"TRY":34.1,"BRL":5.70,"KRW":1380.0,"PLN":4.0}
         rates["2026-11-20"]={"TRY":35.8,"BRL":5.71,"KRW":1381.0,"PLN":4.01}
         return {"amount":1.0,"base":"USD","rates":rates}
+    if mode=="gdacs":
+        from cairn_national_sensors import xml_parse
+        xml=('<?xml version="1.0"?><rss version="2.0" xmlns:gdacs="http://www.gdacs.org"><channel>'
+             '<title>GDACS</title><item><guid>EQ1581999</guid>'
+             '<title>Orange earthquake (Magnitude 6.2M) in Synthetic Trench</title>'
+             '<link>http://www.gdacs.org/report.aspx?eventtype=EQ&amp;eventid=1581999</link>'
+             '<pubDate>Fri, 20 Nov 2026 16:30:00 GMT</pubDate>'
+             '<gdacs:alertlevel>Orange</gdacs:alertlevel>'
+             '<gdacs:eventtype>EQ</gdacs:eventtype>'
+             '<gdacs:country>Japan</gdacs:country>'
+             '<point>36.5 141.2</point>'
+             '</item></channel></rss>')
+        return xml_parse(xml.encode())
+    if mode=="wiki_chokepoint_revs":
+        return {"query":{"pages":{"12345":{"pageid":12345,"title":"Strait of Hormuz",
+            "revisions":[{"timestamp":STAMP,"revid":1,"size":50000}]}}}}
 
 
 def fake(url):
@@ -173,6 +189,8 @@ def fake(url):
     if "gpsjam.org/data/manifest.csv" in url:return sample("gpsjam")
     if "gpsjam.org/data/merged/" in url:return sample("gpsjam_h3")
     if "api.frankfurter.app" in url:return sample("fx_stress")
+    if "www.gdacs.org" in url:return sample("gdacs")
+    if "prop=revisions" in url:return sample("wiki_chokepoint_revs")
     if ".wikipedia.org" in url:return sample("wiki_edits")
     raise ValueError("Unexpected source host")
 

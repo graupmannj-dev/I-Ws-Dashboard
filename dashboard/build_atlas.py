@@ -506,6 +506,10 @@ def generate(site, generated=None, state_dir=None):
         from dashboard.pre_news_synthesis import build as build_pre_news
     except ModuleNotFoundError:
         from pre_news_synthesis import build as build_pre_news
+    social_clusters = (
+        read(state_dir / "latest" / "osint_social_clusters.json", {})
+        if state_dir else {}
+    )
     synthesis = build_pre_news(
         collected=current,
         gdelt_trends=gdelt_trends,
@@ -514,6 +518,7 @@ def generate(site, generated=None, state_dir=None):
         watchlist=watchlist_snapshot,
         globe_events=globe_events,
         country_centers=country_centers,
+        social_clusters=social_clusters,
         generated_at=now,
     )
     (site / "pre_news_synthesis.json").write_text(
@@ -778,6 +783,12 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             pct = abs(meas.get("value") or 0)
             rz = abs(meas.get("robust_z") or 0)
             sev = "high" if pct >= 3.5 or rz >= 5.0 else "watch" if pct >= 2.0 or rz >= 2.5 else "low"
+        elif mode == "gdacs":
+            alert = str((row.get("source_measurement") or {}).get("alert_level") or "Green")
+            sev = "active" if alert == "Red" else "high" if alert == "Orange" else "low"
+        elif mode == "wiki_chokepoint_revs":
+            edits_24h = (row.get("source_measurement") or {}).get("edits_24h") or 0
+            sev = "high" if edits_24h >= 6 else "watch" if edits_24h >= 3 else "low"
         elif mode in ("usgs", "bmkg_quake"):
             mag = (row.get("source_measurement") or {}).get("value")
             if isinstance(mag, (int, float)):
@@ -807,7 +818,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             )
             if mode == "official" and bucket["official"] is None:
                 bucket["official"] = row
-            elif mode in ("ioda", "ooni", "gpsjam", "fx_stress", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
+            elif mode in ("ioda", "ooni", "gpsjam", "fx_stress", "wiki_chokepoint_revs", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
                 bucket["other"] = row
         events.append({
             "id": rid, "title": title[:180],

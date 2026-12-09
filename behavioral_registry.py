@@ -37,7 +37,7 @@ FRESH_HOURS = {"ioda": 6, "nga": 6, "amsa": 6,
                "live_airspace": 2, "live_maritime": 2,
                "usgs": 8, "eonet": 8, "nws": 8, "usace": 12, "coops": 8,
                "swpc": 8, "ripe": 8, "uk_tenders": 8, "wiki_edits": 8, "cbp_wait": 8, "sg_mpa": 8, "ons_br": 8, "tw_power": 8, "ris_bgp": 8,
-               "ooni": 12, "gpsjam": 36, "fx_stress": 36,
+               "ooni": 12, "gpsjam": 36, "fx_stress": 36, "gdacs": 12, "wiki_chokepoint_revs": 12,
                **{mode:8 for mode in NATIONAL_MODES}}
 FAMILIES = {"ioda": "internet_reachability", "nga": "maritime_restriction",
             "amsa": "maritime_restriction", "official": "protective_notice",
@@ -51,6 +51,7 @@ FAMILIES = {"ioda": "internet_reachability", "nga": "maritime_restriction",
             "sg_mpa":"port_throughput", "ons_br":"grid_load",
             "tw_power":"grid_load","ris_bgp":"internet_routing",
             "ooni":"information_controls","gpsjam":"gnss_interference","fx_stress":"currency_stress",
+            "gdacs":"environmental_context","wiki_chokepoint_revs":"public_attention",
             **{mode:"environmental_context" for mode in NATIONAL_MODES}}
 EVIDENCE = {"ioda": "network_measurement", "nga": "official_notice",
             "amsa": "official_notice", "official": "official_notice",
@@ -70,6 +71,8 @@ EVIDENCE = {"ioda": "network_measurement", "nga": "official_notice",
             "ooni":"network_censorship_measurement",
             "gpsjam":"gnss_interference_measurement",
             "fx_stress":"official_fx_reference_move",
+            "gdacs":"hazard_catalog",
+            "wiki_chokepoint_revs":"public_edit_activity_aggregate",
             **{mode:("national_seismic_measurement" if mode=="bmkg_quake" else
                      "national_issued_weather_bulletin") for mode in NATIONAL_MODES}}
 # No source is yet verified as a military preparations sensor.
@@ -81,6 +84,7 @@ DIRECT_BEHAVIOR = {"ioda": True, "nga": False, "amsa": False,
                    "swpc": False, "ripe": True, "uk_tenders": False, "wiki_edits": False, "cbp_wait": False, "sg_mpa": True, "ons_br": True,
                    "tw_power": True, "ris_bgp": True,
                    "ooni": True, "gpsjam": True, "fx_stress": True,
+                   "gdacs": False, "wiki_chokepoint_revs": False,
                    **{mode:mode=="bmkg_quake" for mode in NATIONAL_MODES}}
 MAX_PER_MODE = 500
 MAX_INDEX = 15000
@@ -280,6 +284,8 @@ def normalize(mode, row, now):
                        "probe_reported_messaging_anomaly_not_complete_blackout" if mode=="ooni" else
                        "adsb_gnss_interference_ratio_not_military_intent" if mode=="gpsjam" else
                        "official_fx_reference_move_not_crisis_prediction" if mode=="fx_stress" else
+                       "natural_hazard_control_not_conflict_indicator" if mode=="gdacs" else
+                       "wikipedia_chokepoint_edit_velocity_not_event_confirmation" if mode=="wiki_chokepoint_revs" else
                        "national_hazard_context_not_hostile_attribution" if mode in NATIONAL_MODES else
                        "environmental_context_not_threat_attribution"),
         "actor_identified":False,
@@ -323,6 +329,8 @@ def normalize(mode, row, now):
             else "ooni_messaging_probe_censorship_measurement" if mode=="ooni"
             else "gpsjam_adsb_gnss_interference_telemetry" if mode=="gpsjam"
             else "ecb_daily_fx_reference_rate_series" if mode=="fx_stress"
+            else "gdacs_global_natural_hazard_rss" if mode=="gdacs"
+            else "wikipedia_chokepoint_revision_sample" if mode=="wiki_chokepoint_revs"
             else "national_seismic_reporting_may_represent_same_usgs_event" if mode=="bmkg_quake"
             else "national_issued_weather_warning_not_independent_observation" if mode in NATIONAL_MODES
             else "station_physical_measurement")

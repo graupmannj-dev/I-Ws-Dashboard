@@ -320,6 +320,10 @@ jobs:
         run: python dashboard/collect_layers.py --output _site/layers.json
       - run: python friction_render.py --state ops-state/observations --site _site
       - run: python behavioral_render.py --state ops-state/observations --site _site
+      - name: Refresh curated Bluesky, Telegram, and RSS OSINT clusters (non-blocking)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python cairn_social_osint.py --state ops-state/observations || echo "::warning::Social OSINT refresh skipped cleanly"
       - name: Bounded original-source and geographic-text inspection
         continue-on-error: true
         timeout-minutes: 4

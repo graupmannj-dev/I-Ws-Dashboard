@@ -710,7 +710,8 @@ function renderPreNewsWorkbench(syn){
   const emergent=Array.isArray(syn.emergent_hypotheses)?syn.emergent_hypotheses:[];
   const claims=Array.isArray(syn.narrative_checks)?syn.narrative_checks:[];
   const divergences=Array.isArray(syn.pre_news_divergences)?syn.pre_news_divergences:[];
-  if(!emergent.length&&!claims.length&&!divergences.length){host.hidden=true;return;}
+  const osintLeads=Array.isArray(syn.osint_early_leads)?syn.osint_early_leads:[];
+  if(!emergent.length&&!claims.length&&!divergences.length&&!osintLeads.length){host.hidden=true;return;}
   host.hidden=false;
   const renderList=(items,emptyMsg)=>items.length?'<ul class="provisional-list">'+items.map(it=>{
     const u=safeUrl(it.source_url);
@@ -767,11 +768,33 @@ function renderPreNewsWorkbench(syn){
         '<small>'+escapeHtml(d.reason||"")+' · '+escapeHtml(d.gdelt_status||"")+'</small></li>';
     }).join("")+'</ul>':'';
 
+  const osintVerdict={
+    corroborated_ahead_of_news:["Corroborated ahead of news","corroborated"],
+    corroborated_with_sensors:["Aligned w/ physical sensors","partial"],
+    social_chatter_ahead_of_news:["Chatter ahead of GDELT (awaiting sensor)","pre_media"],
+    social_chatter_with_news:["Social chatter (uncorroborated)","media_only"],
+  };
+  const osintHtml=osintLeads.length?'<h3>Noise-filtered OSINT social radar (Bluesky · Telegram · Mastodon/RSS)</h3>'+
+    '<p class="muted">Circular reposts are collapsed by external link and text overlap within each region/domain cluster, then cross-checked against non-news telemetry and GDELT.</p>'+
+    '<div class="claim-table-wrap"><table class="claim-table"><thead><tr><th>Cluster (theater &amp; domain)</th><th>Root deduplication</th><th>Sensor cross-check</th><th>Matched telemetry</th></tr></thead><tbody>'+
+    osintLeads.map(ol=>{
+      const [oText,oCls]=osintVerdict[ol.cross_verdict]||["Unclassified","partial"];
+      const plats=(ol.platforms||[]).map(escapeHtml).join(" · ");
+      const sensors=(ol.sensor_matches||[]).slice(0,2).map(m=>escapeHtml((m.mode||"sensor")+": "+m.title)).join("<br>");
+      const u=safeUrl(ol.lead_url);
+      return '<tr><td><strong>'+escapeHtml((ol.country||"").toUpperCase()+" · "+(ol.domain||"").replace(/_/g," "))+'</strong><br><small>'+
+        (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(ol.headline||"Lead")+'</a>':escapeHtml(ol.headline||"Lead"))+
+        '</small></td>'+
+        '<td>'+escapeHtml(ol.independent_claims_count||1)+' independent claims<br><small class="muted">'+escapeHtml(plats)+" · collapsed from "+escapeHtml(ol.raw_mentions_collapsed||1)+' posts</small></td>'+
+        '<td><span class="verdict-pill '+oCls+'">'+escapeHtml(oText)+'</span></td>'+
+        '<td>'+(sensors?'<div>'+sensors+'</div>':'<span class="muted">No elevated physical sensor matched yet</span>')+'</td></tr>';
+    }).join("")+'</tbody></table></div>':'';
+
   const s=syn.summary||{};
   host.innerHTML='<div class="pre-news-head"><div><h2>Emergent hypotheses &amp; pre-news synthesis</h2>'+
     '<p class="muted">Auto-generated hypotheses from live irregular events alongside GDELT claim verification. Unreviewed provisional signals only.</p></div>'+
-    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent hypotheses · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT claims tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media alerts</span></div>'+
-    emergentHtml+claimsHtml+divHtml;
+    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent hypotheses · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT claims tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media alerts · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
+    emergentHtml+claimsHtml+divHtml+osintHtml;
 }
 async function start(){
   try{
