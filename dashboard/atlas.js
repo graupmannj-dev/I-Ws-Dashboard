@@ -1897,10 +1897,40 @@ function renderQueueBanner(){
   $("queueBannerCount").textContent=count+" new source report"+(count===1?"":"s")+" to review";
   $("queueTabCount").textContent=count>0?"("+count+" new)":"";
 }
+function renderGlobeEventsList(){
+  const list=$("watchlist");list.classList.remove("behavior-view","evaluation-view");list.replaceChildren();
+  $("frictionBriefing").hidden=true;
+  $("watchPanelTitle").firstChild.textContent="Live global tiers ";
+  $("watchDetailLink").href="behavior/";
+  $("watchDetailLink").textContent="Source status →";
+  const evs=selectedGlobeEvents();
+  $("watchCount").textContent="("+evs.length+")";
+  $("watchFoot").textContent="Global signals grouped by Critical, Active, Escalation, Watch, and Other signals · centroid precision labeled.";
+  if(!evs.length){
+    list.innerHTML='<p class="empty">No plotted global signals match the active severity filter.</p>';
+    return;
+  }
+  for(const ev of evs.slice(0,120)){
+    const b=document.createElement("button");b.type="button";
+    b.className="watch-card"+(state.selected===ev.id&&state.selectionType==="globe_event"?" selected":"");
+    b.setAttribute("aria-pressed",String(state.selected===ev.id&&state.selectionType==="globe_event"));
+    b.innerHTML='<div class="watch-card-head"><strong>'+safe(ev.title)+'</strong>'+
+      '<span class="severity-tag '+safe(ev.severity||"low")+'">'+safe(ev.tier_label||"Other signals")+'</span></div>'+
+      '<div class="watch-sub">'+safe(ev.category||"Live signal")+' · '+safe(ev.provider||"source")+'</div>'+
+      '<div class="watch-meta"><span>'+safe(ev.observed_at||"time not supplied")+'</span><span>'+safe(ev.coordinate_precision||"Centroid")+'</span></div>';
+    b.addEventListener("click",()=>{
+      centerOnPosition(ev.lon,ev.lat);
+      select(ev,"globe_event");
+      updateWatchlist();
+    });
+    list.appendChild(b);
+  }
+}
 function updateWatchlist(){
   if(!state.atlas)return;
   renderQueueBanner();
   if(state.watchTab==="families"){renderFamiliesList();return;}
+  if(state.watchTab==="globe_events"){renderGlobeEventsList();return;}
   if(state.watchTab==="queue"){renderQueueList();return;}
   if(state.watchTab==="pipeline"){renderPipelineList();return;}
   if(state.watchTab==="behavior"){renderBehaviorList();return;}
@@ -2127,6 +2157,7 @@ function bindControls(){
   $("tabAll").addEventListener("click",()=>{state.watchTab="all";updateTabs();});
   $("tabNew").addEventListener("click",()=>{state.watchTab="new";updateTabs();});
   $("tabFamilies").addEventListener("click",()=>{state.watchTab="families";updateTabs();});
+  $("tabGlobalSignals")?.addEventListener("click",()=>{state.watchTab="globe_events";updateTabs();});
   $("tabQueue").addEventListener("click",()=>{state.watchTab="queue";updateTabs();});
   $("tabPipeline").addEventListener("click",()=>{state.watchTab="pipeline";updateTabs();});
   $("openPipeline").addEventListener("click",()=>{state.watchTab="pipeline";updateTabs();});
@@ -2164,10 +2195,12 @@ function bindControls(){
   });
 }
 function updateTabs(){
-  for(const [id,tab] of [["tabFamilies","families"],["tabAll","all"],["tabNew","new"],["tabQueue","queue"],["tabPipeline","pipeline"],["tabBehavior","behavior"],["tabEvaluation","evaluation"]]){
+  for(const [id,tab] of [["tabFamilies","families"],["tabGlobalSignals","globe_events"],["tabAll","all"],["tabNew","new"],["tabQueue","queue"],["tabPipeline","pipeline"],["tabBehavior","behavior"],["tabEvaluation","evaluation"]]){
+    const el=$(id);
+    if(!el)continue;
     const active=state.watchTab===tab;
-    $(id).classList.toggle("active",active);
-    $(id).setAttribute("aria-pressed",String(active));
+    el.classList.toggle("active",active);
+    el.setAttribute("aria-pressed",String(active));
   }
   updateWatchlist();
 }
@@ -2190,6 +2223,8 @@ function updateKpis(){
   const a=state.atlas;
   const familyCount=Number(a.dynamic_bins?.emerging_count)||0;
   $("familyTabCount").textContent=familyCount?"("+familyCount+" new)":"";
+  const geCount=Array.isArray(a.globe_events)?a.globe_events.length:0;
+  if($("globalSignalsTabCount"))$("globalSignalsTabCount").textContent=geCount?"("+geCount+")":"";
     const hasDynamic=Number(a.dynamic_bins?.candidate_count_total)>0;
   $("kpiWatch").parentElement.querySelector("small").textContent=
     hasDynamic?"Evidence families":"Curated theaters";

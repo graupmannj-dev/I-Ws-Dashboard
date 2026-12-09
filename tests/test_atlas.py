@@ -141,5 +141,57 @@ class GlobeBuildTests(unittest.TestCase):
         lows = [e["id"] for e in events if e["severity"] == "low"]
         self.assertEqual(lows, ["low-new", "low-old"])
 
+    def test_globe_events_promote_convergence_and_extreme_signals_to_active_critical(self):
+        import datetime as dt
+        from dashboard.build_atlas import _build_globe_events, _country_centroids
+
+        centers = _country_centroids()
+        registry = {
+            "records": [
+                {
+                    "id": "off-conv",
+                    "collection_mode": "official",
+                    "source_family": "protective_notice",
+                    "provider": "State Dept",
+                    "title": "Sudan - Level 4: Do Not Travel",
+                    "observed_at": "2026-12-08T10:00:00Z",
+                    "source_url": "https://travel.state.gov/sd",
+                },
+                {
+                    "id": "ioda-conv",
+                    "collection_mode": "ioda",
+                    "source_family": "internet_reachability",
+                    "provider": "IODA",
+                    "title": "IODA detected connectivity anomaly: country SD",
+                    "observed_at": "2026-12-08T11:00:00Z",
+                    "source_url": "https://ioda.inetintel.cc.gatech.edu/country/SD",
+                    "geography": {"key": "country:SD", "label": "SD"},
+                },
+                {
+                    "id": "usgs-m7",
+                    "collection_mode": "usgs",
+                    "source_family": "environmental_context",
+                    "provider": "USGS",
+                    "title": "M 7.2 - Offshore",
+                    "observed_at": "2026-12-08T11:30:00Z",
+                    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/test",
+                    "geography": {"latitude": 12.3, "longitude": 145.6},
+                    "source_measurement": {"value": 7.2},
+                },
+            ]
+        }
+        events = _build_globe_events(
+            registry=registry,
+            descriptive_series={},
+            friction={},
+            country_centers=centers,
+            render_time=dt.datetime(2026, 12, 8, 12, 0, tzinfo=dt.timezone.utc),
+        )
+        by_id = {e["id"]: e for e in events}
+        self.assertEqual(by_id["convergence:sudan"]["severity"], "active")
+        self.assertEqual(by_id["convergence:sudan"]["tier_label"], "Active")
+        self.assertEqual(by_id["usgs-m7"]["severity"], "critical")
+        self.assertEqual(by_id["usgs-m7"]["tier_label"], "Critical")
+
 if __name__=="__main__":
     unittest.main()

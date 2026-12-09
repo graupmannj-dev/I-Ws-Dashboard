@@ -43,7 +43,7 @@ CASE_OFFICIAL_COUNTRIES = {
     "afpak": ("afghanistan", "pakistan"),
     "drc_rwanda": ("democratic republic of the congo", "rwanda"),
     "thailand_cambodia": ("thailand", "cambodia"),
-    "russia_nato": ("russia",),
+    "russia_nato": ("russia", "belarus", "ukraine", "poland", "estonia", "latvia", "lithuania", "finland"),
     "iran_gulf": ("iran",),
     "taiwan": ("taiwan",),
     "korea": ("north korea", "south korea"),
@@ -116,10 +116,14 @@ def _match_case(case_id, record):
     title_raw = _excerpt(record.get("title"), 240)
     title_cf = title_raw.casefold().strip()
     if mode == "official" or family == "protective_notice":
+        src_url = str(record.get("source_url") or "").lower()
+        provider_cf = str(record.get("provider") or "").casefold()
+        is_govuk_fcdo = "/foreign-travel-advice/" in src_url or "fcdo" in provider_cf or "uk " in provider_cf
         for country in CASE_OFFICIAL_COUNTRIES.get(case_id, ()):
             if (title_cf.startswith(country + " - level ")
                     or title_cf.startswith(country + " travel advice")
-                    or title_cf.startswith(country + " · departure")):
+                    or title_cf.startswith(country + " · departure")
+                    or (is_govuk_fcdo and title_cf == country)):
                 return "official_country_advisory"
     geography = record.get("geography")
     if mode == "ioda" or family == "internet_reachability":

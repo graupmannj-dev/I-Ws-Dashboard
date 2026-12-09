@@ -433,7 +433,7 @@ def generate(site, generated=None, state_dir=None):
     hypothesis_views = build_hypothesis_views(
         records, dynamic_families, registry.get("source_health", {}),
         read(ROOT / "data" / "hypothesis_reviews.json", {}),
-        generated_at=now)
+        generated_at=now, registry=registry)
     # Post-collection preliminary screening, rerun on each approved Pages
     # publication (including collection-completion workflow_run events).
     # No lexical candidate can alter signed analyst reviews or issue warnings.
@@ -676,7 +676,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
         if not coords:
             continue
         az = abs(score) if isinstance(score, (int, float)) else 0.0
-        sev = "high" if az >= 3.0 else "watch" if az >= 2.0 else "low"
+        sev = "active" if az >= 5.0 else "high" if az >= 3.0 else "watch" if az >= 2.0 else "low"
         events.append({
             "id": s.get("id") or f"series:{sid}",
             "title": s.get("title") or sid,
@@ -688,9 +688,10 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             "url": sanitize_url(((s.get("sources") or [{}])[0]).get("source_url")),
             "detail": f"Descriptive cohort deviation: {score:+.2f} robust units ({dm.get('current_measured_value')} {dm.get('unit') or ''}).",
             "coordinate_precision": "Source-declared regional/port centroid; NOT incident GPS",
-            "fresh": sev in ("high", "watch"),
+            "fresh": sev in ("active", "high", "watch"),
         })
 
+    by_country_streams = {}
     for row in (registry or {}).get("records") or []:
         if not isinstance(row, dict):
             continue
@@ -698,6 +699,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
         geo = row.get("geography") if isinstance(row.get("geography"), dict) else {}
         lat, lon = geo.get("latitude"), geo.get("longitude")
         precision = "Source-supplied sensor coordinates"
+        country_match = None
         if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float))):
             gkey = str(geo.get("key") or "")
             if gkey.startswith("country:"):
@@ -706,6 +708,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 coords = resolve_country(cname) if cname else None
                 if coords:
                     lat, lon = coords
+                    country_match = cname
                     precision = "Source-declared country centroid; NOT incident GPS"
             elif mode == "official":
                 title = str(row.get("title") or "")
@@ -713,6 +716,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 coords = resolve_country(cname)
                 if coords:
                     lat, lon = coords
+                    country_match = cname.lower()
                     precision = "Source-declared country centroid; NOT incident GPS"
             elif mode == "coops":
                 st = (row.get("source_measurement") or {}).get("station")
@@ -733,8 +737,8 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             sev = "watch"
         elif mode in ("usgs", "bmkg_quake"):
             mag = (row.get("source_measurement") or {}).get("value")
-            if isinstance(mag, (int, float)) and mag >= 6.0:
-                sev = "watch"
+            if isinstance(mag, (int, float)):
+                sev = "critical" if mag >= 7.0 else "active" if mag >= 6.5 else "watch" if mag >= 6.0 else "low"
         rid = str(row.get("id") or f"{mode}:{title[:40]}")
         if rid in seen:
             continue
@@ -749,6 +753,15 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 fresh = dt.timedelta(0) <= (render_time - t) <= dt.timedelta(hours=36)
         except ValueError:
             pass
+        if country_match and sev in ("high", "watch"):
+            bucket = by_country_streams.setdefault(
+                country_match,
+                {"lat": lat, "lon": lon, "official": None, "other": None, "observed_at": obs},
+            )
+            if mode == "official" and bucket["official"] is None:
+                bucket["official"] = row
+            elif mode in ("ioda", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
+                bucket["other"] = row
         events.append({
             "id": rid, "title": title[:180],
             "lat": round(float(lat), 3), "lon": round(float(lon), 3),
@@ -761,6 +774,25 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             "coordinate_precision": precision,
             "fresh": fresh,
         })
+    for cname, conv in by_country_streams.items():
+        if conv["official"] and conv["other"]:
+            off_row, oth_row = conv["official"], conv["other"]
+            cid = f"convergence:{cname}"
+            if cid not in seen:
+                seen.add(cid)
+                events.append({
+                    "id": cid,
+                    "title": f"{cname.title()}: Multi-stream active warning & infrastructure/operational signal",
+                    "lat": round(float(conv["lat"]), 3), "lon": round(float(conv["lon"]), 3),
+                    "severity": "active", "tier_label": _TIER_LABELS["active"],
+                    "category": "Multi-source convergence (unreviewed)",
+                    "provider": f"{off_row.get('provider') or 'official'} + {oth_row.get('provider') or oth_row.get('collection_mode')}",
+                    "observed_at": conv["observed_at"],
+                    "url": sanitize_url(oth_row.get("source_url") or off_row.get("source_url")),
+                    "detail": f"Independent official advisory ({off_row.get('title')}) co-occurs with {oth_row.get('collection_mode')} signal ({oth_row.get('title')}).",
+                    "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
+                    "fresh": True,
+                })
     events.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
     events.sort(key=lambda e: (tier_rank.get(e["severity"], 4), 0 if e.get("fresh") else 1))
     return events[:250]

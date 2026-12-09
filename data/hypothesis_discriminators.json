@@ -41,9 +41,9 @@
     },
     "civilian_protection": {
       "role": "escalation_candidate",
-      "label": "Civilian protection or evacuation action",
-      "pattern": "\\b(?:evacuation order|mandatory evacuation|ordered evacuation|mass evacuation|civilian evacuations|refugee (?:influx|flow|surge)|displacement (?:surge|accelerat))\\b",
-      "discriminator": "Distinguish conflict-driven protective action from localized violence and environmental disasters."
+      "label": "Civilian protection, travel warning, or evacuation action",
+      "pattern": "\\b(?:evacuation order|mandatory evacuation|ordered evacuation|mass evacuation|civilian evacuations|refugee (?:influx|flow|surge)|displacement (?:surge|accelerat)|level\\s*[34]\\b|do not travel|reconsider travel|ordered departure|authorized departure|suspended operations|advise[s]? against all(?: but essential)? travel)\\b",
+      "discriminator": "Distinguish conflict-driven protective action or advisory updates from long-standing travel cautions and environmental disasters."
     },
     "diplomatic_breakdown": {
       "role": "escalation_candidate",
@@ -110,7 +110,8 @@
         "direct_state_engagement",
         "force_concentration",
         "border_closure",
-        "diplomatic_breakdown"
+        "diplomatic_breakdown",
+        "civilian_protection"
       ],
       "alternatives": [
         "localized_conflict",
@@ -209,7 +210,8 @@
         "force_concentration",
         "airspace_closure",
         "maritime_interdiction",
-        "border_closure"
+        "border_closure",
+        "civilian_protection"
       ],
       "alternatives": [
         "scheduled_training",
