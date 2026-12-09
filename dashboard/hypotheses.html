@@ -21,11 +21,22 @@
   </header>
 <main id="cairn-main" tabindex="-1" class="shell">
   <div class="hero">
-    <div><p class="eyebrow">ANALYST WORKSPACE</p>
+    <div><p class="eyebrow">STEP 2 · ANALYTICAL WORKBENCH</p>
       <h1>Hypotheses &amp; evidence</h1>
-      <p>Evidence direction, competing explanations and source-linked observations.</p>
+      <p>Select a scenario on the left to see its <strong>single directional scale</strong>, open &amp; rate each piece of evidence (−2 to +2), and inspect only live GDELT &amp; OSINT signals matching that hypothesis — or switch tabs for world-wide emergent signals.</p>
+      <div class="hyp-flow-links">
+        <span>Pipeline:</span>
+        <a href="./">1. Live Map</a> →
+        <strong>2. Hypotheses &amp; Evidence</strong> →
+        <a href="sources.html">3. Feed Health</a> →
+        <a href="coverage.html">4. Coverage Blind Spots</a>
+      </div>
     </div>
     <div class="summary" id="snapshotStatus" aria-live="polite">Loading hypothesis index…</div>
+  </div>
+  <div class="hyp-mode-tabs" role="tablist" aria-label="Hypothesis workspace views">
+    <button type="button" role="tab" id="tabWorkbench" class="hyp-tab active" aria-selected="true" aria-controls="hypWorkbenchPane">Selected hypothesis workbench</button>
+    <button type="button" role="tab" id="tabGlobalRadar" class="hyp-tab" aria-selected="false" aria-controls="preNewsWorkbench">Global pre-news &amp; emergent radar</button>
   </div>
   <details class="ordinal-demo" id="ordinalDemo">
     <summary>Interactive ordinal review — synthetic research demo</summary>
@@ -54,7 +65,7 @@
     <p id="demoStatus" role="status" class="muted"></p>
     <details><summary>Practice revision history</summary><ol id="demoHistory"></ol></details>
   </details>
-  <div class="layout">
+  <div class="layout" id="hypWorkbenchPane">
     <aside class="case-list-pane" aria-label="Analytical hypotheses">
       <div class="case-toolbar">
         <label for="caseSearch">Find a hypothesis</label>

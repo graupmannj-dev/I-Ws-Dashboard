@@ -8,8 +8,55 @@ const safeUrl = value => {
   try {const u = new URL(value);return u.protocol === "https:" && !u.username && !u.password ? u.href : null;}
   catch {return null;}
 };
-let rows = [], selected = null;
+let rows = [], selected = null, preNewsData = null, activeTab = "workbench", radarFilterText = "";
 const CASE_SELECTION_KEY="cairn.selected-case.v1";
+const WEIGHTS_STORAGE_KEY="cairn.analyst-weights.v1";
+const CASE_COUNTRIES={
+  horn_ethiopia_eritrea:["ethiopia","eritrea"],
+  horn_ethiopia_sudan:["ethiopia","sudan"],
+  horn_ethiopia_kenya_moyale:["ethiopia","kenya","moyale"],
+  afpak:["afghanistan","pakistan","afpak"],
+  drc_rwanda:["democratic republic of the congo","congo","rwanda","drc"],
+  thailand_cambodia:["thailand","cambodia"],
+  russia_nato:["russia","ukraine","belarus","poland","estonia","latvia","lithuania","kaliningrad","nato"],
+  iran_gulf:["iran","hormuz","persian gulf"],
+  taiwan:["taiwan","kinmen"],
+  korea:["north korea","south korea","korea","korean"]
+};
+function loadWeights(){
+  try{const raw=localStorage.getItem(WEIGHTS_STORAGE_KEY);const d=raw?JSON.parse(raw):{};return d&&typeof d==="object"?d:{};}catch(_){return {};}
+}
+function getCaseWeights(caseId){
+  const all=loadWeights();
+  const entry=all[caseId];
+  return entry&&typeof entry==="object"?entry:{};
+}
+function setCaseWeight(caseId,key,val){
+  const all=loadWeights();
+  if(!all[caseId]||typeof all[caseId]!=="object")all[caseId]={};
+  if(val===null)delete all[caseId][key];
+  else all[caseId][key]=val;
+  try{localStorage.setItem(WEIGHTS_STORAGE_KEY,JSON.stringify(all));}catch(_){}
+}
+function clearCaseWeights(caseId){
+  const all=loadWeights();
+  delete all[caseId];
+  try{localStorage.setItem(WEIGHTS_STORAGE_KEY,JSON.stringify(all));}catch(_){}
+}
+function computeInteractiveBalance(caseId, itemKeys){
+  const cw=getCaseWeights(caseId);
+  let sum=0,rated=0,sup=0,ctr=0,neu=0;
+  for(const k of itemKeys){
+    const w=cw[k];
+    if(typeof w==="number"&&Number.isFinite(w)&&w>=-2&&w<=2){
+      rated++;sum+=w;
+      if(w>0)sup++;else if(w<0)ctr++;else neu++;
+    }
+  }
+  const score=rated>0?Math.max(-1,Math.min(1,sum/(rated*2))):null;
+  const cls=score===null?"not_assessed":score>=0.2?"supports":score<=-0.2?"contradicts":"context";
+  return {score,rated,sup,ctr,neu,cls,weights:cw};
+}
 function rememberedCase(){
   try{return sessionStorage.getItem(CASE_SELECTION_KEY);}catch(_){return null;}
 }
@@ -36,41 +83,57 @@ function provisionalLabel(pb){
     "No directional signals collected";
 }
 
-function provisionalSection(c){
+function unifiedBalanceSection(c){
+  const balance=c.balance||{},signedScore=balance.signed_ordinal_balance;
+  const assessed=typeof signedScore==="number"&&Number.isFinite(signedScore);
   const pb=c.provisional_balance;
-  if(!pb||typeof pb!=="object")return "";
-  const score=pb.score;
-  const hasScore=typeof score==="number"&&Number.isFinite(score);
-  const at=hasScore?Math.max(4,Math.min(96,50+score*46)):50;
-  const sup=Array.isArray(pb.supporting_items)?pb.supporting_items:[];
-  const ctr=Array.isArray(pb.contradicting_items)?pb.contradicting_items:[];
-  const pillCls=hasScore?(score>=0.2?"supports":score<=-0.2?"contradicts":"context"):"not_assessed";
-  const renderList=(items,emptyText)=>{
-    if(!items.length)return '<p class="muted">'+escapeHtml(emptyText)+'</p>';
-    return '<ul class="provisional-list">'+items.slice(0,8).map(it=>{
+  const pbScore=(pb&&typeof pb.score==="number"&&Number.isFinite(pb.score))?pb.score:null;
+  const keys=(c.families||[]).map(f=>f.evidence_key).filter(Boolean);
+  const iw=computeInteractiveBalance(c.id,keys);
+  const activeScore=iw.rated>0?iw.score:(assessed?signedScore:pbScore);
+  const hasMarker=typeof activeScore==="number"&&Number.isFinite(activeScore);
+  const at=hasMarker?Math.max(4,Math.min(96,50+activeScore*45)):50;
+  const statusPill=assessed?pill(caseLabel(c),signedScore>0?"supports":signedScore<0?"contradicts":"context"):
+    iw.rated>0?pill("Interactive analyst score: "+(iw.score>=0?"+":"")+iw.score.toFixed(2),iw.cls):
+    pbScore!==null?pill(provisionalLabel(pb),pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context"):
+    pill(caseLabel(c),"not_assessed");
+  const markerHtml=assessed?'<span class="balance-marker" style="left:'+at.toFixed(1)+'%"></span>':
+    iw.rated>0?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="Interactive analyst working score"></span>':
+    pbScore!==null?'<span class="provisional-balance-marker '+(pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context")+'" style="left:'+at.toFixed(1)+'%" title="Provisional collected signal position"></span>':"";
+  const sup=Array.isArray(pb?.supporting_items)?pb.supporting_items:[];
+  const ctr=Array.isArray(pb?.contradicting_items)?pb.contradicting_items:[];
+  const renderList=(items,emptyText)=>!items.length?'<p class="muted">'+escapeHtml(emptyText)+'</p>':
+    '<ul class="provisional-list">'+items.slice(0,8).map(it=>{
       const u=safeUrl(it.source_url);
       return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
         (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
-        (it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+
-        '</li>';
+        (it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
     }).join("")+'</ul>';
-  };
-  return '<section class="provisional-balance" aria-label="Provisional collected evidence direction">'+
-    '<div class="balance-title"><h3>Direction of collected evidence <span class="pill context">Provisional · machine &amp; source screen</span></h3>'+
-      pill(provisionalLabel(pb),pillCls)+'</div>'+
-    '<div class="balance-track provisional-track" role="img" aria-label="'+escapeHtml(hasScore?"Provisional evidence balance "+score:"No directional signals")+'">'+
-      '<span class="balance-mid"></span>'+
-      (hasScore?'<span class="provisional-balance-marker '+pillCls+'" style="left:'+at+'%"></span>':'')+
+  const summaryLine=assessed?
+    (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting signed review strength'):
+    iw.rated>0?
+    ('Working analyst screen: +'+iw.sup+' supporting · −'+iw.ctr+' contradicting · '+iw.neu+' neutral ('+iw.rated+' rated) · Published signed state: Awaiting analyst-reviewed direction'):
+    pbScore!==null?
+    ('Collected signals: +'+escapeHtml(pb.support_count||0)+' supporting · −'+escapeHtml(pb.contradict_count||0)+' contradicting · Published signed state: Awaiting analyst-reviewed direction'):
+    'Awaiting analyst-reviewed direction';
+  return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
+    '<div class="balance-title"><div><h3>Direction of evidence for this hypothesis</h3>'+
+      '<p class="muted" style="margin:2px 0 0">Single hypothesis scale: green right = supports hypothesis, red left = contradicts or favors alternative. Click Open evidence below to inspect sources or rate items (−2 to +2).</p></div>'+
+      statusPill+'</div>'+
+    '<div class="balance-track" role="img" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+signedScore:"No approved directional review")+'">'+
+      '<span class="balance-mid"></span>'+markerHtml+
     '</div>'+
-    '<div class="balance-axis"><span>Contradicting / Alternative</span><span>Mixed / Neutral</span><span>Supporting</span></div>'+
-    '<p class="balance-summary"><strong>+'+escapeHtml(pb.support_count||0)+'</strong> supporting · <strong>−'+
-      escapeHtml(pb.contradict_count||0)+'</strong> contradicting · '+
-      escapeHtml(pb.ambiguous_count||0)+' ambiguous/context · '+
-      escapeHtml(pb.basis||"Provisional screen; analyst review remains separate.")+'</p>'+
-    '<div class="provisional-columns">'+
-      '<div><h4>Supporting signals (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
-      '<div><h4>Contradicting / alternative signals (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative-explanation signposts matched.")+'</div>'+
-    '</div></section>';
+    '<div class="balance-axis"><span>−1 Contradicting / Alternative</span><span>0 Mixed / Neutral</span><span>+1 Supporting</span></div>'+
+    '<p class="balance-summary">'+summaryLine+'</p>'+
+    '<div class="balance-actions">'+
+      '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Open evidence &amp; rate (−2 to +2) ('+escapeHtml(c.family_count||0)+')</button>'+
+      (iw.rated>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset analyst weights</button>'+
+        '<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
+    '</div>'+
+    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected machine &amp; sensor signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+')</summary>'+
+      '<div class="provisional-columns"><div><h4>Supporting signals (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
+      '<div><h4>Contradicting / alternative signals (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
+    '</section>';
 }
 
 const machineLabels = {possible_support:"Possible supporting signpost — unverified",
@@ -310,12 +373,26 @@ function listCases() {
   }
   if(!shown.length){const p=document.createElement("p");p.className="muted";p.textContent="No matching hypotheses.";host.appendChild(p);}
 }
-function familyCard(f){
+function rateBarHtml(caseId, itemKey, currentWeight){
+  const opts=[
+    [-2,"Strong −2","ctr"],
+    [-1,"Weak −1","ctr"],
+    [0,"Neutral 0","neu"],
+    [1,"Weak +1","sup"],
+    [2,"Strong +2","sup"]
+  ];
+  return '<div class="analyst-rate-bar" role="group" aria-label="Rate how strongly this evidence supports or contradicts the hypothesis">'+
+    '<span>Your weight:</span>'+
+    opts.map(([v,lbl,cls])=>'<button type="button" class="rate-btn '+(currentWeight===v?'active '+cls:'')+'" data-rate-case="'+escapeHtml(caseId)+'" data-rate-key="'+escapeHtml(itemKey)+'" data-rate-val="'+v+'">'+lbl+'</button>').join("")+
+    '<button type="button" class="rate-btn" data-rate-case="'+escapeHtml(caseId)+'" data-rate-key="'+escapeHtml(itemKey)+'" data-rate-val="">Clear</button></div>';
+}
+function familyCard(f, caseId, cw){
   const health=f.health||{}, review=f.review||{},sources=Array.isArray(f.sources)?f.sources:[];
   const direction=f.direction||"not_assessed";
   const providers=sources.map(s=>s.provider).filter(Boolean);
+  const wVal=cw&&typeof cw[f.evidence_key]==="number"?cw[f.evidence_key]:null;
   const reasons=review.rationale?'<p class="review-reason"><strong>Reviewer rationale:</strong> '+escapeHtml(review.rationale)+'</p>':
-    '<p class="muted">No directional assessment on file. Source novelty or topic association is not evidence of this hypothesis.</p>';
+    '<p class="muted">No pre-signed assessment on file. Use the rating buttons above or inspect original sources below.</p>';
   const links=sources.map(s=>{
     const u=safeUrl(s.source_url);
     return '<li>'+ (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+
@@ -327,10 +404,11 @@ function familyCard(f){
   return '<details class="evidence-card"><summary><span class="evidence-heading">'+
     '<strong>'+escapeHtml(f.title||f.evidence_key)+'</strong>'+
     '<span>'+pill(labels[direction]||"Unassessed","direction "+direction)+
+    (wVal!==null?pill("Rated: "+(wVal>0?"+":"")+wVal,wVal>0?"supports":wVal<0?"contradicts":"context"):"")+
     pill(health.status||"unknown","health "+(health.status||"unknown"))+'</span>'+
     '</span><span class="evidence-sub">'+escapeHtml(f.source_mechanism||"Unclassified observation")+
     ' · '+escapeHtml(providers.filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Publisher unspecified")+'</span></summary>'+
-    '<div class="evidence-body">'+reasons+
+    '<div class="evidence-body">'+(caseId?rateBarHtml(caseId,f.evidence_key,wVal):"")+reasons+
     '<dl><dt>Oldest recorded source check</dt><dd>'+escapeHtml(health.checked_at||"No valid live check")+
     '</dd><dt>Latest recorded source check</dt><dd>'+escapeHtml(health.latest_checked_at||"No valid live check")+
     '</dd><dt>Missing / future-dated checks</dt><dd>'+escapeHtml(health.missing_check_count ?? "unknown")+
@@ -414,8 +492,8 @@ function achTable(c){
           (sup?"has-support":ctr?"has-counter":"")+'" title="'+escapeHtml(label)+'">'+
           mark+'</span></td>';
       }).join("")+'</tr>'+
-      '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+' — original evidence</h4>'+
-      families.map(familyCard).join("")+'</div></td></tr>';
+      '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+' — original evidence (expand any item to inspect &amp; rate)</h4>'+
+      families.map(f=>familyCard(f,c.id,getCaseWeights(c.id))).join("")+'</div></td></tr>';
   }).join("");
   const pb=c.provisional_balance;
   const provRow=(()=>{
@@ -442,7 +520,7 @@ function achTable(c){
       itemList("Ambiguous / context ("+(pb.ambiguous_count||0)+")",pb.ambiguous_items||[])+
       '</div></td></tr>';
   })();
-  return '<section class="ach-panel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><span class="pill">Only reviewed directions are scored</span></div>'+
+  return '<section class="ach-panel" id="achMatrixPanel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><div class="ach-head-actions"><button type="button" class="btn-ghost-small" id="toggleAllAchBtn">Expand all evidence ('+escapeHtml((c.families||[]).length)+')</button><span class="pill">Rate families (−2 to +2) to test direction</span></div></div>'+
     '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+body+provRow+'</tbody></table></div>'+
     '<p class="ach-legend">+ consistent · − inconsistent · ± mixed · ? not reviewed. ≈ marks provisional machine/source observations, never approved evidence. Other marks summarize reviewer judgments; none are probabilities.</p>'+
     '<button type="button" class="new-hypothesis" id="addHypothesis">+ Propose an analyst hypothesis</button></section>';
@@ -561,34 +639,117 @@ function reviewedEvidenceAccounting(c){
     '<p class="muted">Family counts are not independent observations. Conflicting dependency groups are excluded from the existing reviewed balance, not treated as neutral or as missing collection coverage. Unknown counts are shown as a dash.</p>'+
     '</section>';
 }
+function caseKeywordsFor(c){
+  const mapped=CASE_COUNTRIES[c?.id];
+  if(mapped)return mapped;
+  const words=String(c?.title||"").toLowerCase().split(/[^a-z]+/).filter(w=>w.length>=4);
+  return words;
+}
+function caseMatchesText(c, text){
+  const low=String(text||"").toLowerCase();
+  return caseKeywordsFor(c).some(k=>low.includes(k));
+}
+function caseScopedPreNewsSection(c){
+  if(!preNewsData)return "";
+  const kws=caseKeywordsFor(c);
+  const claims=(Array.isArray(preNewsData.narrative_checks)?preNewsData.narrative_checks:[]).filter(nc=>{
+    if(nc.id==="case:"+c.id)return true;
+    const cs=(nc.countries||[]).map(x=>String(x).toLowerCase());
+    return cs.some(x=>kws.includes(x))||caseMatchesText(c,nc.label);
+  });
+  const divs=(Array.isArray(preNewsData.pre_news_divergences)?preNewsData.pre_news_divergences:[]).filter(d=>
+    d.id==="pre:case:"+c.id||kws.includes(String(d.country||"").toLowerCase())||caseMatchesText(c,d.title));
+  const osint=(Array.isArray(preNewsData.osint_early_leads)?preNewsData.osint_early_leads:[]).filter(ol=>
+    kws.includes(String(ol.country||"").toLowerCase())||caseMatchesText(c,ol.headline));
+  if(!claims.length&&!divs.length&&!osint.length){
+    return '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals for '+escapeHtml(c.title||c.id)+'</h3>'+
+      '<button type="button" class="btn-ghost-small" data-open-radar="1">View world radar →</button></header>'+
+      '<p class="muted">No separate GDELT surge or multi-platform OSINT social cluster specifically matched '+escapeHtml(c.title||c.id)+' in this snapshot.</p></section>';
+  }
+  const listItems=[
+    ...divs.map(d=>'<li><span class="provisional-origin">Pre-media · '+escapeHtml(d.provider||"sensor")+'</span> '+
+      (safeUrl(d.source_url)?'<a href="'+escapeHtml(safeUrl(d.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(d.title)+'</a>':escapeHtml(d.title))+
+      '<small>'+escapeHtml(d.reason||"")+'</small></li>'),
+    ...osint.map(ol=>'<li><span class="provisional-origin">OSINT ('+escapeHtml((ol.platforms||[]).join(", "))+') · '+escapeHtml(ol.independent_claims_count||1)+' claims</span> '+
+      (safeUrl(ol.lead_url)?'<a href="'+escapeHtml(safeUrl(ol.lead_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(ol.headline)+'</a>':escapeHtml(ol.headline))+
+      '<small>Status: '+escapeHtml((ol.cross_verdict||"").replace(/_/g," "))+'</small></li>'),
+    ...claims.map(nc=>'<li><span class="provisional-origin">GDELT ('+escapeHtml(nc.media_share_ratio??"—")+'×)</span> '+
+      escapeHtml(nc.label)+' — '+escapeHtml((nc.verdict||"").replace(/_/g," "))+
+      '<small>'+escapeHtml(nc.summary||"")+'</small></li>')
+  ];
+  return '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
+    '<button type="button" class="btn-ghost-small" data-open-radar="1">Open Global Pre-News Radar →</button></header>'+
+    '<p class="muted">Filtered exclusively to '+escapeHtml(c.title||c.id)+' so unrelated regions stay off this view.</p>'+
+    '<ul class="provisional-list">'+listItems.join("")+'</ul></section>';
+}
+function bindInteractiveActions(c){
+  const host=$("caseDetail");
+  const jump=$("jumpToEvidenceBtn");
+  if(jump)jump.addEventListener("click",()=>{
+    host.querySelectorAll("[data-ach-details]").forEach(row=>{row.hidden=false;});
+    host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.setAttribute("aria-expanded","true"));
+    const panel=$("achMatrixPanel");
+    if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  const tog=$("toggleAllAchBtn");
+  if(tog)tog.addEventListener("click",()=>{
+    const rowsList=[...host.querySelectorAll("[data-ach-details]")];
+    const anyHidden=rowsList.some(r=>r.hidden);
+    rowsList.forEach(r=>{r.hidden=!anyHidden;});
+    host.querySelectorAll("[data-ach-group]").forEach(b=>b.setAttribute("aria-expanded",String(anyHidden)));
+    tog.textContent=anyHidden?"Collapse evidence":"Expand all evidence ("+(c.families||[]).length+")";
+  });
+  const resetBtn=$("resetWeightsBtn");
+  if(resetBtn)resetBtn.addEventListener("click",()=>{clearCaseWeights(c.id);showCase(c.id);});
+  const expBtn=$("exportWeightsBtn");
+  if(expBtn)expBtn.addEventListener("click",()=>{
+    const cw=getCaseWeights(c.id);
+    const out=JSON.stringify({case_id:c.id,reviewed_at:new Date().toISOString(),weights:cw},null,2);
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(out).then(()=>{expBtn.textContent="Copied review JSON!";}).catch(()=>{});
+    else expBtn.textContent="Ready in local storage";
+  });
+  host.querySelectorAll("[data-rate-key]").forEach(btn=>btn.addEventListener("click",()=>{
+    const k=btn.getAttribute("data-rate-key"),raw=btn.getAttribute("data-rate-val");
+    setCaseWeight(c.id,k,raw===""?null:Number(raw));
+    const dirHost=$("hypothesisDirectionHost");
+    if(dirHost){
+      const tmp=document.createElement("div");tmp.innerHTML=unifiedBalanceSection(c);
+      dirHost.replaceWith(tmp.firstElementChild);
+      bindInteractiveActions(c);
+    }
+    const card=btn.closest(".evidence-card");
+    if(card){
+      const cw=getCaseWeights(c.id),w=cw[k];
+      card.querySelectorAll("[data-rate-key]").forEach(b=>{
+        const bv=b.getAttribute("data-rate-val");
+        b.classList.remove("active","sup","ctr","neu");
+        if(w!==undefined&&bv===String(w))b.classList.add("active",w>0?"sup":w<0?"ctr":"neu");
+      });
+    }
+  }));
+  host.querySelectorAll("[data-open-radar]").forEach(btn=>btn.addEventListener("click",()=>switchWorkspaceTab("radar")));
+}
 function showCase(id){
   selected=id;listCases();const c=rows.find(x=>x.id===id);
   const host=$("caseDetail");if(!c)return;
-  const balance=c.balance||{},score=balance.signed_ordinal_balance;
-  const assessed=typeof score==="number"&&Number.isFinite(score);
-  const at=assessed?Math.max(0,Math.min(100,50+score*45)):50;
   const title=escapeHtml(c.title||c.id);
   const supplementary='<details class="technical-details"><summary>Detailed source diagnostics and collection context</summary>'+
     gdeltSection(c)+competingSection(c)+autoSection(c)+evidenceHistory(c)+
     '<p class="muted">Collection coverage and machine nominations are not approved directional judgments. Missing data are not counterevidence.</p></details>';
   host.innerHTML=
-    '<section class="balance ach-first"><div class="balance-title"><h3>Direction of reviewed evidence</h3>'+
-      pill(caseLabel(c),assessed?(score>0?"supports":score<0?"contradicts":"context"):"not_assessed")+'</div>'+
-      '<div class="balance-track" role="img" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+score:"No approved directional review")+'">'+
-      '<span class="balance-mid"></span>'+(assessed?'<span class="balance-marker" style="left:'+at+'%"></span>':'')+'</div>'+
-      '<div class="balance-axis"><span>Contradicting</span><span>Undetermined</span><span>Supporting</span></div>'+
-      '<p class="balance-summary">'+(assessed?escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting ordinal review strength':'Awaiting analyst-reviewed direction')+'</p></section>'+
+    unifiedBalanceSection(c)+
     '<div class="ach-bluf"><span class="eyebrow">BLUF · '+title+'</span>'+
       '<h2>'+escapeHtml(c.hypothesis||"Hypothesis unspecified")+'</h2>'+
       '<p>'+escapeHtml(c.overview||"Assessment not yet available")+'</p></div>'+
-    provisionalSection(c)+reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
+    reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
-    supplementary;
+    caseScopedPreNewsSection(c)+supplementary;
   host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.addEventListener("click",()=>{
     const index=btn.getAttribute("data-ach-group"),panel=host.querySelector('[data-ach-details="'+index+'"]');
     panel.hidden=!panel.hidden;
     host.querySelectorAll('[data-ach-group="'+index+'"]').forEach(b=>b.setAttribute("aria-expanded",String(!panel.hidden)));
   }));
+  bindInteractiveActions(c);
   $("addHypothesis").addEventListener("click",()=>proposeHypothesis(c));
   host.scrollTop=0;
 }
@@ -704,15 +865,37 @@ async function retrievePhiSidecar(){
   return response.json();
 }
 
+function switchWorkspaceTab(tab){
+  activeTab=tab==="radar"?"radar":"workbench";
+  const wbBtn=$("tabWorkbench"),rdBtn=$("tabGlobalRadar"),wbPane=$("hypWorkbenchPane"),demo=$("ordinalDemo"),rdPane=$("preNewsWorkbench");
+  if(wbBtn){wbBtn.classList.toggle("active",activeTab==="workbench");wbBtn.setAttribute("aria-selected",String(activeTab==="workbench"));}
+  if(rdBtn){rdBtn.classList.toggle("active",activeTab==="radar");rdBtn.setAttribute("aria-selected",String(activeTab==="radar"));}
+  if(wbPane)wbPane.hidden=activeTab!=="workbench";
+  if(demo)demo.hidden=activeTab!=="workbench";
+  if(rdPane)rdPane.hidden=activeTab!=="radar"||!preNewsData;
+}
 function renderPreNewsWorkbench(syn){
+  preNewsData=syn||null;
   const host=$("preNewsWorkbench");
-  if(!host||!syn)return;
-  const emergent=Array.isArray(syn.emergent_hypotheses)?syn.emergent_hypotheses:[];
-  const claims=Array.isArray(syn.narrative_checks)?syn.narrative_checks:[];
-  const divergences=Array.isArray(syn.pre_news_divergences)?syn.pre_news_divergences:[];
-  const osintLeads=Array.isArray(syn.osint_early_leads)?syn.osint_early_leads:[];
-  if(!emergent.length&&!claims.length&&!divergences.length&&!osintLeads.length){host.hidden=true;return;}
-  host.hidden=false;
+  if(!host||!syn){if(host)host.hidden=true;return;}
+  const q=radarFilterText.trim().toLowerCase();
+  const matchQ=txt=>!q||String(txt||"").toLowerCase().includes(q);
+  const emergent=(Array.isArray(syn.emergent_hypotheses)?syn.emergent_hypotheses:[]).filter(eh=>
+    matchQ([eh.title,eh.hypothesis_primary,eh.trigger_source].join(" ")));
+  const claims=(Array.isArray(syn.narrative_checks)?syn.narrative_checks:[]).filter(nc=>
+    matchQ([nc.label,nc.summary,...(nc.countries||[])].join(" ")));
+  const divergences=(Array.isArray(syn.pre_news_divergences)?syn.pre_news_divergences:[]).filter(d=>
+    matchQ([d.title,d.country,d.provider,d.reason].join(" ")));
+  const osintLeads=(Array.isArray(syn.osint_early_leads)?syn.osint_early_leads:[]).filter(ol=>
+    matchQ([ol.country,ol.domain,ol.headline,...(ol.platforms||[])].join(" ")));
+  const rdBtn=$("tabGlobalRadar");
+  if(rdBtn){
+    const cnt=(syn.summary?.emergent_hypotheses_count||0);
+    rdBtn.textContent="Global pre-news & emergent radar ("+cnt+")";
+  }
+  const hasAny=(syn.emergent_hypotheses?.length||syn.narrative_checks?.length||syn.pre_news_divergences?.length||syn.osint_early_leads?.length);
+  if(!hasAny){host.hidden=true;return;}
+  host.hidden=activeTab!=="radar";
   const renderList=(items,emptyMsg)=>items.length?'<ul class="provisional-list">'+items.map(it=>{
     const u=safeUrl(it.source_url);
     return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
@@ -722,22 +905,33 @@ function renderPreNewsWorkbench(syn){
 
   const emergentHtml=emergent.length?'<div class="pre-news-grid">'+emergent.map(eh=>{
     const pb=eh.provisional_balance||{};
-    const score=pb.score;
-    const pct=typeof score==="number"&&Number.isFinite(score)?Math.max(0,Math.min(100,((score+1)/2)*100)):null;
-    const cls=pb.direction==="leans_support"?"supports":pb.direction==="leans_contradict"?"contradicts":"context";
-    return '<article class="emergent-card"><header><h3>'+escapeHtml(eh.title)+'</h3>'+
+    const allItems=[...(eh.supporting_items||[]),...(eh.contradicting_items||[])];
+    const itemKeys=allItems.map((it,idx)=>idx+":"+(it.title||"").slice(0,40));
+    const iw=computeInteractiveBalance(eh.id,itemKeys);
+    const activeScore=iw.rated>0?iw.score:(typeof pb.score==="number"&&Number.isFinite(pb.score)?pb.score:null);
+    const pct=activeScore!==null?Math.max(4,Math.min(96,((activeScore+1)/2)*100)):null;
+    const dirCls=activeScore===null?"context":activeScore>=0.2?"supports":activeScore<=-0.2?"contradicts":"context";
+    return '<article class="emergent-card" data-emergent-id="'+escapeHtml(eh.id)+'"><header><h3>'+escapeHtml(eh.title)+'</h3>'+
       '<span class="pill '+escapeHtml(eh.tier==="active"?"supports":eh.tier==="high"?"contradicts":"context")+'">'+escapeHtml(eh.tier_label||"Watch")+'</span></header>'+
       '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Auto-generated")+' · '+escapeHtml(eh.coordinate_precision||"Unlocated")+'</p>'+
       '<p class="emergent-pair"><strong>H1:</strong> '+escapeHtml(eh.hypothesis_primary)+'</p>'+
       '<p class="emergent-pair"><strong>H2 (Alternative):</strong> '+escapeHtml(eh.hypothesis_alternative)+'</p>'+
       '<div class="track provisional-track"><span class="mid"></span>'+
-      (pct!==null?'<span class="provisional-balance-marker '+cls+'" style="left:'+pct.toFixed(1)+'%"></span>':'')+
+      (pct!==null?'<span class="'+(iw.rated>0?"interactive-balance-marker":"provisional-balance-marker")+' '+dirCls+'" style="left:'+pct.toFixed(1)+'%"></span>':'')+
       '</div><div class="axis"><span>−1 Favors H2 / routine</span><span>0 Mixed</span><span>+1 Supports H1 ('+
-      escapeHtml(pb.support_count||0)+' vs '+escapeHtml(pb.contradict_count||0)+')</span></div>'+
-      '<details class="technical-details"><summary>Inspect supporting ('+escapeHtml(pb.support_count||0)+') &amp; contradicting ('+escapeHtml(pb.contradict_count||0)+') items</summary>'+
-      '<div class="provisional-columns"><div><h4>Supporting H1</h4>'+renderList(eh.supporting_items||[],"None matched")+'</div>'+
-      '<div><h4>Contradicting / Alternative</h4>'+renderList(eh.contradicting_items||[],"None matched")+'</div></div></details></article>';
-  }).join("")+'</div>':'';
+      (iw.rated>0?("Interactive +"+iw.sup+" vs −"+iw.ctr):escapeHtml(pb.support_count||0)+' vs '+escapeHtml(pb.contradict_count||0))+')</span></div>'+
+      '<details class="emergent-evidence-details"><summary>Inspect &amp; rate evidence ('+escapeHtml(pb.support_count||0)+' supporting · '+escapeHtml(pb.contradict_count||0)+' contradicting)</summary>'+
+      allItems.map((it,idx)=>{
+        const ik=idx+":"+(it.title||"").slice(0,40);
+        const w=iw.weights[ik];
+        const u=safeUrl(it.source_url);
+        return '<div class="emergent-item-box"><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
+          (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
+          (it.reason?'<small class="muted" style="display:block">'+escapeHtml(it.reason)+'</small>':'')+
+          rateBarHtml(eh.id,ik,typeof w==="number"?w:null)+'</div>';
+      }).join("")+
+      '</details></article>';
+  }).join("")+'</div>':'<p class="muted">No emergent clusters match your current filter.</p>';
 
   const verdictLabel={
     corroborated_by_alternative:["Corroborated by alt feeds","corroborated"],
@@ -791,10 +985,21 @@ function renderPreNewsWorkbench(syn){
     }).join("")+'</tbody></table></div>':'';
 
   const s=syn.summary||{};
-  host.innerHTML='<div class="pre-news-head"><div><h2>Emergent hypotheses &amp; pre-news synthesis</h2>'+
-    '<p class="muted">Auto-generated hypotheses from live irregular events alongside GDELT claim verification. Unreviewed provisional signals only.</p></div>'+
-    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent hypotheses · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT claims tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media alerts · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
+  host.innerHTML='<div class="pre-news-head"><div><h2>Global pre-news &amp; emergent hypotheses radar</h2>'+
+    '<p class="muted">World-wide emerging hotspots outside the 10 standing scenarios, plus full GDELT vs. sensor testing and Bluesky/Telegram/RSS clusters. Rate items (−2 to +2) to test direction.</p></div>'+
+    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
+    '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter world radar:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Filter by country, maritime corridor, GDELT or OSINT...">'+
+    (radarFilterText?'<button type="button" class="btn-ghost-small" id="clearRadarFilterBtn">Clear</button>':"")+'</div>'+
     emergentHtml+claimsHtml+divHtml+osintHtml;
+  const rf=$("radarFilter");
+  if(rf)rf.addEventListener("input",()=>{radarFilterText=rf.value;const pos=rf.selectionStart;renderPreNewsWorkbench(syn);const rf2=$("radarFilter");if(rf2){rf2.focus();rf2.setSelectionRange(pos,pos);}});
+  const cf=$("clearRadarFilterBtn");
+  if(cf)cf.addEventListener("click",()=>{radarFilterText="";renderPreNewsWorkbench(syn);});
+  host.querySelectorAll("[data-rate-key]").forEach(btn=>btn.addEventListener("click",()=>{
+    const cid=btn.getAttribute("data-rate-case"),k=btn.getAttribute("data-rate-key"),raw=btn.getAttribute("data-rate-val");
+    setCaseWeight(cid,k,raw===""?null:Number(raw));
+    renderPreNewsWorkbench(syn);
+  }));
 }
 async function start(){
   try{
@@ -803,6 +1008,7 @@ async function start(){
     const payload=await res.json();
     if(payload.schema!=="cairn.hypothesis-evidence.v1"||!Array.isArray(payload.hypotheses))
       throw Error("Unsupported hypothesis index");
+    preNewsData=payload.pre_news_synthesis||null;
     rows=payload.hypotheses.map(c=>({...c,
       automated_window_hours:payload.automated_screen?.window_hours,
       automated_source_snapshot_at:payload.automated_screen?.source_snapshot_at,
@@ -812,14 +1018,21 @@ async function start(){
       (payload.generated_at||"Unknown build time")+" · Automated: "+
       (payload.automated_screen?.status==="screened"?"screened "+payload.automated_screen.screened_at:"source snapshot unavailable")+
       " · evidence updated "+(payload.generated_at||"unknown");
-    const explicit=new URLSearchParams(window.location.search).get("id");
+    const qs=new URLSearchParams(window.location.search);
+    const explicit=qs.get("id");
+    const wantView=qs.get("view");
+    const wantQ=qs.get("q")||qs.get("country")||"";
+    if(wantQ)radarFilterText=wantQ;
     const initial=explicit||rememberedCase();
     if(explicit&&rows.some(c=>c.id===explicit))rememberCase(explicit);
     $("caseSearch").addEventListener("input",listCases);
     $("caseFilter").addEventListener("change",listCases);
+    $("tabWorkbench")?.addEventListener("click",()=>switchWorkspaceTab("workbench"));
+    $("tabGlobalRadar")?.addEventListener("click",()=>switchWorkspaceTab("radar"));
+    renderPreNewsWorkbench(preNewsData);
     showCase(rows.some(c=>c.id===initial)?initial:rows[0]?.id);
+    if(wantView==="radar")switchWorkspaceTab("radar");
     if(initial&&!rows.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
-    renderPreNewsWorkbench(payload.pre_news_synthesis);
     if(payload.phi_async_enabled===true){
       // The source view is ready without waiting for Phi. A missing/corrupt
       // sidecar is an explicit pending state, never an all-clear or cached fact.
