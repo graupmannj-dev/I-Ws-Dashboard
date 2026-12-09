@@ -2235,6 +2235,7 @@ function updateKpis(){
   $("dataNotice").textContent=a.geographic_notice+" "+a.algorithmic_caveat;
   if(a.dynamic_bins?.registry_status==="available")$("dataNotice").textContent+=" Standing theater pins are historical context; dimming indicates no recent linked source in current coverage, not confirmed calm."
   if(a.algorithmic_unlocated_count) $("dataNotice").textContent+=" ("+a.algorithmic_unlocated_count+" unlocated GDELT leads).";
+  if(state.priorCaseNotice) $("dataNotice").textContent+=state.priorCaseNotice;
   renderEvidenceIntake();
 }
 /* Publication receipt only: aggregate comparisons are not plotted or
@@ -2292,9 +2293,11 @@ async function init(){
     if(prior){
       const match=data.hotspots.find(h=>h.id===prior);
       if(match){
+        state.priorCaseNotice="";
         state.watchTab="all";updateTabs();select(match);
       }else{
-        $("dataNotice").textContent+=" · Prior case selection has no matching published Atlas entry.";
+        state.priorCaseNotice=" · Prior case selection has no matching published Atlas entry.";
+        $("dataNotice").textContent+=state.priorCaseNotice;
       }
     }
     if(typeof ResizeObserver==="function"){
