@@ -414,7 +414,8 @@ function familyCard(f, caseId, cw){
     (caseId?rateBarHtml(caseId,f.evidence_key,wVal):"")+
     '<details class="evidence-card"><summary>Metadata &amp; source checks ('+sources.length+')</summary>'+
     '<div class="evidence-body">'+reasons+
-    '<dl><dt>Oldest recorded source check</dt><dd>'+escapeHtml(health.checked_at||"No valid live check")+
+    '<dl><dt>Health status</dt><dd>'+escapeHtml(health.status||"unknown")+
+    '</dd><dt>Oldest recorded source check</dt><dd>'+escapeHtml(health.checked_at||"No valid live check")+
     '</dd><dt>Latest recorded source check</dt><dd>'+escapeHtml(health.latest_checked_at||"No valid live check")+
     '</dd><dt>Missing / future-dated checks</dt><dd>'+escapeHtml(health.missing_check_count ?? "unknown")+
     ' / '+escapeHtml(health.future_check_count ?? "unknown")+
