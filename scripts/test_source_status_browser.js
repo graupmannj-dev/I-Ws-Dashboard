@@ -29,6 +29,7 @@ const assert=require("node:assert/strict");
       "Evidence family navigation should be compact");
     assert.ok(await page.locator("#watchlist").evaluate(x=>x.getBoundingClientRect().height)>=215,
       "The scrollable evidence region must remain readable");
+    await page.locator(".cairn-nav [data-nav-group='health'] summary").click();
     await page.locator("a.source-health-link").click();
     await page.waitForURL("**/sources.html");
     await page.waitForFunction(()=>document.querySelectorAll("#sourceRows tr").length>=3);

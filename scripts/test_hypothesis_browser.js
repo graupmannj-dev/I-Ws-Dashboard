@@ -15,6 +15,7 @@ const assert=require("node:assert/strict");
       await route.fulfill({response,json:data});
     });
     await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded"});
+    await page.locator(".cairn-nav [data-nav-group='analysis'] summary").click();
     await page.locator("a.hypothesis-link").click();
     await page.waitForURL("**/hypotheses.html");
     await page.waitForFunction(()=>document.querySelectorAll(".case-tile").length>0);

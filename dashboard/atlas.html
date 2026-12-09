@@ -8,6 +8,7 @@
   <title>CAIRN | Alternative Indicator Early Warning</title>
   <link rel="stylesheet" href="dashboard/atlas.css">
   <link rel="stylesheet" href="dashboard/cairn-nav.css">
+  <script defer src="dashboard/cairn-nav.js"></script>
 </head>
 <body>
 <a class="cairn-skip-link" href="#cairn-main">Skip to main content</a>
@@ -16,9 +17,21 @@
     <div class="header-title cairn-header-title"><strong>Alternative-Indicator Early Warning</strong><span>Corroborated Alternative Indicators for Risk Navigation</span></div>
     <nav class="cairn-nav" aria-label="Primary navigation">
       <a href="./" data-nav="atlas" aria-current="page">Atlas</a>
-      <a href="hypotheses.html" class="hypothesis-link" data-nav="hypotheses">Hypotheses</a>
-      <a href="sources.html" class="source-health-link" data-nav="sources">Sources &amp; status</a>
-      <a href="coverage.html" class="coverage-link" data-nav="coverage">Coverage &amp; gaps</a>
+      <details class="cairn-nav-group" data-nav-group="analysis">
+        <summary>Analysis ▾</summary>
+        <div class="cairn-dropdown">
+          <a href="hypotheses.html" class="hypothesis-link" data-nav="hypotheses">Hypotheses</a>
+          <a href="hypotheses.html?view=radar" data-nav="radar">Global radar</a>
+          <a href="./#tabFamilies" data-nav="families">Indicator families</a>
+        </div>
+      </details>
+      <details class="cairn-nav-group" data-nav-group="health">
+        <summary>Data health ▾</summary>
+        <div class="cairn-dropdown">
+          <a href="sources.html" class="source-health-link" data-nav="sources">Sources &amp; status</a>
+          <a href="coverage.html" class="coverage-link" data-nav="coverage">Coverage &amp; gaps</a>
+        </div>
+      </details>
     </nav>
   </header>
 
@@ -113,17 +126,17 @@
       </section>
       <section class="side-section">
         <h2>Reporting</h2>
-        <label class="toggle-row"><input type="checkbox" id="changedOnly"><span>Only recently changed hotspots</span></label>
+        <label class="toggle-row"><input type="checkbox" id="changedOnly"><span>Changed hotspots only</span></label>
         <label class="toggle-row"><input type="checkbox" id="autoRotate"><span>Slow globe rotation</span></label>
-        <p class="side-hint" id="dataNotice">Loading source-linked reporting…</p>
+        <details class="cairn-secondary-detail"><summary>Coverage &amp; caveats</summary><p class="side-hint" id="dataNotice">Loading source-linked reporting…</p></details>
       </section>
       <section class="side-section">
         <h2>Views</h2>
         <button type="button" class="outline-btn" id="resetView">Reset globe position</button>
-        <button type="button" class="outline-btn" id="openBehavior">Explore behavioral signals in Atlas</button>
-        <button type="button" class="outline-btn" id="openEvaluation">Warning evaluation &amp; source readiness</button>
-        <button type="button" class="outline-btn" id="openPipeline">Why isn’t a report showing?</button>
-        <div class="quick-links"><a href="hypotheses.html">Hypothesis evidence</a><a href="behavior/">Behavioral source detail</a><a href="ops/">Detailed decision briefs</a><a href="classic.html">Classic watchboard</a></div>
+        <button type="button" class="outline-btn" id="openBehavior">Behavioral signals</button>
+        <button type="button" class="outline-btn" id="openEvaluation">Evaluation readiness</button>
+        <button type="button" class="outline-btn" id="openPipeline">Pipeline visibility</button>
+        <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="behavior/">Behavioral</a><a href="ops/">Briefs</a><a href="classic.html">Classic</a></div>
       </section>
     </aside>
 
@@ -162,8 +175,8 @@
       <div class="globe-wrap" id="globeWrap">
         <canvas id="globe" role="img" aria-label="Rotatable globe with country outlines, colored watchspots and reporting locations. Use the watchlist for keyboard access."></canvas>
         <div id="mapTooltip" class="map-tooltip" hidden></div>
-        <div class="map-overlay-note">Drag to rotate · Scroll to zoom (40× maximum) · Double-click to center · Open a sourced notice and select Focus on sourced area</div>
-        <details class="cairn-map-method"><summary>Map location precision</summary><div class="geographic-note">Theater anchors and GCC reference overlays are approximate. Not incident coordinates or official command boundaries.</div></details>
+        <div class="map-overlay-note">Drag to rotate · Scroll to zoom · Double-click to center</div>
+        <details class="cairn-map-method"><summary>Map notes</summary><div class="geographic-note">Theater anchors and GCC reference overlays are approximate.</div></details>
       </div>
       <div id="selectedDetail" class="selected-detail" aria-live="polite" hidden></div>
     </main>
@@ -172,14 +185,14 @@
       <div class="watch-heading">
         <h2 id="watchPanelTitle">Watchlist <span id="watchCount"></span></h2>
         <div class="panel-tabs" aria-label="Monitoring views">
-          <button type="button" id="tabFamilies" aria-pressed="false">Indicator families <span id="familyTabCount"></span></button>
+          <button type="button" id="tabFamilies" aria-pressed="false">Families <span id="familyTabCount"></span></button>
           <button type="button" id="tabGlobalSignals" aria-pressed="false">Live tiers <span id="globalSignalsTabCount"></span></button>
-          <button type="button" id="tabAll" class="active" aria-pressed="true">Curated context</button>
-          <button type="button" id="tabNew" aria-pressed="false">Reviewed changes</button>
-          <button type="button" id="tabQueue" aria-pressed="false">Source queue <span id="queueTabCount"></span></button>
+          <button type="button" id="tabAll" class="active" aria-pressed="true">Curated</button>
+          <button type="button" id="tabNew" aria-pressed="false">Changes</button>
+          <button type="button" id="tabQueue" aria-pressed="false">Queue <span id="queueTabCount"></span></button>
           <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>
           <button type="button" id="tabBehavior" aria-pressed="false">Source signals <span id="behaviorTabCount"></span></button>
-          <button type="button" id="tabEvaluation" aria-pressed="false">Evaluation</button>
+          <button type="button" id="tabEvaluation" aria-pressed="false">Eval</button>
         </div>
       </div>
       <div id="queueBanner" class="queue-banner" hidden><strong id="queueBannerCount">0 source reports awaiting review</strong><p>New source reports require assessment.</p><button id="openQueue" type="button">Inspect source queue</button></div>
