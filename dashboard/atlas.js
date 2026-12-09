@@ -554,15 +554,18 @@ function select(h,type="hotspot"){
       '<p><b>So what:</b> '+safe(h.so_what||h.description)+'</p>'+
       '<p><b>Next signpost:</b> '+safe(h.next)+'</p>'+
       '<p><b>Alternative:</b> '+safe(h.alternative)+'</p>'+
-      '<p class="sub">Standing evidence as of '+safe(h.baseline_asof)+'; no automated escalation classification. '+safe(h.review_status)+'</p>'+frictionDetail+link;
+      '<p class="sub">Standing evidence as of '+safe(h.baseline_asof)+'; no automated escalation classification. '+safe(h.review_status)+'</p>'+frictionDetail+link+
+      '<a class="detail-hyp-link" href="hypotheses.html?id='+encodeURIComponent(h.id)+'">Open hypothesis workbench &amp; rate evidence →</a>';
   }else if(type==="globe_event"){
     const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
+    const qHint=(h.title||"").replace(/^GPSJam\s+/i,"").replace(/^OONI\s+[A-Z]{2}\s+/i,"").split(/[:—-]/)[0].trim();
+    const radarHref='hypotheses.html?view=radar&q='+encodeURIComponent(qHint);
     panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
       '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
       '<p class="sub">'+safe(h.category||"Live signal")+' · '+safe(h.provider||"source")+' · '+safe(h.observed_at||"time not supplied")+'</p>'+
       '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
       '<p><b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p>'+
-      source;
+      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Cross-check in Pre-News Radar →</a></div>';
   }else{
     const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
     panel.innerHTML='<div class="detail-top"><h3>'+safe(h.title)+'</h3><button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
@@ -2265,7 +2268,8 @@ function renderExecutiveBrief(){
     '<span>'+activeCount+' Active</span> · <span>'+escCount+' Escalation</span>'+
     (preCount?' · <span>'+preCount+' Pre-media alerts</span>':'')+
     (gdeltCount?' · <span>'+gdeltCount+' GDELT claims tested</span>':'')+
-    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html#preNewsWorkbench">Emergent hypotheses &amp; GDELT claims →</a></div>';
+    (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT clusters</span>':'')+
+    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Global Pre-News &amp; Emergent Radar →</a></div>';
   host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const ev=topEvents[Number(btn.dataset.execIdx)];
