@@ -46,10 +46,12 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator(".watch-card").count(),10);
   // The source queue must remain discoverable even with zero accepted reports.
 
+  await page.locator(".panel-more-tabs summary").click();
   await page.locator("#tabPipeline").click();
   assert.match(await page.locator("#watchlist").innerText(),/Evidence visibility audit|COUNTS DESCRIBE DIFFERENT FUNNELS/);
   assert.match(await page.locator("#watchlist").innerText(),/No counts are verified threats/i);
   await page.locator("#tabAll").click();
+  await page.locator(".panel-more-tabs summary").click();
   await page.locator("#tabQueue").click();
   assert.match(await page.locator("#watchlist").innerText(),/UNREVIEWED SOURCE EVIDENCE/);
   assert.equal(await page.locator('input[aria-label="Search source queue"]').count(),1);
@@ -95,6 +97,7 @@ const assert = require("node:assert/strict");
   await page.locator("#layerCommands").check();
   await page.locator("#layerReports").uncheck();
   await page.locator("#layerReports").check();
+  await page.locator(".panel-more-tabs summary").click();
   await page.locator("#tabNew").click();
   assert(await page.locator(".watch-card").count()>=0);
   await page.locator("#tabAll").click();
