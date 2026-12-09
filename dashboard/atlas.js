@@ -1535,7 +1535,8 @@ function renderFamiliesList(){
       b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
        '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"descriptive":item.state||"unreviewed")+'</span></div>'+
        '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Aggregate measurement series":familyEvidenceRole(item))+'</strong> · '+
-       safe((item.source_families||[]).join(" · ")||"source")+'</div>';
+       safe((item.source_families||[]).join(" · ")||"source")+
+       (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>';
       b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
         descriptiveFamilyGaugeHtml(item.descriptive_metric)+descriptiveChangeHtml(item.descriptive_change)+familyFacetHtml(item.evidence_facets));
       b.addEventListener("click",()=>openFamilyWorkspace(item));
