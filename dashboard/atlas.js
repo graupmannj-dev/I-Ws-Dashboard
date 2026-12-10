@@ -1144,17 +1144,15 @@ function renderBehaviorList(){
   }
   const health=document.createElement("div");
   health.innerHTML=behaviorHealthTable(b);frag.appendChild(health);
-  if(visibility){
-    const funnel=document.createElement("details");funnel.className="meta-drill";
-    funnel.innerHTML='<summary>Pipeline counts &amp; source provenance ('+safe(visibility.latest_registry_record_count)+' records)</summary>'+
-      '<p><b>'+safe(visibility.latest_registry_record_count)+'</b> current · <b>'+
+  const funnel=document.createElement("details");funnel.className="meta-drill";
+  funnel.innerHTML='<summary>Pipeline counts &amp; source provenance'+(visibility?' ('+safe(visibility.latest_registry_record_count)+' records)':'')+'</summary>'+
+    (visibility?'<p><b>'+safe(visibility.latest_registry_record_count)+'</b> current · <b>'+
       safe(visibility.recent_unique_record_count_72h)+'</b> 72h unique · <b>'+
       safe(visibility.latest_registry_newly_observed_count)+'</b> new · <b>'+
       safe(visibility.recent_unlocated_count_72h)+'</b> unlocated · <b>'+
-      safe(visibility.shared_exact_geography_keys_across_behavior_families)+'</b> shared keys</p>'+
-      '<p>Source time: '+safe(b.source_generated_at)+' · '+safe(state.behaviorRemoteStatus)+'</p></details>';
-    frag.appendChild(funnel);
-  }
+      safe(visibility.shared_exact_geography_keys_across_behavior_families)+'</b> shared keys</p>':'')+
+    '<p>Source time: '+safe(b.source_generated_at)+' · '+safe(state.behaviorRemoteStatus)+'</p></details>';
+  frag.appendChild(funnel);
   list.appendChild(frag);
 }
 /* Public AIBA performance-readiness tab. Private tipper ledgers are NOT
