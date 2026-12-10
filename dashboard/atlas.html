@@ -21,7 +21,6 @@
         <summary>Analysis ▾</summary>
         <div class="cairn-dropdown">
           <a href="hypotheses.html" class="hypothesis-link" data-nav="hypotheses">Hypotheses</a>
-          <a href="hypotheses.html?view=radar" data-nav="radar">Global radar</a>
           <a href="./#tabFamilies" data-nav="families">Indicator families</a>
         </div>
       </details>
@@ -131,12 +130,13 @@
         <details class="cairn-secondary-detail"><summary>Coverage &amp; caveats</summary><p class="side-hint" id="dataNotice">Loading source-linked reporting…</p></details>
       </section>
       <section class="side-section">
-        <h2>Views</h2>
         <button type="button" class="outline-btn" id="resetView">Reset globe position</button>
-        <button type="button" class="outline-btn" id="openBehavior">Behavioral signals</button>
-        <button type="button" class="outline-btn" id="openEvaluation">Evaluation readiness</button>
-        <button type="button" class="outline-btn" id="openPipeline">Pipeline visibility</button>
-        <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="behavior/">Behavioral</a><a href="ops/">Briefs</a><a href="classic.html">Classic</a></div>
+        <details class="cairn-secondary-detail" id="sidebarDiagnostics"><summary>Diagnostics &amp; other views</summary>
+          <button type="button" class="outline-btn" id="openBehavior">Behavioral signals</button>
+          <button type="button" class="outline-btn" id="openEvaluation">Evaluation readiness</button>
+          <button type="button" class="outline-btn" id="openPipeline">Pipeline visibility</button>
+          <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="behavior/">Behavioral</a><a href="ops/">Briefs</a><a href="classic.html">Classic</a></div>
+        </details>
       </section>
     </aside>
 
@@ -159,11 +159,6 @@
           <span id="restrictionLiveStatus" class="restriction-live-status" role="status">Restriction feed pending</span>
         </div>
       </div>
-      <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
-        <span>Aggregate comparison availability: not yet loaded</span>
-        <a href="coverage.html">Coverage &amp; history →</a>
-        <small id="aggregateChangeSummary" style="flex-basis:100%">Comparison history: not yet loaded</small>
-      </div>
       <section id="discoveryDrawer" class="discovery-drawer" aria-label="Unlocated discovery leads" hidden>
         <div class="discovery-drawer-header">
           <div><strong>Unlocated discovery leads</strong><p>Investigatory observations without verified incident coordinates. Not plotted as invented locations.</p></div>
@@ -179,32 +174,41 @@
         <details class="cairn-map-method"><summary>Map notes</summary><div class="geographic-note">Theater anchors and GCC reference overlays are approximate.</div></details>
       </div>
       <div id="selectedDetail" class="selected-detail" aria-live="polite" hidden></div>
+      <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
+        <span>Aggregate comparison availability: not yet loaded</span>
+        <a href="coverage.html">Coverage &amp; history →</a>
+        <small id="aggregateChangeSummary" style="flex-basis:100%">Comparison history: not yet loaded</small>
+      </div>
     </main>
 
     <aside class="watch-panel" aria-label="CAIRN alternative indicator evidence, conventional context and warning evaluation">
       <div class="watch-heading">
         <h2 id="watchPanelTitle">Watchlist <span id="watchCount"></span></h2>
         <div class="panel-tabs" aria-label="Monitoring views">
-          <button type="button" id="tabFamilies" aria-pressed="false">Families <span id="familyTabCount"></span></button>
-          <button type="button" id="tabGlobalSignals" aria-pressed="false">Live tiers <span id="globalSignalsTabCount"></span></button>
-          <button type="button" id="tabAll" class="active" aria-pressed="true">Curated</button>
-          <button type="button" id="tabNew" aria-pressed="false">Changes</button>
-          <button type="button" id="tabQueue" aria-pressed="false">Queue <span id="queueTabCount"></span></button>
-          <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>
-          <button type="button" id="tabBehavior" aria-pressed="false">Source signals <span id="behaviorTabCount"></span></button>
-          <button type="button" id="tabEvaluation" aria-pressed="false">Eval</button>
+          <button type="button" id="tabFamilies" aria-pressed="false">Signals <span id="familyTabCount"></span></button>
+          <button type="button" id="tabGlobalSignals" aria-pressed="false">Live events <span id="globalSignalsTabCount"></span></button>
+          <button type="button" id="tabAll" class="active" aria-pressed="true">Watchlist</button>
+          <details class="panel-more-tabs">
+            <summary aria-label="More views and diagnostics">⋯</summary>
+            <div class="panel-more-menu">
+              <button type="button" id="tabNew" aria-pressed="false">Changes</button>
+              <button type="button" id="tabQueue" aria-pressed="false">Queue <span id="queueTabCount"></span></button>
+              <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>
+              <button type="button" id="tabBehavior" aria-pressed="false">Source signals <span id="behaviorTabCount"></span></button>
+              <button type="button" id="tabEvaluation" aria-pressed="false">Evaluation</button>
+            </div>
+          </details>
         </div>
       </div>
-      <div id="queueBanner" class="queue-banner" hidden><strong id="queueBannerCount">0 source reports awaiting review</strong><p>New source reports require assessment.</p><button id="openQueue" type="button">Inspect source queue</button></div>
+      <div id="queueBanner" class="queue-banner" hidden><strong id="queueBannerCount">0 source reports awaiting review</strong><button id="openQueue" type="button">Inspect</button></div>
       <section class="friction-briefing" id="frictionBriefing" aria-label="Cross-source early-warning briefing">
         <div class="friction-head">
           <strong>Cross-source I&W</strong>
-          <span class="friction-mode">SHADOW · NOT A THREAT RATING</span>
+          <button id="frictionExpand" type="button" class="friction-expand" aria-expanded="false">Expand</button>
         </div>
-        <p class="friction-summary" id="frictionSummary">Checking structural-friction collection coverage…</p>
-        <p class="friction-time" id="frictionTime">No source briefing available</p>
+        <p class="friction-summary" id="frictionSummary">Checking coverage…</p>
+        <p class="friction-time" id="frictionTime"></p>
         <div id="frictionHighlights" class="friction-highlights"></div>
-        <button id="frictionExpand" type="button" class="friction-expand" aria-expanded="false">Show all theater syntheses</button>
       </section>
       <div class="watchlist" id="watchlist"><p class="empty">Loading watchspots…</p></div>
       <div class="watch-footer"><span id="watchFoot">Current case states</span><a id="watchDetailLink" href="ops/">Full analysis →</a></div>

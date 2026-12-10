@@ -147,6 +147,7 @@ function mockBehavior(stamp){
     const originalWatchCount=await page.locator("#watchlist .watch-card").count();
     assert(originalWatchCount>0);
     assert.equal(await page.locator("#tabBehavior").count(),1);
+    await page.locator(".panel-more-tabs summary").click();
     assert.match(await page.locator("#behaviorTabCount").innerText(),/2/);
     await page.locator("#tabBehavior").click();
     assert.equal(await page.locator("#tabBehavior").getAttribute("aria-pressed"),"true");
@@ -186,6 +187,7 @@ function mockBehavior(stamp){
     assert.equal(await page.locator("#frictionBriefing").isVisible(),true);
     assert.equal(await page.locator("#watchlist .watch-card").count(),originalWatchCount);
     assert.equal(await page.locator("#watchDetailLink").getAttribute("href"),"ops/");
+    await page.locator("#sidebarDiagnostics summary").click();
     await page.locator("#openBehavior").click();
     assert.equal(await page.locator("#tabBehavior").getAttribute("aria-pressed"),"true");
     // The tab also fetches newer public evidence-branch source records,
@@ -197,6 +199,7 @@ function mockBehavior(stamp){
     await page.route("**/aiba-feed-data/observations/latest/behavioral_fusion.json",
       route=>route.fulfill({json:rawLive}));
     await page.reload({waitUntil:"networkidle"});
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabBehavior").click();
     await page.waitForFunction(()=>document.querySelector("#watchlist").textContent.includes("public evidence branch snapshot"));
     assert.match(await page.locator("#watchlist").innerText(),/SOURCE SNAPSHOT WITHIN 90 MIN/);
@@ -208,6 +211,7 @@ function mockBehavior(stamp){
       route=>route.fulfill({status:503,body:"Simulated second outage"}));
     stamp=new Date(Date.now()-4*3600*1000).toISOString();
     await page.reload({waitUntil:"networkidle"});
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabBehavior").click();
     assert.match(await page.locator("#watchlist").innerText(),/STALE OR UNVERIFIED SNAPSHOT/);
     assert.match(await page.locator("#watchlist").innerText(),/Historical context only/i);
@@ -217,7 +221,9 @@ function mockBehavior(stamp){
     fixtureMode="funnel";
     stamp=new Date(Date.now()-10*60000).toISOString();
     await page.reload({waitUntil:"networkidle"});
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabBehavior").click();
+    await page.locator(".behavior-panel-body .meta-drill summary").click();
     const text=await page.locator("#watchlist").innerText();
     assert.match(text,/377/);
     assert.match(text,/171/);

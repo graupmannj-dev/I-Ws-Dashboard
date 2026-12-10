@@ -43,7 +43,7 @@ const origin="http://127.0.0.1:8765";
         await page.keyboard.press("Enter");
         assert.equal(await page.locator("#cairn-main").evaluate(e=>document.activeElement===e),true,"Bypass focuses main");
         const links=page.locator(".cairn-topbar nav.cairn-nav a[data-nav]");
-        assert.equal(await links.count(),6,"Six navigation destinations across Atlas, Analysis, and Data health");
+        assert.equal(await links.count(),5,"Five navigation destinations across Atlas, Analysis, and Data health");
         assert.equal(await page.locator(".cairn-nav[aria-label='Primary navigation']").count(),1);
         assert.equal(await page.locator(".cairn-nav [data-nav='atlas']").isVisible(),true);
         assert.equal(await page.locator(".cairn-nav [data-nav-group='analysis'] summary").isVisible(),true);

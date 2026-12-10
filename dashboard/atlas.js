@@ -565,7 +565,7 @@ function select(h,type="hotspot"){
     panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
       '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
       '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Cross-check in Pre-News Radar →</a></div>'+
+      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Cross-check emergent signals →</a></div>'+
       '<details class="meta-drill"><summary>Metadata &amp; timestamps</summary>'+
       '<p><b>Category:</b> '+safe(h.category||"Live signal")+' · <b>Provider:</b> '+safe(h.provider||"source")+'</p>'+
       '<p><b>Observed:</b> '+safe(h.observed_at||"time not supplied")+' · <b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p></details>';
@@ -590,39 +590,35 @@ function renderFriction(){
   const summary=$("frictionSummary"),time=$("frictionTime");
   const list=$("frictionHighlights"),expand=$("frictionExpand");
   if(!validFriction(f)){
-    summary.textContent="Structural-friction feeds have not produced a usable briefing.";
-    time.textContent="Collection coverage unavailable, not an all-clear.";
+    summary.textContent="Structural-friction briefing unavailable.";
+    time.textContent="Coverage unavailable.";
     list.replaceChildren();expand.hidden=true;return;
   }
   const stamp=Date.parse(f.generated_at||"");
   const age=Number.isFinite(stamp)?(Date.now()-stamp)/3600000:Infinity;
   const fresh=age>=0&&age<=3&&f.fresh_snapshot!==false;
   const gaps=Array.isArray(f.coverage_gaps)?f.coverage_gaps:[];
-  summary.textContent=f.executive_summary||"No source-separated synthesis available.";
-  const skill=f.validation?.status||"not_estimable";
-  time.textContent=(fresh?"Source briefing: ":"STALE SOURCE BRIEFING: ")+
-    (f.generated_at||"unknown UTC time")+
-    " · "+state.frictionRemoteStatus+
-    " · "+(gaps.length?"Gaps: "+gaps.join(", "):"Monitored feeds reported")+
-    " · Forecast skill: "+(skill==="not_estimable"?"not estimable":"descriptive labels only");
   const review=f.cases.filter(c=>c.executive_eligible===true);
   const investigatory=f.cases.filter(c=>["multi_stream_review","source_review","baseline_review"].includes(c.triage)&&!c.executive_eligible);
+  summary.textContent=f.executive_summary||(review.length?review.length+" early indicator(s)":investigatory.length+" investigatory leads");
+  const skill=f.validation?.status||"not_estimable";
+  time.textContent=(fresh?"Source briefing: ":"STALE SOURCE BRIEFING: ")+
+    (f.generated_at||"unknown")+" · "+state.frictionRemoteStatus+
+    " · "+(gaps.length?"Gaps: "+gaps.join(", "):"Monitored feeds reported")+
+    " · Skill: "+(skill==="not_estimable"?"not estimable":"descriptive only");
   const shown=state.frictionShowAll?f.cases:review.slice(0,3);
   if(!shown.length){
-    list.innerHTML='<div class="friction-highlight"><span class="sub">No source signal yet clears the executive materiality gate. '+
-      investigatory.length+' investigatory leads retained below; absence of promotion is not an all-clear.</span></div>';
+    list.innerHTML='<div class="friction-highlight"><span class="sub">No promoted indicators; '+investigatory.length+' investigatory leads.</span></div>';
   }else{
     list.innerHTML=shown.map(c=>
       '<div class="friction-highlight"><strong>'+safe(c.title)+'</strong>'+
-      '<span class="sub">'+safe(c.executive_eligible?'EARLY INDICATOR · '+(c.publication_basis||"provisional"):'INVESTIGATORY · not promoted')+'</span>'+
+      '<span class="sub">'+safe(c.executive_eligible?'EARLY INDICATOR · '+(c.publication_basis||"provisional"):'INVESTIGATORY')+'</span>'+
       '<span class="sub"><b>Change:</b> '+safe(c.what_changed)+'</span>'+
       '<span class="sub"><b>So what:</b> '+safe(c.so_what)+'</span>'+
-      '<span class="sub"><b>Compared to baseline:</b> '+safe(c.baseline_context||"Not characterized")+'</span>'+
-      '<span class="sub"><b>Alternative:</b> '+safe(c.alternative)+'</span>'+
       '<span class="sub"><b>Next signpost:</b> '+safe(c.next_signpost)+'</span></div>').join("");
   }
   expand.hidden=!f.cases.length;
-  expand.textContent=state.frictionShowAll?"Show material changes only":"Show all theater syntheses";
+  expand.textContent=state.frictionShowAll?"Collapse":"All ("+f.cases.length+")";
   expand.setAttribute("aria-expanded",state.frictionShowAll?"true":"false");
   $("frictionBriefing").classList.toggle("expanded",state.frictionShowAll);
 }
@@ -1059,57 +1055,23 @@ function renderBehaviorList(){
   $("watchFoot").textContent="Investigatory sources, not issued forecasts.";
   const frag=document.createElement("div");
   frag.className="behavior-panel-body";
+  const stamp=Number.isFinite(age)&&age>=0?Math.round(age)+"m ago":"clock unverified";
   const introduction=document.createElement("div");
   introduction.className="behavior-overview"+(recent?"":" stale");
-  const stamp=Number.isFinite(age)&&age>=0?Math.round(age)+" minutes old":"clock/source time inconsistent";
-  introduction.innerHTML='<strong>Behavioral discovery · SHADOW ONLY</strong>'+
-    '<span class="behavior-status">'+(recent?"SOURCE SNAPSHOT WITHIN 90 MIN":"STALE OR UNVERIFIED SNAPSHOT")+'</span>'+
-    '<p>As of '+safe(b.source_generated_at)+' · '+safe(stamp)+
-    ' · '+safe(state.behaviorRemoteStatus)+'. Unreviewed source observations, not confirmed preparations or attack forecasts.</p>'+
-    '<div class="behavior-counts"><span><b>'+safe(b.cross_family_count_total)+'</b> cross-family reviews</span>'+
-    '<span><b>'+safe(b.single_source_count_total)+'</b> new source leads</span></div>'+
-    (recent?'':'<p class="behavior-caution">Historical context only: source freshness failed the 90-minute pilot gate. No current all-clear may be inferred.</p>');
+  introduction.innerHTML='<span class="behavior-status">'+(recent?"SOURCE SNAPSHOT WITHIN 90 MIN":"STALE OR UNVERIFIED SNAPSHOT")+'</span>'+
+    '<div class="behavior-counts"><span><b>'+safe(b.cross_family_count_total)+'</b> cross-family</span>'+
+    '<span><b>'+safe(b.single_source_count_total)+'</b> single-source leads</span>'+
+    '<span>'+safe(stamp)+'</span></div>'+
+    (recent?'':'<p class="behavior-caution">Historical context only (snapshot > 90m).</p>');
   frag.appendChild(introduction);
-  if(visibility){
-    const funnel=document.createElement("div");funnel.className="behavior-funnel";
-    funnel.innerHTML='<h3>Observation-to-review pipeline</h3>'+
-      '<p><b>'+safe(visibility.latest_registry_record_count)+'</b> current normalized records · '+
-      '<b>'+safe(visibility.recent_unique_record_count_72h)+'</b> unique observations over 72h · '+
-      '<b>'+safe(visibility.latest_registry_newly_observed_count)+'</b> new this collection</p>'+
-      '<p><b>'+safe(visibility.recent_unlocated_count_72h)+'</b> of the recent records lack a comparable geographic key; '+
-      '<b>'+safe(visibility.shared_exact_geography_keys_across_behavior_families)+
-      '</b> exact place keys have more than one behavioral source family.</p>'+
-      '<p class="behavior-caution">Cross-family nominations require both a matching source geography and a new record in this collection. '+
-      'These counts diagnose the gate; they do not certify source independence, benign conditions, or threat preparation.</p>';
-    frag.appendChild(funnel);
-  }
   const relationships=b.report_relationships;
   if(relationships){
     const head=document.createElement("h3");head.className="behavior-section-title";
-    head.textContent="Possible event/report links · NOT corroboration";
+    head.textContent="Possible event/report links";
     frag.appendChild(head);
-    const explain=document.createElement("p");explain.className="behavior-empty";
-    explain.textContent=relationships.records_examined+" monitored source observations; "+
-      relationships.eligible_event_reporting_records+
-      " eligible for incident-report text matching. "+
-      (relationships.same_document_group_count_total||0)+
-      " repeated source-document groups · "+
-      (relationships.possible_same_source_story_count_total||0)+
-      " possible same-story syndications · "+
-      (relationships.possible_same_event_count_total||0)+
-      " possible same-event pairs · "+
-      (relationships.related_reporting_count_total||0)+
-      " related-reporting pairs. Publisher origin and event site are different fields.";
-    frag.appendChild(explain);
-    if(relationships.input_truncated||relationships.pairwise_comparisons_capped||
-       relationships.candidate_groups_truncated){
-      const caution=document.createElement("p");caution.className="behavior-caution";
-      caution.textContent="Matching is bounded or truncated; this is NOT an exhaustive deduplication.";
-      frag.appendChild(caution);
-    }
     if(!relationships.candidate_groups.length){
       const p=document.createElement("p");p.className="behavior-empty";
-      p.textContent="No report relationships cleared the current conservative candidate threshold.";
+      p.textContent="No candidate report links.";
       frag.appendChild(p);
     }
     for(const g of relationships.candidate_groups){
@@ -1117,15 +1079,13 @@ function renderBehaviorList(){
       item.className="watch-card relationship-card";
       const label=g.status==="shared_source_document_unreviewed"?
         "SHARED SOURCE":g.status==="possible_same_source_story_unreviewed"?
-        "POSSIBLE SYNDICATION":g.status==="possible_same_event_unreviewed"?
-        "POSSIBLE SAME EVENT":"RELATED REPORTING";
+        "SYNDICATION":g.status==="possible_same_event_unreviewed"?
+        "POSSIBLE SAME EVENT":"RELATED";
       const row=g.source_reports[0];
       item.innerHTML='<div class="watch-card-head"><strong>'+
-        safe(row?.title||"Unreviewed report relationship")+
+        safe(row?.title||"Unreviewed report link")+
         '</strong><span class="behavior-status">'+safe(label)+'</span></div>'+
-        '<p>'+safe(g.match_basis||"Needs review")+
-        ' · '+safe(g.source_reports.length)+' displayed source records</p>'+
-        '<small>Not evidence of independent confirmation or imminent action</small>';
+        '<p>'+safe(g.source_reports.length)+' linked reports · unreviewed</p>';
       item.addEventListener("click",()=>openReportRelationship(g));
       frag.appendChild(item);
     }
@@ -1167,32 +1127,32 @@ function renderBehaviorList(){
     const historical=document.createElement("h3");historical.className="behavior-section-title";
     historical.textContent="Recent source observations · 72h (NOT warnings)";
     frag.appendChild(historical);
-    const note=document.createElement("p");note.className="behavior-empty";
-    note.textContent="Observed records retained from the prior 72 hours, shown even when nothing is new in the latest collection. " +
-      "A bounded source sample; no hostile intent or incident location is inferred.";
-    frag.appendChild(note);
     for(const row of context){
       const btn=document.createElement("button");btn.type="button";
       btn.className="watch-card behavior-history-card";
       btn.innerHTML='<div class="watch-card-head"><strong>'+safe(row.title||row.observation_id)+
         '</strong><span class="behavior-status">OBSERVED</span></div>'+
         '<p>'+safe(row.source_family||"source")+" · "+safe(row.provider||"provider unknown")+
-        ' · '+safe(row.geography?.label||"Location not verified")+'</p>'+
-        '<small>First observed '+safe(row.first_observed_at||"unknown")+
-        (row.requires_geolocation?" · GEOGRAPHY UNVERIFIED":"")+'</small>';
+        ' · '+safe(row.geography?.label||"Location not verified")+'</p>';
       btn.addEventListener("click",()=>selectBehavior(row,"lead"));
       frag.appendChild(btn);
     }
   }else if(visibility&&visibility.recent_unique_record_count_72h>0){
     const p=document.createElement("p");p.className="behavior-empty";
-    p.textContent="Recent observations exist but no inspectable sample was published. This is a publication/visibility gap.";
+    p.textContent="Recent observations exist but no sample was published.";
     frag.appendChild(p);
   }
   const health=document.createElement("div");
   health.innerHTML=behaviorHealthTable(b);frag.appendChild(health);
-  const note=document.createElement("p");note.className="behavior-disclaimer";
-  note.textContent="No behavioral observations are plotted as event coordinates, promoted to hotspot severity, or scored as validated early warnings.";
-  frag.appendChild(note);
+  const funnel=document.createElement("details");funnel.className="meta-drill";
+  funnel.innerHTML='<summary>Pipeline counts &amp; source provenance'+(visibility?' ('+safe(visibility.latest_registry_record_count)+' records)':'')+'</summary>'+
+    (visibility?'<p><b>'+safe(visibility.latest_registry_record_count)+'</b> current · <b>'+
+      safe(visibility.recent_unique_record_count_72h)+'</b> 72h unique · <b>'+
+      safe(visibility.latest_registry_newly_observed_count)+'</b> new · <b>'+
+      safe(visibility.recent_unlocated_count_72h)+'</b> unlocated · <b>'+
+      safe(visibility.shared_exact_geography_keys_across_behavior_families)+'</b> shared keys</p>':'')+
+    '<p>Source time: '+safe(b.source_generated_at)+' · '+safe(state.behaviorRemoteStatus)+'</p></details>';
+  frag.appendChild(funnel);
   list.appendChild(frag);
 }
 /* Public AIBA performance-readiness tab. Private tipper ledgers are NOT
@@ -1237,32 +1197,17 @@ function renderEvaluationList(){
   const observedAsOf=b?.source_generated_at||e.observation.behavioral_source_asof;
   const frag=document.createElement("div");frag.className="evaluation-panel-body";
   const hero=document.createElement("section");hero.className="evaluation-hero";
-  hero.innerHTML='<strong>Prospective I&W evaluation</strong>'+
-    '<span class="evaluation-state">SKILL NOT YET ESTABLISHED</span>'+
-    '<p>The source engine can nominate investigative signals; it has not supplied an independently verified prospective forecast dataset to this public dashboard. Signed mechanism tests are not operational predictions.</p>';
-  frag.appendChild(hero);
-  const title=document.createElement("h3");title.className="behavior-section-title";
-  title.textContent="Current collection readiness";frag.appendChild(title);
-  const ready=document.createElement("section");ready.className="evaluation-readiness";
   const ageLabel=Number.isFinite(age)&&age>=0?Math.round(age)+" min old":
-    (observedAsOf?"snapshot freshness unverified":"source snapshot unavailable");
-  ready.innerHTML='<div class="evaluation-sensor-status">'+
-    '<strong>'+(current?"Snapshot recent":"Snapshot stale or unavailable")+'</strong>'+
-    '<span>'+safe(observedAsOf||"No observed source time")+'</span></div>'+
-    '<p>Last source timestamp: '+safe(ageLabel)+
-    '. The 90-minute freshness gate checks snapshot age, <b>not source completeness</b>.</p>'+
-    '<p>Source adapters represented: <b>'+safe(observed??"unavailable")+'</b>'+
-    '; bounded or degraded: <b>'+safe(impaired??"unavailable")+'</b>.</p>'+
-    '<p class="evaluation-note">Unobserved time/geography remains UNKNOWN. Collection gaps cannot be scored as quiet periods.</p>';
-  frag.appendChild(ready);
-  const scores=document.createElement("h3");scores.className="behavior-section-title";
-  scores.textContent="Warning performance · not estimable";frag.appendChild(scores);
+    (observedAsOf?"unverified":"unavailable");
+  hero.innerHTML='<div class="detail-top"><strong>Warning evaluation</strong><span class="evaluation-state">SKILL NOT YET ESTABLISHED</span></div>'+
+    '<p class="sub"><b>'+(current?"Snapshot recent":"Snapshot stale or unavailable")+'</b> ('+safe(ageLabel)+') · Source adapters represented: <b>'+safe(observed??"unavailable")+'</b> · bounded or degraded: <b>'+safe(impaired??"unavailable")+'</b></p>';
+  frag.appendChild(hero);
   const tiles=document.createElement("div");tiles.className="evaluation-metrics";
   const items=[
-    ["Verified pre-news lead time","median_verified_prepublication_lead_seconds"],
-    ["False alarms per analyst-day","false_alarms_per_analyst_day"],
+    ["Pre-news lead time","median_verified_prepublication_lead_seconds"],
+    ["False alarms/day","false_alarms_per_analyst_day"],
     ["Missed-event recall","recall_against_registered_outcomes"],
-    ["Forecast calibration","brier_calibration_score"],
+    ["Calibration score","brier_calibration_score"],
   ];
   for(const [name,key] of items){
     const tile=document.createElement("div");tile.className="evaluation-metric";
@@ -1270,28 +1215,17 @@ function renderEvaluationList(){
     // external or unchecked summary cannot be rendered as validated skill.
     const value=e.metrics[key];
     tile.innerHTML='<small>'+safe(name)+'</small><strong>'+
-      (value===null?"—":"Unavailable")+'</strong><span>Not independently verified</span>';
+      (value===null?"—":"Unavailable")+'</strong><span>Unverified</span>';
     tiles.appendChild(tile);
   }
   frag.appendChild(tiles);
-  const gate=document.createElement("h3");gate.className="behavior-section-title";
-  gate.textContent="Evidence needed before claiming skill";frag.appendChild(gate);
-  const gates=document.createElement("ol");gates.className="evaluation-gates";
-  for(const text of [
-    "Freeze genuinely prospective source-coverage frames and monitored risk sets.",
-    "Independently timestamp real, analyst-reviewed actor/action/horizon forecasts.",
-    "Establish original public-report chronology, not GDELT ingestion time.",
-    "Adjudicate outcome and non-event windows against independent sources.",
-    "Count misses, exposure time, outages and analyst burden before calculating skill.",
-  ]){
-    const li=document.createElement("li");li.textContent=text;gates.appendChild(li);
-  }
-  frag.appendChild(gates);
-  const link=document.createElement("p");link.className="evaluation-note";
-  link.innerHTML='Private ledger scoring and witness workflows stay off this public site. '+
-    '<a href="https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/workflows/aiba-shadow-readiness-manual.yml" target="_blank" rel="noopener noreferrer">Manual source readiness check</a>'+
-    ' · <a href="https://github.com/graupmannj-dev/I-Ws-Dashboard/blob/main/docs/AIBA_SIGNED_TIPPER_LEDGER_ANCHORS.md" target="_blank" rel="noopener noreferrer">Witness protocol</a>';
-  frag.appendChild(link);
+  const meta=document.createElement("details");meta.className="meta-drill";
+  meta.innerHTML='<summary>Methodology &amp; readiness requirements</summary>'+
+    '<p><b>Snapshot time:</b> '+safe(observedAsOf||"unavailable")+'</p>'+
+    '<p>The 90-minute freshness gate checks snapshot age, <b>not source completeness</b>. Unobserved time/geography remains UNKNOWN; collection gaps cannot be scored as quiet periods.</p>'+
+    '<p>The source engine nominates investigative signals; it has not supplied an independently verified prospective forecast dataset.</p>'+
+    '<p><a href="https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/workflows/aiba-shadow-readiness-manual.yml" target="_blank" rel="noopener noreferrer">Manual readiness check</a> · <a href="https://github.com/graupmannj-dev/I-Ws-Dashboard/blob/main/docs/AIBA_SIGNED_TIPPER_LEDGER_ANCHORS.md" target="_blank" rel="noopener noreferrer">Witness protocol</a></p>';
+  frag.appendChild(meta);
   list.appendChild(frag);
 }
 
@@ -1299,10 +1233,11 @@ function renderEvaluationList(){
  * never implies independent corroboration or a measured z-score. */
 /* Two deliberately independent dimensions: calibrated magnitude and
  * source-facet evidence. Missing calibration is not zero deviation. */
-function familyGaugeHtml(metric){
+function familyGaugeHtml(metric, showUncalibrated=false){
   const m=metric&&typeof metric==="object"?metric:{};
   const z=Number(m.z_score);
   const calibrated=m.status==="calibrated_metric"&&m.z_score!==null&&m.z_score!==undefined&&Number.isFinite(z);
+  if(!calibrated&&!showUncalibrated)return "";
   const score=calibrated?Math.round(z*100)/100:null;
   const pos=calibrated?Math.max(0,Math.min(100,50+10*z)):null;
   const label=calibrated?
@@ -1486,7 +1421,7 @@ function renderFamiliesList(){
   list.classList.remove("evaluation-view");
   list.replaceChildren();
   $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Indicator families ";
+  $("watchPanelTitle").firstChild.textContent="Signals ";
   $("watchDetailLink").href="behavior/";
   $("watchDetailLink").textContent="Collector details →";
   const d=state.atlas?.dynamic_bins;
@@ -1572,7 +1507,7 @@ function selectFamily(f){
     ' · <b>Corroboration:</b> '+safe(f.kind==="analytical_topic_family"?
        "Shared reporting topic. "+familyEvidenceCountLabel(f):
        "Unreviewed; "+familyEvidenceCountLabel(f))+'</p>';
-  item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
+  item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric,true))+
     descriptiveFamilyGaugeHtml(f.descriptive_metric)+descriptiveChangeHtml(f.descriptive_change,true)+familyFacetHtml(f.evidence_facets));
   const hasTopicNotices=appendTopicNoticeGroups(f,item);
   if(!hasTopicNotices){
@@ -1863,18 +1798,7 @@ function renderPipelineList(){
     box.appendChild(row);
   }
   list.appendChild(box);
-  const p=document.createElement("p");p.className="behavior-caution";
-  p.textContent="The "+f.source_queue_displayed+" displayed queue entries are capped from "+
-    f.source_queue_total_before_cap+" total. Intake source, dated timeline and reviewed assessment have different eligibility rules. Source monitoring gaps cannot be interpreted as no events.";
-  list.appendChild(p);
-  const guide=document.createElement("div");guide.className="pipeline-guide";
-  guide.innerHTML='<h3>Where reporting can stop</h3>'+
-    '<p><b>Intake:</b> source supplied and validated? Duplicates collapse to their original information root.</p>'+
-    '<p><b>Time:</b> is an actual source-publication day known? Undated reports remain searchable but are not placed on a dated timeline.</p>'+
-    '<p><b>Geography:</b> does source evidence support case association or location? Unassigned reports remain in the queue rather than at an invented map coordinate.</p>'+
-    '<p><b>Assessment:</b> is there an analyst-reviewed material change? An unreviewed lead never becomes a Critical designation simply through collection.</p>';
-  list.appendChild(guide);
-  const head=document.createElement("h3");head.className="behavior-section-title";head.textContent="Collector coverage and freshness";list.appendChild(head);
+  const head=document.createElement("h3");head.className="behavior-section-title";head.textContent="Collector health";list.appendChild(head);
   const cover=document.createElement("div");cover.className="pipeline-coverage";
   const providers=Array.isArray(f.provider_health)?f.provider_health:[];
   if(!providers.length)cover.textContent="No source family health details in this snapshot.";
@@ -1885,6 +1809,11 @@ function renderPipelineList(){
     cover.appendChild(item);
   }
   list.appendChild(cover);
+  const guide=document.createElement("details");guide.className="meta-drill";
+  guide.innerHTML='<summary>Pipeline rules &amp; funnel notes ('+f.source_queue_displayed+' of '+f.source_queue_total_before_cap+')</summary>'+
+    '<p><b>Intake:</b> duplicates collapse to original root. <b>Time:</b> undated reports stay searchable off timeline.</p>'+
+    '<p><b>Geography:</b> unlocated reports stay out of map coords. <b>Assessment:</b> unreviewed leads stay investigatory.</p></details>';
+  list.appendChild(guide);
 }
 function renderQueueBanner(){
   const count=Number(state.atlas?.intake_queue_new_count)||0;
@@ -1895,7 +1824,7 @@ function renderQueueBanner(){
 function renderGlobeEventsList(){
   const list=$("watchlist");list.classList.remove("behavior-view","evaluation-view");list.replaceChildren();
   $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Live global tiers ";
+  $("watchPanelTitle").firstChild.textContent="Live events ";
   $("watchDetailLink").href="behavior/";
   $("watchDetailLink").textContent="Source status →";
   const evs=selectedGlobeEvents();
@@ -1942,21 +1871,12 @@ function updateWatchlist(){
   if(!hs.length){
     if(state.watchTab==="new"){
       const box=document.createElement("div");box.className="behavior-funnel";
-      box.innerHTML='<h3>No reviewed case-specific developments in this snapshot</h3>'+
-        '<p>The Recent changes view only includes evidence that cleared the existing curated watch-case review or friction-review gates. '+
-        'Unreviewed observations are not automatically promoted to geopolitical developments.</p>';
-      const b=state.behavior;
-      if(b?.discovery_visibility){
-        const p=document.createElement("p");
-        p.textContent=b.discovery_visibility.recent_unique_record_count_72h+
-          " unique source observations exist in the separate 72-hour behavioral history.";
-        box.appendChild(p);
-      }
+      box.innerHTML='<p class="behavior-empty">No reviewed updates in this snapshot.</p>';
       const open=document.createElement("button");open.type="button";
-      open.className="outline-btn";open.textContent="Inspect recent source observations";
+      open.className="outline-btn";open.textContent="Inspect source signals";
       open.addEventListener("click",()=>{state.watchTab="behavior";updateTabs();});
       box.appendChild(open);list.appendChild(box);
-    }else list.innerHTML='<p class="empty">No watch areas match these filters. No Critical classification is inferred automatically.</p>';
+    }else list.innerHTML='<p class="empty">No watch areas match these filters.</p>';
     return;
   }
   for(const h of hs){
@@ -2254,7 +2174,7 @@ function renderExecutiveBrief(){
     '<span>'+activeCount+' Active</span> · <span>'+escCount+' Escalation</span>'+
     (preCount?' · <span>'+preCount+' Pre-media</span>':'')+
     (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT</span>':'')+
-    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Radar →</a></div>';
+    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Emergent checks →</a></div>';
   host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const ev=topEvents[Number(btn.dataset.execIdx)];

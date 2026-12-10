@@ -1,13 +1,13 @@
-/* Shared top-nav dropdown outside-click and Escape handling. */
+/* Shared top-nav and panel menu outside-click and Escape handling. */
 (() => {
 "use strict";
 function groups(){
-  return [...document.querySelectorAll("details.cairn-nav-group")];
+  return [...document.querySelectorAll("details.cairn-nav-group, details.panel-more-tabs")];
 }
 document.addEventListener("click",event=>{
   const target=event.target;
-  const active=target&&target.closest?target.closest("details.cairn-nav-group"):null;
-  if(active&&target.closest(".cairn-dropdown a")){
+  const active=target&&target.closest?target.closest("details.cairn-nav-group, details.panel-more-tabs"):null;
+  if(active&&(target.closest(".cairn-dropdown a")||target.closest(".panel-more-menu button"))){
     active.removeAttribute("open");
     return;
   }

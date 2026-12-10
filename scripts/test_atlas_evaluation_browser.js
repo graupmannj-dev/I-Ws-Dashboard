@@ -45,6 +45,7 @@ const assert=require("node:assert/strict");
     await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length>0);
     const oldCount=await page.locator("#watchlist .watch-card").count();
     assert(oldCount>0);
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabEvaluation").click();
     assert.equal(await page.locator("#tabEvaluation").getAttribute("aria-pressed"),"true");
     assert.match(await page.locator("#watchlist").innerText(),/SKILL NOT YET ESTABLISHED/);
@@ -54,26 +55,32 @@ const assert=require("node:assert/strict");
     assert.equal(await page.locator(".evaluation-metric strong").count(),4);
     for(const label of await page.locator(".evaluation-metric strong").allTextContents())
       assert.equal(label.trim(),"—","Must not imply verified zero or hit rate");
+    await page.locator(".evaluation-panel-body .meta-drill summary").click();
     assert.match(await page.locator("#watchlist").innerText(),/not source completeness/i);
     assert(!((await page.locator("#watchlist").innerText()).includes("100%")));
     assert.equal(await page.locator("#frictionBriefing").isHidden(),true);
     assert.equal(await page.locator("#watchDetailLink").getAttribute("href"),
       "https://github.com/graupmannj-dev/I-Ws-Dashboard/blob/main/docs/AIBA_PROSPECTIVE_SHADOW_PILOT.md");
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabBehavior").click();
     assert.match(await page.locator("#watchPanelTitle").innerText(),/Behavioral signals/);
     await page.locator("#tabAll").click();
     assert.equal(await page.locator("#watchlist .watch-card").count(),oldCount);
+    await page.locator("#sidebarDiagnostics summary").click();
     await page.locator("#openEvaluation").click();
     assert.equal(await page.locator("#tabEvaluation").getAttribute("aria-pressed"),"true");
     // A stale behavior snapshot is NOT a clean warning evaluation.
     mode="old";
     await page.reload({waitUntil:"networkidle"});
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabEvaluation").click();
     assert.match(await page.locator("#watchlist").innerText(),/Snapshot stale or unavailable/);
+    await page.locator(".evaluation-panel-body .meta-drill summary").click();
     assert.match(await page.locator("#watchlist").innerText(),/Unobserved time\/geography remains UNKNOWN/);
     // A bogus aggregate with a purported zero false-alarm rate is ignored.
     mode="corrupt";
     await page.reload({waitUntil:"networkidle"});
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabEvaluation").click();
     assert.match(await page.locator("#watchlist").innerText(),/Evaluation data unavailable/);
     assert.equal(await page.locator(".evaluation-metric").count(),0);
