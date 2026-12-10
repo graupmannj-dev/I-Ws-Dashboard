@@ -51,7 +51,7 @@
       <section class="side-section">
         <h2>Layers</h2>
         <label class="toggle-row"><input type="checkbox" id="layerGlobalSignals" checked><span>Live global signals</span><i class="legend-swatch"></i></label>
-        <label class="toggle-row"><input type="checkbox" id="layerHotspots" checked><span>Curated theaters (context)</span><i class="legend-swatch red"></i></label>
+        <label class="toggle-row"><input type="checkbox" id="layerHotspots"><span>Legacy example theaters</span><i class="legend-swatch red"></i></label>
         <label class="toggle-row"><input type="checkbox" id="layerReports" checked><span>Reporting points</span><i class="legend-dot"></i></label>
         <label class="toggle-row"><input type="checkbox" id="layerCommands"><span>Geographic combatant commands <small>(schematic)</small></span><i class="legend-line"></i></label>
         <label class="toggle-row"><input type="checkbox" id="layerLabels" checked><span>Hotspot labels</span></label>
@@ -183,14 +183,23 @@
 
     <aside class="watch-panel" aria-label="CAIRN alternative indicator evidence, conventional context and warning evaluation">
       <div class="watch-heading">
-        <h2 id="watchPanelTitle">Watchlist <span id="watchCount"></span></h2>
+        <div class="watch-heading-top">
+          <h2 id="watchPanelTitle">Signals <span id="watchCount"></span></h2>
+          <label class="watch-sort-label">Sort
+            <select id="watchSort" aria-label="Sort items">
+              <option value="criticality">Criticality</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+        </div>
         <div class="panel-tabs" aria-label="Monitoring views">
-          <button type="button" id="tabFamilies" aria-pressed="false">Signals <span id="familyTabCount"></span></button>
+          <button type="button" id="tabFamilies" class="active" aria-pressed="true">Signals <span id="familyTabCount"></span></button>
           <button type="button" id="tabGlobalSignals" aria-pressed="false">Live events <span id="globalSignalsTabCount"></span></button>
-          <button type="button" id="tabAll" class="active" aria-pressed="true">Watchlist</button>
           <details class="panel-more-tabs">
             <summary aria-label="More views and diagnostics">⋯</summary>
             <div class="panel-more-menu">
+              <button type="button" id="tabAll" aria-pressed="false">Example theaters (legacy)</button>
               <button type="button" id="tabNew" aria-pressed="false">Changes</button>
               <button type="button" id="tabQueue" aria-pressed="false">Queue <span id="queueTabCount"></span></button>
               <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>

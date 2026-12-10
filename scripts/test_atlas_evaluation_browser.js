@@ -64,6 +64,7 @@ const assert=require("node:assert/strict");
     await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabBehavior").click();
     assert.match(await page.locator("#watchPanelTitle").innerText(),/Behavioral signals/);
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabAll").click();
     assert.equal(await page.locator("#watchlist .watch-card").count(),oldCount);
     await page.locator("#sidebarDiagnostics summary").click();
