@@ -107,37 +107,73 @@ function effectiveWeightFor(f, c, cw){
   if(f?.review)return {weight:f.review.direction==="supports"?1:f.review.direction==="contradicts"?-1:0,isManual:false,isCleared:false};
   return {weight:auto.weight,isManual:false,isCleared:false};
 }
+const EVIDENCE_PRIOR_STRENGTH = 6.0;
+function familyLineageKey(f){
+  const text=[f?.source_mechanism,f?.title,...(f?.sources||[]).map(s=>s?.collection_mode||"")].join(" ").toLowerCase();
+  if(/ooni|voidly/.test(text))return "lineage:ooni_censorship";
+  if(/usgs|gdacs|eonet|bmkg|inmet|swpc|nws/.test(text))return "lineage:hazard_env";
+  if(/official|advisory|travel advice|state department|fcdo/.test(text))return "lineage:official:"+(f?.source_mechanism||"");
+  if(/gdelt/.test(text))return "lineage:gdelt";
+  return "fam:"+(f?.evidence_key||f?.source_mechanism||f?.title||"other");
+}
+function shrunkScale10(supWeight, ctrWeight){
+  const total=supWeight+ctrWeight;
+  if(total<=0)return null;
+  const raw=10.0*(supWeight-ctrWeight)/(total+EVIDENCE_PRIOR_STRENGTH);
+  return Math.round(Math.max(-10,Math.min(10,raw))*100)/100;
+}
 function computeInteractiveBalance(caseOrId, itemKeys){
   if(caseOrId&&typeof caseOrId==="object"&&Array.isArray(caseOrId.families)){
     const c=caseOrId,cw=getCaseWeights(c.id);
-    let sum=0,rated=0,sup=0,ctr=0,neu=0,manual=0,autoCount=0;
+    const groups=new Map();
+    let rated=0,sup=0,ctr=0,neu=0,manual=0,autoCount=0;
     for(const f of c.families){
       const ew=effectiveWeightFor(f,c,cw);
       if(ew.isManual)manual++;
       if(ew.weight!==null){
         if(!ew.isManual&&ew.weight!==0)autoCount++;
         if(ew.isManual||ew.weight!==0){
-          rated++;sum+=ew.weight;
+          rated++;
           if(ew.weight>0)sup++;else if(ew.weight<0)ctr++;else neu++;
+          if(ew.weight!==0){
+            const side=ew.weight>0?"sup":"ctr";
+            const gKey=familyLineageKey(f)+":"+side;
+            if(!groups.has(gKey))groups.set(gKey,{side,vals:[]});
+            groups.get(gKey).vals.push(Math.abs(ew.weight));
+          }
         }
       }
     }
-    const score=rated>0?Math.max(-1,Math.min(1,sum/(rated*2))):null;
-    const cls=score===null?"not_assessed":score>=0.2?"supports":score<=-0.2?"contradicts":"context";
-    return {score,rated,sup,ctr,neu,manual,autoCount,cls,weights:cw};
+    const decays=[1.0,0.35,0.15,0.08,0.04];
+    let wSup=0,wCtr=0;
+    for(const g of groups.values()){
+      g.vals.sort((a,b)=>b-a);
+      const cap=g.vals[0]*1.65;
+      let gSum=0;
+      g.vals.forEach((v,i)=>{
+        const eff=Math.min(v*(decays[i]??0.02),Math.max(0,cap-gSum));
+        gSum+=eff;
+      });
+      if(g.side==="sup")wSup+=gSum;else wCtr+=gSum;
+    }
+    const scale10=rated>0?shrunkScale10(wSup,wCtr):null;
+    const score=scale10!==null?Math.round((scale10/10)*1000)/1000:null;
+    const cls=scale10===null?"not_assessed":scale10>=1.25?"supports":scale10<=-1.25?"contradicts":"context";
+    return {score,scale10,supportWeight:Math.round(wSup*100)/100,contradictWeight:Math.round(wCtr*100)/100,rated,sup,ctr,neu,manual,autoCount,cls,weights:cw};
   }
   const cw=getCaseWeights(caseOrId);
-  let sum=0,rated=0,sup=0,ctr=0,neu=0,manual=0;
+  let wSup=0,wCtr=0,rated=0,sup=0,ctr=0,neu=0,manual=0;
   for(const k of itemKeys||[]){
     const w=cw[k];
     if(typeof w==="number"&&Number.isFinite(w)&&w>=-2&&w<=2){
-      rated++;manual++;sum+=w;
-      if(w>0)sup++;else if(w<0)ctr++;else neu++;
+      rated++;manual++;
+      if(w>0){sup++;wSup+=w;}else if(w<0){ctr++;wCtr+=Math.abs(w);}else neu++;
     }
   }
-  const score=rated>0?Math.max(-1,Math.min(1,sum/(rated*2))):null;
-  const cls=score===null?"not_assessed":score>=0.2?"supports":score<=-0.2?"contradicts":"context";
-  return {score,rated,sup,ctr,neu,manual,autoCount:0,cls,weights:cw};
+  const scale10=rated>0?shrunkScale10(wSup,wCtr):null;
+  const score=scale10!==null?Math.round((scale10/10)*1000)/1000:null;
+  const cls=scale10===null?"not_assessed":scale10>=1.25?"supports":scale10<=-1.25?"contradicts":"context";
+  return {score,scale10,supportWeight:Math.round(wSup*100)/100,contradictWeight:Math.round(wCtr*100)/100,rated,sup,ctr,neu,manual,autoCount:0,cls,weights:cw};
 }
 function rememberedCase(){
   try{return sessionStorage.getItem(CASE_SELECTION_KEY);}catch(_){return null;}
@@ -180,7 +216,7 @@ function situationBlufHtml(c){
     '<p class="situation-bluf-text"><strong>BLUF:</strong> '+bluf+'</p>'+
     '</header>';
 }
-function computePerHypothesisBars(c, h1Score, h1Assessed, iw){
+function computePerHypothesisBars(c, h1Scale10, h1Assessed, iw){
   const cw=getCaseWeights(c.id);
   const families=Array.isArray(c.families)?c.families:[];
   const rawAlts=Array.isArray(c.alternatives)?c.alternatives.slice(0,3):[];
@@ -188,33 +224,29 @@ function computePerHypothesisBars(c, h1Score, h1Assessed, iw){
   const semanticEvals=(c.semantic_review&&Array.isArray(c.semantic_review.evaluations))?c.semantic_review.evaluations:[];
   const out=[];
 
-  const h1ScorePct=typeof h1Score==="number"&&Number.isFinite(h1Score)?Math.max(4,Math.min(96,((h1Score+1)/2)*100)):null;
+  const h1Val=(typeof h1Scale10==="number"&&Number.isFinite(h1Scale10))?Math.max(-10,Math.min(10,h1Scale10)):null;
   const h1Tag=h1Assessed?"Reviewed":(iw.manual>0?"Working analyst":(iw.rated>0?"Auto-analysis":"Provisional"));
   out.push({
     key:"H1",
     role:"Primary hypothesis",
     statement:c.hypothesis||"Primary escalation / risk hypothesis",
-    score:typeof h1Score==="number"&&Number.isFinite(h1Score)?h1Score:null,
-    pct:h1ScorePct,
-    badge:h1Score===null?"Unassessed":h1Tag+" ("+(h1Score>=0?"+":"")+h1Score.toFixed(2)+")",
-    cls:h1Score===null?"neutral":h1Score>=0.15?"supports":h1Score<=-0.15?"contradicts":"mixed",
+    scale10:h1Val,
+    badge:h1Val===null?"Unassessed":h1Tag+" ("+(h1Val>=0?"+":"")+h1Val.toFixed(1)+" / 10)",
+    cls:h1Val===null?"neutral":h1Val>=1.25?"supports":h1Val<=-1.25?"contradicts":"mixed",
   });
 
   rawAlts.forEach((altText,offset)=>{
     const idx=offset+1;
     const entry=analystByIndex.get(idx);
-    let supWeight=0,ctrWeight=0,count=0;
+    let supWeight=0,ctrWeight=0;
     for(const f of families){
       const rev=f.ach_reviews?.[String(idx)];
       if(rev){
-        count++;
         if(rev.direction==="supports")supWeight+=Number(rev.strength)||1;
         else if(rev.direction==="contradicts")ctrWeight+=Number(rev.strength)||1;
       }else{
         const ew=effectiveWeightFor(f,c,cw);
         if(typeof ew.weight==="number"&&ew.weight!==0){
-          count++;
-          // Evidence contradicting H1 supports competing alternative explanations
           if(ew.weight<0)supWeight+=Math.abs(ew.weight);
           else if(ew.weight>0)ctrWeight+=ew.weight;
         }
@@ -222,39 +254,41 @@ function computePerHypothesisBars(c, h1Score, h1Assessed, iw){
     }
     const localSem=[...semanticEvals.filter(x=>x.hypothesis_index===idx),...((entry?.initial_backfill?.evaluations)||[])];
     for(const ev of localSem){
-      if(ev.direction==="possibly_consistent"){supWeight+=0.5;count++;}
-      else if(ev.direction==="possibly_inconsistent"){ctrWeight+=0.5;count++;}
+      if(ev.direction==="possibly_consistent")supWeight+=0.5;
+      else if(ev.direction==="possibly_inconsistent")ctrWeight+=0.5;
     }
-    const denom=supWeight+ctrWeight;
-    const score=denom>0?Math.max(-1,Math.min(1,(supWeight-ctrWeight)/denom)):null;
-    const pct=score!==null?Math.max(4,Math.min(96,((score+1)/2)*100)):null;
+    const altVal=shrunkScale10(supWeight,ctrWeight);
     out.push({
       key:"H"+(idx+1),
       role:entry?"Analyst hypothesis":"Alternative hypothesis",
       statement:altText,
-      score,
-      pct,
-      badge:score===null?"Unassessed":"Working support ("+(score>=0?"+":"")+score.toFixed(2)+")",
-      cls:score===null?"neutral":score>=0.15?"supports":score<=-0.15?"contradicts":"mixed",
+      scale10:altVal,
+      badge:altVal===null?"Unassessed":"Working support ("+(altVal>=0?"+":"")+altVal.toFixed(1)+" / 10)",
+      cls:altVal===null?"neutral":altVal>=1.25?"supports":altVal<=-1.25?"contradicts":"mixed",
     });
   });
   return out;
 }
-function hypothesesBarsHtml(c, h1Score, h1Assessed, iw){
-  const list=computePerHypothesisBars(c, h1Score, h1Assessed, iw);
+function hypothesesBarsHtml(c, h1Scale10, h1Assessed, iw){
+  const list=computePerHypothesisBars(c, h1Scale10, h1Assessed, iw);
   if(!list.length)return "";
   return '<div class="hyp-bars-section" aria-label="Evidence support by hypothesis">'+
-    '<div class="hyp-bars-head"><h4>Hypotheses &amp; evidence support</h4><span class="muted">−1.0 Contradicted · 0 Mixed · +1.0 Supported</span></div>'+
+    '<div class="hyp-bars-head"><h4>Hypotheses &amp; evidence support</h4><span class="muted">−10 Contradicted · 0 Mixed · +10 Supported</span></div>'+
     '<div class="hyp-bars-list">'+
     list.map(item=>{
-      const fillPct=item.pct!==null?item.pct.toFixed(1):null;
+      const v=item.scale10;
+      let fillStyle="";
+      if(typeof v==="number"&&Number.isFinite(v)){
+        const halfPct=Math.max(1.5,Math.min(50,(Math.abs(v)/10)*50));
+        fillStyle=v>=0?("left:50%;width:"+halfPct.toFixed(1)+"%"):("left:"+(50-halfPct).toFixed(1)+"%;width:"+halfPct.toFixed(1)+"%");
+      }
       return '<div class="hyp-bar-card">'+
         '<div class="hyp-bar-top"><strong>'+escapeHtml(item.key)+' · '+escapeHtml(item.role)+'</strong>'+
           '<span class="pill '+escapeHtml(item.cls==="supports"?"supports":item.cls==="contradicts"?"contradicts":"context")+'">'+escapeHtml(item.badge)+'</span></div>'+
         '<p class="hyp-bar-stmt">'+escapeHtml(item.statement)+'</p>'+
         '<div class="hyp-bar-track" role="img" aria-label="'+escapeHtml(item.key+' '+item.badge)+'">'+
           '<span class="hyp-bar-mid"></span>'+
-          (fillPct!==null?'<span class="hyp-bar-fill '+escapeHtml(item.cls)+'" style="width:'+fillPct+'%"></span>':'')+
+          (fillStyle?'<span class="hyp-bar-fill '+escapeHtml(item.cls)+'" style="'+fillStyle+'"></span>':'')+
         '</div></div>';
     }).join("")+
     '</div></div>';
@@ -264,40 +298,47 @@ function unifiedBalanceSection(c){
   const balance=c.balance||{},signedScore=balance.signed_ordinal_balance;
   const assessed=typeof signedScore==="number"&&Number.isFinite(signedScore);
   const pb=c.provisional_balance;
-  const pbScore=(pb&&typeof pb.score==="number"&&Number.isFinite(pb.score))?pb.score:null;
+  const pbScale10=(pb&&typeof pb.scale_10==="number"&&Number.isFinite(pb.scale_10))?pb.scale_10:
+    (pb&&typeof pb.score==="number"&&Number.isFinite(pb.score))?Math.round(pb.score*1000)/100:null;
   const iw=computeInteractiveBalance(c);
-  const activeScore=iw.rated>0?iw.score:(assessed?signedScore:pbScore);
-  const hasMarker=typeof activeScore==="number"&&Number.isFinite(activeScore);
-  const at=hasMarker?Math.max(4,Math.min(96,50+activeScore*45)):50;
+  const activeScale10=(iw.manual>0&&iw.scale10!==null)?iw.scale10:(assessed?Math.round(signedScore*1000)/100:(pbScale10!==null?pbScale10:iw.scale10));
+  const hasMarker=typeof activeScale10==="number"&&Number.isFinite(activeScale10);
+  const at=hasMarker?Math.max(3,Math.min(97,50+activeScale10*4.6)):50;
+  const fmt10=v=>(v>=0?"+":"")+v.toFixed(1)+" / 10";
+  const pbCls=pbScale10!==null?(pbScale10>=1.25?"supports":pbScale10<=-1.25?"contradicts":"context"):"context";
   const statusPill=assessed?pill(caseLabel(c),signedScore>0?"supports":signedScore<0?"contradicts":"context"):
-    pill(caseLabel(c),"not_assessed")+(iw.rated>0?" "+pill((iw.manual>0?"Working analyst score: ":"Initial auto-analysis: ")+(iw.score>=0?"+":"")+iw.score.toFixed(2),iw.cls):
-    pbScore!==null?" "+pill(provisionalLabel(pb),pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context"):"");
+    pill(caseLabel(c),"not_assessed")+(iw.manual>0&&iw.scale10!==null?" "+pill("Working score: "+fmt10(iw.scale10),iw.cls):
+    pbScale10!==null?" "+pill(provisionalLabel(pb)+" ("+fmt10(pbScale10)+")",pbCls):
+    iw.rated>0&&iw.scale10!==null?" "+pill("Auto-analysis: "+fmt10(iw.scale10),iw.cls):"");
   const markerHtml=assessed?'<span class="balance-marker" style="left:'+at.toFixed(1)+'%"></span>':
-    iw.rated>0?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="'+(iw.manual>0?"Analyst adjusted working score":"Initial automatic evidence score")+'"></span>':
-    pbScore!==null?'<span class="provisional-balance-marker '+(pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context")+'" style="left:'+at.toFixed(1)+'%" title="Provisional collected signal position"></span>':"";
+    (iw.manual>0&&iw.scale10!==null)?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="Analyst adjusted working score"></span>':
+    pbScale10!==null?'<span class="provisional-balance-marker '+pbCls+'" style="left:'+at.toFixed(1)+'%" title="Weighted collected signal position (−10 to +10)"></span>':
+    iw.rated>0?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="Initial automatic evidence score"></span>':"";
   const sup=Array.isArray(pb?.supporting_items)?pb.supporting_items:[];
   const ctr=Array.isArray(pb?.contradicting_items)?pb.contradicting_items:[];
+  const screenedModes=Array.isArray(pb?.screened_source_modes)?pb.screened_source_modes:[];
   const renderList=(items,emptyText)=>!items.length?'<p class="muted">'+escapeHtml(emptyText)+'</p>':
-    '<ul class="provisional-list">'+items.slice(0,8).map(it=>{
+    '<ul class="provisional-list">'+items.slice(0,10).map(it=>{
       const u=safeUrl(it.source_url);
+      const wBadge=typeof it.weight==="number"?' <span class="muted">(w '+it.weight.toFixed(2)+')</span>':"";
       return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
         (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
-        (it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
+        wBadge+(it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
     }).join("")+'</ul>';
   const summaryLine=assessed?
     (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting signed review strength'):
+    (pb&&pbScale10!==null&&iw.manual===0)?
+    ('Weighted evidence balance: '+fmt10(pbScale10)+' ('+escapeHtml(pb.support_count||0)+' sup w='+escapeHtml(pb.support_weight??"—")+' vs '+escapeHtml(pb.contradict_count||0)+' ctr w='+escapeHtml(pb.contradict_weight??"—")+' · '+escapeHtml(pb.independent_lineage_count||0)+' independent lineages)'+(screenedModes.length?' · Screened '+screenedModes.length+' feeds':'')):
     iw.rated>0?
-    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed baseline: ')+'+'+iw.sup+' supporting · −'+iw.ctr+' contradicting · '+iw.neu+' neutral ('+iw.rated+' families) · Awaiting analyst-reviewed direction'):
-    pbScore!==null?
-    ('Collected signals: +'+escapeHtml(pb.support_count||0)+' supporting · −'+escapeHtml(pb.contradict_count||0)+' contradicting · Published signed state: Awaiting analyst-reviewed direction'):
+    ((iw.manual>0?'Working analyst score: ':'Auto-assessed score: ')+fmt10(iw.scale10)+' (+'+iw.sup+' sup · −'+iw.ctr+' ctr · '+iw.neu+' neutral across '+iw.rated+' families)'):
     'Awaiting analyst-reviewed direction';
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
     '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3></div>'+
       '<div>'+statusPill+'</div></div>'+
-    '<div class="balance-track is-clickable" id="balanceTrackTrigger" role="img" tabindex="0" title="Click to inspect which indicators triggered this shift" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+signedScore:"No approved directional review")+'">'+
+    '<div class="balance-track is-clickable" id="balanceTrackTrigger" role="img" tabindex="0" title="Click to inspect which indicators triggered this shift" aria-label="'+escapeHtml(hasMarker?"Evidence scale "+activeScale10.toFixed(1)+" out of 10":"No approved directional review")+'">'+
       '<span class="balance-mid"></span>'+markerHtml+
     '</div>'+
-    '<div class="balance-axis"><span>−1 Contradicting / Alternative</span><span>0 Mixed / Neutral</span><span>+1 Supporting</span></div>'+
+    '<div class="balance-axis"><span>−10 Contradicting / Alternative</span><span>−5</span><span>0 Mixed / Neutral</span><span>+5</span><span>+10 Supporting</span></div>'+
     '<p class="balance-summary">'+summaryLine+'</p>'+
     '<div class="balance-actions">'+
       '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Open evidence &amp; adjust (−2 to +2) ('+escapeHtml(c.family_count||0)+')</button>'+
@@ -305,8 +346,9 @@ function unifiedBalanceSection(c){
       (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset to auto-analysis</button>':"")+
       (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
     '</div>'+
-    hypothesesBarsHtml(c, activeScore, assessed, iw)+
-    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+')</summary>'+
+    hypothesesBarsHtml(c, activeScale10, assessed, iw)+
+    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+(screenedModes.length?' · '+escapeHtml(screenedModes.length)+' active feeds screened':'')+')</summary>'+
+      (screenedModes.length?'<p class="muted" style="margin:6px 0 8px">Active feeds screened: '+escapeHtml(screenedModes.join(", "))+'</p>':'')+
       '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
       '<div><h4>Contradicting / alternative (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
     '</section>';
@@ -763,8 +805,9 @@ function listCases() {
     const desc=document.createElement("span");desc.textContent=c.hypothesis||"Hypothesis not specified";
     const meta=document.createElement("small");
     const pb=c.provisional_balance;
-    const pbTxt=(pb&&typeof pb.score==="number")?
-      ("+"+(pb.support_count||0)+" / −"+(pb.contradict_count||0)+" · "):"";
+    const pbVal=(pb&&typeof pb.scale_10==="number")?pb.scale_10:(pb&&typeof pb.score==="number"?pb.score*10:null);
+    const pbTxt=(pbVal!==null)?
+      ((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10 (+"+(pb.support_count||0)+"/−"+(pb.contradict_count||0)+") · "):"";
     const originPrefix=c.origin==="dynamic_emergent"?"Auto-generated · ":"";
     meta.textContent=originPrefix+pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' families';
     b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
@@ -1384,9 +1427,10 @@ function renderPreNewsWorkbench(syn){
     const allItems=[...(eh.supporting_items||[]),...(eh.contradicting_items||[])];
     const itemKeys=allItems.map((it,idx)=>idx+":"+(it.title||"").slice(0,40));
     const iw=computeInteractiveBalance(eh.id,itemKeys);
-    const activeScore=iw.rated>0?iw.score:(typeof pb.score==="number"&&Number.isFinite(pb.score)?pb.score:null);
-    const pct=activeScore!==null?Math.max(4,Math.min(96,((activeScore+1)/2)*100)):null;
-    const dirCls=activeScore===null?"context":activeScore>=0.2?"supports":activeScore<=-0.2?"contradicts":"context";
+    const pbScale=typeof pb.scale_10==="number"&&Number.isFinite(pb.scale_10)?pb.scale_10:(typeof pb.score==="number"&&Number.isFinite(pb.score)?pb.score*10:null);
+    const activeScale=iw.rated>0?iw.scale10:pbScale;
+    const pct=activeScale!==null?Math.max(3,Math.min(97,50+activeScale*4.6)):null;
+    const dirCls=activeScale===null?"context":activeScale>=1.25?"supports":activeScale<=-1.25?"contradicts":"context";
     const confTier=eh.confidence_tier||"Provisional — Unverified";
     const supText=(Array.isArray(eh.supporting_signals)&&eh.supporting_signals.length?eh.supporting_signals.join("; "):eh.supporting_summary)||eh.trigger_source||"Multi-source non-traditional anomaly";
     const ctrText=(Array.isArray(eh.contradicting_signals)&&eh.contradicting_signals.length?eh.contradicting_signals.join("; "):eh.contradicting_summary)||eh.hypothesis_alternative||"Competing routine / benign explanation active";
@@ -1399,7 +1443,7 @@ function renderPreNewsWorkbench(syn){
       '<div class="cf-inline"><p><strong>Supporting:</strong> '+escapeHtml(supText)+'</p><p><strong>Contradicting:</strong> '+escapeHtml(ctrText)+'</p><p><strong>Falsification criteria:</strong> '+escapeHtml(falText)+'</p></div>'+
       '<div class="track provisional-track"><span class="mid"></span>'+
       (pct!==null?'<span class="'+(iw.rated>0?"interactive-balance-marker":"provisional-balance-marker")+' '+dirCls+'" style="left:'+pct.toFixed(1)+'%"></span>':'')+
-      '</div><div class="axis"><span>−1 Favors H2 / routine</span><span>0 Mixed</span><span>+1 Supports H1 ('+
+      '</div><div class="axis"><span>−10 Favors H2</span><span>0 Mixed'+(activeScale!==null?' ('+(activeScale>=0?"+":"")+activeScale.toFixed(1)+'/10)':'')+'</span><span>+10 Supports H1 ('+
       (iw.rated>0?("Interactive +"+iw.sup+" vs −"+iw.ctr):escapeHtml(pb.support_count||0)+' vs '+escapeHtml(pb.contradict_count||0))+')</span></div>'+
       '<details class="emergent-evidence-details"><summary>Inspect &amp; rate evidence ('+escapeHtml(pb.support_count||0)+' supporting · '+escapeHtml(pb.contradict_count||0)+' contradicting)</summary>'+
       allItems.map((it,idx)=>{

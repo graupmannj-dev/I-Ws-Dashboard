@@ -21,6 +21,10 @@ try:
     from .hypothesis_auto_review import _directional_hint, _match_case
 except ImportError:
     from hypothesis_auto_review import _directional_hint, _match_case
+try:
+    from .evidence_scoring import compute_weighted_balance
+except ImportError:
+    from evidence_scoring import compute_weighted_balance
 
 SCHEMA = "cairn.pre-news-synthesis.v1"
 
@@ -71,7 +75,7 @@ ISO2_TO_COUNTRY = {
     "VN": "vietnam", "YE": "yemen", "ZA": "south africa",
 }
 
-HAZARD_MODES = frozenset({"usgs", "bmkg_quake", "eonet", "nws", "imd_in", "inmet_br", "saws_za", "bmkg_nowcast", "gdacs"})
+HAZARD_MODES = frozenset({"usgs", "bmkg_quake", "eonet", "nws", "imd_in", "inmet_br", "saws_za", "bmkg_nowcast", "gdacs", "swpc"})
 CASE_COUNTRY_MAP = {
     "horn_ethiopia_eritrea": ("ethiopia", "eritrea"),
     "horn_ethiopia_sudan": ("ethiopia", "sudan"),
@@ -125,9 +129,28 @@ def _extract_countries_from_gdelt_label(label):
     return countries
 
 
-def _record_country(row):
-    """Identify country association cleanly from geography key or official title."""
+def _nearest_country_by_coords(lat, lon, country_centers):
+    """Map coordinates to nearest declared country center within bounded regional radius."""
+    if not country_centers or not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+        return None
+    best_name, best_dist = None, None
+    for cname, coords in country_centers.items():
+        if not isinstance(coords, (list, tuple)) or len(coords) < 2:
+            continue
+        clat, clon = coords[0], coords[1]
+        if not isinstance(clat, (int, float)) or not isinstance(clon, (int, float)):
+            continue
+        d2 = (float(lat) - float(clat)) ** 2 + (float(lon) - float(clon)) ** 2
+        if d2 <= 38.0 and (best_dist is None or d2 < best_dist):
+            best_dist = d2
+            best_name = cname
+    return best_name
+
+
+def _record_country(row, country_centers=None):
+    """Identify country association cleanly from geography key, ASN country hint, title, or bounded coords."""
     geo = row.get("geography") if isinstance(row.get("geography"), dict) else {}
+    meas = row.get("source_measurement") if isinstance(row.get("source_measurement"), dict) else {}
     gkey = str(geo.get("key") or "")
     if gkey.startswith("country:"):
         iso2 = gkey.split(":", 1)[1].upper().strip()
@@ -135,13 +158,20 @@ def _record_country(row):
             return ISO2_TO_COUNTRY[iso2]
     mode = str(row.get("collection_mode") or "").lower()
     if mode == "gpsjam":
-        cid = str((row.get("source_measurement") or {}).get("corridor_id") or "")
+        cid = str(meas.get("corridor_id") or "")
         if cid in CORRIDOR_COUNTRY_MAP:
             return CORRIDOR_COUNTRY_MAP[cid]
+    if mode == "ris_bgp":
+        hint_cc = str(meas.get("registered_network_country_hint") or "").upper().strip()
+        if hint_cc in ISO2_TO_COUNTRY:
+            return ISO2_TO_COUNTRY[hint_cc]
     if mode == "wiki_chokepoint_revs":
-        c = str((row.get("source_measurement") or {}).get("country") or geo.get("country") or "").strip().lower()
+        c = str(meas.get("country") or geo.get("country") or "").strip().lower()
         if c:
             return GDELT_COUNTRY_ALIASES.get(c, c)
+    if isinstance(meas.get("country"), str) and meas["country"].strip():
+        c = meas["country"].strip().lower()
+        return GDELT_COUNTRY_ALIASES.get(c, c)
     title = str(row.get("title") or "")
     if mode == "official":
         head = title.split(" - ", 1)[0].split(" travel advice", 1)[0].split(" · ", 1)[0].strip().lower()
@@ -149,6 +179,11 @@ def _record_country(row):
     label = str(geo.get("label") or "").strip().lower()
     if label in GDELT_COUNTRY_ALIASES:
         return GDELT_COUNTRY_ALIASES[label]
+    if country_centers:
+        lat, lon = geo.get("latitude"), geo.get("longitude")
+        near = _nearest_country_by_coords(lat, lon, country_centers)
+        if near:
+            return near
     return None
 
 
@@ -179,28 +214,16 @@ def _confidence_and_falsification(supporting, contradicting, hypothesis_alt="", 
     return tier, _clean(falsify, 320)
 
 
-def _score_bucket(support_items, contradict_items):
-    sup_n, ctr_n = len(support_items), len(contradict_items)
-    total = sup_n + ctr_n
-    score = round((sup_n - ctr_n) / total, 3) if total else None
-    direction = (
-        "insufficient_evidence" if score is None else
-        "mixed" if abs(score) < 0.2 else
-        "leans_support" if score > 0 else "leans_contradict"
-    )
-    return {
-        "score": score,
-        "direction": direction,
-        "support_count": sup_n,
-        "contradict_count": ctr_n,
-        "analyst_approved": False,
-    }
+def _score_bucket(support_items, contradict_items, country_hint=""):
+    return compute_weighted_balance(support_items, contradict_items, country_hint=country_hint)
 
 
-def _collect_country_observations(registry):
-    """Index current/partial non-hazard and hazard observations by normalized country."""
+def _collect_country_observations(registry, country_centers=None, page_diffs=None):
+    """Index current/partial non-hazard, hazard, and page-diff observations by normalized country."""
     alt_by_country = {}
     hazards_by_country = {}
+    global_hazards = []
+    active_modes = set()
     reg_health = (registry or {}).get("source_health") or {}
     for row in (registry or {}).get("records") or []:
         if not isinstance(row, dict):
@@ -211,14 +234,38 @@ def _collect_country_observations(registry):
         h_entry = reg_health.get(mode) if isinstance(reg_health, dict) else None
         if isinstance(h_entry, dict) and h_entry.get("status") not in ("current", "current_partial"):
             continue
-        country = _record_country(row)
+        active_modes.add(mode)
+        if mode == "swpc":
+            t_low = str(row.get("title") or "").lower()
+            if any(k in t_low for k in ("g3", "g4", "g5", "r3", "r4", "r5", "s3", "warning", "blackout", "geomagnetic")):
+                global_hazards.append(row)
+            continue
+        country = _record_country(row, country_centers=country_centers)
         if not country:
             continue
         if mode in HAZARD_MODES or row.get("source_family") == "environmental_context":
             hazards_by_country.setdefault(country, []).append(row)
         else:
             alt_by_country.setdefault(country, []).append(row)
-    return alt_by_country, hazards_by_country
+    # Include non-RSS official web-page change diffs when an actual content shift occurred.
+    page_domain_countries = {
+        "nato_newsroom": ("russia", "ukraine"),
+        "imo_briefings": ("iran", "yemen"),
+        "faa_ois": ("united states of america",),
+    }
+    for ev in (page_diffs or {}).get("events") or []:
+        if not isinstance(ev, dict) or ev.get("status") != "changed":
+            continue
+        active_modes.add("page_diff")
+        syn_row = {
+            "collection_mode": "page_diff",
+            "title": f"Official page updated: {ev.get('title') or ev.get('id')}",
+            "source_url": ev.get("url"),
+            "source_measurement": {"name": "page_diff", "value": 1},
+        }
+        for cname in page_domain_countries.get(str(ev.get("id") or ""), ()):
+            alt_by_country.setdefault(cname, []).append(syn_row)
+    return alt_by_country, hazards_by_country, global_hazards, sorted(active_modes)
 
 
 def _alt_entry_direction(row):
@@ -252,6 +299,23 @@ def _alt_entry_direction(row):
         if edits >= 3:
             return "supports", f"Chokepoint Wikipedia edit surge: {title}"
         return "context", f"Chokepoint wiki velocity: {title}"
+    if mode == "voidly_censorship":
+        val = meas.get("value")
+        lvl = str(meas.get("level") or "").lower()
+        if (isinstance(val, (int, float)) and val >= 60) or lvl in ("high", "critical", "severe"):
+            return "supports", f"Voidly Censorship Index elevated (OONI lineage): {title}"
+        return "context", f"Voidly censorship baseline: {title}"
+    if mode == "phantom_airspace":
+        if any(k in title.lower() for k in ("prohibited", "restricted", "danger", "military", "moa", "temporary")):
+            return "supports", f"Restricted/special-use airspace crossing telemetry: {title}"
+        return "context", f"Airspace crossing telemetry: {title}"
+    if mode == "ris_bgp":
+        val = meas.get("value")
+        if isinstance(val, (int, float)) and val >= 50000:
+            return "supports", f"RIPE RIS ASN routing update surge: {title}"
+        return "context", f"RIPE RIS BGP telemetry: {title}"
+    if mode == "page_diff":
+        return "supports", f"Non-RSS official bulletin modified on monitored page: {title}"
     direction, reason = _directional_hint(row)
     if direction == "possible_support":
         return "supports", reason
@@ -270,12 +334,15 @@ def build(
     globe_events=None,
     country_centers=None,
     social_clusters=None,
+    page_diffs=None,
     generated_at=None,
 ):
     """Build unified pre-news divergence checks, GDELT claim verification, and emergent hypotheses."""
     now = generated_at or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     centers = country_centers or {}
-    alt_by_country, hazards_by_country = _collect_country_observations(registry)
+    alt_by_country, hazards_by_country, global_hazards, active_registry_modes = _collect_country_observations(
+        registry, country_centers=centers, page_diffs=page_diffs
+    )
     social_list = [c for c in ((social_clusters or {}).get("clusters") or []) if isinstance(c, dict)]
     social_by_country = {}
     for sc in social_list:
@@ -358,7 +425,7 @@ def build(
             "partially_corroborated" if len(supporting) == 1 else
             "media_only_uncorroborated"
         )
-        pb = _score_bucket(supporting, contradicting)
+        pb = _score_bucket(supporting, contradicting, country_hint=", ".join(countries))
         lat_lon = next((centers[c] for c in countries if c in centers), (None, None))
         narrative_checks.append({
             "id": _clean(lead.get("id"), 100),
@@ -517,7 +584,7 @@ def build(
 
         # Build Emergent Hypothesis for non-standing or active multi-stream anomalies
         ekey = f"ev:{country_norm}:{is_series}"
-        if ekey not in seen_emergent and len(emergent_hypotheses) < 8:
+        if ekey not in seen_emergent and len(emergent_hypotheses) < 11:
             seen_emergent.add(ekey)
             supporting = [{
                 "title": title,
@@ -536,7 +603,7 @@ def build(
                                 "origin": _clean(other_ev.get("provider") or "Matched-cohort sensor", 80),
                                 "reason": _clean(other_ev.get("detail"), 220),
                             })
-            for row in alt_by_country.get(country_norm, [])[:4]:
+            for row in alt_by_country.get(country_norm, [])[:8]:
                 b, r = _alt_entry_direction(row)
                 if b == "supports" and _clean(row.get("title"), 160) != title:
                     supporting.append({
@@ -545,14 +612,37 @@ def build(
                         "origin": f"Live feed ({row.get('collection_mode')})",
                         "reason": _clean(r, 220),
                     })
+            for sc_row in social_by_country.get(country_norm, [])[:3]:
+                supporting.append({
+                    "title": _clean(sc_row.get("headline"), 170),
+                    "source_url": _safe_url(sc_row.get("lead_url")),
+                    "origin": f"Social OSINT ({', '.join(sc_row.get('platforms') or [])}; {sc_row.get('independent_claims_count', 1)} claims)",
+                    "reason": f"Cross-source social OSINT cluster ({sc_row.get('raw_mentions_collapsed', 1)} mentions collapsed).",
+                })
             contradicting = []
-            for hrow in hazards_by_country.get(country_norm, [])[:2]:
+            for hrow in hazards_by_country.get(country_norm, [])[:3]:
                 contradicting.append({
                     "title": _clean(hrow.get("title"), 180),
                     "source_url": _safe_url(hrow.get("source_url")),
                     "origin": f"Environmental confounder ({hrow.get('collection_mode')})",
                     "reason": "Environmental event in the same country may account for connectivity/operational disruption.",
                 })
+            for gh in global_hazards[:1]:
+                contradicting.append({
+                    "title": _clean(gh.get("title"), 180),
+                    "source_url": _safe_url(gh.get("source_url")),
+                    "origin": "Environmental confounder (swpc)",
+                    "reason": "Solar/geomagnetic storm may explain HF, GNSS, or routing disruptions non-hostilely.",
+                })
+            for row in alt_by_country.get(country_norm, [])[:6]:
+                b, r = _alt_entry_direction(row)
+                if b == "contradicts":
+                    contradicting.append({
+                        "title": _clean(row.get("title"), 180),
+                        "source_url": _safe_url(row.get("source_url")),
+                        "origin": f"Live feed ({row.get('collection_mode')})",
+                        "reason": _clean(r, 220),
+                    })
             if news_quiet and not contradicting:
                 contradicting.append({
                     "title": "GDELT mainstream reporting volume remains unremarkable",
@@ -560,7 +650,7 @@ def build(
                     "origin": "GDELT baseline check",
                     "reason": "Broad news media has not spiked yet; alternative anomaly could be an early lead OR localized technical/administrative change.",
                 })
-            pb = _score_bucket(supporting, contradicting)
+            pb = _score_bucket(supporting, contradicting, country_hint=country_norm)
             conf_tier, falsify = _confidence_and_falsification(supporting, contradicting, "Localized technical outage, seasonal variance, or single-source noise.", f"{country_norm} {title}")
             area = country_norm.title() if country_norm else "this corridor"
             top_sup = _clean(supporting[0]["title"], 120) if supporting else title
@@ -596,7 +686,7 @@ def build(
 
     # 3B. Add top GDELT discovery surges into Emergent Hypotheses (testing whether alternative evidence backs or denies news claims)
     for nc in narrative_checks:
-        if nc["kind"] != "gdelt_discovery_surge" or len(emergent_hypotheses) >= 12:
+        if nc["kind"] != "gdelt_discovery_surge" or len(emergent_hypotheses) >= 14:
             continue
         countries = nc["countries"]
         tag = countries[0] if countries else nc["id"]
@@ -694,7 +784,7 @@ def build(
                     "gdelt_status": "Quiet in GDELT discovery surges; social + physical telemetry lead",
                 })
             ekey = f"ev:{country_norm}:False"
-            if ekey not in seen_emergent and len(emergent_hypotheses) < 10:
+            if ekey not in seen_emergent and len(emergent_hypotheses) < 16:
                 seen_emergent.add(ekey)
                 sup_items = [
                     {
@@ -736,9 +826,9 @@ def build(
                     "event_bluf": f"{o_primary} Meanwhile, unremarkable GDELT media volume leaves {o_alt[0].lower() + o_alt[1:]}",
                     "confidence_tier": conf_tier,
                     "falsification_criteria": falsify,
-                    "supporting_items": sup_items[:8],
+                    "supporting_items": sup_items[:12],
                     "contradicting_items": ctr_items,
-                    "provisional_balance": _score_bucket(sup_items, ctr_items),
+                    "provisional_balance": _score_bucket(sup_items, ctr_items, country_hint=country_norm),
                     "analyst_approved": False,
                 })
 
@@ -764,6 +854,8 @@ def build(
             "emergent_hypotheses_count": len(emergent_hypotheses),
             "osint_clusters_count": len(osint_early_leads[:15]),
             "osint_corroborated_count": sum(1 for x in osint_early_leads[:15] if x["cross_verdict"].startswith("corroborated_")),
+            "active_registry_modes": active_registry_modes,
+            "active_registry_mode_count": len(active_registry_modes),
         },
         "emergent_hypotheses": emergent_hypotheses,
         "narrative_checks": narrative_checks,

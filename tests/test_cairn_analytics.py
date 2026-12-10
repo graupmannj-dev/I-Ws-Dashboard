@@ -184,6 +184,97 @@ class TestCairnAnalytics(unittest.TestCase):
         self.assertIn("Voidly blocking spikes", dyn["event_bluf"])
         self.assertIsNone(dyn["balance"]["signed_ordinal_balance"])
         self.assertEqual(len(dyn["families"]), 2)
+        self.assertIn("scale_10", dyn["provisional_balance"])
+        self.assertEqual(len(dyn["provisional_balance"]["supporting_items"]), 1)
+
+    def test_nuanced_scale_10_prevents_two_signal_snap_and_damps_shared_lineage(self):
+        from dashboard.evidence_scoring import compute_weighted_balance
+
+        # Two OONI-lineage alerts should NOT snap to +10.0, and shared lineage damps the second one.
+        two_ooni = [
+            {"title": "OONI Telegram spike in Iran", "origin": "Live feed (ooni)", "source_url": "https://ooni.org/1"},
+            {"title": "Voidly Censorship Index Iran 78/100", "origin": "Live feed (voidly_censorship)", "source_url": "https://voidly.ai/1"},
+        ]
+        res_two = compute_weighted_balance(two_ooni, [], country_hint="iran")
+        self.assertGreater(res_two["scale_10"], 0.0)
+        self.assertLess(res_two["scale_10"], 3.5)
+        self.assertEqual(res_two["independent_lineage_count"], 1)
+
+        # Adding distinct independent streams (GPSJam + OSINT + Official + Phantom) climbs proportionally further.
+        multi_stream = two_ooni + [
+            {"title": "GPSJam Hormuz 13% bad aircraft", "origin": "Live feed (gpsjam)", "source_url": "https://gpsjam.org/1"},
+            {"title": "Telegram/Bluesky maritime disruption cluster", "origin": "Social OSINT (bluesky, telegram; 3 claims)", "source_url": "https://bsky.app/1"},
+            {"title": "Level 4 travel advisory", "origin": "Live feed (official)", "source_url": "https://travel.state.gov/1"},
+            {"title": "Restricted airspace crossing", "origin": "Live feed (phantom_airspace)", "source_url": "https://phantom.labs.jamessawyer.co.uk/1"},
+        ]
+        res_multi = compute_weighted_balance(multi_stream, [], country_hint="iran")
+        self.assertGreater(res_multi["scale_10"], res_two["scale_10"] + 2.0)
+        self.assertLess(res_multi["scale_10"], 9.0)
+        self.assertGreaterEqual(res_multi["independent_lineage_count"], 4)
+
+    def test_all_collected_modes_reach_hypothesis_provisional_balance(self):
+        from dashboard.hypothesis_evidence import attach_provisional_balance, build
+
+        d = {
+            "id": "taiwan",
+            "title": "Taiwan Strait",
+            "hypothesis": "Escalation around Taiwan",
+            "alternatives": ["Routine exercise or natural disruption"],
+            "signals": [],
+        }
+        registry = {
+            "source_health": {
+                "ris_bgp": {"status": "current_partial"},
+                "phantom_airspace": {"status": "current_partial"},
+                "voidly_censorship": {"status": "current_partial"},
+                "usgs": {"status": "current"},
+            },
+            "records": [
+                {
+                    "id": "bgp-1", "collection_mode": "ris_bgp",
+                    "title": "RIPE RIS sampled BGP announcements: AS4134 (85000 updates)",
+                    "source_url": "https://stat.ripe.net/AS4134",
+                    "source_measurement": {"value": 85000, "registered_network_country_hint": "CN"},
+                    "geography": {"key": "asn:4134"},
+                },
+                {
+                    "id": "ph-1", "collection_mode": "phantom_airspace",
+                    "title": "Restricted airspace crossing: MIL12 in Taipei Restricted Zone",
+                    "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+                    "geography": {"key": "airspace:tw", "latitude": 24.5, "longitude": 120.5},
+                },
+                {
+                    "id": "eq-1", "collection_mode": "usgs", "source_family": "environmental_context",
+                    "title": "M5.9 earthquake offshore Hualien",
+                    "source_url": "https://earthquake.usgs.gov/1",
+                    "geography": {"key": "country:TW", "label": "Taiwan"},
+                },
+            ],
+        }
+        social = {
+            "clusters": [{
+                "id": "sc-tw", "country": "taiwan", "headline": "Naval & air activity spike off Taiwan",
+                "lead_url": "https://bsky.app/profile/test", "platforms": ["bluesky", "telegram"],
+                "platform_count": 2, "independent_claims_count": 3, "raw_mentions_collapsed": 5,
+            }]
+        }
+        page_diffs = {
+            "events": [{"id": "imo_briefings", "title": "IMO Maritime Media Briefings", "status": "changed", "url": "https://www.imo.org/brief"}]
+        }
+        views = build([d], {}, registry["source_health"], {"schema": "cairn.hypothesis-reviews.v1", "reviews": []}, "2026-12-10T18:00:00Z")
+        attach_provisional_balance(
+            views, [d], registry=registry, social_clusters=social, page_diffs=page_diffs,
+            country_centers={"taiwan": (23.7, 121.0)},
+        )
+        pb = views["hypotheses"][0]["provisional_balance"]
+        sup_origins = " | ".join(x["origin"] for x in pb["supporting_items"])
+        ctr_origins = " | ".join(x["origin"] for x in pb["contradicting_items"])
+        self.assertIn("phantom_airspace", sup_origins)
+        self.assertIn("ris_bgp", sup_origins)
+        self.assertIn("Social OSINT", sup_origins)
+        self.assertIn("Page diff", sup_origins)
+        self.assertIn("usgs", ctr_origins)
+        self.assertIsNotNone(pb["scale_10"])
 
 
 if __name__ == "__main__":

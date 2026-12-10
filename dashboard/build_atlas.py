@@ -512,6 +512,10 @@ def generate(site, generated=None, state_dir=None):
         read(state_dir / "latest" / "osint_social_clusters.json", {})
         if state_dir else {}
     )
+    page_diff_snapshot = (
+        read(state_dir / "latest" / "page_diff.json", {})
+        if state_dir else {}
+    )
     synthesis = build_pre_news(
         collected=current,
         gdelt_trends=gdelt_trends,
@@ -521,13 +525,22 @@ def generate(site, generated=None, state_dir=None):
         globe_events=globe_events,
         country_centers=country_centers,
         social_clusters=social_clusters,
+        page_diffs=page_diff_snapshot,
         generated_at=now,
     )
     (site / "pre_news_synthesis.json").write_text(
         json.dumps(synthesis, ensure_ascii=False, indent=2), encoding="utf-8")
     attach_provisional_balance(
-        hypothesis_views, records, registry=registry,
-        watchlist=watchlist_snapshot, friction=friction)
+        hypothesis_views,
+        records,
+        registry=registry,
+        watchlist=watchlist_snapshot,
+        friction=friction,
+        social_clusters=social_clusters,
+        page_diffs=page_diff_snapshot,
+        descriptive_series=dynamic_families.get("descriptive_series"),
+        country_centers=country_centers,
+    )
     promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=now)
     hypothesis_views["pre_news_synthesis"] = synthesis
     try:
