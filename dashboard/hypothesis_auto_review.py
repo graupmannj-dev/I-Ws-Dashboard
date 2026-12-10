@@ -56,9 +56,9 @@ CASE_IODA_CODES = {
     "afpak": {"AF", "PK"},
     "drc_rwanda": {"CD", "RW"},
     "thailand_cambodia": {"TH", "KH"},
-    "russia_nato": {"RU"},
-    "iran_gulf": {"IR"},
-    "taiwan": {"TW"},
+    "russia_nato": {"RU", "UA", "BY", "PL", "EE", "LV", "LT", "GB", "DE"},
+    "iran_gulf": {"IR", "AE", "OM", "YE", "BH", "SA", "IL"},
+    "taiwan": {"TW", "CN"},
     "korea": {"KP", "KR"},
 }
 
@@ -126,16 +126,24 @@ def _match_case(case_id, record):
                     or (is_govuk_fcdo and title_cf == country)):
                 return "official_country_advisory"
     geography = record.get("geography")
-    if mode == "ioda" or family == "internet_reachability":
+    meas = record.get("source_measurement") if isinstance(record.get("source_measurement"), dict) else {}
+    if mode in ("ioda", "voidly_censorship", "ris_bgp", "fx_stress", "tw_power") or family == "internet_reachability":
         geo_key = geography.get("key") if isinstance(geography, dict) else ""
         geo_lbl = geography.get("label") if isinstance(geography, dict) else str(geography or "")
         code = ""
         if isinstance(geo_key, str) and geo_key.startswith("country:"):
             code = geo_key.split(":", 1)[1].upper().strip()
+        elif isinstance(meas.get("registered_network_country_hint"), str):
+            code = meas["registered_network_country_hint"].upper().strip()
         elif isinstance(geo_lbl, str) and len(geo_lbl.strip()) == 2:
             code = geo_lbl.strip().upper()
         if code and code in CASE_IODA_CODES.get(case_id, set()):
             return "provider_country_signal"
+    if mode == "wiki_chokepoint_revs":
+        w_country = str(meas.get("country") or (geography.get("country") if isinstance(geography, dict) else "") or "").lower()
+        for country in CASE_OFFICIAL_COUNTRIES.get(case_id, ()):
+            if w_country and w_country == country:
+                return "chokepoint_country_signal"
     cues = CASE_CUES.get(case_id, ())
     if not cues:
         return None
@@ -152,8 +160,43 @@ def _match_case(case_id, record):
 def _directional_hint(record):
     mode = record.get("collection_mode")
     if mode in CONTEXT_ONLY_MODES or record.get("source_family") == "environmental_context":
-        return "context", "Environmental or hazard observation; not evidence of hostile preparation"
+        return "context", "Environmental or hazard observation; confounder check rather than hostile intent"
+    meas = record.get("source_measurement") if isinstance(record.get("source_measurement"), dict) else {}
     title = _excerpt(record.get("title"), 240).lower()
+    if mode == "gpsjam":
+        pct = meas.get("value")
+        bad = meas.get("bad_aircraft") or 0
+        if isinstance(pct, (int, float)) and pct >= 3.5 and bad >= 50:
+            return "possible_support", "Elevated ADS-B GNSS interference corridor telemetry"
+        if isinstance(pct, (int, float)) and pct < 1.0 and (meas.get("total_aircraft") or 0) >= 100:
+            return "possible_counter", "Low GNSS interference across normal civil air traffic"
+    if mode == "voidly_censorship":
+        val = meas.get("value")
+        lvl = str(meas.get("level") or "").lower()
+        if (isinstance(val, (int, float)) and val >= 60) or lvl in ("high", "critical", "severe"):
+            return "possible_support", "Elevated Voidly (OONI-lineage) network blocking index"
+    if mode == "phantom_airspace":
+        if any(k in title for k in ("prohibited", "restricted", "danger", "military", "moa", "temporary")):
+            return "possible_support", "Restricted/special-use airspace crossing telemetry (Phantom Tide)"
+    if mode == "ris_bgp":
+        val = meas.get("value")
+        if isinstance(val, (int, float)) and val >= 50000:
+            return "possible_support", "Elevated sampled RIPE RIS BGP route update activity (ASN operator telemetry)"
+    if mode == "fx_stress":
+        val = abs(meas.get("value") or 0)
+        rz = abs(meas.get("robust_z") or 0)
+        if val >= 2.0 or rz >= 2.5:
+            return "possible_support", "Significant daily FX reference move vs 20-day robust baseline"
+    if mode == "wiki_chokepoint_revs":
+        edits = meas.get("edits_24h") or 0
+        if edits >= 3:
+            return "possible_support", "Elevated 24h Wikipedia editing burst on strategic chokepoint article"
+    if mode == "tw_power":
+        util = meas.get("reported_utilization_percent")
+        if isinstance(util, (int, float)) and util >= 88.0:
+            return "possible_support", "High nationwide reported grid utilization (Taipower)"
+    if mode == "uk_tenders" and any(k in title for k in ("defence", "defense", "ammunition", "missile", "drone", "naval", "radar", "ukraine", "emergency")):
+        return "possible_support", "Defense/emergency public procurement tender release"
     if mode == "official" or record.get("source_family") == "protective_notice":
         if re.search(r"\b(?:level\s*4|do not travel|ordered departure|authorized departure|suspended operations)\b", title):
             return "possible_support", "Official Level 4 / departure advisory indicates elevated operational risk posture"

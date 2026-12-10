@@ -11,6 +11,11 @@ import datetime as dt
 import hashlib
 from urllib.parse import urlsplit
 
+try:
+    from .evidence_scoring import compute_weighted_balance, item_weight_and_lineage
+except ImportError:
+    from evidence_scoring import compute_weighted_balance, item_weight_and_lineage
+
 SCHEMA = "cairn.hypothesis-evidence.v1"
 REVIEW_SCHEMA = "cairn.hypothesis-reviews.v1"
 DIRECTIONS = {"supports", "contradicts", "context"}
@@ -531,22 +536,56 @@ def build(dossiers, dynamic=None, source_health=None, reviews=None, generated_at
             ]}
 
 
-def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchlist=None, friction=None):
+def attach_provisional_balance(
+    hypothesis_views,
+    dossiers,
+    registry=None,
+    watchlist=None,
+    friction=None,
+    *,
+    social_clusters=None,
+    page_diffs=None,
+    descriptive_series=None,
+    country_centers=None,
+):
     """Attach deterministic provisional collected-evidence balance per case.
 
     Never alters signed analyst reviews (`balance`) or issues automatic warnings.
-    Deduplicates repeated reports by normalized source URL / title within a case.
+    Deduplicates repeated reports by normalized source URL / title within a case
+    and uses independence-weighted shrinkage scoring on [-10, +10] (stored as
+    both `scale_10` and normalized `score` in [-1, +1]).
     """
     try:
-        from .hypothesis_auto_review import _directional_hint, _match_case
+        from .hypothesis_auto_review import CASE_OFFICIAL_COUNTRIES, CONTEXT_ONLY_MODES, _directional_hint, _match_case
     except ImportError:
-        from hypothesis_auto_review import _directional_hint, _match_case
+        from hypothesis_auto_review import CASE_OFFICIAL_COUNTRIES, CONTEXT_ONLY_MODES, _directional_hint, _match_case
+    try:
+        from .pre_news_synthesis import _nearest_country_by_coords, _record_country
+    except ImportError:
+        from pre_news_synthesis import _nearest_country_by_coords, _record_country
 
     dossier_map = {d.get("id"): d for d in (dossiers or []) if isinstance(d, dict)}
     reg_records = (registry or {}).get("records", []) if isinstance(registry, dict) else []
     reg_health = (registry or {}).get("source_health", {}) if isinstance(registry, dict) else {}
     watch_records = (watchlist or {}).get("records", []) if isinstance(watchlist, dict) else []
     friction_map = {c.get("id"): c for c in ((friction or {}).get("cases") or []) if isinstance(c, dict)}
+    social_list = [c for c in ((social_clusters or {}).get("clusters") or []) if isinstance(c, dict)]
+    active_reg_modes = sorted(
+        m for m, info in reg_health.items()
+        if isinstance(info, dict) and info.get("status") in ("current", "current_partial")
+    )
+    aux_active_modes = []
+    if watch_records:
+        aux_active_modes.append("watchlist")
+    if social_list:
+        aux_active_modes.append("osint_social_clusters")
+    if isinstance(page_diffs, dict) and page_diffs.get("events"):
+        aux_active_modes.append("page_diff")
+    if isinstance(descriptive_series, dict) and descriptive_series:
+        aux_active_modes.append("descriptive_series")
+    if friction_map:
+        aux_active_modes.append("friction")
+    all_screened_modes = sorted(set(active_reg_modes) | set(aux_active_modes) | {"gdelt"})
 
     for case in hypothesis_views.get("hypotheses", []):
         cid = case.get("id")
@@ -627,7 +666,8 @@ def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchl
             add_item(bucket, title=q, source_url=m.get("source_url"),
                      origin="Market quote", reason=note, observed_at=m.get("observed_at"))
 
-        # 4. Active current behavioral registry (e.g., official travel advisories & maritime notices)
+        # 4. Active current behavioral registry (all active feeds + coordinate/country-resolved sensors + hazard confounders)
+        case_countries = set(CASE_OFFICIAL_COUNTRIES.get(cid, ()))
         for row in reg_records:
             if not isinstance(row, dict):
                 continue
@@ -636,14 +676,73 @@ def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchl
                 continue
             if isinstance(reg_health.get(mode), dict) and reg_health[mode].get("status") not in ("current", "current_partial"):
                 continue
+            row_country = _record_country(row, country_centers=country_centers)
             basis = _match_case(cid, row)
+            if not basis and row_country and row_country in case_countries:
+                basis = "country_center_match"
             if not basis:
+                if mode == "swpc":
+                    t_low = str(row.get("title") or "").lower()
+                    if any(k in t_low for k in ("g3", "g4", "g5", "r3", "r4", "r5", "s3", "blackout", "geomagnetic")) and case_countries & {"russia", "iran", "taiwan", "ukraine"}:
+                        add_item("contradicts", title=row.get("title"), source_url=row.get("source_url"),
+                                 origin="Environmental confounder (swpc)",
+                                 reason="Severe space-weather notice may explain GNSS or RF degradation without hostile intent.",
+                                 observed_at=row.get("first_observed_at") or row.get("observed_at"))
+                continue
+            if mode in CONTEXT_ONLY_MODES or row.get("source_family") == "environmental_context":
+                add_item("contradicts", title=row.get("title"), source_url=row.get("source_url"),
+                         origin=f"Environmental confounder ({mode or 'hazard'})",
+                         reason="Natural hazard or weather notice in theater may explain infrastructure/travel disruptions non-hostilely.",
+                         observed_at=row.get("first_observed_at") or row.get("observed_at"))
                 continue
             direction, reason = _directional_hint(row)
             bucket = "supports" if direction == "possible_support" else "contradicts" if direction == "possible_counter" else "ambiguous"
             add_item(bucket, title=row.get("title"), source_url=row.get("source_url"),
                      origin=f"Live feed ({mode or 'sensor'})", reason=reason,
                      observed_at=row.get("first_observed_at") or row.get("observed_at"))
+
+        # 4B. Cross-source OSINT Social Clusters (Bluesky, Telegram, RSS)
+        for sc in social_list:
+            sc_country = str(sc.get("country") or "").strip().lower()
+            if not sc_country or sc_country not in case_countries:
+                continue
+            claims = sc.get("independent_claims_count") or 1
+            plats = ", ".join(sc.get("platforms") or ["osint"])
+            bucket = "supports" if (sc.get("platform_count", 1) >= 2 or claims >= 2) else "ambiguous"
+            add_item(bucket, title=sc.get("headline"), source_url=sc.get("lead_url"),
+                     origin=f"Social OSINT ({plats}; {claims} claims)",
+                     reason=f"Root-deduplicated cluster ({sc.get('raw_mentions_collapsed', 1)} mentions) matched to {sc_country.title()}.",
+                     observed_at=sc.get("latest_at"))
+
+        # 4C. Non-RSS Official Page Change Diffs
+        page_case_map = {
+            "nato_newsroom": {"russia_nato"},
+            "imo_briefings": {"iran_gulf", "taiwan", "horn_ethiopia_eritrea"},
+        }
+        for pev in ((page_diffs or {}).get("events") or []):
+            if not isinstance(pev, dict) or pev.get("status") != "changed":
+                continue
+            if cid in page_case_map.get(str(pev.get("id") or ""), set()):
+                add_item("supports", title=f"Official page updated: {pev.get('title') or pev.get('id')}",
+                         source_url=pev.get("url"), origin="Page diff (official)",
+                         reason="Non-RSS monitored public bulletin changed since previous snapshot.",
+                         observed_at=pev.get("checked_at"))
+
+        # 4D. Matched-cohort quantitative series elevated for case countries
+        if isinstance(descriptive_series, dict):
+            for sitem in descriptive_series.get("series") or descriptive_series.get("metrics") or []:
+                if not isinstance(sitem, dict):
+                    continue
+                sev_txt = str(sitem.get("status") or sitem.get("severity") or "").lower()
+                if sev_txt not in ("active", "high", "critical", "elevated", "extreme"):
+                    continue
+                lbl = str(sitem.get("label") or sitem.get("id") or "").lower()
+                if any(cn in lbl for cn in case_countries):
+                    add_item("supports", title=f"Matched-cohort strain: {sitem.get('label') or sitem.get('id')}",
+                             source_url=sitem.get("source_url"),
+                             origin=f"Live feed ({sitem.get('mode') or 'descriptive_series'})",
+                             reason=sitem.get("summary") or "Quantitative series elevated above baseline.",
+                             observed_at=sitem.get("latest_date"))
 
         # 5. Friction early-indicator promotion (if active for this case)
         fcase = friction_map.get(cid)
@@ -746,25 +845,28 @@ def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchl
                 "analyst_approved": False,
             }
 
-        sup_n, ctr_n = len(supporting), len(contradicting)
-        total = sup_n + ctr_n
-        score = round((sup_n - ctr_n) / total, 3) if total else None
-        direction = (
-            "insufficient_evidence" if score is None else
-            "mixed" if abs(score) < 0.2 else
-            "leans_support" if score > 0 else "leans_contradict"
-        )
+        title_hint = clean(case.get("title") or cid, 80)
+        wb = compute_weighted_balance(supporting, contradicting, country_hint=title_hint)
+        sup_n, ctr_n = wb["support_count"], wb["contradict_count"]
+        score, scale_10, direction = wb["score"], wb["scale_10"], wb["direction"]
         case["provisional_balance"] = {
             "direction": direction,
             "score": score,
+            "scale_10": scale_10,
             "support_count": sup_n,
             "contradict_count": ctr_n,
+            "support_weight": wb["support_weight"],
+            "contradict_weight": wb["contradict_weight"],
+            "prior_strength": wb["prior_strength"],
+            "independent_lineage_count": wb["independent_lineage_count"],
+            "independent_lineages": wb["independent_lineages"],
             "ambiguous_count": len(ambiguous),
-            "supporting_items": supporting[:15],
-            "contradicting_items": contradicting[:15],
+            "supporting_items": wb["supporting_items"][:15],
+            "contradicting_items": wb["contradicting_items"][:15],
             "ambiguous_items": ambiguous[:10],
+            "screened_source_modes": all_screened_modes,
             "analyst_approved": False,
-            "basis": "Provisional machine & collected-source screen; analyst review remains separate.",
+            "basis": "Independence-weighted shrinkage balance (−10 to +10); analyst review remains separate.",
         }
         next_sig = clean(case.get("next_discriminators"), 240)
         alt_txt = clean((case.get("alternatives") or [""])[0], 200)
@@ -828,6 +930,8 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
         families = []
         for idx, item in enumerate(eh.get("supporting_items") or []):
             url = safe_url(item.get("source_url"))
+            base_w, _, _ = item_weight_and_lineage(item, clean(eh.get("title"), 80))
+            fam_w = 2 if base_w >= 1.25 else 1
             families.append({
                 "evidence_key": f"{eid}:sup:{idx}",
                 "title": clean(item.get("title") or "Supporting live signal", 240),
@@ -851,7 +955,7 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
                 "ach_reviews": {},
                 "provisional_assessment": {
                     "direction": "supports",
-                    "weight": 1,
+                    "weight": fam_w,
                     "alternative_direction": "contradicts",
                     "rationale": clean(item.get("reason") or "Triggered automatic emergent cluster", 220),
                     "analyst_approved": False,
@@ -859,6 +963,8 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
             })
         for idx, item in enumerate(eh.get("contradicting_items") or []):
             url = safe_url(item.get("source_url"))
+            base_w, _, _ = item_weight_and_lineage(item, clean(eh.get("title"), 80))
+            fam_w = -2 if base_w >= 1.25 else -1
             families.append({
                 "evidence_key": f"{eid}:ctr:{idx}",
                 "title": clean(item.get("title") or "Counter / baseline signal", 240),
@@ -882,12 +988,34 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
                 "ach_reviews": {},
                 "provisional_assessment": {
                     "direction": "contradicts",
-                    "weight": -1,
+                    "weight": fam_w,
                     "alternative_direction": "supports",
                     "rationale": clean(item.get("reason") or "Competing non-escalatory explanation", 220),
                     "analyst_approved": False,
                 },
             })
+        sup_items_raw = eh.get("supporting_items") or []
+        ctr_items_raw = eh.get("contradicting_items") or []
+        wb = compute_weighted_balance(sup_items_raw, ctr_items_raw, country_hint=clean(eh.get("title"), 80))
+        pb_out = {
+            "direction": wb["direction"],
+            "score": wb["score"],
+            "scale_10": wb["scale_10"],
+            "support_count": wb["support_count"],
+            "contradict_count": wb["contradict_count"],
+            "support_weight": wb["support_weight"],
+            "contradict_weight": wb["contradict_weight"],
+            "prior_strength": wb["prior_strength"],
+            "independent_lineage_count": wb["independent_lineage_count"],
+            "independent_lineages": wb["independent_lineages"],
+            "ambiguous_count": 0,
+            "supporting_items": wb["supporting_items"][:15],
+            "contradicting_items": wb["contradicting_items"][:15],
+            "ambiguous_items": [],
+            "screened_source_modes": (synthesis.get("summary") or {}).get("active_registry_modes") or [],
+            "analyst_approved": False,
+            "basis": "Independence-weighted shrinkage balance (−10 to +10); analyst review remains separate.",
+        }
         sup_list = [f["title"] for f in families if f["provisional_assessment"]["direction"] == "supports"]
         ctr_list = [f["title"] for f in families if f["provisional_assessment"]["direction"] == "contradicts"]
         alt_stmt = clean(eh.get("hypothesis_alternative"), 300)
@@ -916,7 +1044,7 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
                 "contradict_strength": 0,
                 "calibrated_probability": None,
             },
-            "provisional_balance": eh.get("provisional_balance") or {},
+            "provisional_balance": pb_out,
             "confidence_and_falsification": {
                 "confidence_tier": eh.get("confidence_tier") or "Provisional — Unverified",
                 "supporting_summary": sup_list[:4],
