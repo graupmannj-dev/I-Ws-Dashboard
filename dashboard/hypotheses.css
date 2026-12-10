@@ -240,3 +240,50 @@ input,select{background:#0c1826;color:#edf4fa;border:1px solid #40576a;border-ra
 .radar-filter-row input{min-width:260px;flex:1;max-width:420px}
 .emergent-evidence-details{margin-top:8px;font-size:12px}
 .emergent-evidence-details summary{cursor:pointer;color:#9fd7fb;font-weight:600}
+
+/* Signal Attribution & Weighting */
+.balance-track.is-clickable{cursor:pointer}
+.attribution-drawer{margin-top:12px;border:1px solid #355570;border-radius:8px;background:#0e1e2e;padding:12px}
+.attribution-drawer[hidden]{display:none}
+.attribution-drawer h4{margin:0 0 8px;font-size:13px;color:#dbeeff}
+.attr-row{display:grid;grid-template-columns:1fr auto 120px;gap:8px 12px;align-items:center;padding:6px 0;border-bottom:1px solid #223b52;font-size:12px}
+.attr-row:last-child{border-bottom:0}
+.attr-meta{display:block;font-size:11px;color:#93b3ca}
+.attr-bar-track{position:relative;height:8px;border-radius:99px;background:#193148;overflow:hidden}
+.attr-bar-fill{position:absolute;top:0;bottom:0;border-radius:99px}
+.attr-bar-fill.sup{background:#34c3a3;left:50%}
+.attr-bar-fill.ctr{background:#f06570;right:50%}
+.attr-bar-fill.neu{background:#738fa6;left:46%;width:8%}
+@media(max-width:700px){.attr-row{grid-template-columns:1fr}}
+
+/* Confidence & Falsification Criteria */
+.cf-card{border:1px solid #3a5c78;border-radius:10px;background:#102234;padding:13px 15px;margin:14px 0}
+.cf-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cf-head h3,.cf-head h4{margin:0;font-size:14px;color:#eaf5ff}
+.cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.cf-box{border:1px solid #2b4760;border-radius:7px;background:#0c1b29;padding:9px 11px;font-size:12px}
+.cf-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#9fc7e3;margin-bottom:4px}
+.cf-box ul{margin:0;padding-left:16px;color:#d6e5f2}
+.cf-falsify{border:1px solid #7d5b2d;border-radius:7px;background:#221c12;padding:9px 11px;font-size:12px;color:#ffe6b5;margin-top:6px}
+.cf-falsify strong{color:#ffd166}
+@media(max-width:700px){.cf-grid{grid-template-columns:1fr}}
+
+/* 30 / 60 / 90-Day Trends & Historical Backtesting */
+.analytics-section{margin:18px 0;border:1px solid #35546e;border-radius:10px;background:#102131;padding:15px}
+.analytics-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analytics-head h3{margin:0;font-size:15px}
+.trend-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trend-controls select{background:#0c1a27;color:#e6f2fc;border:1px solid #3f607d;border-radius:6px;padding:5px 8px;font-size:12px;max-width:340px}
+.win-btn{padding:4px 9px;border-radius:6px;border:1px solid #3d5d7a;background:#14283b;color:#cbe0f0;font-size:11.5px;font-weight:650;cursor:pointer}
+.win-btn.active{background:#215278;border-color:#74c0f4;color:#fff}
+.trend-stats{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#bfd5e8;margin:6px 0 8px}
+.trend-svg{width:100%;height:auto;max-height:175px;display:block;background:#0b1825;border:1px solid #264056;border-radius:8px}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:10px}
+.bt-card{border:1px solid #33506a;border-radius:8px;background:#0c1b29;padding:11px 13px}
+.bt-card h4{margin:0 0 3px;font-size:13.5px;color:#edf6ff}
+.bt-outcome{font-size:12px;color:#bfd5e8;margin:0 0 8px}
+.bt-steps{display:flex;flex-direction:column;gap:5px}
+.bt-step{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:4px 7px;border-radius:5px;background:#132638;border-left:3px solid #4d6e8c}
+.bt-step.spike{border-left-color:#34c3a3;background:#112e2a}
+.bt-step.counter{border-left-color:#f06570;background:#2b1a20}
+.bt-offset{font-weight:700;min-width:48px;color:#9fd7fb}

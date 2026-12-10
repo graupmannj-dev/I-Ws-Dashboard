@@ -527,6 +527,14 @@ def generate(site, generated=None, state_dir=None):
         hypothesis_views, records, registry=registry,
         watchlist=watchlist_snapshot, friction=friction)
     hypothesis_views["pre_news_synthesis"] = synthesis
+    try:
+        from dashboard.cairn_analytics import build_backtest_timeline, build_trend_series
+    except ModuleNotFoundError:
+        from cairn_analytics import build_backtest_timeline, build_trend_series
+    hypothesis_views["historical_backtesting"] = build_backtest_timeline(
+        ROOT / "data", state_dir=state_dir, dossiers=records)
+    hypothesis_views["trend_series"] = build_trend_series(
+        ROOT / "data", state_dir=state_dir, dossiers=records, hypothesis_views=hypothesis_views)
     (site / "hypotheses.json").write_text(
         json.dumps(hypothesis_views, ensure_ascii=False, indent=2), encoding="utf-8")
     # Only safe source monitoring context is included publicly. The private

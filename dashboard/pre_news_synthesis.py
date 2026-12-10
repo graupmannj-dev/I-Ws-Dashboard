@@ -152,6 +152,33 @@ def _record_country(row):
     return None
 
 
+def _confidence_and_falsification(supporting, contradicting, hypothesis_alt="", hint_text=""):
+    sup_n = len(supporting or [])
+    ctr_n = len(contradicting or [])
+    origins = {str(x.get("origin") or "").split("(")[0].strip().lower() for x in (supporting or []) if isinstance(x, dict)}
+    if sup_n >= 2 and len(origins) >= 2 and ctr_n == 0:
+        tier = "Elevated provisional (multi-stream)"
+    elif sup_n >= 2 and sup_n > ctr_n:
+        tier = "Moderate provisional (partial corroboration)"
+    else:
+        tier = "Low provisional (single/contested stream)"
+
+    low = f"{hint_text} {' '.join(str(x.get('origin') or '') + ' ' + str(x.get('title') or '') for x in (supporting or []))}".lower()
+    if any(k in low for k in ("gps", "gnss", "airspace", "notam", "flight")):
+        falsify = "Zero GNSS interference (<2% degraded aircraft) and lifted airspace NOTAMs across two consecutive 24h UTC cycles, with normal civil routing."
+    elif any(k in low for k in ("ooni", "ioda", "bgp", "connectivity", "outage", "censorship")):
+        falsify = "Restored network reachability and normal BGP/OONI traffic over 48h with ISP maintenance confirmation and no official emergency decrees."
+    elif any(k in low for k in ("maritime", "hormuz", "vessel", "port", "shipping")):
+        falsify = "Resumption of normal port throughput and lifted navigational hazard notices over 72h without carrier rerouting."
+    elif any(k in low for k in ("gdelt", "narrative", "media")):
+        falsify = "GDELT coercive share decays back below the 28-day baseline within 72h while official, maritime, airspace, and infrastructure sensors stay normal."
+    else:
+        falsify = "Observed non-news indicators return to baseline within 72h with no confirming physical, institutional, or independent multi-source corroboration."
+    if hypothesis_alt:
+        falsify = f"{falsify} (Consistent with alternative: {hypothesis_alt[:160]})"
+    return tier, _clean(falsify, 320)
+
+
 def _score_bucket(support_items, contradict_items):
     sup_n, ctr_n = len(support_items), len(contradict_items)
     total = sup_n + ctr_n
@@ -534,6 +561,7 @@ def build(
                     "reason": "Broad news media has not spiked yet; alternative anomaly could be an early lead OR localized technical/administrative change.",
                 })
             pb = _score_bucket(supporting, contradicting)
+            conf_tier, falsify = _confidence_and_falsification(supporting, contradicting, "Localized technical outage, seasonal variance, or single-source noise.", f"{country_norm} {title}")
             emergent_hypotheses.append({
                 "id": f"emergent:{country_norm or ev.get('id')}",
                 "title": f"{country_norm.title() if country_norm else title} — {ev.get('tier_label') or 'Active'} Irregular Cluster",
@@ -545,6 +573,8 @@ def build(
                 "coordinate_precision": ev.get("coordinate_precision"),
                 "hypothesis_primary": f"Emergent operational, connectivity, or security stress in {country_norm.title() if country_norm else 'this corridor'} requiring escalation monitoring.",
                 "hypothesis_alternative": "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise.",
+                "confidence_tier": conf_tier,
+                "falsification_criteria": falsify,
                 "supporting_items": supporting[:8],
                 "contradicting_items": contradicting[:8],
                 "provisional_balance": pb,
@@ -560,6 +590,8 @@ def build(
         if f"ev:{tag}:False" in seen_emergent:
             continue
         seen_emergent.add(f"ev:{tag}:False")
+        gdelt_sup = nc["supporting_items"] + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else [])
+        conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "Media syndication wave or non-escalatory cluster.", f"gdelt {nc['label']}")
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
             "title": f"{nc['label']} — GDELT Narrative Surge ({nc.get('media_share_ratio')}×)",
@@ -571,7 +603,9 @@ def build(
             "coordinate_precision": "Source-declared country centroid (GDELT lead); NOT incident GPS" if nc.get("lat") else "Unlocated country-pair lead",
             "hypothesis_primary": f"Elevated coercion/conflict activity involving {nc['label']} corroborated beyond news cycles.",
             "hypothesis_alternative": "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption.",
-            "supporting_items": nc["supporting_items"] + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else []),
+            "confidence_tier": conf_tier,
+            "falsification_criteria": falsify,
+            "supporting_items": gdelt_sup,
             "contradicting_items": nc["contradicting_items"],
             "provisional_balance": nc["provisional_balance"],
             "analyst_approved": False,
@@ -668,6 +702,7 @@ def build(
                     "reason": "Pre-media divergence: alternative sensor + social OSINT active ahead of news.",
                 }]
                 lat_lon = centers.get(country_norm, (None, None))
+                conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, "Localized incident amplification or routine fluctuation.", f"{country_norm} {sc.get('domain') or ''} {sc.get('headline') or ''}")
                 emergent_hypotheses.append({
                     "id": f"emergent:osint:{country_norm}",
                     "title": f"{country_norm.title()} — Pre-Media OSINT & Sensor Cluster",
@@ -679,6 +714,8 @@ def build(
                     "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
                     "hypothesis_primary": f"Emerging {(sc.get('domain') or 'security').replace('_', ' ')} developments in {country_norm.title()} reflected in both non-news telemetry and OSINT channels.",
                     "hypothesis_alternative": "Localized incident amplification or routine non-news baseline fluctuation.",
+                    "confidence_tier": conf_tier,
+                    "falsification_criteria": falsify,
                     "supporting_items": sup_items[:8],
                     "contradicting_items": ctr_items,
                     "provisional_balance": _score_bucket(sup_items, ctr_items),
