@@ -787,4 +787,146 @@ def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchl
             "falsification_criteria": clean(falsify_msg, 340),
             "probability_claimed": False,
         }
+        # Synthesize a direct 2-sentence BLUF explaining the ongoing/developing event itself.
+        title_txt = clean(case.get("title") or case.get("id"), 120)
+        hyp_txt = clean(case.get("hypothesis") or "active regional tension", 200).rstrip(".")
+        sup_titles = [clean(x.get("title"), 95).rstrip(".") for x in supporting[:2] if x.get("title")]
+        ctr_titles = [clean(x.get("title"), 95).rstrip(".") for x in contradicting[:1] if x.get("title")]
+        if sup_titles:
+            s1 = f"Current reporting on {title_txt} points to {hyp_txt.lower()}, driven by {sup_titles[0]}"
+            if len(sup_titles) > 1:
+                s1 += f" and {sup_titles[1]}"
+            s1 += "."
+        else:
+            s1 = f"In {title_txt}, {hyp_txt.lower()} remains the primary monitored scenario based on prior indicators."
+        if ctr_titles and alt_txt:
+            s2 = f"At the same time, {ctr_titles[0]} keeps a competing explanation plausible: {alt_txt.rstrip('.').lower()}."
+        elif ctr_titles:
+            s2 = f"However, {ctr_titles[0]} currently offsets escalation indicators."
+        elif alt_txt:
+            s2 = f"Alternatively, activity may reflect {alt_txt.rstrip('.').lower()}."
+        else:
+            s2 = "No corroborating live physical disruption has confirmed strategic intent beyond baseline activity."
+        case["event_bluf"] = f"{s1} {s2}"
+    return hypothesis_views
+
+
+def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
+    """Promote automatically generated emergent hypotheses into the main Hypotheses case list."""
+    if not isinstance(hypothesis_views, dict) or not isinstance(synthesis, dict):
+        return hypothesis_views
+    cases = hypothesis_views.setdefault("hypotheses", [])
+    existing_ids = {c.get("id") for c in cases}
+    promoted = 0
+    for eh in synthesis.get("emergent_hypotheses") or []:
+        if not isinstance(eh, dict):
+            continue
+        eid = clean(eh.get("id"), 100)
+        if not eid or eid in existing_ids:
+            continue
+        existing_ids.add(eid)
+        families = []
+        for idx, item in enumerate(eh.get("supporting_items") or []):
+            url = safe_url(item.get("source_url"))
+            families.append({
+                "evidence_key": f"{eid}:sup:{idx}",
+                "title": clean(item.get("title") or "Supporting live signal", 240),
+                "source_mechanism": clean(item.get("origin") or "Alternative feed", 120),
+                "origin": "dynamic_emergent_signal",
+                "source_root_count": 1,
+                "source_independence_established": False,
+                "observation_verified_as_hypothesis": False,
+                "sources": [{
+                    "title": clean(item.get("title") or "Live observation", 220),
+                    "source_url": url,
+                    "provider": clean(item.get("origin") or "Live collector", 100),
+                    "observed_at": generated_at or synthesis.get("generated_at"),
+                    "assessment": "provisional_dynamic_signal",
+                    "collection_mode": "dynamic_synthesis",
+                }] if url else [],
+                "source_count": 1 if url else 0,
+                "health": {"status": "current"},
+                "review": None,
+                "direction": "not_assessed",
+                "ach_reviews": {},
+                "provisional_assessment": {
+                    "direction": "supports",
+                    "weight": 1,
+                    "alternative_direction": "contradicts",
+                    "rationale": clean(item.get("reason") or "Triggered automatic emergent cluster", 220),
+                    "analyst_approved": False,
+                },
+            })
+        for idx, item in enumerate(eh.get("contradicting_items") or []):
+            url = safe_url(item.get("source_url"))
+            families.append({
+                "evidence_key": f"{eid}:ctr:{idx}",
+                "title": clean(item.get("title") or "Counter / baseline signal", 240),
+                "source_mechanism": clean(item.get("origin") or "Control check", 120),
+                "origin": "dynamic_emergent_signal",
+                "source_root_count": 1,
+                "source_independence_established": False,
+                "observation_verified_as_hypothesis": False,
+                "sources": [{
+                    "title": clean(item.get("title") or "Baseline check", 220),
+                    "source_url": url,
+                    "provider": clean(item.get("origin") or "Control check", 100),
+                    "observed_at": generated_at or synthesis.get("generated_at"),
+                    "assessment": "provisional_dynamic_signal",
+                    "collection_mode": "dynamic_synthesis",
+                }] if url else [],
+                "source_count": 1 if url else 0,
+                "health": {"status": "current"},
+                "review": None,
+                "direction": "not_assessed",
+                "ach_reviews": {},
+                "provisional_assessment": {
+                    "direction": "contradicts",
+                    "weight": -1,
+                    "alternative_direction": "supports",
+                    "rationale": clean(item.get("reason") or "Competing non-escalatory explanation", 220),
+                    "analyst_approved": False,
+                },
+            })
+        sup_list = [f["title"] for f in families if f["provisional_assessment"]["direction"] == "supports"]
+        ctr_list = [f["title"] for f in families if f["provisional_assessment"]["direction"] == "contradicts"]
+        alt_stmt = clean(eh.get("hypothesis_alternative"), 300)
+        bluf = clean(eh.get("event_bluf") or eh.get("hypothesis_primary"), 600)
+        cases.append({
+            "id": eid,
+            "origin": "dynamic_emergent",
+            "title": clean(eh.get("title"), 180),
+            "hypothesis": clean(eh.get("hypothesis_primary"), 320),
+            "standing_state": clean(eh.get("tier_label") or "Watch", 90),
+            "dossier_asof": (generated_at or synthesis.get("generated_at") or "")[:10],
+            "event_bluf": bluf,
+            "overview": bluf,
+            "next_discriminators": clean(eh.get("falsification_criteria"), 450),
+            "alternatives": [alt_stmt] if alt_stmt else [],
+            "analyst_hypotheses": [],
+            "families": families,
+            "family_count": len(families),
+            "reviewed_family_count": 0,
+            "balance": {
+                "direction": "not_assessed",
+                "signed_ordinal_balance": None,
+                "reviewed_directional_family_count": 0,
+                "conflicting_dependency_groups_excluded": 0,
+                "support_strength": 0,
+                "contradict_strength": 0,
+                "calibrated_probability": None,
+            },
+            "provisional_balance": eh.get("provisional_balance") or {},
+            "confidence_and_falsification": {
+                "confidence_tier": eh.get("confidence_tier") or "Provisional — Unverified",
+                "supporting_summary": sup_list[:4],
+                "contradicting_summary": ctr_list[:4],
+                "falsification_criteria": clean(eh.get("falsification_criteria"), 340),
+                "probability_claimed": False,
+            },
+            "evidence_is_case_associated_not_event_verified": True,
+        })
+        promoted += 1
+    hypothesis_views["hypothesis_count"] = len(cases)
+    hypothesis_views["dynamic_hypothesis_count"] = promoted
     return hypothesis_views

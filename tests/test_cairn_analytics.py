@@ -154,6 +154,37 @@ class TestCairnAnalytics(unittest.TestCase):
         fresh_ev = next(e for e in events if e["id"] == "fresh-level4")
         self.assertEqual(fresh_ev["severity"], "high")
 
+    def test_event_bluf_and_promote_emergent_hypotheses(self):
+        from dashboard.hypothesis_evidence import promote_emergent_hypotheses
+
+        views = {"hypotheses": [{"id": "base", "title": "Base case", "hypothesis": "Base risk", "families": [], "balance": {"direction": "not_assessed", "signed_ordinal_balance": None}}]}
+        synth = {
+            "generated_at": "2026-12-10T18:00:00Z",
+            "emergent_hypotheses": [
+                {
+                    "id": "emergent:iran",
+                    "title": "Iran — Active Irregular Cluster",
+                    "tier_label": "Active",
+                    "hypothesis_primary": "AIS vessel delays and Voidly blocking spikes in Iran indicate active disruption.",
+                    "hypothesis_alternative": "Localized technical outage or seasonal variance.",
+                    "event_bluf": "AIS vessel delays and Voidly blocking spikes in Iran indicate active disruption. However, unremarkable GDELT media share leaves localized technical outage or seasonal variance plausible.",
+                    "confidence_tier": "Moderate provisional",
+                    "falsification_criteria": "72h return to baseline.",
+                    "supporting_items": [{"title": "Voidly Censorship Index score 68/100", "origin": "voidly", "source_url": "https://voidly.ai/", "reason": "Blocked Signal"}],
+                    "contradicting_items": [{"title": "GDELT baseline unremarkable", "origin": "GDELT", "source_url": "https://data.gdeltproject.org/", "reason": "No media surge"}],
+                    "provisional_balance": {"direction": "mixed", "score": 0.0, "support_count": 1, "contradict_count": 1},
+                }
+            ],
+        }
+        promote_emergent_hypotheses(views, synth, generated_at="2026-12-10T18:00:00Z")
+        self.assertEqual(views["hypothesis_count"], 2)
+        self.assertEqual(views["dynamic_hypothesis_count"], 1)
+        dyn = views["hypotheses"][1]
+        self.assertEqual(dyn["origin"], "dynamic_emergent")
+        self.assertIn("Voidly blocking spikes", dyn["event_bluf"])
+        self.assertIsNone(dyn["balance"]["signed_ordinal_balance"])
+        self.assertEqual(len(dyn["families"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -562,17 +562,30 @@ def build(
                 })
             pb = _score_bucket(supporting, contradicting)
             conf_tier, falsify = _confidence_and_falsification(supporting, contradicting, "Localized technical outage, seasonal variance, or single-source noise.", f"{country_norm} {title}")
+            area = country_norm.title() if country_norm else "this corridor"
+            top_sup = _clean(supporting[0]["title"], 120) if supporting else title
+            top_ctr = _clean(contradicting[0]["title"], 110) if contradicting else ""
+            if is_conv:
+                primary_stmt = f"Converging advisories and telemetry in {area} ({top_sup}) indicate active multi-domain disruption."
+            elif is_series:
+                primary_stmt = f"Measured physical/infrastructure readings in {area} ({top_sup}) reflect unusual operational strain beyond baseline variance."
+            else:
+                primary_stmt = f"Recent signals in {area} ({top_sup}) indicate elevated geopolitical, connectivity, or operational friction."
+            alt_stmt = "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise."
+            bluf_s1 = f"{primary_stmt}"
+            bluf_s2 = f"However, {top_ctr.rstrip('.')} leaves {alt_stmt[0].lower() + alt_stmt[1:]}" if top_ctr else f"Competing explanation: {alt_stmt}"
             emergent_hypotheses.append({
                 "id": f"emergent:{country_norm or ev.get('id')}",
-                "title": f"{country_norm.title() if country_norm else title} — {ev.get('tier_label') or 'Active'} Irregular Cluster",
+                "title": f"{area} — {ev.get('tier_label') or 'Active'} Irregular Cluster",
                 "trigger_source": "Multi-stream alternative convergence" if is_conv else "Extreme matched-cohort telemetry" if is_series else "Elevated irregular signal",
                 "tier": ev.get("severity"),
                 "tier_label": ev.get("tier_label"),
                 "lat": ev.get("lat"),
                 "lon": ev.get("lon"),
                 "coordinate_precision": ev.get("coordinate_precision"),
-                "hypothesis_primary": f"Emergent operational, connectivity, or security stress in {country_norm.title() if country_norm else 'this corridor'} requiring escalation monitoring.",
-                "hypothesis_alternative": "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise.",
+                "hypothesis_primary": primary_stmt,
+                "hypothesis_alternative": alt_stmt,
+                "event_bluf": f"{bluf_s1} {bluf_s2}",
                 "confidence_tier": conf_tier,
                 "falsification_criteria": falsify,
                 "supporting_items": supporting[:8],
@@ -592,6 +605,8 @@ def build(
         seen_emergent.add(f"ev:{tag}:False")
         gdelt_sup = nc["supporting_items"] + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else [])
         conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "Media syndication wave or non-escalatory cluster.", f"gdelt {nc['label']}")
+        g_primary = f"Media-coded escalation in {nc['label']} ({nc.get('media_share_ratio')}× baseline) coincides with corroborating non-news signals." if nc["verdict"] == "corroborated_by_alternative" else f"Rising conflict-related coverage involving {nc['label']} ({nc.get('media_share_ratio')}× baseline) indicates developing tensions, though physical indicators remain mixed."
+        g_alt = "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption."
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
             "title": f"{nc['label']} — GDELT Narrative Surge ({nc.get('media_share_ratio')}×)",
@@ -601,8 +616,9 @@ def build(
             "lat": nc.get("lat"),
             "lon": nc.get("lon"),
             "coordinate_precision": "Source-declared country centroid (GDELT lead); NOT incident GPS" if nc.get("lat") else "Unlocated country-pair lead",
-            "hypothesis_primary": f"Elevated coercion/conflict activity involving {nc['label']} corroborated beyond news cycles.",
-            "hypothesis_alternative": "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption.",
+            "hypothesis_primary": g_primary,
+            "hypothesis_alternative": g_alt,
+            "event_bluf": f"{g_primary} Alternatively, the spike could reflect {g_alt[0].lower() + g_alt[1:]}",
             "confidence_tier": conf_tier,
             "falsification_criteria": falsify,
             "supporting_items": gdelt_sup,
@@ -703,6 +719,9 @@ def build(
                 }]
                 lat_lon = centers.get(country_norm, (None, None))
                 conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, "Localized incident amplification or routine fluctuation.", f"{country_norm} {sc.get('domain') or ''} {sc.get('headline') or ''}")
+                dom_label = (sc.get("domain") or "security").replace("_", " ")
+                o_primary = f"Active {dom_label} developments in {country_norm.title()} are driving synchronized physical telemetry ({_clean(sensor_matches[0]['title'], 90)}) and multi-platform OSINT reporting ahead of mainstream news."
+                o_alt = "Localized incident amplification or routine non-news baseline fluctuation."
                 emergent_hypotheses.append({
                     "id": f"emergent:osint:{country_norm}",
                     "title": f"{country_norm.title()} — Pre-Media OSINT & Sensor Cluster",
@@ -712,8 +731,9 @@ def build(
                     "lat": lat_lon[0],
                     "lon": lat_lon[1],
                     "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
-                    "hypothesis_primary": f"Emerging {(sc.get('domain') or 'security').replace('_', ' ')} developments in {country_norm.title()} reflected in both non-news telemetry and OSINT channels.",
-                    "hypothesis_alternative": "Localized incident amplification or routine non-news baseline fluctuation.",
+                    "hypothesis_primary": o_primary,
+                    "hypothesis_alternative": o_alt,
+                    "event_bluf": f"{o_primary} Meanwhile, unremarkable GDELT media volume leaves {o_alt[0].lower() + o_alt[1:]}",
                     "confidence_tier": conf_tier,
                     "falsification_criteria": falsify,
                     "supporting_items": sup_items[:8],

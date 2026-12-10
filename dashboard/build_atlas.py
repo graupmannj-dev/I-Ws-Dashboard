@@ -424,11 +424,13 @@ def generate(site, generated=None, state_dir=None):
         from dashboard.hypothesis_evidence import (
             attach_provisional_balance,
             build as build_hypothesis_views,
+            promote_emergent_hypotheses,
         )
     except ModuleNotFoundError:
         from hypothesis_evidence import (
             attach_provisional_balance,
             build as build_hypothesis_views,
+            promote_emergent_hypotheses,
         )
     hypothesis_views = build_hypothesis_views(
         records, dynamic_families, registry.get("source_health", {}),
@@ -526,6 +528,7 @@ def generate(site, generated=None, state_dir=None):
     attach_provisional_balance(
         hypothesis_views, records, registry=registry,
         watchlist=watchlist_snapshot, friction=friction)
+    promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=now)
     hypothesis_views["pre_news_synthesis"] = synthesis
     try:
         from dashboard.cairn_analytics import build_backtest_timeline, build_trend_series

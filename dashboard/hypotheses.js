@@ -166,7 +166,7 @@ function provisionalLabel(pb){
 }
 
 function twoSentenceBluf(c){
-  const raw=String(c.overview||c.hypothesis||"Assessment not yet available.").replace(/\s+/g," ").trim();
+  const raw=String(c.event_bluf||c.overview||c.hypothesis||"Assessment not yet available.").replace(/\s+/g," ").trim();
   const sentences=raw.split(/(?<=[.!?])\s+/).filter(Boolean);
   if(!sentences.length)return "Assessment not yet available.";
   return sentences.slice(0,2).join(" ");
@@ -732,6 +732,7 @@ function listCases() {
   const query=$("caseSearch").value.trim().toLowerCase(),filter=$("caseFilter").value;
   const sortOrder=$("caseSort")?$("caseSort").value:"criticality";
   const shown=rows.filter(c=>(filter==="all" ||
+      (filter==="dynamic"&&c.origin==="dynamic_emergent") ||
       (filter==="reviewed"&&c.balance.direction!=="not_assessed") ||
       (filter==="unassessed"&&c.balance.direction==="not_assessed") ||
       (filter==="machine"&&(c.automated_screen?.new_matching_records||0)>0) ||
@@ -739,7 +740,7 @@ function listCases() {
         (c.competing_screen?.summary?.escalation_signpost_nominations||0)+
         (c.competing_screen?.summary?.alternative_signpost_nominations||0)+
         (c.competing_screen?.summary?.ambiguous_signpost_nominations||0)>0))) &&
-    (!query||([c.title,c.hypothesis,c.standing_state,...c.families.map(f=>f.title)]
+    (!query||([c.title,c.hypothesis,c.standing_state,c.origin||"",...c.families.map(f=>f.title)]
       .join(" ").toLowerCase().includes(query))));
   if(sortOrder==="newest"||sortOrder==="oldest"){
     shown.sort((a,b)=>{
@@ -764,7 +765,8 @@ function listCases() {
     const pb=c.provisional_balance;
     const pbTxt=(pb&&typeof pb.score==="number")?
       ("+"+(pb.support_count||0)+" / −"+(pb.contradict_count||0)+" · "):"";
-    meta.textContent=pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' families';
+    const originPrefix=c.origin==="dynamic_emergent"?"Auto-generated · ":"";
+    meta.textContent=originPrefix+pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' families';
     b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
     if(analystIssues.length){
@@ -1493,7 +1495,9 @@ async function start(){
       automated_window_hours:payload.automated_screen?.window_hours,
       automated_source_snapshot_at:payload.automated_screen?.source_snapshot_at,
       discriminator_window_days:payload.discriminator_screen?.source_lookback_days}));
-    $("snapshotStatus").textContent=(payload.hypothesis_count||0)+" scenarios · "+
+    const dynCount=rows.filter(c=>c.origin==="dynamic_emergent").length;
+    $("snapshotStatus").textContent=(payload.hypothesis_count||0)+" scenarios"+
+      (dynCount?" ("+dynCount+" auto-generated from live feeds)":"")+" · "+
       (payload.reviewed_hypotheses||0)+" with explicit review · "+
       (payload.generated_at||"Unknown build time")+" · Automated: "+
       (payload.automated_screen?.status==="screened"?"screened "+payload.automated_screen.screened_at:"source snapshot unavailable")+
