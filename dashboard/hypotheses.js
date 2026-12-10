@@ -1250,7 +1250,7 @@ function switchWorkspaceTab(tab){
   if(rdBtn){rdBtn.classList.toggle("active",activeTab==="radar");rdBtn.setAttribute("aria-selected",String(activeTab==="radar"));}
   if(wbPane)wbPane.hidden=activeTab!=="workbench";
   if(demo)demo.hidden=activeTab!=="workbench";
-  if(rdPane)rdPane.hidden=activeTab!=="radar"||!preNewsData;
+  if(rdPane)rdPane.hidden=activeTab!=="radar"||(!preNewsData&&!trendData?.global_series?.length&&!backtestData?.episodes?.length);
 }
 function renderPreNewsWorkbench(syn){
   preNewsData=syn||null;
@@ -1271,7 +1271,7 @@ function renderPreNewsWorkbench(syn){
     const cnt=(syn.summary?.emergent_hypotheses_count||0);
     rdBtn.textContent="Emergent & GDELT checks ("+cnt+")";
   }
-  const hasAny=(syn.emergent_hypotheses?.length||syn.narrative_checks?.length||syn.pre_news_divergences?.length||syn.osint_early_leads?.length);
+  const hasAny=(syn.emergent_hypotheses?.length||syn.narrative_checks?.length||syn.pre_news_divergences?.length||syn.osint_early_leads?.length||trendData?.global_series?.length||backtestData?.episodes?.length);
   if(!hasAny){host.hidden=true;return;}
   host.hidden=activeTab!=="radar";
   const renderList=(items,emptyMsg)=>items.length?'<ul class="provisional-list">'+items.map(it=>{
