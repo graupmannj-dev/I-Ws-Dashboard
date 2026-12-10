@@ -673,6 +673,79 @@ def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchl
                      observed_at=sig.get("date"),
                      extra_key=clean(sig.get("root") or sig.get("title"), 100).lower())
 
+        # 7. Per-family contextual initial analysis for ACH matrix (+ / - / context)
+        # Never modifies signed `review` or `balance`; provides editable initial baseline.
+        esc_urls = set()
+        alt_urls = set()
+        for rule in competing.get("discriminators") or []:
+            role = rule.get("role")
+            for src in rule.get("sources") or []:
+                u = (safe_url(src.get("source_url")) or "").rstrip("/").lower()
+                if u:
+                    if role == "escalation_candidate":
+                        esc_urls.add(u)
+                    elif role == "alternative_candidate":
+                        alt_urls.add(u)
+
+        for family in case.get("families") or []:
+            sup_hits, ctr_hits = 0, 0
+            reasons = []
+            for src in family.get("sources") or []:
+                if not isinstance(src, dict):
+                    continue
+                su = (safe_url(src.get("source_url")) or "").rstrip("/").lower()
+                if su and su in esc_urls:
+                    sup_hits += 1
+                    reasons.append("Escalation discriminator match")
+                elif su and su in alt_urls:
+                    ctr_hits += 1
+                    reasons.append("Alternative explanation match")
+                else:
+                    a_txt = str(src.get("assessment") or "").lower()
+                    if "counter" in a_txt:
+                        ctr_hits += 1
+                        reasons.append("Counter-indicator assessment")
+                    elif ("confirmed" in a_txt or "observed in sourced" in a_txt) and "unconfirmed" not in a_txt and "disputed" not in a_txt:
+                        sup_hits += 1
+                        reasons.append("Sourced observation")
+                    else:
+                        d_hint, d_reason = _directional_hint({
+                            "title": src.get("title"),
+                            "source_family": src.get("category"),
+                            "collection_mode": src.get("collection_mode"),
+                        })
+                        if d_hint == "possible_support":
+                            sup_hits += 1
+                            reasons.append(d_reason)
+                        elif d_hint == "possible_counter":
+                            ctr_hits += 1
+                            reasons.append(d_reason)
+            low_title = f"{family.get('title') or ''} {family.get('source_mechanism') or ''}".lower()
+            if sup_hits == 0 and ctr_hits == 0:
+                if any(k in low_title for k in ("closure", "restriction", "warning", "outage", "jamming", "surge", "block", "alert")):
+                    sup_hits = 1
+                    reasons.append("Elevated operational/disruption signal")
+                elif any(k in low_title for k in ("diplom", "routine", "exercise", "de-escalat", "withdr", "ceasefire")):
+                    ctr_hits = 1
+                    reasons.append("Competing routine/diplomatic signal")
+            if sup_hits > ctr_hits:
+                w = 2 if sup_hits >= 2 else 1
+                pdir, adir = "supports", "contradicts"
+            elif ctr_hits > sup_hits:
+                w = -2 if ctr_hits >= 2 else -1
+                pdir, adir = "contradicts", "supports"
+            else:
+                w = 0
+                pdir, adir = "context", "context"
+            uniq_reasons = list(dict.fromkeys(r for r in reasons if r))
+            family["provisional_assessment"] = {
+                "direction": pdir,
+                "weight": w,
+                "alternative_direction": adir,
+                "rationale": clean("; ".join(uniq_reasons[:2]) or "Contextual source classification (adjustable)", 220),
+                "analyst_approved": False,
+            }
+
         sup_n, ctr_n = len(supporting), len(contradicting)
         total = sup_n + ctr_n
         score = round((sup_n - ctr_n) / total, 3) if total else None

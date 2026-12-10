@@ -123,6 +123,7 @@ const assert = require("node:assert/strict");
     assert.equal(await page.locator("#familyWorkspace").evaluate(node=>node.open),true);
     await page.locator("#familyWorkspaceClose").click();
     assert.equal(await page.locator("#familyWorkspace").evaluate(node=>node.open),false);
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabAll").click();
     assert.equal(await page.locator(".watch-card").count(),10,"Standing watch history should remain available");
     assert.equal(errors.length,0,"Uncaught errors: "+errors.join("; "));

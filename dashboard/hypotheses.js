@@ -8,7 +8,7 @@ const safeUrl = value => {
   try {const u = new URL(value);return u.protocol === "https:" && !u.username && !u.password ? u.href : null;}
   catch {return null;}
 };
-let rows = [], selected = null, preNewsData = null, activeTab = "workbench", radarFilterText = "";
+let rows = [], selected = null, preNewsData = null, activeTab = "workbench", radarFilterText = "", evidenceSortOrder = "criticality";
 const CASE_SELECTION_KEY="cairn.selected-case.v1";
 const WEIGHTS_STORAGE_KEY="cairn.analyst-weights.v1";
 const CASE_COUNTRIES={
@@ -43,19 +43,101 @@ function clearCaseWeights(caseId){
   delete all[caseId];
   try{localStorage.setItem(WEIGHTS_STORAGE_KEY,JSON.stringify(all));}catch(_){}
 }
-function computeInteractiveBalance(caseId, itemKeys){
-  const cw=getCaseWeights(caseId);
-  let sum=0,rated=0,sup=0,ctr=0,neu=0;
-  for(const k of itemKeys){
+function sortTimestamp(v){const n=Date.parse(String(v||""));return Number.isFinite(n)?n:null;}
+function familyTimestamp(f){
+  let best=null;
+  const check=v=>{const t=sortTimestamp(v);if(t!==null&&(best===null||t>best))best=t;};
+  for(const s of f?.sources||[])check(s?.observed_at||s?.first_observed_at||s?.published_at);
+  check(f?.health?.latest_checked_at||f?.health?.checked_at);
+  return best;
+}
+function caseLatestTimestamp(c){
+  let best=sortTimestamp(c?.dossier_asof);
+  const check=v=>{const t=sortTimestamp(v);if(t!==null&&(best===null||t>best))best=t;};
+  for(const f of c?.families||[]){const ft=familyTimestamp(f);if(ft!==null&&(best===null||ft>best))best=ft;}
+  for(const it of [...(c?.provisional_balance?.supporting_items||[]),...(c?.provisional_balance?.contradicting_items||[])])check(it?.observed_at);
+  return best;
+}
+function caseCriticalityScore(c){
+  const st=String(c?.standing_state||"").toLowerCase();
+  const tier=st.includes("critical")?400:st.includes("active")?300:st.includes("escalat")||st.includes("high")?200:st.includes("watch")?100:0;
+  const pb=c?.provisional_balance||{};
+  const sigCount=(pb.support_count||0)+(pb.contradict_count||0);
+  const absBal=typeof pb.score==="number"?Math.abs(pb.score)*10:0;
+  return tier+sigCount+absBal+(c?.family_count||0)*0.1;
+}
+function autoAssessmentFor(f, c){
+  if(!f)return {weight:0,direction:"context",altDirection:"context",rationale:"Context"};
+  if(f.provisional_assessment&&typeof f.provisional_assessment.weight==="number"){
+    const pa=f.provisional_assessment;
+    return {
+      weight:pa.weight,
+      direction:pa.direction||(pa.weight>0?"supports":pa.weight<0?"contradicts":"context"),
+      altDirection:pa.alternative_direction||(pa.weight>0?"contradicts":pa.weight<0?"supports":"context"),
+      rationale:pa.rationale||"Auto-assessed source polarity"
+    };
+  }
+  let sup=0,ctr=0;
+  const evals=(c?.semantic_review?.evaluations||[]).filter(e=>e.evidence_key===f.evidence_key&&e.hypothesis_index===0);
+  for(const ev of evals){
+    if(ev.direction==="possibly_consistent")sup++;
+    else if(ev.direction==="possibly_inconsistent")ctr++;
+  }
+  for(const s of f.sources||[]){
+    const a=String(s?.assessment||"").toLowerCase();
+    if(a.includes("counter"))ctr++;
+    else if((a.includes("confirmed")||a.includes("observed in sourced"))&&!a.includes("unconfirmed")&&!a.includes("disputed"))sup++;
+  }
+  const text=[f.title,f.source_mechanism,...(f.sources||[]).map(s=>s?.title||"")].join(" ").toLowerCase();
+  if(sup===0&&ctr===0){
+    if(/closure|restriction|warning|outage|jamming|surge|block|alert|strike|troop|mobiliz/.test(text))sup=1;
+    else if(/diplom|routine|exercise|de-escalat|withdr|ceasefire/.test(text))ctr=1;
+  }
+  if(sup>ctr)return {weight:sup>=2?2:1,direction:"supports",altDirection:"contradicts",rationale:"Initial auto-analysis: supports hypothesis"};
+  if(ctr>sup)return {weight:ctr>=2?-2:-1,direction:"contradicts",altDirection:"supports",rationale:"Initial auto-analysis: favors alternative"};
+  return {weight:0,direction:"context",altDirection:"context",rationale:"Initial auto-analysis: neutral context"};
+}
+function effectiveWeightFor(f, c, cw){
+  const k=f?.evidence_key;
+  if(!k)return {weight:null,isManual:false,isCleared:false};
+  const v=cw?cw[k]:undefined;
+  if(v==="__cleared__")return {weight:null,isManual:true,isCleared:true};
+  if(typeof v==="number"&&Number.isFinite(v)&&v>=-2&&v<=2)return {weight:v,isManual:true,isCleared:false};
+  const auto=autoAssessmentFor(f,c);
+  if(f?.review)return {weight:f.review.direction==="supports"?1:f.review.direction==="contradicts"?-1:0,isManual:false,isCleared:false};
+  return {weight:auto.weight,isManual:false,isCleared:false};
+}
+function computeInteractiveBalance(caseOrId, itemKeys){
+  if(caseOrId&&typeof caseOrId==="object"&&Array.isArray(caseOrId.families)){
+    const c=caseOrId,cw=getCaseWeights(c.id);
+    let sum=0,rated=0,sup=0,ctr=0,neu=0,manual=0,autoCount=0;
+    for(const f of c.families){
+      const ew=effectiveWeightFor(f,c,cw);
+      if(ew.isManual)manual++;
+      if(ew.weight!==null){
+        if(!ew.isManual&&ew.weight!==0)autoCount++;
+        if(ew.isManual||ew.weight!==0){
+          rated++;sum+=ew.weight;
+          if(ew.weight>0)sup++;else if(ew.weight<0)ctr++;else neu++;
+        }
+      }
+    }
+    const score=rated>0?Math.max(-1,Math.min(1,sum/(rated*2))):null;
+    const cls=score===null?"not_assessed":score>=0.2?"supports":score<=-0.2?"contradicts":"context";
+    return {score,rated,sup,ctr,neu,manual,autoCount,cls,weights:cw};
+  }
+  const cw=getCaseWeights(caseOrId);
+  let sum=0,rated=0,sup=0,ctr=0,neu=0,manual=0;
+  for(const k of itemKeys||[]){
     const w=cw[k];
     if(typeof w==="number"&&Number.isFinite(w)&&w>=-2&&w<=2){
-      rated++;sum+=w;
+      rated++;manual++;sum+=w;
       if(w>0)sup++;else if(w<0)ctr++;else neu++;
     }
   }
   const score=rated>0?Math.max(-1,Math.min(1,sum/(rated*2))):null;
   const cls=score===null?"not_assessed":score>=0.2?"supports":score<=-0.2?"contradicts":"context";
-  return {score,rated,sup,ctr,neu,cls,weights:cw};
+  return {score,rated,sup,ctr,neu,manual,autoCount:0,cls,weights:cw};
 }
 function rememberedCase(){
   try{return sessionStorage.getItem(CASE_SELECTION_KEY);}catch(_){return null;}
@@ -88,16 +170,15 @@ function unifiedBalanceSection(c){
   const assessed=typeof signedScore==="number"&&Number.isFinite(signedScore);
   const pb=c.provisional_balance;
   const pbScore=(pb&&typeof pb.score==="number"&&Number.isFinite(pb.score))?pb.score:null;
-  const keys=(c.families||[]).map(f=>f.evidence_key).filter(Boolean);
-  const iw=computeInteractiveBalance(c.id,keys);
+  const iw=computeInteractiveBalance(c);
   const activeScore=iw.rated>0?iw.score:(assessed?signedScore:pbScore);
   const hasMarker=typeof activeScore==="number"&&Number.isFinite(activeScore);
   const at=hasMarker?Math.max(4,Math.min(96,50+activeScore*45)):50;
   const statusPill=assessed?pill(caseLabel(c),signedScore>0?"supports":signedScore<0?"contradicts":"context"):
-    pill(caseLabel(c),"not_assessed")+(iw.rated>0?" "+pill("Interactive analyst score: "+(iw.score>=0?"+":"")+iw.score.toFixed(2),iw.cls):
+    pill(caseLabel(c),"not_assessed")+(iw.rated>0?" "+pill((iw.manual>0?"Working analyst score: ":"Initial auto-analysis: ")+(iw.score>=0?"+":"")+iw.score.toFixed(2),iw.cls):
     pbScore!==null?" "+pill(provisionalLabel(pb),pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context"):"");
   const markerHtml=assessed?'<span class="balance-marker" style="left:'+at.toFixed(1)+'%"></span>':
-    iw.rated>0?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="Interactive analyst working score"></span>':
+    iw.rated>0?'<span class="interactive-balance-marker '+iw.cls+'" style="left:'+at.toFixed(1)+'%" title="'+(iw.manual>0?"Analyst adjusted working score":"Initial automatic evidence score")+'"></span>':
     pbScore!==null?'<span class="provisional-balance-marker '+(pbScore>=0.2?"supports":pbScore<=-0.2?"contradicts":"context")+'" style="left:'+at.toFixed(1)+'%" title="Provisional collected signal position"></span>':"";
   const sup=Array.isArray(pb?.supporting_items)?pb.supporting_items:[];
   const ctr=Array.isArray(pb?.contradicting_items)?pb.contradicting_items:[];
@@ -111,7 +192,7 @@ function unifiedBalanceSection(c){
   const summaryLine=assessed?
     (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting signed review strength'):
     iw.rated>0?
-    ('Working analyst screen: +'+iw.sup+' supporting · −'+iw.ctr+' contradicting · '+iw.neu+' neutral ('+iw.rated+' rated) · Published signed state: Awaiting analyst-reviewed direction'):
+    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed baseline: ')+'+'+iw.sup+' supporting · −'+iw.ctr+' contradicting · '+iw.neu+' neutral ('+iw.rated+' families) · Awaiting analyst-reviewed direction'):
     pbScore!==null?
     ('Collected signals: +'+escapeHtml(pb.support_count||0)+' supporting · −'+escapeHtml(pb.contradict_count||0)+' contradicting · Published signed state: Awaiting analyst-reviewed direction'):
     'Awaiting analyst-reviewed direction';
@@ -124,9 +205,9 @@ function unifiedBalanceSection(c){
     '<div class="balance-axis"><span>−1 Contradicting / Alternative</span><span>0 Mixed / Neutral</span><span>+1 Supporting</span></div>'+
     '<p class="balance-summary">'+summaryLine+'</p>'+
     '<div class="balance-actions">'+
-      '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Open evidence &amp; rate (−2 to +2) ('+escapeHtml(c.family_count||0)+')</button>'+
-      (iw.rated>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset analyst weights</button>'+
-        '<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
+      '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Open evidence &amp; adjust (−2 to +2) ('+escapeHtml(c.family_count||0)+')</button>'+
+      (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset to auto-analysis</button>':"")+
+      (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
     '</div>'+
     ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+')</summary>'+
       '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
@@ -336,6 +417,7 @@ function pill(value,cls) {
 }
 function listCases() {
   const query=$("caseSearch").value.trim().toLowerCase(),filter=$("caseFilter").value;
+  const sortOrder=$("caseSort")?$("caseSort").value:"criticality";
   const shown=rows.filter(c=>(filter==="all" ||
       (filter==="reviewed"&&c.balance.direction!=="not_assessed") ||
       (filter==="unassessed"&&c.balance.direction==="not_assessed") ||
@@ -346,6 +428,16 @@ function listCases() {
         (c.competing_screen?.summary?.ambiguous_signpost_nominations||0)>0))) &&
     (!query||([c.title,c.hypothesis,c.standing_state,...c.families.map(f=>f.title)]
       .join(" ").toLowerCase().includes(query))));
+  if(sortOrder==="newest"||sortOrder==="oldest"){
+    shown.sort((a,b)=>{
+      const ta=caseLatestTimestamp(a),tb=caseLatestTimestamp(b);
+      if(ta===null&&tb===null)return 0;
+      if(ta===null)return 1;if(tb===null)return -1;
+      return sortOrder==="newest"?tb-ta:ta-tb;
+    });
+  }else if(sortOrder==="criticality"){
+    shown.sort((a,b)=>caseCriticalityScore(b)-caseCriticalityScore(a));
+  }
   $("caseCount").textContent=shown.length+" of "+rows.length+" hypotheses";
   const host=$("caseList");host.replaceChildren();
   for(const c of shown) {
@@ -384,12 +476,17 @@ function rateBarHtml(caseId, itemKey, currentWeight){
     opts.map(([v,lbl,cls])=>'<button type="button" class="rate-btn '+(currentWeight===v?'active '+cls:'')+'" data-rate-case="'+escapeHtml(caseId)+'" data-rate-key="'+escapeHtml(itemKey)+'" data-rate-val="'+v+'">'+lbl+'</button>').join("")+
     '<button type="button" class="rate-btn" data-rate-case="'+escapeHtml(caseId)+'" data-rate-key="'+escapeHtml(itemKey)+'" data-rate-val="">Clear</button></div>';
 }
-function familyCard(f, caseId, cw){
+function familyCard(f, caseId, cw, c){
   const health=f.health||{}, review=f.review||{},sources=Array.isArray(f.sources)?f.sources:[];
   const direction=f.direction||"not_assessed";
   const providers=sources.map(s=>s.provider).filter(Boolean);
-  const wVal=cw&&typeof cw[f.evidence_key]==="number"?cw[f.evidence_key]:null;
-  const reasons=review.rationale?'<p class="review-reason"><strong>Rationale:</strong> '+escapeHtml(review.rationale)+'</p>':'';
+  const ew=effectiveWeightFor(f,c,cw);
+  const auto=autoAssessmentFor(f,c);
+  const wVal=ew.weight;
+  const statusText=ew.isCleared?"Cleared":ew.isManual?("Analyst: "+(wVal>0?"+":"")+wVal):(wVal!==null?"Auto: "+(wVal>0?"+":"")+wVal:"Auto: Context");
+  const statusCls=ew.isCleared?"context":(wVal>0?"supports":wVal<0?"contradicts":"context");
+  const reasons=review.rationale?'<p class="review-reason"><strong>Rationale:</strong> '+escapeHtml(review.rationale)+'</p>':
+    (auto.rationale?'<p class="review-reason"><strong>Initial analysis:</strong> '+escapeHtml(auto.rationale)+'</p>':'');
   const tier2Links=sources.slice(0,4).map(s=>{
     const u=safeUrl(s.source_url);
     return u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||"Original source")+'</a>':
@@ -403,10 +500,10 @@ function familyCard(f, caseId, cw){
       ' · '+escapeHtml(s.observed_at||"Date not verified")+
       ' · '+escapeHtml(s.assessment||"No event validation")+'</span></li>';
   }).join("");
-  return '<div class="evidence-item-tier2">'+
+  return '<div class="evidence-item-tier2" data-ev-key="'+escapeHtml(f.evidence_key)+'">'+
     '<div class="evidence-item-head"><strong>'+escapeHtml(f.title||f.evidence_key)+'</strong>'+
     '<div class="evidence-item-pills">'+pill(labels[direction]||"Unassessed","direction "+direction)+
-    (wVal!==null?pill("Rated: "+(wVal>0?"+":"")+wVal,wVal>0?"supports":wVal<0?"contradicts":"context"):"")+
+    pill(statusText,statusCls)+
     pill(health.status||"unknown","health "+(health.status||"unknown"))+'</div></div>'+
     '<div class="evidence-item-sub">'+escapeHtml(f.source_mechanism||"Observation")+
     ' · '+escapeHtml(providers.filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Publisher unspecified")+'</div>'+
@@ -459,7 +556,26 @@ function analystCaution(entry){
 }
 function achTable(c){
   const groups=new Map();
+  const cw=getCaseWeights(c.id);
   for(const f of c.families||[]){const name=achGroup(f);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(f);}
+  const sortList=list=>{
+    const arr=list.slice();
+    if(evidenceSortOrder==="newest"||evidenceSortOrder==="oldest"){
+      arr.sort((a,b)=>{
+        const ta=familyTimestamp(a),tb=familyTimestamp(b);
+        if(ta===null&&tb===null)return 0;
+        if(ta===null)return 1;if(tb===null)return -1;
+        return evidenceSortOrder==="newest"?tb-ta:ta-tb;
+      });
+    }else{
+      arr.sort((a,b)=>{
+        const wa=Math.abs(effectiveWeightFor(a,c,cw).weight??0);
+        const wb=Math.abs(effectiveWeightFor(b,c,cw).weight??0);
+        return wb-wa||(b.sources||[]).length-(a.sources||[]).length;
+      });
+    }
+    return arr;
+  };
   const hypotheses=[c.hypothesis||"Primary hypothesis",...(c.alternatives||[]).slice(0,3)];
   const analystByIndex=new Map((c.analyst_hypotheses||[]).map(x=>[x.index,x]));
   const head=hypotheses.map((h,i)=>{
@@ -468,14 +584,30 @@ function achTable(c){
       (entry?'<small class="analyst-origin">Analyst</small>'+analystCaution(entry):'')+
       '<span title="'+escapeHtml(h)+'">'+escapeHtml(h)+'</span></th>';
   }).join("");
-  const body=[...groups].map(([name,families],i)=>{
+  const body=[...groups].map(([name,rawFamilies],i)=>{
+    const families=sortList(rawFamilies);
     const reviewed=families.filter(f=>f.review);
-    const support=reviewed.filter(f=>f.direction==="supports").length;
-    const oppose=reviewed.filter(f=>f.direction==="contradicts").length;
-    const label=!reviewed.length?"Not reviewed":support&&oppose?"Mixed":support?"Consistent":oppose?"Inconsistent":"Context";
-    const mark=!reviewed.length?"?":support&&oppose?"±":support?"+":oppose?"−":"—";
+    let support=0,oppose=0,hasAny=false;
+    for(const f of families){
+      if(f.review){
+        hasAny=true;
+        if(f.direction==="supports")support++;
+        else if(f.direction==="contradicts")oppose++;
+      }else{
+        const ew=effectiveWeightFor(f,c,cw);
+        if(ew.weight!==null){
+          hasAny=true;
+          if(ew.weight>0)support++;
+          else if(ew.weight<0)oppose++;
+        }
+      }
+    }
+    const isSigned=reviewed.length>0;
+    const label=!hasAny?"Not assessed":support&&oppose?"Mixed (auto/working)":support?"Consistent (supports H1)":oppose?"Inconsistent (favors alternative)":"Contextual / neutral";
+    const mark=!hasAny?"?":support&&oppose?"±":support?"+":oppose?"−":"—";
+    const h1Cls=(support&&oppose)?"has-mixed":support?"has-support":oppose?"has-counter":"";
     return '<tr><th scope="row"><button class="ach-family" type="button" data-ach-group="'+i+'" aria-expanded="false">'+escapeHtml(name)+' <span>'+families.length+' families · '+families.reduce((n,f)=>n+(f.sources||[]).length,0)+' records</span></button></th>'+
-      '<td><button type="button" class="ach-cell '+(support?"has-support":oppose?"has-counter":"")+'" data-ach-group="'+i+'" title="'+escapeHtml(label)+'">'+mark+'<span class="sr-only">'+escapeHtml(label)+'</span></button></td>'+
+      '<td><button type="button" class="ach-cell '+(!isSigned?"ach-provisional ":"")+h1Cls+'" data-ach-group="'+i+'" title="'+escapeHtml(label)+'">'+mark+'<span class="sr-only">'+escapeHtml(label)+'</span></button></td>'+
       hypotheses.slice(1).map((h,j)=>{
         const rv=families.map(f=>f.ach_reviews?.[String(j+1)]).filter(Boolean);
         const sup=rv.filter(x=>x.direction==="supports").length;
@@ -486,20 +618,25 @@ function achTable(c){
         const provisional=!rv.length ? [...live,...initial].filter(x=>
           (live.includes(x)?x.hypothesis_index===j+1:x.hypothesis_index===0) &&
           families.some(f=>f.evidence_key===x.evidence_key)):[];
-        const pos=provisional.filter(x=>x.direction==="possibly_consistent").length;
-        const neg=provisional.filter(x=>x.direction==="possibly_inconsistent").length;
+        let pos=provisional.filter(x=>x.direction==="possibly_consistent").length;
+        let neg=provisional.filter(x=>x.direction==="possibly_inconsistent").length;
+        if(!rv.length&&pos===0&&neg===0&&j===0){
+          // Primary competing alternative reflects inverse of working H1 evidence unless reviewed otherwise
+          pos=oppose;neg=support;
+        }
         const machine=!rv.length && (pos||neg);
-        const mark=!rv.length?(machine?(pos&&neg?"≈±":pos?"≈+":"≈−"):"?"):
-          sup&&ctr?"±":sup?"+":ctr?"−":"—";
-        const label=rv.length?"Reviewed ACH judgments: "+rv.length:
-          machine?"Provisional AI evidence comparison only; no analyst-signed direction":
-          "No alternative-specific reviewed evidence";
-        return '<td><span class="ach-cell '+(machine?"ach-provisional ": "")+
-          (sup?"has-support":ctr?"has-counter":"")+'" title="'+escapeHtml(label)+'">'+
-          mark+'</span></td>';
+        const altMark=rv.length?(sup&&ctr?"±":sup?"+":ctr?"−":"—"):
+          machine?(pos&&neg?"±":pos?"+":neg?"−":"—"):hasAny?"—":"?";
+        const altCls=rv.length?((sup&&ctr)?"has-mixed":sup?"has-support":ctr?"has-counter":""):
+          ((pos&&neg)?"has-mixed":pos?"has-support":neg?"has-counter":"");
+        const altLabel=rv.length?"Reviewed ACH judgments: "+rv.length:
+          machine?"Initial competing analysis; click H1 row to adjust weights":
+          "Contextual / unreviewed for this column";
+        return '<td><button type="button" class="ach-cell '+(machine?"ach-provisional ":"")+altCls+'" data-ach-group="'+i+'" title="'+escapeHtml(altLabel)+'">'+
+          altMark+'</button></td>';
       }).join("")+'</tr>'+
-      '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+' — original evidence (expand any item to inspect &amp; rate)</h4>'+
-      families.map(f=>familyCard(f,c.id,getCaseWeights(c.id))).join("")+'</div></td></tr>';
+      '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+' — initial analysis &amp; original evidence</h4>'+
+      families.map(f=>familyCard(f,c.id,cw,c)).join("")+'</div></td></tr>';
   }).join("");
   const pb=c.provisional_balance;
   const provRow=(()=>{
@@ -526,9 +663,9 @@ function achTable(c){
       itemList("Ambiguous / context ("+(pb.ambiguous_count||0)+")",pb.ambiguous_items||[])+
       '</div></td></tr>';
   })();
-  return '<section class="ach-panel" id="achMatrixPanel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><div class="ach-head-actions"><button type="button" class="btn-ghost-small" id="toggleAllAchBtn">Expand all evidence ('+escapeHtml((c.families||[]).length)+')</button><span class="pill">Rate families (−2 to +2) to test direction</span></div></div>'+
+  return '<section class="ach-panel" id="achMatrixPanel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><div class="ach-head-actions"><select id="evidenceSort" class="evidence-sort-select" aria-label="Sort evidence items"><option value="criticality"'+(evidenceSortOrder==="criticality"?' selected':'')+'>Sort: Priority</option><option value="newest"'+(evidenceSortOrder==="newest"?' selected':'')+'>Sort: Newest</option><option value="oldest"'+(evidenceSortOrder==="oldest"?' selected':'')+'>Sort: Oldest</option></select><button type="button" class="btn-ghost-small" id="toggleAllAchBtn">Expand all evidence ('+escapeHtml((c.families||[]).length)+')</button></div></div>'+
     '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+body+provRow+'</tbody></table></div>'+
-    '<p class="ach-legend">+ consistent · − inconsistent · ± mixed · ? not reviewed. ≈ marks provisional machine/source observations, never approved evidence. Other marks summarize reviewer judgments; none are probabilities.</p>'+
+    '<details class="meta-drill"><summary>Legend &amp; propose hypothesis</summary><p class="ach-legend">+ consistent · − inconsistent · ± mixed · dashed border = initial auto-analysis or analyst adjustment (click any row to adjust −2..+2 and move the overall bar).</p></details>'+
     '<button type="button" class="new-hypothesis" id="addHypothesis">+ Propose an analyst hypothesis</button></section>';
 }
 function semanticSection(c){
@@ -686,15 +823,28 @@ function caseScopedPreNewsSection(c){
     '<button type="button" class="btn-ghost-small" data-open-radar="1">Open Global Pre-News Radar →</button></header>'+
     '<ul class="provisional-list">'+listItems.join("")+'</ul></section>';
 }
-function bindInteractiveActions(c){
-  const host=$("caseDetail");
-  const jump=$("jumpToEvidenceBtn");
-  if(jump)jump.addEventListener("click",()=>{
-    host.querySelectorAll("[data-ach-details]").forEach(row=>{row.hidden=false;});
-    host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.setAttribute("aria-expanded","true"));
-    const panel=$("achMatrixPanel");
-    if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
+function refreshAchPanel(c){
+  const host=$("caseDetail"),panel=$("achMatrixPanel");
+  if(!host||!panel)return;
+  const openGroups=new Set([...host.querySelectorAll("[data-ach-details]:not([hidden])")].map(r=>r.getAttribute("data-ach-details")));
+  const tmp=document.createElement("div");tmp.innerHTML=achTable(c);
+  panel.replaceWith(tmp.firstElementChild);
+  openGroups.forEach(idx=>{
+    const row=host.querySelector('[data-ach-details="'+idx+'"]');
+    if(row)row.hidden=false;
+    host.querySelectorAll('[data-ach-group="'+idx+'"]').forEach(b=>b.setAttribute("aria-expanded","true"));
   });
+  bindAchAndActions(c);
+}
+function bindAchAndActions(c){
+  const host=$("caseDetail");
+  host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.addEventListener("click",()=>{
+    const index=btn.getAttribute("data-ach-group"),panel=host.querySelector('[data-ach-details="'+index+'"]');
+    panel.hidden=!panel.hidden;
+    host.querySelectorAll('[data-ach-group="'+index+'"]').forEach(b=>b.setAttribute("aria-expanded",String(!panel.hidden)));
+  }));
+  const es=$("evidenceSort");
+  if(es)es.addEventListener("change",()=>{evidenceSortOrder=es.value||"criticality";refreshAchPanel(c);});
   const tog=$("toggleAllAchBtn");
   if(tog)tog.addEventListener("click",()=>{
     const rowsList=[...host.querySelectorAll("[data-ach-details]")];
@@ -702,6 +852,28 @@ function bindInteractiveActions(c){
     rowsList.forEach(r=>{r.hidden=!anyHidden;});
     host.querySelectorAll("[data-ach-group]").forEach(b=>b.setAttribute("aria-expanded",String(anyHidden)));
     tog.textContent=anyHidden?"Collapse evidence":"Expand all evidence ("+(c.families||[]).length+")";
+  });
+  $("addHypothesis")?.addEventListener("click",()=>proposeHypothesis(c));
+  host.querySelectorAll("[data-rate-key]").forEach(btn=>btn.addEventListener("click",()=>{
+    const k=btn.getAttribute("data-rate-key"),raw=btn.getAttribute("data-rate-val");
+    setCaseWeight(c.id,k,raw===""?"__cleared__":Number(raw));
+    const dirHost=$("hypothesisDirectionHost");
+    if(dirHost){
+      const tmp=document.createElement("div");tmp.innerHTML=unifiedBalanceSection(c);
+      dirHost.replaceWith(tmp.firstElementChild);
+      bindBalanceActions(c);
+    }
+    refreshAchPanel(c);
+  }));
+}
+function bindBalanceActions(c){
+  const host=$("caseDetail");
+  const jump=$("jumpToEvidenceBtn");
+  if(jump)jump.addEventListener("click",()=>{
+    host.querySelectorAll("[data-ach-details]").forEach(row=>{row.hidden=false;});
+    host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.setAttribute("aria-expanded","true"));
+    const panel=$("achMatrixPanel");
+    if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
   });
   const resetBtn=$("resetWeightsBtn");
   if(resetBtn)resetBtn.addEventListener("click",()=>{clearCaseWeights(c.id);showCase(c.id);});
@@ -712,25 +884,11 @@ function bindInteractiveActions(c){
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(out).then(()=>{expBtn.textContent="Copied review JSON!";}).catch(()=>{});
     else expBtn.textContent="Ready in local storage";
   });
-  host.querySelectorAll("[data-rate-key]").forEach(btn=>btn.addEventListener("click",()=>{
-    const k=btn.getAttribute("data-rate-key"),raw=btn.getAttribute("data-rate-val");
-    setCaseWeight(c.id,k,raw===""?null:Number(raw));
-    const dirHost=$("hypothesisDirectionHost");
-    if(dirHost){
-      const tmp=document.createElement("div");tmp.innerHTML=unifiedBalanceSection(c);
-      dirHost.replaceWith(tmp.firstElementChild);
-      bindInteractiveActions(c);
-    }
-    const card=btn.closest(".evidence-item-tier2,.evidence-card");
-    if(card){
-      const cw=getCaseWeights(c.id),w=cw[k];
-      card.querySelectorAll("[data-rate-key]").forEach(b=>{
-        const bv=b.getAttribute("data-rate-val");
-        b.classList.remove("active","sup","ctr","neu");
-        if(w!==undefined&&bv===String(w))b.classList.add("active",w>0?"sup":w<0?"ctr":"neu");
-      });
-    }
-  }));
+}
+function bindInteractiveActions(c){
+  const host=$("caseDetail");
+  bindBalanceActions(c);
+  bindAchAndActions(c);
   host.querySelectorAll("[data-open-radar]").forEach(btn=>btn.addEventListener("click",()=>switchWorkspaceTab("radar")));
 }
 function showCase(id){
@@ -748,13 +906,7 @@ function showCase(id){
     reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     caseScopedPreNewsSection(c)+supplementary;
-  host.querySelectorAll("[data-ach-group]").forEach(btn=>btn.addEventListener("click",()=>{
-    const index=btn.getAttribute("data-ach-group"),panel=host.querySelector('[data-ach-details="'+index+'"]');
-    panel.hidden=!panel.hidden;
-    host.querySelectorAll('[data-ach-group="'+index+'"]').forEach(b=>b.setAttribute("aria-expanded",String(!panel.hidden)));
-  }));
   bindInteractiveActions(c);
-  $("addHypothesis").addEventListener("click",()=>proposeHypothesis(c));
   host.scrollTop=0;
 }
 function proposeHypothesis(c){
@@ -1030,6 +1182,7 @@ async function start(){
     if(explicit&&rows.some(c=>c.id===explicit))rememberCase(explicit);
     $("caseSearch").addEventListener("input",listCases);
     $("caseFilter").addEventListener("change",listCases);
+    $("caseSort")?.addEventListener("change",listCases);
     $("tabWorkbench")?.addEventListener("click",()=>switchWorkspaceTab("workbench"));
     $("tabGlobalRadar")?.addEventListener("click",()=>switchWorkspaceTab("radar"));
     renderPreNewsWorkbench(preNewsData);

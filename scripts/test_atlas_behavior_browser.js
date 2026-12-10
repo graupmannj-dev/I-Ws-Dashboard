@@ -183,6 +183,7 @@ function mockBehavior(stamp){
     assert.match(cover,/not responding/);
     assert.match(cover,/insufficient|unavailable|6 days/i);
     assert.match(await page.locator("#watchDetailLink").getAttribute("href"),/^behavior\/$/);
+    await page.locator(".panel-more-tabs summary").click();
     await page.locator("#tabAll").click();
     assert.equal(await page.locator("#frictionBriefing").isVisible(),true);
     assert.equal(await page.locator("#watchlist .watch-card").count(),originalWatchCount);

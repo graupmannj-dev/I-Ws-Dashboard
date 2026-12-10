@@ -31,7 +31,7 @@ const commandAreas = [
 // Command boxes are schematic orientation only, not actual AOR borders.
 const state = {
   atlas:null,countries:null,selected:null,selectionType:"hotspot",
-  severity:"all",watchTab:"all",windowDays:7,
+  severity:"all",watchTab:"all",watchSort:"criticality",windowDays:7,
   friction:null,frictionShowAll:false,frictionRemoteStatus:"static fallback",
   behavior:null,behaviorRemoteStatus:"published site snapshot",
   dates:[],minDay:0,maxDay:0,startDay:0,endDay:0,
@@ -43,7 +43,9 @@ const state = {
 };
 function safe(value){return String(value??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));}
 function safeUrl(value){return typeof value==="string"&&/^https:\/\//.test(value)?value:null;}
-function dayNum(s){const n=Date.parse(String(s||"")+"T00:00:00Z");return Number.isFinite(n)?Math.floor(n/86400000):null;}
+function dayNum(s){const n=Date.parse(String(s||"").slice(0,10)+"T00:00:00Z");return Number.isFinite(n)?Math.floor(n/86400000):null;}
+function eventDayNum(ev){return dayNum(ev?.observed_at||ev?.last_observed_at||ev?.date);}
+function sortTimestamp(v){const n=Date.parse(String(v||""));return Number.isFinite(n)?n:null;}
 function dayString(n){return new Date(n*86400000).toISOString().slice(0,10);}
 function shortDay(n){return new Date(n*86400000).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"});}
 function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
@@ -269,8 +271,17 @@ function selectedHotspots(){
 }
 function selectedGlobeEvents(){
   const list=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
-  return list.filter(e=>(state.severity==="all"||e.severity===state.severity)
-                      &&(!$("changedOnly").checked||e.fresh||e.severity==="high"||e.severity==="active"||e.severity==="critical"));
+  const {start,end}=dayWindow();
+  const hasRange=state.maxDay>0&&state.maxDay>=state.minDay;
+  return list.filter(e=>{
+    if(state.severity!=="all"&&e.severity!==state.severity)return false;
+    if($("changedOnly").checked&&!(e.fresh||e.severity==="high"||e.severity==="active"||e.severity==="critical"))return false;
+    if(hasRange){
+      const d=eventDayNum(e);
+      if(d!==null&&(d<start||d>end))return false;
+    }
+    return true;
+  });
 }
 function drawFrame(timestamp){
   if(!state.canvas||!state.atlas||!state.countries)return;
@@ -390,7 +401,10 @@ function drawFrame(timestamp){
 }
 function updateDates(){
   const today=dayNum(state.atlas.asof)??Math.floor(Date.now()/86400000);
-  const evidence=state.atlas.reports.map(x=>dayNum(x.date)).filter(x=>x!==null&&x<=today);
+  const reportDates=state.atlas.reports.map(x=>dayNum(x.date)).filter(x=>x!==null&&x<=today);
+  const eventDates=(Array.isArray(state.atlas.globe_events)?state.atlas.globe_events:[])
+    .map(eventDayNum).filter(x=>x!==null&&x<=today);
+  const evidence=[...reportDates,...eventDates];
   state.minDay=Math.min(today,...evidence);
   state.maxDay=today;
   state.endDay=today;
@@ -400,7 +414,7 @@ function updateDates(){
     const slider=$(id);slider.min="0";slider.max=maximum;slider.step="1";
   }
   const counts={};
-  for(const r of state.atlas.reports){const d=dayNum(r.date);if(d!==null&&d<=today)counts[d]=(counts[d]||0)+1;}
+  for(const d of evidence){counts[d]=(counts[d]||0)+1;}
   const hist=$("eventDensity");hist.replaceChildren();
   const range=Math.max(1,state.maxDay-state.minDay);
   for(const [day,n] of Object.entries(counts)){
@@ -436,7 +450,8 @@ function updateTimeline(){
     (state.windowDays==="custom"?" · Custom selection":" · "+(state.windowDays==="all"?"Full history":"Preset window"))+
     " · Drag the blue bar to move it";
   const n=currentReports().length;
-  $("visibleCount").textContent=n+" dated reports visible";
+  const sigN=selectedGlobeEvents().length;
+  $("visibleCount").textContent=n+" dated reports"+(sigN?" · "+sigN+" signals":"")+" visible";
   $("stepBack").disabled=w.start<=state.minDay;
   $("stepForward").disabled=w.end>=state.maxDay;
   for(const b of document.querySelectorAll("#timeWindows button"))
@@ -1462,6 +1477,15 @@ function renderFamiliesList(){
       (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
          ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query))
     );
+    if(state.watchSort==="newest"||state.watchSort==="oldest"){
+      rows.sort((a,b)=>{
+        const ta=sortTimestamp(a.last_observed_at||a.first_observed_at);
+        const tb=sortTimestamp(b.last_observed_at||b.first_observed_at);
+        if(ta===null&&tb===null)return 0;
+        if(ta===null)return 1;if(tb===null)return -1;
+        return state.watchSort==="newest"?tb-ta:ta-tb;
+      });
+    }
     note.textContent=rows.length+" of "+d.candidate_count_total+" families";
     results.replaceChildren();
     for(const item of rows.slice(0,visibleLimit)){
@@ -1735,6 +1759,15 @@ function renderQueueList(){
       if(q&&!([r.title,r.publisher,r.summary,r.case_id,r.original_case_hint,r.source_family].join(" ").toLowerCase().includes(q)))return false;
       return true;
     });
+    if(state.watchSort==="newest"||state.watchSort==="oldest"){
+      filtered.sort((a,b)=>{
+        const ta=sortTimestamp(a.first_observed_at||a.published_at);
+        const tb=sortTimestamp(b.first_observed_at||b.published_at);
+        if(ta===null&&tb===null)return 0;
+        if(ta===null)return 1;if(tb===null)return -1;
+        return state.watchSort==="newest"?tb-ta:ta-tb;
+      });
+    }
     counter.textContent=filtered.length+" of "+rows.length+" source records · day-only publication stamps are not event-onset times.";
     results.replaceChildren();
     if(!filtered.length){const p=document.createElement("p");p.className="behavior-empty";p.textContent="No reports match this view; this does not imply no activity.";results.appendChild(p);}
@@ -1827,7 +1860,19 @@ function renderGlobeEventsList(){
   $("watchPanelTitle").firstChild.textContent="Live events ";
   $("watchDetailLink").href="behavior/";
   $("watchDetailLink").textContent="Source status →";
-  const evs=selectedGlobeEvents();
+  const evs=selectedGlobeEvents().slice();
+  const rank={critical:0,active:1,high:2,watch:3,low:4};
+  if(state.watchSort==="newest"||state.watchSort==="oldest"){
+    evs.sort((a,b)=>{
+      const ta=sortTimestamp(a.observed_at);
+      const tb=sortTimestamp(b.observed_at);
+      if(ta===null&&tb===null)return (rank[a.severity]??4)-(rank[b.severity]??4);
+      if(ta===null)return 1;if(tb===null)return -1;
+      return state.watchSort==="newest"?tb-ta:ta-tb;
+    });
+  }else{
+    evs.sort((a,b)=>(rank[a.severity]??4)-(rank[b.severity]??4)||(sortTimestamp(b.observed_at)??0)-(sortTimestamp(a.observed_at)??0));
+  }
   $("watchCount").textContent="("+evs.length+")";
   $("watchFoot").textContent="Global signals grouped by Critical, Active, Escalation, Watch, and Other signals · centroid precision labeled.";
   if(!evs.length){
@@ -1865,7 +1910,17 @@ function updateWatchlist(){
   $("frictionBriefing").hidden=false;
   const hs=selectedHotspots().filter(h=>state.watchTab==="all"||h.new_evidence||frictionIsReview(h.id));
   const rank={critical:0,active:1,high:2,watch:3,low:4};
-  hs.sort((a,b)=>Number(b.new_evidence||frictionIsReview(b.id))-Number(a.new_evidence||frictionIsReview(a.id))||(rank[a.severity]??4)-(rank[b.severity]??4)||a.name.localeCompare(b.name));
+  if(state.watchSort==="newest"||state.watchSort==="oldest"){
+    hs.sort((a,b)=>{
+      const ta=sortTimestamp(a.baseline_asof);
+      const tb=sortTimestamp(b.baseline_asof);
+      if(ta===null&&tb===null)return 0;
+      if(ta===null)return 1;if(tb===null)return -1;
+      return state.watchSort==="newest"?tb-ta:ta-tb;
+    });
+  }else{
+    hs.sort((a,b)=>Number(b.new_evidence||frictionIsReview(b.id))-Number(a.new_evidence||frictionIsReview(a.id))||(rank[a.severity]??4)-(rank[b.severity]??4)||a.name.localeCompare(b.name));
+  }
   $("watchCount").textContent="("+hs.length+")";
   $("watchFoot").textContent=state.atlas.algorithmic_unlocated_count+" GDELT + "+(state.atlas.unlocated_analyst_leads||[]).length+" analyst unlocated leads";
   if(!hs.length){
@@ -2074,6 +2129,7 @@ function bindControls(){
   $("openQueue").addEventListener("click",()=>{state.watchTab="queue";updateTabs();});
   $("tabBehavior").addEventListener("click",()=>{state.watchTab="behavior";updateTabs();});
   $("tabEvaluation").addEventListener("click",()=>{state.watchTab="evaluation";updateTabs();});
+  $("watchSort")?.addEventListener("change",e=>{state.watchSort=e.target.value||"criticality";updateWatchlist();});
   $("openEvaluation").addEventListener("click",()=>{
     state.watchTab="evaluation";updateTabs();
     if(window.innerWidth<=1050)document.querySelector(".watch-panel").scrollIntoView({block:"nearest",behavior:"smooth"});
@@ -2226,6 +2282,7 @@ async function init(){
     state.atlas=data;state.countries=geo;
     renderAggregateCoverage(data);
     if(Array.isArray(data.dynamic_bins?.families)&&data.dynamic_bins.families.length){state.watchTab="families";}
+    else if(Array.isArray(data.globe_events)&&data.globe_events.length){state.watchTab="globe_events";}
     state.friction=validFriction(data.friction_briefs)?data.friction_briefs:null;
     state.behavior=validBehavior(data.behavioral_discovery)?data.behavioral_discovery:null;
     updateBehaviorTabCount();
