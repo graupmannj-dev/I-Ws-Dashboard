@@ -27,12 +27,21 @@ const assert = require("node:assert/strict");
     });
 
     const caseChecks = await page.evaluate(() => {
+      const bluf = document.getElementById("situationBlufHeader");
+      const dirHost = document.getElementById("hypothesisDirectionHost");
+      const achDet = document.querySelector("#caseDetail .ach-collapsible");
+      const hypBars = document.querySelectorAll("#caseDetail .hyp-bar-card").length;
+      const blufBeforeBars = Boolean(bluf && dirHost && (bluf.compareDocumentPosition(dirHost) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const barsBeforeAch = Boolean(dirHost && achDet && (dirHost.compareDocumentPosition(achDet) & Node.DOCUMENT_POSITION_FOLLOWING));
       const cfCard = document.querySelector("#caseDetail .cf-card");
       const cfText = cfCard ? cfCard.textContent : "";
       const caseSvg = document.querySelectorAll("#caseDetail svg.trend-svg").length;
       const btCards = document.querySelectorAll("#caseDetail .bt-card").length;
       const winBtns = Array.from(document.querySelectorAll("#caseDetail [data-trend-window]")).map((b) => b.getAttribute("data-trend-window"));
       return {
+        blufBeforeBars,
+        barsBeforeAch,
+        hypBars,
         hasCf: Boolean(cfCard),
         hasFalsify: /Falsification criteria/i.test(cfText),
         caseSvg,
@@ -40,6 +49,8 @@ const assert = require("node:assert/strict");
         winBtns,
       };
     });
+    assert.ok(caseChecks.blufBeforeBars && caseChecks.barsBeforeAch, "Expected Situation BLUF -> Hypothesis bars -> Expandable ACH order");
+    assert.ok(caseChecks.hypBars >= 2, `Expected per-hypothesis bars for H1 + alternatives, got ${caseChecks.hypBars}`);
     assert.ok(caseChecks.hasCf && caseChecks.hasFalsify, "Expected Confidence & Falsification section inside case detail");
     assert.ok(caseChecks.caseSvg >= 1, "Expected 30/60/90d SVG trend chart inside case detail");
     assert.ok(caseChecks.btCards >= 1, "Expected retrospective backtesting timeline card inside case detail");

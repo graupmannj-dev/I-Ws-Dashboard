@@ -364,7 +364,7 @@ function drawFrame(timestamp){
       c.beginPath();c.arc(p.x,p.y,sel?12:10,0,Math.PI*2);c.fill();c.stroke();
       c.fillStyle=col;c.beginPath();c.arc(p.x,p.y,sel?6:5.2,0,2*Math.PI);c.fill();
       c.shadowBlur=0;
-      if($("layerLabels").checked){
+      if(false){
         const txt=(h.name||"").split(" / ")[0];
         c.font="600 11px Segoe UI, system-ui";
         c.textAlign="left";const w=c.measureText(txt).width+12;
@@ -2150,7 +2150,7 @@ function bindControls(){
     state.frictionShowAll=!state.frictionShowAll;
     renderFriction();
   });
-  for(const id of ["layerGlobalSignals","layerHotspots","layerReports","layerCommands","layerLabels","changedOnly"]){
+  for(const id of ["layerGlobalSignals","layerHotspots","layerReports","layerCommands","changedOnly"]){
     $(id)?.addEventListener("change",()=>{state.staticValid=false;updateWatchlist();});
   }
   $("autoRotate").addEventListener("change",()=>{});

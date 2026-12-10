@@ -165,6 +165,101 @@ function provisionalLabel(pb){
     "No directional signals collected";
 }
 
+function twoSentenceBluf(c){
+  const raw=String(c.overview||c.hypothesis||"Assessment not yet available.").replace(/\s+/g," ").trim();
+  const sentences=raw.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if(!sentences.length)return "Assessment not yet available.";
+  return sentences.slice(0,2).join(" ");
+}
+function situationBlufHtml(c){
+  const title=escapeHtml(c.title||c.id||"Situation overview");
+  const bluf=escapeHtml(twoSentenceBluf(c));
+  return '<header class="ach-bluf situation-hero" id="situationBlufHeader">'+
+    '<span class="eyebrow">SITUATION · '+title+'</span>'+
+    '<h2>'+title+'</h2>'+
+    '<p class="situation-bluf-text"><strong>BLUF:</strong> '+bluf+'</p>'+
+    '</header>';
+}
+function computePerHypothesisBars(c, h1Score, h1Assessed, iw){
+  const cw=getCaseWeights(c.id);
+  const families=Array.isArray(c.families)?c.families:[];
+  const rawAlts=Array.isArray(c.alternatives)?c.alternatives.slice(0,3):[];
+  const analystByIndex=new Map((c.analyst_hypotheses||[]).map(x=>[x.index,x]));
+  const semanticEvals=(c.semantic_review&&Array.isArray(c.semantic_review.evaluations))?c.semantic_review.evaluations:[];
+  const out=[];
+
+  const h1ScorePct=typeof h1Score==="number"&&Number.isFinite(h1Score)?Math.max(4,Math.min(96,((h1Score+1)/2)*100)):null;
+  const h1Tag=h1Assessed?"Reviewed":(iw.manual>0?"Working analyst":(iw.rated>0?"Auto-analysis":"Provisional"));
+  out.push({
+    key:"H1",
+    role:"Primary hypothesis",
+    statement:c.hypothesis||"Primary escalation / risk hypothesis",
+    score:typeof h1Score==="number"&&Number.isFinite(h1Score)?h1Score:null,
+    pct:h1ScorePct,
+    badge:h1Score===null?"Unassessed":h1Tag+" ("+(h1Score>=0?"+":"")+h1Score.toFixed(2)+")",
+    cls:h1Score===null?"neutral":h1Score>=0.15?"supports":h1Score<=-0.15?"contradicts":"mixed",
+  });
+
+  rawAlts.forEach((altText,offset)=>{
+    const idx=offset+1;
+    const entry=analystByIndex.get(idx);
+    let supWeight=0,ctrWeight=0,count=0;
+    for(const f of families){
+      const rev=f.ach_reviews?.[String(idx)];
+      if(rev){
+        count++;
+        if(rev.direction==="supports")supWeight+=Number(rev.strength)||1;
+        else if(rev.direction==="contradicts")ctrWeight+=Number(rev.strength)||1;
+      }else{
+        const ew=effectiveWeightFor(f,c,cw);
+        if(typeof ew.weight==="number"&&ew.weight!==0){
+          count++;
+          // Evidence contradicting H1 supports competing alternative explanations
+          if(ew.weight<0)supWeight+=Math.abs(ew.weight);
+          else if(ew.weight>0)ctrWeight+=ew.weight;
+        }
+      }
+    }
+    const localSem=[...semanticEvals.filter(x=>x.hypothesis_index===idx),...((entry?.initial_backfill?.evaluations)||[])];
+    for(const ev of localSem){
+      if(ev.direction==="possibly_consistent"){supWeight+=0.5;count++;}
+      else if(ev.direction==="possibly_inconsistent"){ctrWeight+=0.5;count++;}
+    }
+    const denom=supWeight+ctrWeight;
+    const score=denom>0?Math.max(-1,Math.min(1,(supWeight-ctrWeight)/denom)):null;
+    const pct=score!==null?Math.max(4,Math.min(96,((score+1)/2)*100)):null;
+    out.push({
+      key:"H"+(idx+1),
+      role:entry?"Analyst hypothesis":"Alternative hypothesis",
+      statement:altText,
+      score,
+      pct,
+      badge:score===null?"Unassessed":"Working support ("+(score>=0?"+":"")+score.toFixed(2)+")",
+      cls:score===null?"neutral":score>=0.15?"supports":score<=-0.15?"contradicts":"mixed",
+    });
+  });
+  return out;
+}
+function hypothesesBarsHtml(c, h1Score, h1Assessed, iw){
+  const list=computePerHypothesisBars(c, h1Score, h1Assessed, iw);
+  if(!list.length)return "";
+  return '<div class="hyp-bars-section" aria-label="Evidence support by hypothesis">'+
+    '<div class="hyp-bars-head"><h4>Hypotheses &amp; evidence support</h4><span class="muted">−1.0 Contradicted · 0 Mixed · +1.0 Supported</span></div>'+
+    '<div class="hyp-bars-list">'+
+    list.map(item=>{
+      const fillPct=item.pct!==null?item.pct.toFixed(1):null;
+      return '<div class="hyp-bar-card">'+
+        '<div class="hyp-bar-top"><strong>'+escapeHtml(item.key)+' · '+escapeHtml(item.role)+'</strong>'+
+          '<span class="pill '+escapeHtml(item.cls==="supports"?"supports":item.cls==="contradicts"?"contradicts":"context")+'">'+escapeHtml(item.badge)+'</span></div>'+
+        '<p class="hyp-bar-stmt">'+escapeHtml(item.statement)+'</p>'+
+        '<div class="hyp-bar-track" role="img" aria-label="'+escapeHtml(item.key+' '+item.badge)+'">'+
+          '<span class="hyp-bar-mid"></span>'+
+          (fillPct!==null?'<span class="hyp-bar-fill '+escapeHtml(item.cls)+'" style="width:'+fillPct+'%"></span>':'')+
+        '</div></div>';
+    }).join("")+
+    '</div></div>';
+}
+
 function unifiedBalanceSection(c){
   const balance=c.balance||{},signedScore=balance.signed_ordinal_balance;
   const assessed=typeof signedScore==="number"&&Number.isFinite(signedScore);
@@ -210,6 +305,7 @@ function unifiedBalanceSection(c){
       (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset to auto-analysis</button>':"")+
       (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
     '</div>'+
+    hypothesesBarsHtml(c, activeScore, assessed, iw)+
     ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+')</summary>'+
       '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
       '<div><h4>Contradicting / alternative (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
@@ -1116,14 +1212,15 @@ function showCase(id){
   const supplementary='<details class="technical-details"><summary>Detailed source diagnostics and collection context</summary>'+
     gdeltSection(c)+competingSection(c)+autoSection(c)+evidenceHistory(c)+
     '<p class="muted">Collection coverage and machine nominations are not approved directional judgments. Missing data are not counterevidence.</p></details>';
+  const achCollapsibleHtml='<details class="ach-collapsible" open><summary class="ach-collapsible-summary">Expandable Analysis of Competing Hypotheses (ACH) matrix · Click rows to inspect or adjust evidence</summary>'+
+    achTable(c)+'</details>';
   host.innerHTML=
+    situationBlufHtml(c)+
     unifiedBalanceSection(c)+
     attributionBreakdownHtml(c)+
-    '<div class="ach-bluf"><span class="eyebrow">BLUF · '+title+'</span>'+
-      '<h2>'+escapeHtml(c.hypothesis||"Hypothesis unspecified")+'</h2>'+
-      '<p>'+escapeHtml(c.overview||"Assessment not yet available")+'</p></div>'+
+    achCollapsibleHtml+
     confidenceFalsificationHtml(c)+
-    reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
+    reviewedEvidenceAccounting(c)+reviewActivity(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     caseTrendsAndBacktestHtml(c)+
     caseScopedPreNewsSection(c)+supplementary;

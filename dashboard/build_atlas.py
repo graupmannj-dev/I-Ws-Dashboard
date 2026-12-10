@@ -750,6 +750,15 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             "fresh": sev in ("active", "high", "watch"),
         })
 
+    official_date_counts = {}
+    for row in (registry or {}).get("records") or []:
+        if isinstance(row, dict) and row.get("collection_mode") == "official":
+            obs_str = str(row.get("first_observed_at") or row.get("observed_at") or "")
+            if len(obs_str) >= 10:
+                dkey = obs_str[:10]
+                official_date_counts[dkey] = official_date_counts.get(dkey, 0) + 1
+    bulk_official_dates = {d for d, cnt in official_date_counts.items() if cnt >= 25}
+
     by_country_streams = {}
     for row in (registry or {}).get("records") or []:
         if not isinstance(row, dict):
@@ -832,6 +841,8 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             continue
         seen.add(rid)
         obs = row.get("first_observed_at") or row.get("observed_at")
+        obs_date = str(obs or "")[:10]
+        is_bulk_baseline_official = (mode == "official" and obs_date in bulk_official_dates)
         fresh = False
         try:
             if obs:
@@ -841,6 +852,8 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 fresh = dt.timedelta(0) <= (render_time - t) <= dt.timedelta(hours=36)
         except ValueError:
             pass
+        if is_bulk_baseline_official and not fresh:
+            sev = "low"
         if country_match and sev in ("high", "watch"):
             bucket = by_country_streams.setdefault(
                 country_match,
@@ -850,6 +863,11 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 bucket["official"] = row
             elif mode in ("ioda", "ooni", "gpsjam", "fx_stress", "wiki_chokepoint_revs", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
                 bucket["other"] = row
+        detail_text = (
+            "Standing baseline travel advisory captured during initial catalog ingest; not a new day-of escalation."
+            if is_bulk_baseline_official and not fresh
+            else str(row.get("claim_level") or row.get("source_scope") or "Unreviewed source observation").replace("_", " ")
+        )
         events.append({
             "id": rid, "title": title[:180],
             "lat": round(float(lat), 3), "lon": round(float(lon), 3),
@@ -858,7 +876,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             "provider": str(row.get("provider") or mode or "source"),
             "observed_at": obs,
             "url": sanitize_url(row.get("source_url")),
-            "detail": str(row.get("claim_level") or row.get("source_scope") or "Unreviewed source observation").replace("_", " "),
+            "detail": detail_text,
             "coordinate_precision": precision,
             "fresh": fresh,
         })

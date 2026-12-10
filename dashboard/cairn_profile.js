@@ -446,24 +446,34 @@
     if (body) renderPanelContent(body);
   }
 
-  function mountUtilityStrip() {
-    const main = document.getElementById("cairn-main");
-    if (!main || document.getElementById("cairnUtilityStrip")) return;
-    const strip = document.createElement("section");
-    strip.id = "cairnUtilityStrip";
-    strip.className = "cairn-utility-strip";
-    strip.setAttribute("aria-label", "Weekly roll-up subscription, analyst alert profile, and cookieless traffic privacy");
-    strip.innerHTML =
-      '<div class="cairn-utility-actions">' +
-      '<a href="rollup.html" class="cairn-util-link" id="cairnRollupPageLink">Sunday Weekly Roll-Up</a>' +
-      '<button type="button" class="cairn-util-btn" id="cairnOpenSubscribeBtn">Email Signup &amp; Alerts Profile</button>' +
-      '<button type="button" class="cairn-util-btn secondary" id="cairnOpenTrafficBtn">Traffic &amp; Privacy</button>' +
+  function mountSiteFooter() {
+    if (document.getElementById("cairnSiteFooter")) return;
+    const footer = document.createElement("footer");
+    footer.id = "cairnSiteFooter";
+    footer.className = "cairn-site-footer";
+    footer.setAttribute("aria-label", "Legal, privacy, and cookieless traffic compliance notice");
+    footer.innerHTML =
+      '<div class="cairn-footer-meta">' +
+      '<span>CAIRN Open-Source Strategic I&amp;W Research · Not an operational conflict forecast</span>' +
+      '<span class="cairn-compliance-note">· 0 cookies · No consent banner required (US &amp; EU)</span>' +
       "</div>" +
-      '<span class="cairn-compliance-pill" title="Zero cookies, zero persistent visitor IDs, DNT &amp; GPC honored">0 cookies · No banner required (US &amp; EU)</span>';
-    main.appendChild(strip);
+      '<div class="cairn-footer-links">' +
+      '<button type="button" class="cairn-footer-link" id="cairnFooterPrivacyBtn" data-cairn-open="traffic">Traffic &amp; Privacy</button>' +
+      '<a href="rollup.html" class="cairn-footer-link">Sunday Roll-Up</a>' +
+      '<a href="feed.xml" class="cairn-footer-link" target="_blank" rel="noopener noreferrer">RSS</a>' +
+      "</div>";
+    document.body.appendChild(footer);
+  }
 
-    strip.querySelector("#cairnOpenSubscribeBtn")?.addEventListener("click", () => openModal("rollup"));
-    strip.querySelector("#cairnOpenTrafficBtn")?.addEventListener("click", () => openModal("traffic"));
+  function bindGlobalTriggers() {
+    if (window.__cairnProfileTriggersBound) return;
+    window.__cairnProfileTriggersBound = true;
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-cairn-open]") : null;
+      if (!btn) return;
+      const tab = btn.getAttribute("data-cairn-open") || "rollup";
+      openModal(tab);
+    });
   }
 
   async function initStandaloneRollupPage() {
@@ -474,7 +484,8 @@
   }
 
   function boot() {
-    mountUtilityStrip();
+    bindGlobalTriggers();
+    mountSiteFooter();
     initStandaloneRollupPage();
   }
 

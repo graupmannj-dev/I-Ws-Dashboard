@@ -23,7 +23,7 @@ function groups(){
 document.addEventListener("click",event=>{
   const target=event.target;
   const active=target&&target.closest?target.closest("details.cairn-nav-group, details.panel-more-tabs"):null;
-  if(active&&(target.closest(".cairn-dropdown a")||target.closest(".panel-more-menu button"))){
+  if(active&&(target.closest(".cairn-dropdown a")||target.closest(".cairn-dropdown button")||target.closest(".panel-more-menu button"))){
     active.removeAttribute("open");
     return;
   }
