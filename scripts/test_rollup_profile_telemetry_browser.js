@@ -1,0 +1,73 @@
+/* CAIRN: Browser verification for Sunday Weekly Roll-Up, Email Signup,
+ * Cookieless US/EU Analytics compliance, and Analyst Profile Alert Thresholds. */
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+
+    // 1. Check cookie-free telemetry & utility strip on Atlas index
+    await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForSelector("#cairnUtilityStrip");
+    await page.waitForFunction(() => Boolean(window.CAIRN_TELEMETRY?.getComplianceReport));
+
+    const telemetryState = await page.evaluate(() => ({
+      docCookie: document.cookie,
+      report: window.CAIRN_TELEMETRY.getComplianceReport(),
+      stripText: document.getElementById("cairnUtilityStrip")?.innerText || "",
+    }));
+    assert.equal(telemetryState.docCookie, "", "Must set ZERO cookies (US/EU cookie-banner-free requirement)");
+    assert.equal(telemetryState.report.cookieCount, 0);
+    assert.equal(telemetryState.report.cookie_banner_required, false);
+    assert.ok(/0 cookies/i.test(telemetryState.stripText), "Expected explicit cookieless posture badge");
+
+    // 2. Open subscription & profile modal directly from Atlas utility bar
+    await page.click("#cairnOpenSubscribeBtn");
+    await page.waitForSelector("#cairnSubEmail");
+    await page.fill("#cairnSubEmail", "watcher@example.org");
+    await page.click("#cairnSaveSubBtn");
+    await page.waitForSelector("#cairnSubStatus");
+    assert.match(await page.locator("#cairnSubStatus").innerText(), /watcher@example\.org/i);
+
+    // Switch to Profile & Shift Thresholds tab inside modal
+    await page.click('[data-subtab="profile"]');
+    await page.waitForSelector("[data-region-chip]");
+    await page.locator('[data-region-chip="Korean Peninsula"]').click();
+    await page.fill("#cairnThresholdNumber", "0.15");
+    await page.locator("#cairnThresholdNumber").dispatchEvent("change");
+    await page.click("#cairnSaveProfileBtn");
+    await page.waitForSelector("#cairnProfileStatus");
+
+    const savedProfile = await page.evaluate(() => JSON.parse(localStorage.getItem("cairn_user_profile_v1") || "{}"));
+    assert.equal(savedProfile.email, "watcher@example.org");
+    assert.ok(savedProfile.regions.includes("Korean Peninsula"));
+    assert.equal(savedProfile.threshold, 0.15);
+
+    // Check Traffic & Privacy tab inside modal
+    await page.click('[data-subtab="traffic"]');
+    assert.match(await page.locator("#cairnModalBody").innerText(), /Cookie-Banner-Free/i);
+    await page.click("#cairnCloseModalBtn");
+
+    // 3. Verify standalone rollup.html page + feed.xml RSS link
+    await page.goto("http://127.0.0.1:8765/rollup.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.waitForSelector("#rollupWorkbenchHost .cairn-rollup-table");
+    const rollupCheck = await page.evaluate(() => ({
+      title: document.title,
+      rssHref: document.querySelector('a[href="feed.xml"]')?.getAttribute("href"),
+      rows: document.querySelectorAll(".cairn-rollup-table tbody tr").length,
+      cookieAfter: document.cookie,
+    }));
+    assert.equal(rollupCheck.rssHref, "feed.xml");
+    assert.ok(rollupCheck.rows >= 1, "Expected weekly hypothesis mover rows on rollup.html");
+    assert.equal(rollupCheck.cookieAfter, "");
+
+    assert.equal(errors.length, 0, `Unexpected page errors: ${errors.join("; ")}`);
+    console.log("test_rollup_profile_telemetry_browser: PASS");
+  } finally {
+    await browser.close();
+  }
+})();
