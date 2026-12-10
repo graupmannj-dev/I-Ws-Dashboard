@@ -1074,6 +1074,47 @@
         }
       }
     },
+    "b799e7dc6ad5368d5d468f210442394c4f6ad438bb7e0af1e43db15e62a7c888": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-09",
+      "members": {
+        "beh:d2bd584deb57f987623825506888": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T23:59:00Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:d2bd584deb57f987623825506888",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-09",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-09T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-09",
+            "robust_z_vs_28d": 3.95,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 714
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-09: 714 bad-aircraft hexes"
+        }
+      }
+    },
     "b79e812ba5bdf90bb4681508e3c665de875f6ffa4bfbd06863f3e8baefd37833": {
       "information_root": "cbp_wait:cbp_wait:230201:2026-11-23:07:06:48",
       "members": {
@@ -1405,6 +1446,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "b7bfef3d80dc44b0b59dae7164374a7a432a2cacb46c8781b7a0d498df284475": {
+      "information_root": "cbp_wait:cbp_wait:230403:2026-12-10:07:32:06",
+      "members": {
+        "beh:d7d4c3aa4d17486058817cff61b5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "us-border-port:230403",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d7d4c3aa4d17486058817cff61b5",
+          "information_root": "cbp_wait:cbp_wait:230403:2026-12-10:07:32:06",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "07:32:06",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
         }
       }
     },

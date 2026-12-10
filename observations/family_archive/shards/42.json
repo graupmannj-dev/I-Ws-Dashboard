@@ -352,6 +352,51 @@
         }
       }
     },
+    "422700ffa59e84c24e76d49daebdb754ab15d850981e49f5fae35ed44b6024c9": {
+      "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-09",
+      "members": {
+        "beh:a7c56c3fc92b2813b8888fc49961": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T23:59:00Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "corridor:afpak_border",
+          "geography_label": "Afghanistan-Pakistan border corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:a7c56c3fc92b2813b8888fc49961",
+          "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-09",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-09T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 208,
+            "bad_aircraft": 673,
+            "baseline_status": "not_calibrated",
+            "case_id": "afpak",
+            "corridor_id": "afpak_border",
+            "jam_hexes": 52,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-09",
+            "total_aircraft": 10559,
+            "unit": "percent",
+            "value": 6.37
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-09",
+          "title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (52 active hexes)"
+        }
+      }
+    },
     "422a9e7252829dd8952924ef421bde2c41b52f4cfdc44b1e54676e57cf00aef0": {
       "information_root": "ioda:9ead9d6129e84054b1b2a301",
       "members": {
@@ -523,6 +568,53 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSK20261126001_alert.xml",
           "title": "Thunderstorm Tonight in Sulawesi Barat"
+        }
+      }
+    },
+    "4246e3b5316dc997ae657b085c90db9e87fd67e77bab898c1b15945e6cc11baf": {
+      "information_root": "cbp_wait:cbp_wait:380001:2026-12-10:08:32:06",
+      "members": {
+        "beh:c59de6264f34aa3aba670e03bdc8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "us-border-port:380001",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c59de6264f34aa3aba670e03bdc8",
+          "information_root": "cbp_wait:cbp_wait:380001:2026-12-10:08:32:06",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 4,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 8:00 am EST",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "08:32:06",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Ambassador Bridge"
         }
       }
     },

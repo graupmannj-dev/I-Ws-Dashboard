@@ -771,6 +771,50 @@
         }
       }
     },
+    "956bc616c4beb7d3be4993e0ff07f475ce9564e5eaea97224ab9757e386ae123": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:exited:2026-12-09T15:07:22",
+      "members": {
+        "beh:c1314672a8a51fadbbb67bea7f7d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T13:34:35Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka high moa:113",
+          "geography_label": "EUREKA HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c1314672a8a51fadbbb67bea7f7d",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:exited:2026-12-09T15:07:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T13:34:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: ZSXTR in EUREKA HIGH MOA (Special use airspace)"
+        }
+      }
+    },
     "956e4d20c797b813ca2889c720aa880ba7d5675b8c22b709cd7c5c697d4edd29": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-078021:111326-2026",
       "members": {
@@ -1335,6 +1379,53 @@
           "source_updated_at": null,
           "source_url": "https://tfr.faa.gov/6_7756.html",
           "title": "FAA TFR 6/7756 · GRANITE CITY, IL, Monday, November 16, 2026 UTC"
+        }
+      }
+    },
+    "95d1f6158c4666d3d7588d2f266a28956880b4c32725402f8be545d687bfd37d": {
+      "information_root": "cbp_wait:cbp_wait:535501:2026-12-10:07:32:06",
+      "members": {
+        "beh:bd0644d038f41f7f4963b7f9cd09": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "us-border-port:535501",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:bd0644d038f41f7f4963b7f9cd09",
+          "information_root": "cbp_wait:cbp_wait:535501:2026-12-10:07:32:06",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "07:32:06",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / B&M"
         }
       }
     },

@@ -1,5 +1,52 @@
 {
   "roots": {
+    "53088080b727f603e11526dcbbd02a453671e8b86123e29e2f8f08a7062982f5": {
+      "information_root": "ons_br:ons_br:NE:20261209T030000Z",
+      "members": {
+        "beh:58c5ec58a9b8eb96b20a5128d204": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T03:00:00Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:58c5ec58a9b8eb96b20a5128d204",
+          "information_root": "ons_br:ons_br:NE:20261209T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-08",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 18166.55
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
+        }
+      }
+    },
     "530bfe44048ff3765733d63cffb23b1b2b7377ca1633fa70318f142679bf4aa6": {
       "information_root": "wiki_edits:wiki_edits:pt:20261206T00",
       "members": {
@@ -223,6 +270,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-02T15%3A01%3A47&updatedTo=2026-12-04T15%3A01%3A47",
           "title": "SWI26002 SWISCo Replacement Walking Floor Trailers and Food Waste Trailers · Torbay Council"
+        }
+      }
+    },
+    "531ec96dcf1655f9cc3ead2132095e30519c854d8c5948611220ffc41870ffcd": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:exited:2026-12-09T15:07:22",
+      "members": {
+        "beh:4051eea74e3ee1c8439392555266": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T13:34:35Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka low moa:114",
+          "geography_label": "EUREKA LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4051eea74e3ee1c8439392555266",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:exited:2026-12-09T15:07:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T13:34:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: ZSXTR in EUREKA LOW MOA (Special use airspace)"
         }
       }
     },
@@ -1070,6 +1161,39 @@
           "source_updated_at": null,
           "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56614",
           "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
+    "53c728057e975a4ae88c8f1cfcaba20d50742161fe278597813e5e6819522bdb": {
+      "information_root": "nws:25d04c09f4d016c9c4284013",
+      "members": {
+        "beh:c933d9ab749df36c3d85f45b8f58": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-10T08:00:00Z",
+          "first_observed_at": "2026-12-10T08:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c933d9ab749df36c3d85f45b8f58",
+          "information_root": "nws:25d04c09f4d016c9c4284013",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-10T08:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a7e38ffe8e55276dcfdfafc659200815eb1e7ee0.001.1",
+          "title": "Rip Current Statement - Coastal Bay; Coastal Gulf"
         }
       }
     },

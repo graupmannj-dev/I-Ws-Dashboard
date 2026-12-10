@@ -471,6 +471,45 @@
         }
       }
     },
+    "ff43a23ac1ab923a79d8c529e3cc8b970b1582203f1e223344e1580e34169a8a": {
+      "information_root": "inmet_br:inmet_br:39e07c246565451e4e6776fa2180",
+      "members": {
+        "beh:618176d2194f86073efcafd361e8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:618176d2194f86073efcafd361e8",
+          "information_root": "inmet_br:inmet_br:39e07c246565451e4e6776fa2180",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-10T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56649",
+          "title": "Aviso de Chuvas Intensas. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "ff468ea3e5e56a06c1d912e4f2cb95067272dfdc5fa3323e09f9fae4bf9e5eaf": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:5f738839cbe552cf2e6618889556",
       "members": {
@@ -1180,6 +1219,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Highgate Springs"
+        }
+      }
+    },
+    "ffcb1a698c7d5897ff9441e3c1b63e3084bca100a33a2019758847701a0787f8": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:entered:2026-12-09T16:33:28",
+      "members": {
+        "beh:4361803042b29670da2e61b355a8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T13:34:35Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka high moa:113",
+          "geography_label": "EUREKA HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4361803042b29670da2e61b355a8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:entered:2026-12-09T16:33:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T13:34:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ZSXTR in EUREKA HIGH MOA (Special use airspace)"
         }
       }
     },

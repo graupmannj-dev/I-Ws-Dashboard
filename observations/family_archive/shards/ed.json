@@ -449,6 +449,81 @@
         }
       }
     },
+    "ed4213ed94b3286b636e32877219c88ec7dc49a2f7845d64c4baa317ddfd6d92": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261210T13",
+      "members": {
+        "beh:5e504561f446c107bd10b86b7b9f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-10T13:34:04Z",
+          "first_observed_at": "2026-12-10T13:34:04+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:5e504561f446c107bd10b86b7b9f",
+          "information_root": "wiki_edits:wiki_edits:sw:20261210T13",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-10T13:34:04Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 99,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 3,
+                "title": "Antipolo"
+              },
+              {
+                "count": 3,
+                "title": "Hinda Abdi Mohamoud"
+              },
+              {
+                "count": 2,
+                "title": "Caloocan"
+              },
+              {
+                "count": 2,
+                "title": "Cebu City"
+              },
+              {
+                "count": 2,
+                "title": "Davao City"
+              },
+              {
+                "count": 2,
+                "title": "Metro Manila"
+              },
+              {
+                "count": 2,
+                "title": "Svetlana Anokhina"
+              },
+              {
+                "count": 1,
+                "title": "Albert G. Lane"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 108
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
+        }
+      }
+    },
     "ed4ac33dc06a1a85792c510f617d84f8c69b0e9411cdb52031ae2569103414bd": {
       "information_root": "cbp_wait:cbp_wait:535504:2026-11-29:11:55:02",
       "members": {
@@ -1854,6 +1929,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Detroit / Windsor Tunnel"
+        }
+      }
+    },
+    "edf9429a29faa98e4d5ce032f0b4ec6d58cc5080702566064338819f9796cdb1": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201cd:faa_special_use_airspace:W-497B:1169:traversed_between_samples:2026-12-10T03:10:22",
+      "members": {
+        "beh:729e7e1020772d666f0a8bf637de": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T13:34:35Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1169",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:729e7e1020772d666f0a8bf637de",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201cd:faa_special_use_airspace:W-497B:1169:traversed_between_samples:2026-12-10T03:10:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T13:34:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM205F",
+            "icao24": "0201cd",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM205F in W-497B (Special use airspace)"
         }
       }
     },

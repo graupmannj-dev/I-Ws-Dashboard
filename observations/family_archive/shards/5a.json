@@ -423,6 +423,45 @@
         }
       }
     },
+    "5a4243f071180c3e92f52c2c454964d475cb0c10b8772ab751ba6f8239b85f30": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:a6898b977ca754d437e6f7b50559",
+      "members": {
+        "beh:421b75d60949e49d4492b84a638e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T10:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:421b75d60949e49d4492b84a638e",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:a6898b977ca754d437e6f7b50559",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-10T10:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBT20261210003_alert.xml",
+          "title": "Thunderstorm This Evening in Banten"
+        }
+      }
+    },
     "5a44f7d353850c0406b3a2010870a59f22ba3a6cf7c3932ebbb863b226945085": {
       "information_root": "nws:459a1ed9535ffb4ac42025e7",
       "members": {
@@ -1101,6 +1140,50 @@
           "source_updated_at": null,
           "source_url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mhl.html",
           "title": "Marshall Islands - Level 1: Exercise Normal Precautions"
+        }
+      }
+    },
+    "5a9855d0f9081ed83996ee90d46ccf55f36e27b4d7bbe4b2f07b20ff33f09211": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101de:faa_special_use_airspace:W-103:667:exited:2026-12-10T09:10:17",
+      "members": {
+        "beh:c221989158e28a505d5d48801e46": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T13:34:35Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-103:667",
+          "geography_label": "W-103",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c221989158e28a505d5d48801e46",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101de:faa_special_use_airspace:W-103:667:exited:2026-12-10T09:10:17",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T13:34:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-103",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR981",
+            "icao24": "0101de",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR981 in W-103 (Special use airspace)"
         }
       }
     },

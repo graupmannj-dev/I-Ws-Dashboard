@@ -774,6 +774,53 @@
         }
       }
     },
+    "8c6bdccc55ebd277650d4e10bdb6f78faaa7438ca4107ea03d69d0f61c71fe28": {
+      "information_root": "cbp_wait:cbp_wait:230404:2026-12-10:07:32:06",
+      "members": {
+        "beh:b27be118a8544bf5beda365f50ae": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "us-border-port:230404",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b27be118a8544bf5beda365f50ae",
+          "information_root": "cbp_wait:cbp_wait:230404:2026-12-10:07:32:06",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "07:32:06",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / World Trade Bridge"
+        }
+      }
+    },
     "8c7549f31f5c5f5b7be3aa0f2bd968a9584ace9cb597cae6559945604a0932cf": {
       "information_root": "wiki_edits:wiki_edits:zh:20261208T04",
       "members": {
@@ -1332,6 +1379,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-05T13%3A48%3A13&updatedTo=2026-12-07T13%3A48%3A13",
           "title": "5175.PS.LWM – Public Affairs and Media Agency services · The University of Sheffield"
+        }
+      }
+    },
+    "8cab1fb4619d35b006705ea72d24f52d89d6a44994c46b55760940151b96ae5d": {
+      "information_root": "wiki_edits:wiki_edits:ru:20261210T13",
+      "members": {
+        "beh:94f72c83f6afe55d15b28744fe72": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-10T13:34:32Z",
+          "first_observed_at": "2026-12-10T13:34:32+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:94f72c83f6afe55d15b28744fe72",
+          "information_root": "wiki_edits:wiki_edits:ru:20261210T13",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-10T13:34:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 359,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "Казахстанские клубы на международных турнирах"
+              },
+              {
+                "count": 9,
+                "title": "Навашин, Дмитрий Сергеевич"
+              },
+              {
+                "count": 7,
+                "title": "Жан I де Несль, сеньор д'Оффемон"
+              },
+              {
+                "count": 6,
+                "title": "Лавассааре"
+              },
+              {
+                "count": 6,
+                "title": "Маккуин, Питер"
+              },
+              {
+                "count": 5,
+                "title": "Общество друзей змей"
+              },
+              {
+                "count": 5,
+                "title": "Список авторов почтовых марок СССР"
+              },
+              {
+                "count": 4,
+                "title": "Tanycarpa"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ru.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ru public article-edit activity (sampled)"
         }
       }
     },

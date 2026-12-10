@@ -707,6 +707,52 @@
         }
       }
     },
+    "c37e6117e9ac06b751ee8b3a077a83b717e2095e30676e8e57bf810a4b3baaae": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261210T09",
+      "members": {
+        "beh:35a90f94d7803f63b48a124cf565": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:35a90f94d7803f63b48a124cf565",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261210T09",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-10T09:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 56170,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
+        }
+      }
+    },
     "c382f3a4b60881441427285c85aa16f3c83208c6ad1edad145da88838144c896": {
       "information_root": "gdacs:gdacs:WF1034258",
       "members": {
@@ -823,6 +869,51 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBT20261208001_alert.xml",
           "title": "Thunderstorm This Morning in Banten"
+        }
+      }
+    },
+    "c39a6b088dce7e8f6b7c3e4eaecfa338744f4698d1b31e71886a4571c859de47": {
+      "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-09",
+      "members": {
+        "beh:0944c55ef4365a7b827e86b9a88f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-09T23:59:00Z",
+          "first_observed_at": "2026-12-10T13:37:11+00:00",
+          "geography_key": "corridor:caribbean_essequibo",
+          "geography_label": "Southern Caribbean / Essequibo corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:0944c55ef4365a7b827e86b9a88f",
+          "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-09",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-09T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 692,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "caribbean_essequibo",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-09",
+            "total_aircraft": 7465,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=8.5&lon=-63.0&z=4&date=2026-12-09",
+          "title": "GPSJam Southern Caribbean / Essequibo corridor: 0.0% bad aircraft (0 active hexes)"
         }
       }
     },
