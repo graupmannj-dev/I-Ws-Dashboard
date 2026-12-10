@@ -35,7 +35,8 @@ from cairn_grid_and_bgp import (urls as GRID_NET_URLS, SCOPE as GRID_NET_SCOPE,
                                 taiwan as adapt_tw_power, ris as adapt_ris_bgp)
 from cairn_prenews_indicators import (PRENEWS_MODES, PRENEWS_SCOPE, CHOKEPOINT_ARTICLES,
                                       urls as prenews_urls, adapt_ooni, adapt_gpsjam,
-                                      adapt_fx_stress, adapt_gdacs, adapt_wiki_chokepoint_revs)
+                                      adapt_fx_stress, adapt_gdacs, adapt_wiki_chokepoint_revs,
+                                      adapt_voidly_censorship, adapt_phantom_airspace)
 
 CSV_MODES=frozenset(("gpsjam",))
 XML_MODES=RSS_MODES | {"gdacs"}
@@ -82,6 +83,7 @@ HOST_ALLOW={
  "tw_power":"service.taipower.com.tw","ris_bgp":"stat.ripe.net",
  "ooni":"api.ooni.io","gpsjam":"gpsjam.org","fx_stress":"api.frankfurter.app",
  "gdacs":"www.gdacs.org","wiki_chokepoint_revs":"en.wikipedia.org",
+ "voidly_censorship":"api.voidly.ai","phantom_airspace":"phantom.labs.jamessawyer.co.uk",
  "bmkg_quake":"data.bmkg.go.id","bmkg_nowcast":"www.bmkg.go.id",
  "inmet_br":"apiprevmet3.inmet.gov.br",
  "imd_in":"cap-sources.s3.amazonaws.com",
@@ -91,6 +93,7 @@ MAX_URLS={"usgs":1,"eonet":1,"nws":1,"usace":3,"coops":3,"swpc":1,"ripe":1,
           "uk_tenders":1,"wiki_edits":len(WIKI_LANGS),"cbp_wait":1,"sg_mpa":1,
           "ons_br":4,"tw_power":1,"ris_bgp":6,
           "ooni":4,"gpsjam":3,"fx_stress":1,"gdacs":1,"wiki_chokepoint_revs":len(CHOKEPOINT_ARTICLES),
+          "voidly_censorship":1,"phantom_airspace":1,
           **{mode:1 for mode in NATIONAL_MODES}}
 MAX_RIPE_PROBES=60000
 
@@ -130,7 +133,7 @@ def source_url(url,mode):
                                                   "www.swpc.noaa.gov",
                                                   "fr.wikipedia.org","es.wikipedia.org",
                                                   "avisos.inmet.gov.br",
-                                                  "explorer.ooni.org","www.frankfurter.app",
+                                                  "explorer.ooni.org","www.frankfurter.app","voidly.ai",
                                                   "dados.ons.org.br",*WIKI_HOSTS):
         return None
     if p.username or p.password or len(url)>1500:return None
@@ -650,6 +653,8 @@ ADAPTERS={"usgs":adapt_usgs,"eonet":adapt_eonet,"nws":adapt_nws,
           "fx_stress":lambda data,checked,url:adapt_fx_stress(data,checked,url,entry),
           "gdacs":lambda data,checked,url:adapt_gdacs(data,checked,url,entry),
           "wiki_chokepoint_revs":lambda data,checked,url:adapt_wiki_chokepoint_revs(data,checked,url,entry),
+          "voidly_censorship":lambda data,checked,url:adapt_voidly_censorship(data,checked,url,entry),
+          "phantom_airspace":lambda data,checked,url:adapt_phantom_airspace(data,checked,url,entry),
           **{mode:adapter_for(mode,entry) for mode in NATIONAL_MODES}}
 
 

@@ -52,6 +52,11 @@ hypothesis until a reviewer establishes the correct source expectation,
 denominator, place, time, latency and availability, and supplies a dated
 review. No negative weights are assigned by the coverage ledger.
 
+- `wiki_chokepoint_revs` tracks Wikipedia edit velocity on strategic articles (attention proxy only).
+- `voidly_censorship` uses Voidly Censorship Index (`https://api.voidly.ai/data/censorship-index.json`, **CC BY 4.0**) for country blocking/censorship scores; shares underlying OONI measurement lineage with `ooni`, so dependency-root deduplication treats them as related rather than fully independent corroboration.
+- `phantom_airspace` uses Phantom Tide's open restricted-airspace crossing endpoint (`https://phantom.labs.jamessawyer.co.uk/`, open research attribution to Phantom Tide / James Sawyer); transponder-dependent and not independently verified military intent.
+- Technical OSINT RSS (`data/osint_watchlist.json`) includes **The Citizen Lab** (`https://citizenlab.ca/feed/`) and **SANS ISC Diary** (`https://isc.sans.edu/rssfeed_full.xml`), with URL/text deduplication and template/boilerplate filtering (`cairn_social_osint.py`). Non-RSS institutional page diffs are monitored via SHA-256 baseline hashing (`cairn_page_diff.py`).
+
 ## Verification
 
 `python -m unittest tests.test_source_coverage -v`

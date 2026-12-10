@@ -38,6 +38,7 @@ FRESH_HOURS = {"ioda": 6, "nga": 6, "amsa": 6,
                "usgs": 8, "eonet": 8, "nws": 8, "usace": 12, "coops": 8,
                "swpc": 8, "ripe": 8, "uk_tenders": 8, "wiki_edits": 8, "cbp_wait": 8, "sg_mpa": 8, "ons_br": 8, "tw_power": 8, "ris_bgp": 8,
                "ooni": 12, "gpsjam": 36, "fx_stress": 36, "gdacs": 12, "wiki_chokepoint_revs": 12,
+               "voidly_censorship": 12, "phantom_airspace": 6,
                **{mode:8 for mode in NATIONAL_MODES}}
 FAMILIES = {"ioda": "internet_reachability", "nga": "maritime_restriction",
             "amsa": "maritime_restriction", "official": "protective_notice",
@@ -52,6 +53,7 @@ FAMILIES = {"ioda": "internet_reachability", "nga": "maritime_restriction",
             "tw_power":"grid_load","ris_bgp":"internet_routing",
             "ooni":"information_controls","gpsjam":"gnss_interference","fx_stress":"currency_stress",
             "gdacs":"environmental_context","wiki_chokepoint_revs":"public_attention",
+            "voidly_censorship":"information_controls","phantom_airspace":"airspace_restriction",
             **{mode:"environmental_context" for mode in NATIONAL_MODES}}
 EVIDENCE = {"ioda": "network_measurement", "nga": "official_notice",
             "amsa": "official_notice", "official": "official_notice",
@@ -73,6 +75,8 @@ EVIDENCE = {"ioda": "network_measurement", "nga": "official_notice",
             "fx_stress":"official_fx_reference_move",
             "gdacs":"hazard_catalog",
             "wiki_chokepoint_revs":"public_edit_activity_aggregate",
+            "voidly_censorship":"censorship_index_ooni_derived",
+            "phantom_airspace":"restricted_airspace_crossing_telemetry",
             **{mode:("national_seismic_measurement" if mode=="bmkg_quake" else
                      "national_issued_weather_bulletin") for mode in NATIONAL_MODES}}
 # No source is yet verified as a military preparations sensor.
@@ -85,6 +89,7 @@ DIRECT_BEHAVIOR = {"ioda": True, "nga": False, "amsa": False,
                    "tw_power": True, "ris_bgp": True,
                    "ooni": True, "gpsjam": True, "fx_stress": True,
                    "gdacs": False, "wiki_chokepoint_revs": False,
+                   "voidly_censorship": True, "phantom_airspace": True,
                    **{mode:mode=="bmkg_quake" for mode in NATIONAL_MODES}}
 MAX_PER_MODE = 500
 MAX_INDEX = 15000
