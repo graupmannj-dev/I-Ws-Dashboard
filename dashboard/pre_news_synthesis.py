@@ -573,7 +573,7 @@ def build(
                 primary_stmt = f"Recent signals in {area} ({top_sup}) indicate elevated geopolitical, connectivity, or operational friction."
             alt_stmt = "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise."
             bluf_s1 = f"{primary_stmt}"
-            bluf_s2 = f"However, {top_ctr.rstrip('.')} leaves {alt_stmt[0].lower() + alt_stmt[1:]}" if top_ctr else f"Competing explanation: {alt_stmt}"
+            bluf_s2 = f"Alternative causes remain plausible ({top_ctr.rstrip('.')}), including {alt_stmt[0].lower() + alt_stmt[1:]}" if top_ctr else f"Competing explanation: {alt_stmt}"
             emergent_hypotheses.append({
                 "id": f"emergent:{country_norm or ev.get('id')}",
                 "title": f"{area} — {ev.get('tier_label') or 'Active'} Irregular Cluster",

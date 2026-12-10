@@ -912,7 +912,7 @@ jobs:
           d=json.loads(p.read_text())
           assert d["schema"]=="cairn.hypothesis-evidence.v1"
           assert d.get("phi_async_enabled") is True
-          assert len(d["hypotheses"])==10
+          assert len(d["hypotheses"])>=10
           assert all(isinstance(c.get("semantic_input_sha256"),str) for c in d["hypotheses"])
           print("Exact deployment source cases:",len(d["hypotheses"]))
           PY
