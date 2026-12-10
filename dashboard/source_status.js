@@ -23,12 +23,21 @@ const NAMES={amsa:"AMSA NAVAREA X",commercial:"Commercial media sampling",
   bmkg_nowcast:"BMKG Indonesian nowcast warnings",
   inmet_br:"INMET Brazil weather warnings",
   imd_in:"India IMD weather warnings (WMO relay)",
-  saws_za:"South African weather warnings (WMO relay)"};
+  saws_za:"South African weather warnings (WMO relay)",
+  ooni:"OONI internet censorship probes",
+  gpsjam:"GPSJam GNSS/ADS-B interference",
+  fx_stress:"Frankfurter/ECB currency stress",
+  gdacs:"GDACS natural-hazard alerts",
+  wiki_chokepoint_revs:"Wikipedia chokepoint edit velocity",
+  voidly_censorship:"Voidly Censorship Index (CC BY 4.0)",
+  phantom_airspace:"Phantom Tide restricted-airspace crossings"};
 const FRESH_HOURS={amsa:6,commercial:48,ioda:6,live_airspace:2,live_maritime:2,
   nga:6,official:12,watchlist:12,faa_nas:25/60,gdelt:48,wikipedia:72,
   usgs:8,eonet:8,nws:8,usace:12,coops:8,swpc:8,ripe:8,
   uk_tenders:8,wiki_edits:8,cbp_wait:8,sg_mpa:8,ons_br:8,tw_power:8,ris_bgp:8,
-  bmkg_quake:8,bmkg_nowcast:8,inmet_br:8,imd_in:8,saws_za:8};
+  bmkg_quake:8,bmkg_nowcast:8,inmet_br:8,imd_in:8,saws_za:8,
+  ooni:12,gpsjam:36,fx_stress:36,gdacs:12,wiki_chokepoint_revs:12,
+  voidly_censorship:12,phantom_airspace:6};
 // A source's ROLE and its HEALTH are separate. News can corroborate a lead,
 // but syndicated reports do not by themselves constitute independent sensors.
 const SOURCE_META={
@@ -91,7 +100,21 @@ const SOURCE_META={
   gdelt:{role:"Context and corroboration",description:
     "GDELT indexes worldwide news coverage, reported events and media attention. CAIRN uses it primarily to establish background and compare developing reporting, not as a direct operational sensor or independently verified event record."},
   wikipedia:{role:"Alternative attention proxy",description:
-    "Wikipedia activity can reflect changes in public attention to a topic. Attention changes are indirect signals, not evidence that the underlying reported event is true."},
+    "Measures public Wikipedia attention spikes; indirect signal that requires physical or source corroboration."},
+  ooni:{role:"Alternative indicator",description:
+    "7-day OONI country censorship anomaly rates across WhatsApp, Telegram, Signal, and news web probes."},
+  gpsjam:{role:"Alternative indicator",description:
+    "Daily H3 ADS-B GNSS interference ratios across 12 strategic corridors and global telemetry manifest."},
+  fx_stress:{role:"Alternative indicator",description:
+    "ECB/Frankfurter daily USD currency moves across 12 emerging/strategic currencies vs 20-day robust baseline."},
+  gdacs:{role:"Environmental context / competing explanation",description:
+    "UN/EC JRC GDACS global disaster alerts (earthquakes, cyclones, floods, fires) for environmental attribution control."},
+  wiki_chokepoint_revs:{role:"Alternative attention proxy",description:
+    "24h/72h Wikipedia editing velocity on 10 strategic maritime chokepoint and border articles."},
+  voidly_censorship:{role:"Alternative indicator (CC BY 4.0)",description:
+    "Country-level internet blocking risk scores (Voidly / OONI-derived; shares probe lineage with raw OONI)."},
+  phantom_airspace:{role:"Alternative indicator",description:
+    "Geolocated ADS-B crossings of restricted and special-use airspace (attribution: Phantom Tide / James Sawyer)."},
 };
 
 const parseTime=v=>typeof v==="string"&&/(?:Z|[+-][0-9]{2}:[0-9]{2})$/i.test(v)&&Number.isFinite(Date.parse(v))?Date.parse(v):null;
