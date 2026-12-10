@@ -8,7 +8,10 @@
   <title>CAIRN | Alternative Indicator Early Warning</title>
   <link rel="stylesheet" href="dashboard/atlas.css">
   <link rel="stylesheet" href="dashboard/cairn-nav.css">
+  <link rel="stylesheet" href="dashboard/cairn_profile.css">
   <script defer src="dashboard/cairn-nav.js"></script>
+  <script defer src="dashboard/cairn_telemetry.js"></script>
+  <script defer src="dashboard/cairn_profile.js"></script>
 </head>
 <body>
 <a class="cairn-skip-link" href="#cairn-main">Skip to main content</a>
@@ -29,6 +32,15 @@
         <div class="cairn-dropdown">
           <a href="sources.html" class="source-health-link" data-nav="sources">Sources &amp; status</a>
           <a href="coverage.html" class="coverage-link" data-nav="coverage">Coverage &amp; gaps</a>
+        </div>
+      </details>
+      <details class="cairn-nav-group" data-nav-group="briefings">
+        <summary>Briefings ▾</summary>
+        <div class="cairn-dropdown">
+          <a href="rollup.html">Sunday Roll-Up</a>
+          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest Signup</button>
+          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Custom Alert Profile</button>
+          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed</a>
         </div>
       </details>
     </nav>
@@ -54,7 +66,6 @@
         <label class="toggle-row"><input type="checkbox" id="layerHotspots"><span>Legacy example theaters</span><i class="legend-swatch red"></i></label>
         <label class="toggle-row"><input type="checkbox" id="layerReports" checked><span>Reporting points</span><i class="legend-dot"></i></label>
         <label class="toggle-row"><input type="checkbox" id="layerCommands"><span>Geographic combatant commands <small>(schematic)</small></span><i class="legend-line"></i></label>
-        <label class="toggle-row"><input type="checkbox" id="layerLabels" checked><span>Hotspot labels</span></label>
         <div id="measuredLayerControls"></div>
         <div id="aircraftFilters" class="aircraft-filters" hidden>
           <div class="aircraft-filter-head"><strong>Aircraft filters</strong><small>ADS-B aircraft · provisional labels</small></div>

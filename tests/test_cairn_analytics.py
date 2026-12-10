@@ -108,6 +108,52 @@ class TestCairnAnalytics(unittest.TestCase):
         self.assertTrue(bool(eh.get("confidence_tier")))
         self.assertTrue(bool(eh.get("falsification_criteria")))
 
+    def test_bulk_initial_official_advisories_demoted_to_baseline_low(self):
+        import datetime as dt
+        from dashboard.build_atlas import _build_globe_events, _country_centroids
+
+        centers = _country_centroids()
+        # 26 Level-4 official advisories on one historical bulk ingest date (2026-11-11)
+        bulk_records = [
+            {
+                "id": f"beh:{idx}",
+                "collection_mode": "official",
+                "source_family": "protective_notice",
+                "provider": "State Dept",
+                "title": f"{country} - Level 4: Do Not Travel",
+                "first_observed_at": "2026-11-11T10:00:00Z",
+                "source_url": "https://travel.state.gov/",
+            }
+            for idx, country in enumerate(
+                ["Afghanistan", "Belarus", "Burkina Faso", "Central African Republic",
+                 "Chad", "Egypt", "Haiti", "Iran", "Iraq", "Lebanon", "Libya", "Mali",
+                 "Myanmar", "Niger", "North Korea", "Russia", "Somalia", "South Sudan",
+                 "Sudan", "Syria", "Ukraine", "Venezuela", "Yemen", "Poland", "Germany", "France"]
+            )
+        ]
+        # Plus 1 genuinely new Level-4 advisory on 2026-12-09
+        bulk_records.append({
+            "id": "fresh-level4",
+            "collection_mode": "official",
+            "source_family": "protective_notice",
+            "provider": "State Dept",
+            "title": "Iran - Level 4: Do Not Travel",
+            "first_observed_at": "2026-12-09T12:00:00Z",
+            "source_url": "https://travel.state.gov/ir",
+        })
+        events = _build_globe_events(
+            registry={"records": bulk_records},
+            descriptive_series={},
+            friction={},
+            country_centers=centers,
+            render_time=dt.datetime(2026, 12, 10, 12, 0, tzinfo=dt.timezone.utc),
+        )
+        nov11 = [e for e in events if str(e.get("observed_at", "")).startswith("2026-11-11")]
+        self.assertTrue(len(nov11) >= 20)
+        self.assertTrue(all(e["severity"] == "low" for e in nov11))
+        fresh_ev = next(e for e in events if e["id"] == "fresh-level4")
+        self.assertEqual(fresh_ev["severity"], "high")
+
 
 if __name__ == "__main__":
     unittest.main()

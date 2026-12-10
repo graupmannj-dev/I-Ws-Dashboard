@@ -130,12 +130,9 @@
 
   recordInMemoryView();
 
-  fetch("site_integrations.json", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((cfg) => {
-      if (cfg && cfg.analytics) attachProvider(cfg.analytics);
-    })
-    .catch(() => {});
+  if (window.CAIRN_ANALYTICS_CFG && typeof window.CAIRN_ANALYTICS_CFG === "object") {
+    attachProvider(window.CAIRN_ANALYTICS_CFG);
+  }
 
   window.CAIRN_TELEMETRY = {
     getComplianceReport() {

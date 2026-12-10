@@ -1,5 +1,5 @@
-/* CAIRN: Browser verification for Sunday Weekly Roll-Up, Email Signup,
- * Cookieless US/EU Analytics compliance, and Analyst Profile Alert Thresholds. */
+/* CAIRN: Browser verification for Briefings top-nav dropdown, bottom Legal/Privacy footer,
+ * Email Signup, Cookieless US/EU Analytics compliance, removed Hotspot labels toggle, and Profile Alerts. */
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 
@@ -10,23 +10,28 @@ const assert = require("node:assert/strict");
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
 
-    // 1. Check cookie-free telemetry & utility strip on Atlas index
+    // 1. Check top-nav Briefings dropdown, removed Hotspot labels, cookie-free telemetry & legal footer
     await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForSelector("#cairnUtilityStrip");
+    await page.waitForSelector("#cairnSiteFooter");
     await page.waitForFunction(() => Boolean(window.CAIRN_TELEMETRY?.getComplianceReport));
 
     const telemetryState = await page.evaluate(() => ({
       docCookie: document.cookie,
       report: window.CAIRN_TELEMETRY.getComplianceReport(),
-      stripText: document.getElementById("cairnUtilityStrip")?.innerText || "",
+      footerText: document.getElementById("cairnSiteFooter")?.innerText || "",
+      hasHotspotLabelsToggle: Boolean(document.getElementById("layerLabels")),
+      hasBriefingsNav: Boolean(document.querySelector('[data-nav-group="briefings"]')),
     }));
     assert.equal(telemetryState.docCookie, "", "Must set ZERO cookies (US/EU cookie-banner-free requirement)");
     assert.equal(telemetryState.report.cookieCount, 0);
     assert.equal(telemetryState.report.cookie_banner_required, false);
-    assert.ok(/0 cookies/i.test(telemetryState.stripText), "Expected explicit cookieless posture badge");
+    assert.ok(/0 cookies/i.test(telemetryState.footerText), "Expected explicit cookieless notice in bottom legal footer");
+    assert.equal(telemetryState.hasHotspotLabelsToggle, false, "Hotspot labels checkbox should be removed from Atlas left bar");
+    assert.equal(telemetryState.hasBriefingsNav, true, "Briefings dropdown must be present in top nav");
 
-    // 2. Open subscription & profile modal directly from Atlas utility bar
-    await page.click("#cairnOpenSubscribeBtn");
+    // 2. Open subscription & profile modal via top-nav Briefings dropdown
+    await page.click('[data-nav-group="briefings"] summary');
+    await page.click('[data-cairn-open="rollup"]');
     await page.waitForSelector("#cairnSubEmail");
     await page.fill("#cairnSubEmail", "watcher@example.org");
     await page.click("#cairnSaveSubBtn");
@@ -47,9 +52,10 @@ const assert = require("node:assert/strict");
     assert.ok(savedProfile.regions.includes("Korean Peninsula"));
     assert.equal(savedProfile.threshold, 0.15);
 
-    // Check Traffic & Privacy tab inside modal
-    await page.click('[data-subtab="traffic"]');
-    assert.match(await page.locator("#cairnModalBody").innerText(), /Cookie-Banner-Free/i);
+    // Close modal & test bottom footer Traffic & Privacy trigger
+    await page.click("#cairnCloseModalBtn");
+    await page.click("#cairnFooterPrivacyBtn");
+    await page.waitForFunction(() => /Cookie-Banner-Free/i.test(document.getElementById("cairnModalBody")?.innerText || ""));
     await page.click("#cairnCloseModalBtn");
 
     // 3. Verify standalone rollup.html page + feed.xml RSS link
@@ -57,7 +63,7 @@ const assert = require("node:assert/strict");
     await page.waitForSelector("#rollupWorkbenchHost .cairn-rollup-table");
     const rollupCheck = await page.evaluate(() => ({
       title: document.title,
-      rssHref: document.querySelector('a[href="feed.xml"]')?.getAttribute("href"),
+      rssHref: document.querySelector('#rollupWorkbenchHost a[href="feed.xml"]')?.getAttribute("href"),
       rows: document.querySelectorAll(".cairn-rollup-table tbody tr").length,
       cookieAfter: document.cookie,
     }));

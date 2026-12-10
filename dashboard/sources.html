@@ -5,7 +5,10 @@
 <title>CAIRN | Source Collection Health</title>
 <link rel="stylesheet" href="dashboard/atlas.css">
 <link rel="stylesheet" href="dashboard/cairn-nav.css">
+<link rel="stylesheet" href="dashboard/cairn_profile.css">
 <script defer src="dashboard/cairn-nav.js"></script>
+<script defer src="dashboard/cairn_telemetry.js"></script>
+<script defer src="dashboard/cairn_profile.js"></script>
 <style>
 .source-page{max-width:1240px;margin:24px auto;padding:0 22px 55px}
 .source-page h1{font-size:27px;margin:0 0 4px}
@@ -58,6 +61,15 @@
         <div class="cairn-dropdown">
           <a href="sources.html" class="source-health-link" data-nav="sources" aria-current="page">Sources &amp; status</a>
           <a href="coverage.html" class="coverage-link" data-nav="coverage">Coverage &amp; gaps</a>
+        </div>
+      </details>
+      <details class="cairn-nav-group" data-nav-group="briefings">
+        <summary>Briefings ▾</summary>
+        <div class="cairn-dropdown">
+          <a href="rollup.html">Sunday Roll-Up</a>
+          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest Signup</button>
+          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Custom Alert Profile</button>
+          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed</a>
         </div>
       </details>
     </nav>

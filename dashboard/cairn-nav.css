@@ -2,7 +2,7 @@
  * Page-specific metrics and controls live BELOW this common navigation bar. */
 .topbar.cairn-topbar {
   display:grid;
-  grid-template-columns:192px minmax(0,1fr) 474px;
+  grid-template-columns:180px minmax(0,1fr) 545px;
   align-items:center;
   column-gap:20px;
   row-gap:0; /* override different legacy per-page header gaps */
@@ -64,7 +64,7 @@
 .topbar.cairn-topbar nav.cairn-nav {
   display:flex;
   justify-content:flex-end;
-  width:474px;
+  width:545px;
   min-width:0;
   gap:8px;
   align-items:center;
@@ -109,19 +109,27 @@
   gap:3px;
   z-index:50;
 }
-.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown a {
+.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown a,
+.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown button.cairn-nav-action {
   display:block;
+  width:100%;
+  background:transparent;
+  border:0;
   padding:7px 11px;
   border-radius:6px;
   color:#cfe3f5;
   text-decoration:none;
+  font:inherit;
   font-size:12px;
   font-weight:600;
   text-align:left;
   white-space:nowrap;
+  cursor:pointer;
 }
 .topbar.cairn-topbar nav.cairn-nav .cairn-dropdown a:hover,
-.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown a:focus-visible {
+.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown a:focus-visible,
+.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown button.cairn-nav-action:hover,
+.topbar.cairn-topbar nav.cairn-nav .cairn-dropdown button.cairn-nav-action:focus-visible {
   background:#1b384e;
   color:#fff;
 }
@@ -177,8 +185,8 @@
 .atlas-meta .mobile-toggle {margin-left:auto}
 
 @media(max-width:1100px){
-  .topbar.cairn-topbar {grid-template-columns:168px minmax(0,1fr) 448px;column-gap:12px;padding:0 14px}
-  .topbar.cairn-topbar nav.cairn-nav {width:448px;gap:4px}
+  .topbar.cairn-topbar {grid-template-columns:160px minmax(0,1fr) 500px;column-gap:12px;padding:0 14px}
+  .topbar.cairn-topbar nav.cairn-nav {width:500px;gap:4px}
   .topbar.cairn-topbar .cairn-header-title strong {font-size:14px}
   .topbar.cairn-topbar .brand.cairn-brand {font-size:20px}
   .atlas-meta .header-status>div {padding:0 10px}

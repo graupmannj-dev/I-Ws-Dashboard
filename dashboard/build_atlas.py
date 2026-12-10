@@ -641,15 +641,29 @@ def generate(site, generated=None, state_dir=None):
                 prior_scores = {}
     write_rollup_outputs(site, payload, hypothesis_views, prior_scores=prior_scores)
     integrations_src = ROOT / "data" / "site_integrations.json"
+    embedded_analytics_json = "{}"
     if integrations_src.exists():
         shutil.copyfile(integrations_src, site / "site_integrations.json")
+        try:
+            loaded_integ = json.loads(integrations_src.read_text(encoding="utf-8"))
+            if isinstance(loaded_integ.get("analytics"), dict):
+                embedded_analytics_json = json.dumps(loaded_integ["analytics"], ensure_ascii=False)
+        except (json.JSONDecodeError, OSError):
+            embedded_analytics_json = "{}"
     asset_dir = site / "dashboard"
     asset_dir.mkdir(exist_ok=True)
     for name in ("atlas.css", "cairn-nav.css", "cairn-nav.js", "atlas.js", "layers.js", "countries.geojson",
                  "hypotheses.css", "hypotheses.js", "ordinal_demo.js",
                  "coverage.css", "coverage.js",
                  "cairn_profile.css", "cairn_telemetry.js", "cairn_profile.js"):
-        shutil.copyfile(WEB / name, asset_dir / name)
+        if name == "cairn_telemetry.js":
+            raw_js = (WEB / name).read_text(encoding="utf-8")
+            (asset_dir / name).write_text(
+                f"window.CAIRN_ANALYTICS_CFG={embedded_analytics_json};\n" + raw_js,
+                encoding="utf-8",
+            )
+        else:
+            shutil.copyfile(WEB / name, asset_dir / name)
     if not (site / "layers.json").exists():
         try:
             from dashboard.collect_layers import empty
@@ -750,6 +764,15 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             "fresh": sev in ("active", "high", "watch"),
         })
 
+    official_date_counts = {}
+    for row in (registry or {}).get("records") or []:
+        if isinstance(row, dict) and row.get("collection_mode") == "official":
+            obs_str = str(row.get("first_observed_at") or row.get("observed_at") or "")
+            if len(obs_str) >= 10:
+                dkey = obs_str[:10]
+                official_date_counts[dkey] = official_date_counts.get(dkey, 0) + 1
+    bulk_official_dates = {d for d, cnt in official_date_counts.items() if cnt >= 25}
+
     by_country_streams = {}
     for row in (registry or {}).get("records") or []:
         if not isinstance(row, dict):
@@ -832,6 +855,8 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             continue
         seen.add(rid)
         obs = row.get("first_observed_at") or row.get("observed_at")
+        obs_date = str(obs or "")[:10]
+        is_bulk_baseline_official = (mode == "official" and obs_date in bulk_official_dates)
         fresh = False
         try:
             if obs:
@@ -841,6 +866,8 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 fresh = dt.timedelta(0) <= (render_time - t) <= dt.timedelta(hours=36)
         except ValueError:
             pass
+        if is_bulk_baseline_official and not fresh:
+            sev = "low"
         if country_match and sev in ("high", "watch"):
             bucket = by_country_streams.setdefault(
                 country_match,
@@ -850,6 +877,11 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 bucket["official"] = row
             elif mode in ("ioda", "ooni", "gpsjam", "fx_stress", "wiki_chokepoint_revs", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
                 bucket["other"] = row
+        detail_text = (
+            "Standing baseline travel advisory captured during initial catalog ingest; not a new day-of escalation."
+            if is_bulk_baseline_official and not fresh
+            else str(row.get("claim_level") or row.get("source_scope") or "Unreviewed source observation").replace("_", " ")
+        )
         events.append({
             "id": rid, "title": title[:180],
             "lat": round(float(lat), 3), "lon": round(float(lon), 3),
@@ -858,7 +890,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             "provider": str(row.get("provider") or mode or "source"),
             "observed_at": obs,
             "url": sanitize_url(row.get("source_url")),
-            "detail": str(row.get("claim_level") or row.get("source_scope") or "Unreviewed source observation").replace("_", " "),
+            "detail": detail_text,
             "coordinate_precision": precision,
             "fresh": fresh,
         })
