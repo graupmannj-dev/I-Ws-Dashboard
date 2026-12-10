@@ -641,15 +641,29 @@ def generate(site, generated=None, state_dir=None):
                 prior_scores = {}
     write_rollup_outputs(site, payload, hypothesis_views, prior_scores=prior_scores)
     integrations_src = ROOT / "data" / "site_integrations.json"
+    embedded_analytics_json = "{}"
     if integrations_src.exists():
         shutil.copyfile(integrations_src, site / "site_integrations.json")
+        try:
+            loaded_integ = json.loads(integrations_src.read_text(encoding="utf-8"))
+            if isinstance(loaded_integ.get("analytics"), dict):
+                embedded_analytics_json = json.dumps(loaded_integ["analytics"], ensure_ascii=False)
+        except (json.JSONDecodeError, OSError):
+            embedded_analytics_json = "{}"
     asset_dir = site / "dashboard"
     asset_dir.mkdir(exist_ok=True)
     for name in ("atlas.css", "cairn-nav.css", "cairn-nav.js", "atlas.js", "layers.js", "countries.geojson",
                  "hypotheses.css", "hypotheses.js", "ordinal_demo.js",
                  "coverage.css", "coverage.js",
                  "cairn_profile.css", "cairn_telemetry.js", "cairn_profile.js"):
-        shutil.copyfile(WEB / name, asset_dir / name)
+        if name == "cairn_telemetry.js":
+            raw_js = (WEB / name).read_text(encoding="utf-8")
+            (asset_dir / name).write_text(
+                f"window.CAIRN_ANALYTICS_CFG={embedded_analytics_json};\n" + raw_js,
+                encoding="utf-8",
+            )
+        else:
+            shutil.copyfile(WEB / name, asset_dir / name)
     if not (site / "layers.json").exists():
         try:
             from dashboard.collect_layers import empty
