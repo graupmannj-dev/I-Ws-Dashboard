@@ -63,8 +63,10 @@ const assert = require("node:assert/strict");
     assert.ok(wbChecks.svgCount >= 1, `Expected SVG trend chart on workbench, got ${wbChecks.svgCount}`);
     assert.ok(wbChecks.btCount >= 1, `Expected historical backtest card on workbench, got ${wbChecks.btCount}`);
 
-    // 3. Verify Atlas evidence family Signal Attribution & Trend SVG on click
-    await page.route("**/atlas.json", async (route) => {
+    // 3. Verify Atlas evidence family Signal Attribution & Trend SVG on a fresh page
+    const atlasPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    atlasPage.on("pageerror", (e) => errors.push(e.message));
+    await atlasPage.route("**/atlas.json", async (route) => {
       const response = await route.fetch();
       const data = await response.json();
       data.dynamic_bins = {
@@ -133,12 +135,14 @@ const assert = require("node:assert/strict");
       };
       await route.fulfill({ response, json: data });
     });
-    await page.route("**/aiba-feed-data/**", (route) => route.fulfill({ status: 503, body: "offline test" }));
-    await page.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.waitForFunction(() => document.querySelectorAll(".family-card").length === 1);
-    await page.click(".family-card");
-    await page.waitForSelector(".attr-drill");
-    await page.waitForSelector(".atlas-trend-svg");
+    await atlasPage.route("**/aiba-feed-data/**", (route) => route.fulfill({ status: 503, body: "offline test" }));
+    await atlasPage.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
+    const tabFamilies = await atlasPage.$("#tabFamilies");
+    if (tabFamilies) await tabFamilies.click();
+    await atlasPage.waitForSelector(".family-card", { timeout: 15000 });
+    await atlasPage.locator(".family-card", { hasText: "Synthetic maritime shipping divergence" }).first().click();
+    await atlasPage.waitForSelector(".attr-drill");
+    await atlasPage.waitForSelector(".atlas-trend-svg");
 
     assert.equal(errors.length, 0, `Unexpected browser errors: ${errors.join("; ")}`);
     console.log("test_cairn_analytics_browser: PASS");
