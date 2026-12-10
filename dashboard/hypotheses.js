@@ -192,7 +192,7 @@ function unifiedBalanceSection(c){
   const summaryLine=assessed?
     (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting signed review strength'):
     iw.rated>0?
-    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed baseline: ')+'+'+iw.sup+' supporting · −'+iw.ctr+' contradicting · '+iw.neu+' neutral ('+iw.rated+' families) · Formal signed review: Pending'):
+    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed baseline: ')+'+'+iw.sup+' supporting · −'+iw.ctr+' contradicting · '+iw.neu+' neutral ('+iw.rated+' families) · Awaiting analyst-reviewed direction'):
     pbScore!==null?
     ('Collected signals: +'+escapeHtml(pb.support_count||0)+' supporting · −'+escapeHtml(pb.contradict_count||0)+' contradicting · Published signed state: Awaiting analyst-reviewed direction'):
     'Awaiting analyst-reviewed direction';
