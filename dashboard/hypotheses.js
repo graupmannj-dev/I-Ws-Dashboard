@@ -8,7 +8,7 @@ const safeUrl = value => {
   try {const u = new URL(value);return u.protocol === "https:" && !u.username && !u.password ? u.href : null;}
   catch {return null;}
 };
-let rows = [], selected = null, preNewsData = null, activeTab = "workbench", radarFilterText = "", evidenceSortOrder = "criticality";
+let rows = [], selected = null, preNewsData = null, backtestData = null, trendData = null, trendWindowDays = 30, selectedGlobalSeriesId = "", selectedCaseSeriesId = "", attributionExpanded = false, activeTab = "workbench", radarFilterText = "", evidenceSortOrder = "criticality";
 const CASE_SELECTION_KEY="cairn.selected-case.v1";
 const WEIGHTS_STORAGE_KEY="cairn.analyst-weights.v1";
 const CASE_COUNTRIES={
@@ -199,13 +199,14 @@ function unifiedBalanceSection(c){
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
     '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3></div>'+
       '<div>'+statusPill+'</div></div>'+
-    '<div class="balance-track" role="img" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+signedScore:"No approved directional review")+'">'+
+    '<div class="balance-track is-clickable" id="balanceTrackTrigger" role="img" tabindex="0" title="Click to inspect which indicators triggered this shift" aria-label="'+escapeHtml(assessed?"Reviewed ordinal balance "+signedScore:"No approved directional review")+'">'+
       '<span class="balance-mid"></span>'+markerHtml+
     '</div>'+
     '<div class="balance-axis"><span>−1 Contradicting / Alternative</span><span>0 Mixed / Neutral</span><span>+1 Supporting</span></div>'+
     '<p class="balance-summary">'+summaryLine+'</p>'+
     '<div class="balance-actions">'+
       '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Open evidence &amp; adjust (−2 to +2) ('+escapeHtml(c.family_count||0)+')</button>'+
+      '<button type="button" class="btn-ghost-small" id="toggleAttributionBtn" aria-expanded="'+String(attributionExpanded)+'">Signal attribution &amp; weights</button>'+
       (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset to auto-analysis</button>':"")+
       (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
     '</div>'+
@@ -218,6 +219,222 @@ function unifiedBalanceSection(c){
 const machineLabels = {possible_support:"Possible supporting signpost — unverified",
   possible_counter:"Possible counter-indicator — unverified",
   requires_interpretation:"Ambiguous / source reading required", context:"Context only"};
+
+function indicatorKindTag(f){
+  const text=[f.source_mechanism,f.title,...(f.sources||[]).map(s=>s.collection_mode||"")].join(" ").toLowerCase();
+  if(/airspace|notam|flight|ads.b|maritime|vessel|navwarn|navtex|cyber|bgp|ioda|outage|wiki|market|polymarket|manifold|grid|energy|oo?ni|gdacs|telegram|bluesky|mastodon/.test(text)){
+    return "Non-traditional indicator";
+  }
+  if(/gdelt|news|press|media/.test(text))return "Traditional / Media context";
+  return "Alternative / Multi-source";
+}
+function computeAttributionRows(c){
+  const cw=getCaseWeights(c.id);
+  const items=(c.families||[]).map(f=>{
+    const ew=effectiveWeightFor(f,c,cw);
+    const w=ew.weight;
+    return {
+      family:f,
+      id:f.id||f.evidence_key||f.title||"",
+      title:f.title||f.evidence_key||"Unnamed indicator family",
+      category:achGroup(f),
+      kind:indicatorKindTag(f),
+      weight:typeof w==="number"&&Number.isFinite(w)?w:0,
+      isRated:typeof w==="number"&&Number.isFinite(w)&&w!==0,
+      source:ew.source||"unweighted",
+      records:(f.sources||[]).length
+    };
+  });
+  const totalAbs=items.reduce((acc,it)=>acc+Math.abs(it.weight),0);
+  items.sort((a,b)=>Math.abs(b.weight)-Math.abs(a.weight)||b.records-a.records);
+  return {items,totalAbs};
+}
+function attributionBreakdownHtml(c){
+  const {items,totalAbs}=computeAttributionRows(c);
+  const nonZero=items.filter(it=>it.isRated);
+  const nonTradAbs=nonZero.filter(it=>it.kind!=="Traditional / Media context").reduce((a,b)=>a+Math.abs(b.weight),0);
+  const nonTradShare=totalAbs>0?Math.round((nonTradAbs/totalAbs)*100):0;
+  const rowsHtml=nonZero.length?nonZero.map(it=>{
+    const sharePct=totalAbs>0?Math.round((Math.abs(it.weight)/totalAbs)*100):0;
+    const cls=it.weight>0?"supports":"contradicts";
+    const sign=it.weight>0?"+":"";
+    return '<div class="attr-row" data-family-id="'+escapeHtml(it.id)+'">'+
+      '<div class="attr-row-main"><strong>'+escapeHtml(it.title)+'</strong>'+
+        '<small>'+escapeHtml(it.kind)+' · '+escapeHtml(it.category)+' · '+escapeHtml(it.records)+' record(s) · '+escapeHtml(it.source)+'</small></div>'+
+      '<div class="attr-bar-wrap" aria-label="Weight '+escapeHtml(sign+it.weight)+' ('+escapeHtml(sharePct)+'% share)">'+
+        '<span class="attr-bar-fill '+cls+'" style="width:'+Math.max(8,sharePct)+'%"></span></div>'+
+      '<div class="attr-metrics"><span class="pill '+cls+'">'+escapeHtml(sign+it.weight)+'</span><small>'+escapeHtml(sharePct)+'% pull</small></div>'+
+      '</div>';
+  }).join(""):'<p class="muted">No indicators currently carry non-zero directional weight (−2 to +2). Open the evidence list below to assign weights or inspect unrated alternative signals.</p>';
+  return '<div class="attribution-drawer'+(attributionExpanded?' is-open':'')+'" id="attributionDrawer" '+(attributionExpanded?'':'hidden')+'>'+
+    '<div class="attr-head"><div><h4>Signal attribution &amp; weighting</h4>'+
+    '<p class="muted">'+escapeHtml(nonZero.length)+' active indicator families · '+escapeHtml(nonTradShare)+'% weight from non-traditional / alternative signals</p></div>'+
+    '<button type="button" class="btn-ghost-small" id="closeAttributionBtn">Hide</button></div>'+
+    '<div class="attr-list">'+rowsHtml+'</div></div>';
+}
+function confidenceFalsificationHtml(c){
+  const cf=c.confidence_and_falsification||{};
+  const tier=cf.confidence_tier||"Provisional — Unverified";
+  const supArr=Array.isArray(cf.supporting_items)?cf.supporting_items:(Array.isArray(cf.supporting_summary)?cf.supporting_summary:[]);
+  const ctrArr=Array.isArray(cf.contradicting_items)?cf.contradicting_items:(Array.isArray(cf.contradicting_summary)?cf.contradicting_summary:[]);
+  const sup=(supArr.length?supArr.join(" · "):(typeof cf.supporting_summary==="string"?cf.supporting_summary:""))||"None currently weighed toward H1.";
+  const ctr=(ctrArr.length?ctrArr.join(" · "):(typeof cf.contradicting_summary==="string"?cf.contradicting_summary:""))||"No active contradicting observations weighed.";
+  const falsify=cf.falsification_criteria||c.next_discriminators||"Specific falsification trigger pending explicit quantitative threshold.";
+  return '<section class="cf-card" aria-label="Hypothesis confidence and falsification criteria">'+
+    '<div class="cf-head"><h3>Confidence &amp; falsification criteria</h3>'+
+      '<span class="pill context">'+escapeHtml(tier)+'</span></div>'+
+    '<div class="cf-grid">'+
+      '<div class="cf-box support"><h4>Supporting indicators</h4><p>'+escapeHtml(sup)+'</p></div>'+
+      '<div class="cf-box contradict"><h4>Contradicting / Alternative indicators</h4><p>'+escapeHtml(ctr)+'</p></div>'+
+    '</div>'+
+    '<div class="cf-falsify"><strong>Falsification criteria (what proves this hypothesis wrong):</strong> '+
+      '<span>'+escapeHtml(falsify)+'</span></div>'+
+    '</section>';
+}
+function filterPointsByWindow(points, days){
+  const clean=(Array.isArray(points)?points:[]).filter(p=>p&&p.date&&typeof p.value==="number"&&Number.isFinite(p.value));
+  if(!clean.length)return [];
+  const parsed=clean.map(p=>({p,t:Date.parse(String(p.date))})).filter(x=>Number.isFinite(x.t));
+  if(!parsed.length)return clean.slice(-days);
+  const maxT=Math.max(...parsed.map(x=>x.t));
+  const cutoff=maxT-(days*86400000);
+  const windowed=parsed.filter(x=>x.t>=cutoff).map(x=>x.p);
+  return windowed.length>=2?windowed:clean.slice(-days);
+}
+function renderSvgTrendCard(title, seriesList, selectedId, scopeKey){
+  if(!Array.isArray(seriesList)||!seriesList.length){
+    return '<div class="analytics-card"><h4>'+escapeHtml(title)+'</h4><p class="muted">Retained multi-day series not yet available for this scope.</p></div>';
+  }
+  const active=seriesList.find(s=>s.id===selectedId)||seriesList[0];
+  const pts=filterPointsByWindow(active.points,trendWindowDays);
+  const picker=seriesList.length>1?
+    '<select class="trend-select" data-trend-select="'+escapeHtml(scopeKey)+'" aria-label="Select trend series">'+
+      seriesList.map(s=>'<option value="'+escapeHtml(s.id)+'"'+(s.id===active.id?' selected':'')+'>'+escapeHtml(s.label||s.id)+'</option>').join("")+
+    '</select>':
+    '<span class="pill context">'+escapeHtml(active.label||active.id)+'</span>';
+  const winBtns=[30,60,90].map(d=>'<button type="button" class="trend-win-btn'+(trendWindowDays===d?' is-active':'')+'" data-trend-window="'+d+'">'+d+'d</button>').join("");
+  if(pts.length<2){
+    const latest=pts.length===1?pts[0]:null;
+    return '<div class="analytics-card"><div class="analytics-head"><div><h4>'+escapeHtml(title)+'</h4></div>'+
+      '<div class="trend-controls">'+picker+'<div class="trend-win-group">'+winBtns+'</div></div></div>'+
+      '<p class="muted">'+(latest?'Single retained observation: '+escapeHtml(latest.date)+' = '+escapeHtml(latest.value)+' '+escapeHtml(active.unit||""):'Fewer than 2 retained measurements in this '+trendWindowDays+'-day window.')+'</p></div>';
+  }
+  const vals=pts.map(p=>p.value);
+  let minV=Math.min(...vals),maxV=Math.max(...vals);
+  if(minV===maxV){minV-=1;maxV+=1;}
+  const W=640,H=170,padL=44,padR=16,padT=16,padB=28,plotW=W-padL-padR,plotH=H-padT-padB;
+  const coords=pts.map((p,idx)=>{
+    const x=padL+(pts.length===1?plotW/2:(idx/(pts.length-1))*plotW);
+    const y=padT+plotH-((p.value-minV)/(maxV-minV))*plotH;
+    return {x:Math.round(x*10)/10,y:Math.round(y*10)/10,p};
+  });
+  const linePts=coords.map(c=>c.x+","+c.y).join(" ");
+  const areaPts=coords[0].x+","+(padT+plotH)+" "+linePts+" "+coords[coords.length-1].x+","+(padT+plotH);
+  const first=pts[0],last=pts[pts.length-1],delta=Math.round((last.value-first.value)*100)/100;
+  const circles=coords.map(c=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="3" fill="#38bdf8"><title>'+escapeHtml(c.p.date)+': '+escapeHtml(c.p.value)+' '+escapeHtml(active.unit||"")+'</title></circle>').join("");
+  return '<div class="analytics-card"><div class="analytics-head"><div><h4>'+escapeHtml(title)+'</h4>'+
+    '<small class="muted">'+escapeHtml(active.category||"")+(active.source_note?' · '+escapeHtml(active.source_note):'')+'</small></div>'+
+    '<div class="trend-controls">'+picker+'<div class="trend-win-group" role="group" aria-label="Trend window">'+winBtns+'</div></div></div>'+
+    '<div class="trend-stats"><span>Latest ('+escapeHtml(last.date)+'): <strong>'+escapeHtml(last.value)+' '+escapeHtml(active.unit||"")+'</strong></span>'+
+    '<span>'+trendWindowDays+'d change: <strong>'+(delta>0?"+":"")+escapeHtml(delta)+' '+escapeHtml(active.unit||"")+'</strong></span>'+
+    '<span>Points: <strong>'+pts.length+'</strong></span></div>'+
+    '<svg class="trend-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapeHtml(active.label||title)+' '+trendWindowDays+'-day trend">'+
+      '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="#334155" stroke-width="1"/>'+
+      '<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(W-padR)+'" y2="'+(padT+plotH)+'" stroke="#334155" stroke-width="1"/>'+
+      '<text x="4" y="'+(padT+8)+'" fill="#94a3b8" font-size="10">'+escapeHtml(Math.round(maxV*100)/100)+'</text>'+
+      '<text x="4" y="'+(padT+plotH)+'" fill="#94a3b8" font-size="10">'+escapeHtml(Math.round(minV*100)/100)+'</text>'+
+      '<text x="'+padL+'" y="'+(H-6)+'" fill="#94a3b8" font-size="10">'+escapeHtml(first.date)+'</text>'+
+      '<text x="'+(W-padR)+'" y="'+(H-6)+'" fill="#94a3b8" font-size="10" text-anchor="end">'+escapeHtml(last.date)+'</text>'+
+      '<polygon points="'+areaPts+'" fill="rgba(56,189,248,0.14)"/>'+
+      '<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="'+linePts+'"/>'+
+      circles+
+    '</svg></div>';
+}
+function backtestSectionHtml(episodes, title){
+  const list=Array.isArray(episodes)?episodes:[];
+  if(!list.length)return "";
+  const cards=list.map(ep=>{
+    const steps=(Array.isArray(ep.steps)?ep.steps:[]).map(st=>
+      '<div class="bt-step bt-'+escapeHtml(st.status||"baseline")+'">'+
+        '<span class="bt-offset">'+escapeHtml(st.offset||"T-?")+'</span>'+
+        '<strong>'+escapeHtml(st.indicator||"Indicator")+'</strong>'+
+        '<span class="bt-val">'+escapeHtml(st.value??"—")+(st.unit?' '+escapeHtml(st.unit):'')+'</span>'+
+        '<small>'+escapeHtml(st.date||"")+'</small>'+
+      '</div>'
+    ).join("");
+    return '<article class="bt-card"><header><div><strong>'+escapeHtml(ep.title||ep.id)+'</strong>'+
+      '<small>'+escapeHtml(ep.event_date||"")+(ep.lead_hours_observed?' · Observed lead ~'+escapeHtml(ep.lead_hours_observed)+'h':'')+'</small></div>'+
+      '<span class="pill context">Retrospective</span></header>'+
+      '<p class="muted">'+escapeHtml(ep.outcome||"")+(ep.source_basis?' · '+escapeHtml(ep.source_basis):'')+'</p>'+
+      '<div class="bt-steps">'+steps+'</div></article>';
+  }).join("");
+  return '<div class="analytics-card"><h4>'+escapeHtml(title)+' <span class="pill context">Retrospective only · Not prospective skill</span></h4>'+
+    '<p class="muted">'+escapeHtml(backtestData?.disclaimer||"Historical alignment of non-traditional indicators prior to documented outcomes; prospective validation remains ongoing.")+'</p>'+
+    '<div class="bt-grid">'+cards+'</div></div>';
+}
+function caseTrendsAndBacktestHtml(c){
+  const caseSeries=(trendData&&trendData.hypothesis_series&&trendData.hypothesis_series[c.id])||[];
+  const globalSeries=(trendData&&Array.isArray(trendData.global_series))?trendData.global_series:[];
+  const combined=caseSeries.length?caseSeries:globalSeries;
+  const eps=((backtestData&&Array.isArray(backtestData.episodes))?backtestData.episodes:[]).filter(ep=>!ep.case_id||ep.case_id===c.id);
+  const btHtml=backtestSectionHtml(eps.length?eps:(backtestData?.episodes||[]).slice(0,2),"Historical backtesting / indicator lead timeline");
+  return '<section class="analytics-section" aria-label="Trend analysis and historical track record">'+
+    renderSvgTrendCard("30 / 60 / 90-day trend analysis",combined,selectedCaseSeriesId,"case")+
+    btHtml+'</section>';
+}
+function globalAnalyticsWorkbenchHtml(){
+  const globalSeries=(trendData&&Array.isArray(trendData.global_series))?trendData.global_series:[];
+  const eps=(backtestData&&Array.isArray(backtestData.episodes))?backtestData.episodes:[];
+  if(!globalSeries.length&&!eps.length)return "";
+  return '<section class="analytics-section" aria-label="Market trends and historical backtesting">'+
+    renderSvgTrendCard("30 / 60 / 90-day market & attention trends",globalSeries,selectedGlobalSeriesId,"global")+
+    backtestSectionHtml(eps,"Historical backtesting / non-traditional indicator track record")+
+    '</section>';
+}
+function bindAnalyticsActions(c){
+  const track=document.getElementById("balanceTrackTrigger");
+  const toggleBtn=document.getElementById("toggleAttributionBtn");
+  const closeBtn=document.getElementById("closeAttributionBtn");
+  const toggleDrawer=()=>{
+    attributionExpanded=!attributionExpanded;
+    const d=document.getElementById("attributionDrawer");
+    if(d){d.hidden=!attributionExpanded;d.classList.toggle("is-open",attributionExpanded);}
+    if(toggleBtn)toggleBtn.setAttribute("aria-expanded",String(attributionExpanded));
+  };
+  if(track){
+    track.addEventListener("click",toggleDrawer);
+    track.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleDrawer();}});
+  }
+  if(toggleBtn)toggleBtn.addEventListener("click",toggleDrawer);
+  if(closeBtn)closeBtn.addEventListener("click",toggleDrawer);
+}
+if(!window.__cairnAnalyticsDelegated){
+  window.__cairnAnalyticsDelegated=true;
+  document.addEventListener("click",e=>{
+    const winBtn=e.target&&e.target.closest&&e.target.closest("[data-trend-window]");
+    if(winBtn){
+      const d=Number(winBtn.getAttribute("data-trend-window"));
+      if([30,60,90].includes(d)){
+        trendWindowDays=d;
+        if(activeTab==="workbench"&&preNewsData)renderPreNewsWorkbench(preNewsData);
+        else if(selected)showCase(selected);
+      }
+    }
+  });
+  document.addEventListener("change",e=>{
+    const sel=e.target&&e.target.closest&&e.target.closest("[data-trend-select]");
+    if(sel){
+      const scope=sel.getAttribute("data-trend-select");
+      if(scope==="global"){
+        selectedGlobalSeriesId=sel.value;
+        if(preNewsData)renderPreNewsWorkbench(preNewsData);
+      }else{
+        selectedCaseSeriesId=sel.value;
+        if(selected)showCase(selected);
+      }
+    }
+  });
+}
 
 function gdeltSection(c){
   const g=c.gdelt_media_trend||{}, count=g.recent_coded_records;
@@ -900,13 +1117,17 @@ function showCase(id){
     '<p class="muted">Collection coverage and machine nominations are not approved directional judgments. Missing data are not counterevidence.</p></details>';
   host.innerHTML=
     unifiedBalanceSection(c)+
+    attributionBreakdownHtml(c)+
     '<div class="ach-bluf"><span class="eyebrow">BLUF · '+title+'</span>'+
       '<h2>'+escapeHtml(c.hypothesis||"Hypothesis unspecified")+'</h2>'+
       '<p>'+escapeHtml(c.overview||"Assessment not yet available")+'</p></div>'+
+    confidenceFalsificationHtml(c)+
     reviewedEvidenceAccounting(c)+reviewActivity(c)+achTable(c)+semanticSection(c)+
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
+    caseTrendsAndBacktestHtml(c)+
     caseScopedPreNewsSection(c)+supplementary;
   bindInteractiveActions(c);
+  bindAnalyticsActions(c);
   host.scrollTop=0;
 }
 function proposeHypothesis(c){
@@ -1067,11 +1288,16 @@ function renderPreNewsWorkbench(syn){
     const activeScore=iw.rated>0?iw.score:(typeof pb.score==="number"&&Number.isFinite(pb.score)?pb.score:null);
     const pct=activeScore!==null?Math.max(4,Math.min(96,((activeScore+1)/2)*100)):null;
     const dirCls=activeScore===null?"context":activeScore>=0.2?"supports":activeScore<=-0.2?"contradicts":"context";
+    const confTier=eh.confidence_tier||"Provisional — Unverified";
+    const supText=(Array.isArray(eh.supporting_signals)&&eh.supporting_signals.length?eh.supporting_signals.join("; "):eh.supporting_summary)||eh.trigger_source||"Multi-source non-traditional anomaly";
+    const ctrText=(Array.isArray(eh.contradicting_signals)&&eh.contradicting_signals.length?eh.contradicting_signals.join("; "):eh.contradicting_summary)||eh.hypothesis_alternative||"Competing routine / benign explanation active";
+    const falText=eh.falsification_criteria||"Sustained normalization across triggering indicators without corroborating escalation.";
     return '<article class="emergent-card" data-emergent-id="'+escapeHtml(eh.id)+'"><header><h3>'+escapeHtml(eh.title)+'</h3>'+
       '<span class="pill '+escapeHtml(eh.tier==="active"?"supports":eh.tier==="high"?"contradicts":"context")+'">'+escapeHtml(eh.tier_label||"Watch")+'</span></header>'+
-      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Auto-generated")+' · '+escapeHtml(eh.coordinate_precision||"Unlocated")+'</p>'+
+      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Auto-generated")+' · '+escapeHtml(eh.coordinate_precision||"Unlocated")+' · <strong>Confidence:</strong> '+escapeHtml(confTier)+'</p>'+
       '<p class="emergent-pair"><strong>H1:</strong> '+escapeHtml(eh.hypothesis_primary)+'</p>'+
       '<p class="emergent-pair"><strong>H2 (Alternative):</strong> '+escapeHtml(eh.hypothesis_alternative)+'</p>'+
+      '<div class="cf-inline"><p><strong>Supporting:</strong> '+escapeHtml(supText)+'</p><p><strong>Contradicting:</strong> '+escapeHtml(ctrText)+'</p><p><strong>Falsification criteria:</strong> '+escapeHtml(falText)+'</p></div>'+
       '<div class="track provisional-track"><span class="mid"></span>'+
       (pct!==null?'<span class="'+(iw.rated>0?"interactive-balance-marker":"provisional-balance-marker")+' '+dirCls+'" style="left:'+pct.toFixed(1)+'%"></span>':'')+
       '</div><div class="axis"><span>−1 Favors H2 / routine</span><span>0 Mixed</span><span>+1 Supports H1 ('+
@@ -1145,7 +1371,7 @@ function renderPreNewsWorkbench(syn){
     '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
     '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter radar:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Country, corridor, GDELT or OSINT...">'+
     (radarFilterText?'<button type="button" class="btn-ghost-small" id="clearRadarFilterBtn">Clear</button>':"")+'</div>'+
-    emergentHtml+claimsHtml+divHtml+osintHtml;
+    emergentHtml+claimsHtml+divHtml+osintHtml+globalAnalyticsWorkbenchHtml();
   const rf=$("radarFilter");
   if(rf)rf.addEventListener("input",()=>{radarFilterText=rf.value;const pos=rf.selectionStart;renderPreNewsWorkbench(syn);const rf2=$("radarFilter");if(rf2){rf2.focus();rf2.setSelectionRange(pos,pos);}});
   const cf=$("clearRadarFilterBtn");
@@ -1164,6 +1390,8 @@ async function start(){
     if(payload.schema!=="cairn.hypothesis-evidence.v1"||!Array.isArray(payload.hypotheses))
       throw Error("Unsupported hypothesis index");
     preNewsData=payload.pre_news_synthesis||null;
+    backtestData=payload.historical_backtesting||null;
+    trendData=payload.trend_series||null;
     rows=payload.hypotheses.map(c=>({...c,
       automated_window_hours:payload.automated_screen?.window_hours,
       automated_source_snapshot_at:payload.automated_screen?.source_snapshot_at,

@@ -1305,6 +1305,53 @@ function descriptiveChangeHtml(c,detail=false){
   }
   return out;
 }
+function familyAttributionHtml(f){
+  const am=f&&f.anomaly_metric&&typeof f.anomaly_metric==="object"?f.anomaly_metric:null;
+  const dm=f&&f.descriptive_metric&&typeof f.descriptive_metric==="object"?f.descriptive_metric:null;
+  const facets=Array.isArray(f?.evidence_facets?.values)?f.evidence_facets.values:[];
+  const providers=Array.isArray(f?.providers)?f.providers:[];
+  const roots=Number(f?.information_root_count)||providers.length||1;
+  const items=[];
+  if(am&&am.status==="calibrated_metric"&&am.z_score!==null&&am.z_score!==undefined){
+    items.push("<strong>Calibrated deviation:</strong> "+safe(am.metric||"Metric")+" at "+safe(Math.round(Number(am.z_score)*100)/100)+"σ (observed "+safe(am.observed)+" "+safe(am.unit||"")+")");
+  }
+  if(dm&&dm.status==="descriptive_matched_cohort"&&typeof dm.robust_deviation_score==="number"){
+    const s=dm.robust_deviation_score;
+    items.push("<strong>Historical cohort weight:</strong> "+(s>0?"+":"")+s.toFixed(2)+" robust units vs "+safe(dm.comparable_periods||0)+" matched periods ("+safe(dm.source_health||"unknown")+")");
+  }
+  if(facets.length){
+    const activeFacets=facets.filter(v=>v.status==="supported"||v.status==="contradicted"||v.status==="partial");
+    const summary=(activeFacets.length?activeFacets:facets.slice(0,4)).map(v=>safe((v.label||v.key||"source")+": "+String(v.status||"not_measured").replace(/_/g," "))).join(" · ");
+    items.push("<strong>Indicator facets ("+facets.length+"):</strong> "+summary);
+  }
+  items.push("<strong>Signal class &amp; roots:</strong> "+safe(f?.kind||"behavioral_family").replace(/_/g," ")+" · "+safe(roots)+" information root(s) · "+safe(providers.slice(0,4).join(", ")||"provider unspecified"));
+  return '<details class="attr-drill"><summary>Signal attribution &amp; weighting · Why this gauge moved</summary>'+
+    '<div class="attr-drill-body">'+items.map(line=>'<p>'+line+'</p>').join("")+'</div></details>';
+}
+function familyTrendSvgHtml(f){
+  const rawPts=Array.isArray(f?.descriptive_change?.points)?f.descriptive_change.points:[];
+  const pts=rawPts.filter(p=>p&&p.status==="descriptive"&&typeof p.score==="number"&&Number.isFinite(p.score));
+  if(pts.length<2)return "";
+  const slice=pts.slice(-30);
+  const vals=slice.map(p=>p.score);
+  let minV=Math.min(...vals,0),maxV=Math.max(...vals,0);
+  if(minV===maxV){minV-=1;maxV+=1;}
+  const W=320,H=76,padX=8,padY=10,plotW=W-2*padX,plotH=H-2*padY;
+  const coords=slice.map((p,i)=>{
+    const x=padX+(slice.length===1?plotW/2:(i/(slice.length-1))*plotW);
+    const y=padY+plotH-((p.score-minV)/(maxV-minV))*plotH;
+    return {x:Math.round(x*10)/10,y:Math.round(y*10)/10,p};
+  });
+  const zeroY=Math.round((padY+plotH-((0-minV)/(maxV-minV))*plotH)*10)/10;
+  const linePts=coords.map(c=>c.x+","+c.y).join(" ");
+  const circles=coords.map(c=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="2.5" fill="#38bdf8"><title>'+safe(c.p.period||c.p.computed_at||"")+': '+(c.p.score>0?"+":"")+c.p.score.toFixed(2)+' robust units</title></circle>').join("");
+  return '<div class="atlas-trend-wrap"><div class="atlas-trend-head"><span>Retained trend ('+slice.length+' receipts)</span>'+
+    '<strong>'+safe(slice[0].period||"")+' → '+safe(slice[slice.length-1].period||"")+'</strong></div>'+
+    '<svg class="atlas-trend-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Retained descriptive metric trend">'+
+      '<line x1="'+padX+'" y1="'+zeroY+'" x2="'+(W-padX)+'" y2="'+zeroY+'" stroke="#334155" stroke-dasharray="3,3" stroke-width="1"/>'+
+      '<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="'+linePts+'"/>'+circles+
+    '</svg></div>';
+}
 function familyFacetHtml(data){
   const vals=Array.isArray(data?.values)?data.values:[];
   const keys={supported:"✓",partial:"~",not_measured:"?",not_observed:"○",contradicted:"!"};
@@ -1532,7 +1579,7 @@ function selectFamily(f){
        "Shared reporting topic. "+familyEvidenceCountLabel(f):
        "Unreviewed; "+familyEvidenceCountLabel(f))+'</p>';
   item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric,true))+
-    descriptiveFamilyGaugeHtml(f.descriptive_metric)+descriptiveChangeHtml(f.descriptive_change,true)+familyFacetHtml(f.evidence_facets));
+    descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyTrendSvgHtml(f)+familyAttributionHtml(f)+descriptiveChangeHtml(f.descriptive_change,true)+familyFacetHtml(f.evidence_facets));
   const hasTopicNotices=appendTopicNoticeGroups(f,item);
   if(!hasTopicNotices){
   const heading=document.createElement("h4");heading.textContent="Underlying sources";item.appendChild(heading);

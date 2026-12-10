@@ -766,4 +766,25 @@ def attach_provisional_balance(hypothesis_views, dossiers, registry=None, watchl
             "analyst_approved": False,
             "basis": "Provisional machine & collected-source screen; analyst review remains separate.",
         }
+        next_sig = clean(case.get("next_discriminators"), 240)
+        alt_txt = clean((case.get("alternatives") or [""])[0], 200)
+        conf_tier = (
+            "Elevated provisional (multi-source support)" if sup_n >= 3 and sup_n > ctr_n else
+            "Moderate provisional (mixed/partial signals)" if sup_n >= 1 or ctr_n >= 1 else
+            "Low provisional (insufficient live signals)"
+        )
+        falsify_msg = (
+            f"Absence of key escalation signposts ({next_sig}) across upcoming collection windows"
+            if next_sig else
+            "Sustained baseline readings across airspace, maritime, connectivity, and diplomatic channels over 72h"
+        )
+        if alt_txt:
+            falsify_msg = f"{falsify_msg}, leaving the competing explanation dominant: {alt_txt}"
+        case["confidence_and_falsification"] = {
+            "confidence_tier": conf_tier,
+            "supporting_summary": [x.get("title") for x in supporting[:4] if x.get("title")],
+            "contradicting_summary": [x.get("title") for x in contradicting[:4] if x.get("title")],
+            "falsification_criteria": clean(falsify_msg, 340),
+            "probability_claimed": False,
+        }
     return hypothesis_views
