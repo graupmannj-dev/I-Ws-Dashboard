@@ -10,43 +10,13 @@ const assert = require("node:assert/strict");
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
 
-    // 1. Verify Hypotheses workbench + case analytics features
+    // 1. Verify Hypotheses standing case view + Signal Attribution + Falsification + 30/60/90d Trends + Backtesting
     await page.goto("http://127.0.0.1:8765/hypotheses.html", {
       waitUntil: "domcontentloaded",
       timeout: 30000,
     });
-    await page.waitForSelector("#preNewsHost, #casesList");
-
-    // Switch to Emergent Workbench if not active and verify global trends + backtesting + emergent cf-inline
-    const wbTab = await page.$('#modeTabWorkbench, [data-mode="workbench"], button:has-text("Emergent")');
-    if (wbTab) await wbTab.click();
-    await page.waitForFunction(() => !!document.querySelector(".analytics-section"));
-
-    const wbChecks = await page.evaluate(() => {
-      const svgs = document.querySelectorAll("svg.trend-svg");
-      const btCards = document.querySelectorAll(".bt-card");
-      const winBtns = Array.from(document.querySelectorAll("[data-trend-window]")).map((b) => b.getAttribute("data-trend-window"));
-      const cfInline = document.querySelectorAll(".emergent-card .cf-inline").length;
-      return { svgCount: svgs.length, btCount: btCards.length, winBtns, cfInline };
-    });
-    assert.ok(wbChecks.svgCount >= 1, `Expected at least 1 SVG trend chart on workbench, got ${wbChecks.svgCount}`);
-    assert.ok(wbChecks.btCount >= 1, `Expected at least 1 historical backtest card, got ${wbChecks.btCount}`);
-    assert.ok(wbChecks.winBtns.includes("30") && wbChecks.winBtns.includes("60") && wbChecks.winBtns.includes("90"), "Expected 30/60/90 window buttons");
-
-    // Test clicking 60d window button keeps SVG rendered
-    const btn60 = await page.$('[data-trend-window="60"]');
-    if (btn60) {
-      await btn60.click();
-      await page.waitForFunction(() => document.querySelector('[data-trend-window="60"]')?.classList.contains("is-active"));
-      assert.ok((await page.$$("svg.trend-svg")).length >= 1, "Expected SVG trend chart after 60d toggle");
-    }
-
-    // Open first standing hypothesis case and verify Attribution drawer + Confidence/Falsification + Case Trends & Backtest
-    const casesTab = await page.$('#modeTabCases, [data-mode="cases"], button:has-text("Cases"), .case-btn');
-    if (casesTab) await casesTab.click();
-    await page.waitForSelector("#casesList button, #casesList .case-btn, #casesList a", { timeout: 10000 });
-    const firstCase = await page.$("#casesList button, #casesList .case-btn");
-    if (firstCase) await firstCase.click();
+    await page.waitForSelector("#caseList button, #caseList .case-btn", { timeout: 15000 });
+    await page.click("#caseList button, #caseList .case-btn");
     await page.waitForSelector("#toggleAttributionBtn");
 
     // Click Signal Attribution toggle button and verify drawer opens
@@ -60,16 +30,40 @@ const assert = require("node:assert/strict");
       const cfCard = document.querySelector("#caseDetail .cf-card");
       const cfText = cfCard ? cfCard.textContent : "";
       const caseSvg = document.querySelectorAll("#caseDetail svg.trend-svg").length;
+      const btCards = document.querySelectorAll("#caseDetail .bt-card").length;
+      const winBtns = Array.from(document.querySelectorAll("#caseDetail [data-trend-window]")).map((b) => b.getAttribute("data-trend-window"));
       return {
         hasCf: Boolean(cfCard),
         hasFalsify: /Falsification criteria/i.test(cfText),
         caseSvg,
+        btCards,
+        winBtns,
       };
     });
     assert.ok(caseChecks.hasCf && caseChecks.hasFalsify, "Expected Confidence & Falsification section inside case detail");
     assert.ok(caseChecks.caseSvg >= 1, "Expected 30/60/90d SVG trend chart inside case detail");
+    assert.ok(caseChecks.btCards >= 1, "Expected retrospective backtesting timeline card inside case detail");
+    assert.ok(caseChecks.winBtns.includes("30") && caseChecks.winBtns.includes("60") && caseChecks.winBtns.includes("90"), "Expected 30/60/90 window buttons");
 
-    // 2. Verify Atlas evidence family Signal Attribution & Trend SVG on click
+    // Test clicking 60d window button keeps SVG rendered
+    await page.click('#caseDetail [data-trend-window="60"]');
+    await page.waitForFunction(() => document.querySelector('#caseDetail [data-trend-window="60"]')?.classList.contains("is-active"));
+    assert.ok((await page.$$("#caseDetail svg.trend-svg")).length >= 1, "Expected SVG trend chart after 60d toggle");
+
+    // 2. Switch to Emergent & GDELT checks tab and verify global market/attention trends + backtest track record
+    await page.click("#tabGlobalRadar");
+    await page.waitForFunction(() => {
+      const wb = document.getElementById("preNewsWorkbench");
+      return wb && !wb.hidden && Boolean(wb.querySelector(".analytics-section"));
+    });
+    const wbChecks = await page.evaluate(() => ({
+      svgCount: document.querySelectorAll("#preNewsWorkbench svg.trend-svg").length,
+      btCount: document.querySelectorAll("#preNewsWorkbench .bt-card").length,
+    }));
+    assert.ok(wbChecks.svgCount >= 1, `Expected SVG trend chart on workbench, got ${wbChecks.svgCount}`);
+    assert.ok(wbChecks.btCount >= 1, `Expected historical backtest card on workbench, got ${wbChecks.btCount}`);
+
+    // 3. Verify Atlas evidence family Signal Attribution & Trend SVG on click
     await page.route("**/atlas.json", async (route) => {
       const response = await route.fetch();
       const data = await response.json();

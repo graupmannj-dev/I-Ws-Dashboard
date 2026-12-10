@@ -416,7 +416,8 @@ if(!window.__cairnAnalyticsDelegated){
       const d=Number(winBtn.getAttribute("data-trend-window"));
       if([30,60,90].includes(d)){
         trendWindowDays=d;
-        if(activeTab==="workbench"&&preNewsData)renderPreNewsWorkbench(preNewsData);
+        const wbEl=document.getElementById("preNewsWorkbench");
+        if(wbEl&&!wbEl.hidden&&preNewsData)renderPreNewsWorkbench(preNewsData);
         else if(selected)showCase(selected);
       }
     }
