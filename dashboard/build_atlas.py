@@ -623,11 +623,32 @@ def generate(site, generated=None, state_dir=None):
                           "or establishes independently verified military escalation.")
     }
     (site / "atlas.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        from dashboard.weekly_rollup import write_rollup_outputs
+    except ModuleNotFoundError:
+        from weekly_rollup import write_rollup_outputs
+    prior_scores = {}
+    if state_dir:
+        prior_file = Path(state_dir) / "notifications" / "last_hypothesis_scores.json"
+        if prior_file.exists():
+            try:
+                loaded_prior = json.loads(prior_file.read_text(encoding="utf-8"))
+                prior_scores = {
+                    k: float(v) for k, v in (loaded_prior.get("scores") or {}).items()
+                    if isinstance(v, (int, float))
+                }
+            except (json.JSONDecodeError, OSError):
+                prior_scores = {}
+    write_rollup_outputs(site, payload, hypothesis_views, prior_scores=prior_scores)
+    integrations_src = ROOT / "data" / "site_integrations.json"
+    if integrations_src.exists():
+        shutil.copyfile(integrations_src, site / "site_integrations.json")
     asset_dir = site / "dashboard"
     asset_dir.mkdir(exist_ok=True)
     for name in ("atlas.css", "cairn-nav.css", "cairn-nav.js", "atlas.js", "layers.js", "countries.geojson",
                  "hypotheses.css", "hypotheses.js", "ordinal_demo.js",
-                 "coverage.css", "coverage.js"):
+                 "coverage.css", "coverage.js",
+                 "cairn_profile.css", "cairn_telemetry.js", "cairn_profile.js"):
         shutil.copyfile(WEB / name, asset_dir / name)
     if not (site / "layers.json").exists():
         try:
@@ -643,6 +664,7 @@ def generate(site, generated=None, state_dir=None):
     shutil.copyfile(WEB / "sources.html", site / "sources.html")
     shutil.copyfile(WEB / "hypotheses.html", site / "hypotheses.html")
     shutil.copyfile(WEB / "coverage.html", site / "coverage.html")
+    shutil.copyfile(WEB / "rollup.html", site / "rollup.html")
     shutil.copyfile(WEB / "source_status.js", asset_dir / "source_status.js")
     return payload
 
