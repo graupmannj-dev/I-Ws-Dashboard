@@ -931,6 +931,52 @@
         }
       }
     },
+    "7b4a8b6cbef875b77d6f72841ec1a47ef4a922b3d676549f8436569668c37f20": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261210T11",
+      "members": {
+        "beh:b1eea40e3329feea086e1d1ab546": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T14:38:12+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b1eea40e3329feea086e1d1ab546",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261210T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-10T11:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 57008,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
+        }
+      }
+    },
     "7b4af48baf1e6f794266085e861976c3ed72155e13c9d1178bf90d634a1cefa9": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb84:115271-2026",
       "members": {
@@ -1966,6 +2012,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Rio Grande City"
+        }
+      }
+    },
+    "7ba7d1316c14bf1db5d50c8894c9c014f20edbe589d4688e9012d4722cd498dc": {
+      "information_root": "wiki_edits:wiki_edits:ru:20261210T14",
+      "members": {
+        "beh:bc8a62f5376273069ed833c7a6c7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-10T14:35:18Z",
+          "first_observed_at": "2026-12-10T14:35:18+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:bc8a62f5376273069ed833c7a6c7",
+          "information_root": "wiki_edits:wiki_edits:ru:20261210T14",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-10T14:35:18Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 349,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 13,
+                "title": "Виртсу (посёлок)"
+              },
+              {
+                "count": 8,
+                "title": "Глинка, Михаил Иванович"
+              },
+              {
+                "count": 8,
+                "title": "Мания (Эстония)"
+              },
+              {
+                "count": 7,
+                "title": "Литвинков, Никита"
+              },
+              {
+                "count": 7,
+                "title": "Мортадело и Филемон"
+              },
+              {
+                "count": 6,
+                "title": "Горецкий, Фаддей Антонович"
+              },
+              {
+                "count": 6,
+                "title": "Полуостров Адмиралтейства"
+              },
+              {
+                "count": 6,
+                "title": "Чемпионат Казахстана по футболу 1999"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ru.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ru public article-edit activity (sampled)"
         }
       }
     },

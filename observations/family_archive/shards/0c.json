@@ -638,6 +638,50 @@
         }
       }
     },
+    "0c3ae222f3c5f8d4605e83d5a2002197c0608a232fa5ab0f93b6f8cd9fc29204": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:exited:2026-12-10T14:34:37",
+      "members": {
+        "beh:c510623190c7f9286b1e696f500f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T14:35:24Z",
+          "first_observed_at": "2026-12-10T14:38:12+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-103:667",
+          "geography_label": "W-103",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c510623190c7f9286b1e696f500f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:exited:2026-12-10T14:34:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T14:35:24Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-103",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR985",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR985 in W-103 (Special use airspace)"
+        }
+      }
+    },
     "0c3bb5e785acba772834088121efe6004db8e1902e01678c51d7defd3fa15cd2": {
       "information_root": "cbp_wait:cbp_wait:260802:2026-12-07:21:20:16",
       "members": {
@@ -1315,6 +1359,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-30T03%3A00%3A30&updatedTo=2026-12-02T03%3A00%3A30",
           "title": "Gene testing and reporting for Ovarian cancer specimens · NHS Greater Glasgow and Clyde"
+        }
+      }
+    },
+    "0c7b7adcbdacd3b56790132a67b5c1e3e0765a8a8fbc91740daaa30159ed5042": {
+      "information_root": "cbp_wait:cbp_wait:331001:2026-12-10:07:28:24",
+      "members": {
+        "beh:fdc92608dbbf512c60bcbd41f025": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T14:38:12+00:00",
+          "geography_key": "us-border-port:331001",
+          "geography_label": "Sweetgrass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fdc92608dbbf512c60bcbd41f025",
+          "information_root": "cbp_wait:cbp_wait:331001:2026-12-10:07:28:24",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:00 am MST",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "07:28:24",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sweetgrass"
         }
       }
     },

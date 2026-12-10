@@ -1036,6 +1036,50 @@
         }
       }
     },
+    "d566ae81e2e087598d0883d47992e691743058e3bfe77c29fbf4652f96f78859": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:entered:2026-12-10T14:24:36",
+      "members": {
+        "beh:f61265985007c57ae7bd8beb32a6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T14:35:24Z",
+          "first_observed_at": "2026-12-10T14:38:12+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-103:667",
+          "geography_label": "W-103",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f61265985007c57ae7bd8beb32a6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:entered:2026-12-10T14:24:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-10T14:35:24Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-103",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR985",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR985 in W-103 (Special use airspace)"
+        }
+      }
+    },
     "d56a99a594f536fb3d251b3bada7eb17589630bb0354195bb919a1abceaf7c1f": {
       "information_root": "niord:f875bf26-9d29-4383-997a-e4d7758e1dad:2:0:0",
       "members": {
@@ -1518,6 +1562,52 @@
         }
       }
     },
+    "d5b2c49f1eb373cbef7426364074486171720228235192b5d4f75381955f3310": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261210T11",
+      "members": {
+        "beh:09f045e27461ada8688a5e528d40": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T14:38:12+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:09f045e27461ada8688a5e528d40",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261210T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-10T11:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 36395029,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
+        }
+      }
+    },
     "d5b5e3627760f196fd335e55f777ea7058aef447041a868cfe599f4ed8f69ecd": {
       "information_root": "wiki_edits:wiki_edits:ja:20261123T01",
       "members": {
@@ -1733,6 +1823,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-23T19%3A25%3A03&updatedTo=2026-11-25T19%3A25%3A03",
           "title": "R4 Scada Upgrade at Berkeley · Nuclear Restoration Services Limited"
+        }
+      }
+    },
+    "d5d473c2205b3202f13ba811c0682eeff7ce9bb1959a246846e4872f022d1ac3": {
+      "information_root": "cbp_wait:cbp_wait:240601:2026-12-10:07:28:24",
+      "members": {
+        "beh:e853f73c97fa0b2af922ff1b2755": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-10T14:38:12+00:00",
+          "geography_key": "us-border-port:240601",
+          "geography_label": "Columbus",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e853f73c97fa0b2af922ff1b2755",
+          "information_root": "cbp_wait:cbp_wait:240601:2026-12-10:07:28:24",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "07:28:24",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Columbus"
         }
       }
     },
