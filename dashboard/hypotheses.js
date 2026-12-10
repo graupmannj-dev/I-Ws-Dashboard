@@ -464,8 +464,7 @@ function backtestSectionHtml(episodes, title){
       '<p class="muted">'+escapeHtml(ep.outcome||"")+(ep.source_basis?' · '+escapeHtml(ep.source_basis):'')+'</p>'+
       '<div class="bt-steps">'+steps+'</div></article>';
   }).join("");
-  return '<div class="analytics-card"><h4>'+escapeHtml(title)+' <span class="pill context">Retrospective only · Not prospective skill</span></h4>'+
-    '<p class="muted">'+escapeHtml(backtestData?.disclaimer||"Historical alignment of non-traditional indicators prior to documented outcomes; prospective validation remains ongoing.")+'</p>'+
+  return '<div class="analytics-card"><h4>'+escapeHtml(title)+' <span class="pill context">Retrospective</span></h4>'+
     '<div class="bt-grid">'+cards+'</div></div>';
 }
 function caseTrendsAndBacktestHtml(c){
@@ -1068,8 +1067,8 @@ function reviewActivity(c){
       card("Source-rule links inspected",receipt?count(r.source_rule_links_inspected):"—")+
       card("Source-rule links not inspected",receipt?count(r.source_rule_links_not_inspected):"—")+
     '</div>'+
-    '<p class="muted">Processing counts (unverified events); missing coverage is not counterevidence. '+
-      'The reviewed evidence balance is unchanged.</p>'+
+    '<p class="muted">Processing counts (unverified); missing feeds are not counterevidence. '+
+      'Reviewed evidence balance is unchanged.</p>'+
     '</section>';
 }
 /* Explain accounting already performed by the reviewer-gated balance.
@@ -1118,9 +1117,9 @@ function caseScopedPreNewsSection(c){
   const osint=(Array.isArray(preNewsData.osint_early_leads)?preNewsData.osint_early_leads:[]).filter(ol=>
     kws.includes(String(ol.country||"").toLowerCase())||caseMatchesText(c,ol.headline));
   if(!claims.length&&!divs.length&&!osint.length){
-    return '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals for '+escapeHtml(c.title||c.id)+'</h3>'+
-      '<button type="button" class="btn-ghost-small" data-open-radar="1">View world radar →</button></header>'+
-      '<p class="muted">No separate GDELT surge or multi-platform OSINT social cluster specifically matched '+escapeHtml(c.title||c.id)+' in this snapshot.</p></section>';
+    return '<section class="case-scoped-radar"><header><h3>GDELT &amp; OSINT signals ('+escapeHtml(c.title||c.id)+')</h3>'+
+      '<button type="button" class="btn-ghost-small" data-open-radar="1">World radar →</button></header>'+
+      '<p class="muted">No matching surges or social clusters in this snapshot.</p></section>';
   }
   const listItems=[
     ...divs.map(d=>'<li><span class="provisional-origin">Pre-media · '+escapeHtml(d.provider||"sensor")+'</span> '+

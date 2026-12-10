@@ -117,9 +117,9 @@
             </select>
           </label>
           <p id="aircraftFilterCount" class="aircraft-filter-count" aria-live="polite">Aircraft feed not yet connected.</p>
-          <details class="cairn-secondary-detail"><summary>Aircraft source &amp; licensing</summary><p class="aircraft-attribution"><a href="https://www.adsb.lol/docs/open-data/api" target="_blank" rel="noopener noreferrer">ADSB.lol contributors</a> · ODbL 1.0. Coverage is regional and incomplete. Database flags and operator descriptions may be wrong or missing.</p></details>
+          <details class="cairn-secondary-detail"><summary>Aircraft source &amp; licensing</summary><p class="aircraft-attribution"><a href="https://www.adsb.lol/docs/open-data/api" target="_blank" rel="noopener noreferrer">ADSB.lol</a> · ODbL 1.0 · regional transponder feed.</p></details>
         </div>
-        <details class="cairn-secondary-detail"><summary>Layer timing</summary><p class="sub">Restriction and advisory layers show current conditions independently of the report timeline.</p></details>
+        <details class="cairn-secondary-detail"><summary>Layer timing</summary><p class="sub">Restrictions reflect current advisories independently of the timeline slider.</p></details>
         <div id="layerStatus" aria-live="polite"></div>
       </section>
       <section class="side-section">
@@ -132,21 +132,21 @@
           <button type="button" class="chip" data-severity="watch"><i class="dot watch"></i> Watch</button>
           <button type="button" class="chip" data-severity="low"><i class="dot low"></i> Other signals</button>
         </div>
-        <details class="cairn-secondary-detail"><summary>How severity is assigned</summary><p class="side-hint">Colors reflect current sourced case state, not a probability of future conflict. No case is automatically assigned Critical.</p></details>
+        <details class="cairn-secondary-detail"><summary>Severity notes</summary><p class="side-hint">Tiers show active signal strength, not conflict probability.</p></details>
       </section>
       <section class="side-section">
-        <h2>Reporting</h2>
-        <label class="toggle-row"><input type="checkbox" id="changedOnly"><span>Changed hotspots only</span></label>
+        <h2>Display</h2>
+        <label class="toggle-row"><input type="checkbox" id="changedOnly"><span>Changed only</span></label>
         <label class="toggle-row"><input type="checkbox" id="autoRotate"><span>Slow globe rotation</span></label>
-        <details class="cairn-secondary-detail"><summary>Coverage &amp; caveats</summary><p class="side-hint" id="dataNotice">Loading source-linked reporting…</p></details>
+        <details class="cairn-secondary-detail"><summary>Data notes</summary><p class="side-hint" id="dataNotice">Loading source-linked reporting…</p></details>
       </section>
       <section class="side-section">
         <button type="button" class="outline-btn" id="resetView">Reset globe position</button>
-        <details class="cairn-secondary-detail" id="sidebarDiagnostics"><summary>Diagnostics &amp; other views</summary>
+        <details class="cairn-secondary-detail" id="sidebarDiagnostics"><summary>Related views</summary>
           <button type="button" class="outline-btn" id="openBehavior">Behavioral signals</button>
           <button type="button" class="outline-btn" id="openEvaluation">Evaluation readiness</button>
           <button type="button" class="outline-btn" id="openPipeline">Pipeline visibility</button>
-          <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="behavior/">Behavioral</a><a href="ops/">Briefs</a><a href="classic.html">Classic</a></div>
+          <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="behavior/">Behavioral</a><a href="ops/">Briefs</a></div>
         </details>
       </section>
     </aside>
@@ -172,7 +172,7 @@
       </div>
       <section id="discoveryDrawer" class="discovery-drawer" aria-label="Unlocated discovery leads" hidden>
         <div class="discovery-drawer-header">
-          <div><strong>Unlocated discovery leads</strong><p>Investigatory observations without verified incident coordinates. Not plotted as invented locations.</p></div>
+          <div><strong>Unlocated leads</strong><p>Signals without verified GPS coordinates.</p></div>
           <button type="button" id="discoveryClose" aria-label="Close discovery leads">×</button>
         </div>
         <div id="discoveryLeads" class="intake-discoveries" aria-live="polite">Loading provisional leads…</div>
@@ -182,13 +182,13 @@
         <canvas id="globe" role="img" aria-label="Rotatable globe with country outlines, colored watchspots and reporting locations. Use the watchlist for keyboard access."></canvas>
         <div id="mapTooltip" class="map-tooltip" hidden></div>
         <div class="map-overlay-note">Drag to rotate · Scroll to zoom · Double-click to center</div>
-        <details class="cairn-map-method"><summary>Map notes</summary><div class="geographic-note">Theater anchors and GCC reference overlays are approximate.</div></details>
+        <details class="cairn-map-method"><summary>Map notes</summary><div class="geographic-note">Markers reflect approximate theater/country centroids, not exact incident GPS.</div></details>
       </div>
       <div id="selectedDetail" class="selected-detail" aria-live="polite" hidden></div>
       <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
-        <span>Aggregate comparison availability: not yet loaded</span>
-        <a href="coverage.html">Coverage &amp; history →</a>
-        <small id="aggregateChangeSummary" style="flex-basis:100%">Comparison history: not yet loaded</small>
+        <span>Baselines: checking…</span>
+        <a href="coverage.html">Coverage →</a>
+        <small id="aggregateChangeSummary" style="flex-basis:100%">History: checking…</small>
       </div>
     </main>
 
@@ -210,7 +210,7 @@
           <details class="panel-more-tabs">
             <summary aria-label="More views and diagnostics">⋯</summary>
             <div class="panel-more-menu">
-              <button type="button" id="tabAll" aria-pressed="false">Example theaters (legacy)</button>
+              <button type="button" id="tabAll" aria-pressed="false">Standing theaters</button>
               <button type="button" id="tabNew" aria-pressed="false">Changes</button>
               <button type="button" id="tabQueue" aria-pressed="false">Queue <span id="queueTabCount"></span></button>
               <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>
@@ -263,8 +263,7 @@
         <div class="play-controls"><button id="stepBack" type="button" aria-label="Previous day">‹</button><button id="stepForward" type="button" aria-label="Next day">›</button></div>
       </div>
       <div class="timeline-foot">
-        <span id="windowLabel">Drag either date handle to resize · drag highlighted bar to move the whole window</span>
-        <span>Dated reports only · Current severity is not reconstructed for past dates</span>
+        <span id="windowLabel">Drag handles to adjust window · Dated observations only</span>
         <span id="visibleCount">—</span>
       </div>
     </section>

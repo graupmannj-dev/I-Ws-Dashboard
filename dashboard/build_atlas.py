@@ -653,7 +653,7 @@ def generate(site, generated=None, state_dir=None):
     asset_dir = site / "dashboard"
     asset_dir.mkdir(exist_ok=True)
     for name in ("atlas.css", "cairn-nav.css", "cairn-nav.js", "atlas.js", "layers.js", "countries.geojson",
-                 "hypotheses.css", "hypotheses.js", "ordinal_demo.js",
+                 "hypotheses.css", "hypotheses.js",
                  "coverage.css", "coverage.js",
                  "cairn_profile.css", "cairn_telemetry.js", "cairn_profile.js"):
         if name == "cairn_telemetry.js":
