@@ -53,6 +53,8 @@ CATALOG={
  "fx_stress":("DE",[],"global_bounded","ECB/Frankfurter daily USD exchange-rate moves for 12 emerging/strategic currencies vs 20-day robust baseline","currency_reference_market"),
  "gdacs":("EU",[],"global_bounded","UN/EC JRC GDACS global natural-hazard RSS alerts (quakes, cyclones, floods, fires); environmental control only","environmental_catalog"),
  "wiki_chokepoint_revs":(None,[],"global_bounded","English Wikipedia edit counts (24h/72h) on 10 strategic chokepoint/border articles; attention proxy, not military intent","attention_proxy"),
+ "voidly_censorship":(None,[],"global_bounded","Voidly Censorship Index (CC BY 4.0): country internet blocking/risk index across 119+ countries; shares OONI lineage with raw ooni feed","information_controls"),
+ "phantom_airspace":("GB",[],"regional","Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide); transponder-dependent","airspace_restriction"),
 }
 
 def build(registry,generated_at=None):

@@ -274,11 +274,28 @@ def _tag_item(item: dict) -> tuple[list[str], str]:
     return countries[:3], domain
 
 
+_BOILERPLATE_RE = re.compile(
+    r"(?:subscribe now for exclusive|click the link in bio|sponsored post|"
+    r"use promo code|in summary,\s+as an ai|delve into the complexities of|"
+    r"it is important to note that in today's rapidly evolving)",
+    re.I,
+)
+
+
+def is_boilerplate_or_slop(text: str) -> bool:
+    """Lightweight template/AI-boilerplate hygiene filter to curb synthetic noise."""
+    return bool(_BOILERPLATE_RE.search(text or ""))
+
+
 def synthesize_social_clusters(posts: list[dict], *, generated_at: str) -> dict:
     """Group social posts into noise-filtered, root-deduplicated theater/domain clusters."""
     buckets: dict[tuple[str, str], list[dict]] = {}
     tagged_count = 0
+    boilerplate_filtered = 0
     for item in posts:
+        if is_boilerplate_or_slop(item.get("text", "")):
+            boilerplate_filtered += 1
+            continue
         countries, domain = _tag_item(item)
         if not countries:
             continue
@@ -355,6 +372,7 @@ def synthesize_social_clusters(posts: list[dict], *, generated_at: str) -> dict:
         "generated_at": generated_at,
         "summary": {
             "raw_recent_posts": len(posts),
+            "boilerplate_filtered": boilerplate_filtered,
             "geo_tagged_posts": tagged_count,
             "clusters_count": len(clusters[:40]),
             "multi_platform_clusters": sum(c["platform_count"] >= 2 for c in clusters[:40]),

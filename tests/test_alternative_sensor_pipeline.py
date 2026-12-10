@@ -155,6 +155,21 @@ def sample(mode):
     if mode=="wiki_chokepoint_revs":
         return {"query":{"pages":{"12345":{"pageid":12345,"title":"Strait of Hormuz",
             "revisions":[{"timestamp":STAMP,"revid":1,"size":50000}]}}}}
+    if mode=="voidly_censorship":
+        return {"dataAsOf":STAMP,"countries":[
+            {"code":"CN","country":"China","score":57,"level":"high","trend":"stable",
+             "samples":215000,"shrunkRate":0.57,"ingestionAsOf":STAMP,
+             "blocked":["Signal","Tor","WhatsApp"]},
+            {"code":"US","country":"United States","score":5,"level":"low","trend":"stable",
+             "samples":50000,"shrunkRate":0.01,"ingestionAsOf":STAMP,"blocked":[]},
+        ]}
+    if mode=="phantom_airspace":
+        return {"hours":24,"aircraft_count":1,"crossing_count":1,"crossings":[
+            {"event_id":"airspace-crossing:test:W103:"+STAMP,"when":STAMP,
+             "who":{"icao24":"ae1234","callsign":"TEST01"},
+             "what":{"transition":"entered","airspace":{"feature_id":"faa:W103","name":"W-103","restriction_label":"Special use airspace"}},
+             "where":{"lat":42.97,"lon":-70.78}}
+        ]}
 
 
 def fake(url):
@@ -195,6 +210,8 @@ def fake(url):
         d=sample("wiki_chokepoint_revs")
         d["query"]["pages"]["12345"]["title"]=title.replace("_"," ")
         return d
+    if "api.voidly.ai" in url:return sample("voidly_censorship")
+    if "phantom.labs.jamessawyer.co.uk" in url:return sample("phantom_airspace")
     if ".wikipedia.org" in url:return sample("wiki_edits")
     raise ValueError("Unexpected source host")
 

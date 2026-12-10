@@ -23,13 +23,15 @@ from cairn_national_sensors import _element_text, _entries, _iso, _stamp
 ROOT = Path(__file__).resolve().parent
 CORRIDORS_PATH = ROOT / "data" / "gpsjam_corridors.json"
 
-PRENEWS_MODES = ("ooni", "gpsjam", "fx_stress", "gdacs", "wiki_chokepoint_revs")
+PRENEWS_MODES = ("ooni", "gpsjam", "fx_stress", "gdacs", "wiki_chokepoint_revs", "voidly_censorship", "phantom_airspace")
 PRENEWS_SCOPE = {
     "ooni": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
     "gpsjam": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
     "fx_stress": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
     "gdacs": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
     "wiki_chokepoint_revs": "English Wikipedia revision velocity on 10 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+    "voidly_censorship": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+    "phantom_airspace": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
 }
 
 CHOKEPOINT_ARTICLES = {
@@ -135,6 +137,10 @@ def urls(mode: str, now: dt.datetime) -> list[str]:
             })
             out.append("https://en.wikipedia.org/w/api.php?" + qs)
         return out
+    if mode == "voidly_censorship":
+        return ["https://api.voidly.ai/data/censorship-index.json"]
+    if mode == "phantom_airspace":
+        return ["https://phantom.labs.jamessawyer.co.uk/api/public/aircraft/restricted-airspace-crossings?hours=24&limit=80&include_meta=true"]
     raise ValueError(f"Unsupported pre-news mode: {mode}")
 
 
@@ -626,3 +632,133 @@ def adapt_wiki_chokepoint_revs(data, checked, url, entry):
         },
     )
     return [row] if row else []
+
+
+def adapt_voidly_censorship(data, checked, url, entry):
+    if not isinstance(data, dict) or not isinstance(data.get("countries"), list):
+        raise ValueError("Voidly Censorship Index API schema mismatch")
+    rows = data["countries"]
+    if len(rows) > 300:
+        raise ValueError("Voidly country list exceeded bounded size")
+    out = []
+    for item in rows:
+        if not isinstance(item, dict):
+            continue
+        cc = str(item.get("code") or "").upper().strip()
+        if not re.fullmatch(r"[A-Z]{2}", cc):
+            continue
+        score = item.get("score")
+        level = str(item.get("level") or "").lower().strip()
+        shrunk = item.get("shrunkRate")
+        samples = item.get("samples") or 0
+        if not isinstance(score, (int, float)) or isinstance(score, bool):
+            continue
+        if score < 40 and level not in ("high", "critical", "severe"):
+            continue
+        blocked = [str(b) for b in (item.get("blocked") or []) if isinstance(b, str)][:8]
+        ts = _stamp(item.get("ingestionAsOf") or data.get("dataAsOf") or data.get("generated_at_utc")) or checked
+        cname = str(item.get("country") or cc).strip()[:60]
+        blocked_txt = ", ".join(blocked) if blocked else "general connectivity"
+        row = entry(
+            "voidly_censorship",
+            f"{cc}:{checked.date().isoformat()}",
+            f"Voidly Censorship Index: {cname} ({cc}) score {int(score)}/100 ({level or 'elevated'}; {blocked_txt})",
+            f"https://voidly.ai/censorship-index#{cc}",
+            checked,
+            event_at=_iso(ts),
+            published=_iso(ts),
+            kind="censorship_index_measurement_ooni_derived",
+            geo={
+                "key": f"country:{cc}",
+                "kind": "country_level_censorship_index",
+                "label": f"{cname} ({cc})",
+                "precision": "country_level_probe_cohort",
+                "latitude": None,
+                "longitude": None,
+                "verified_iso": False,
+            },
+            source_scope=PRENEWS_SCOPE["voidly_censorship"],
+            measurement={
+                "name": "voidly_censorship_index_score",
+                "value": float(score),
+                "unit": "score_0_100",
+                "shrunk_rate": round(float(shrunk), 4) if isinstance(shrunk, (int, float)) else None,
+                "samples": int(samples) if isinstance(samples, (int, float)) else 0,
+                "level": level or "elevated",
+                "trend": str(item.get("trend") or "unknown")[:30],
+                "blocked": blocked,
+                "license": "CC BY 4.0",
+                "shared_lineage": "ooni",
+                "baseline_status": "not_calibrated",
+            },
+        )
+        if row:
+            # Explicit shared lineage with raw OONI probes to prevent double counting.
+            row["information_root"] = f"ooni_derived:voidly:{cc}"
+            out.append(row)
+    return sorted(out, key=lambda r: r["source_measurement"]["value"], reverse=True)[:40]
+
+
+def adapt_phantom_airspace(data, checked, url, entry):
+    if not isinstance(data, dict) or not isinstance(data.get("crossings"), list):
+        raise ValueError("Phantom Tide airspace crossings API schema mismatch")
+    rows = data["crossings"]
+    if len(rows) > 250:
+        raise ValueError("Phantom Tide crossings exceeded bounded size")
+    out = []
+    for item in rows[:80]:
+        if not isinstance(item, dict):
+            continue
+        eid = str(item.get("event_id") or "").strip()[:160]
+        who = item.get("who") if isinstance(item.get("who"), dict) else {}
+        what = item.get("what") if isinstance(item.get("what"), dict) else {}
+        airspace = what.get("airspace") if isinstance(what.get("airspace"), dict) else {}
+        where = item.get("where") if isinstance(item.get("where"), dict) else {}
+        lat, lon = where.get("lat"), where.get("lon")
+        if not (isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and math.isfinite(lat) and math.isfinite(lon)):
+            continue
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            continue
+        when_ts = _stamp(item.get("when")) or checked
+        if when_ts > checked + dt.timedelta(minutes=10):
+            continue
+        callsign = str(who.get("callsign") or who.get("icao24") or "Unknown").strip()[:24]
+        zone_name = str(airspace.get("name") or airspace.get("feature_id") or "Restricted airspace").strip()[:60]
+        r_label = str(airspace.get("restriction_label") or "Special use airspace").strip()[:60]
+        trans = str(what.get("transition") or "crossing").strip()[:20]
+        title = f"Restricted airspace {trans}: {callsign} in {zone_name} ({r_label})"
+        row = entry(
+            "phantom_airspace",
+            eid or f"{callsign}:{zone_name}:{_iso(when_ts)}",
+            title,
+            "https://phantom.labs.jamessawyer.co.uk/",
+            checked,
+            event_at=_iso(when_ts),
+            published=_iso(when_ts),
+            kind="restricted_airspace_crossing_observation_not_military_intent",
+            geo={
+                "key": f"airspace:{str(airspace.get('feature_id') or zone_name).lower()[:60]}",
+                "kind": "adsb_airspace_crossing_point",
+                "label": zone_name,
+                "precision": "transponder_reported_crossing_point",
+                "latitude": round(float(lat), 4),
+                "longitude": round(float(lon), 4),
+                "verified_iso": False,
+            },
+            source_scope=PRENEWS_SCOPE["phantom_airspace"],
+            measurement={
+                "name": "restricted_airspace_crossing",
+                "value": 1,
+                "unit": "crossing_event",
+                "callsign": callsign,
+                "icao24": str(who.get("icao24") or "")[:12],
+                "transition": trans,
+                "airspace_name": zone_name,
+                "restriction_label": r_label,
+                "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+                "baseline_status": "not_calibrated",
+            },
+        )
+        if row:
+            out.append(row)
+    return out

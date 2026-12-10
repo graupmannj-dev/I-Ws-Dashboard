@@ -64,6 +64,7 @@ jobs:
           if [ "$rc" -ne 0 ]; then
             echo "::warning::Social OSINT collection degraded; physical sensor receipts still publish."
           fi
+          python src/cairn_page_diff.py --state state/observations || echo "::warning::Page diff monitor degraded."
           exit 0
       - name: Install local semantic dependencies (bounded fallback on failure)
         continue-on-error: true

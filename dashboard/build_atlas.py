@@ -846,6 +846,12 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             mag = (row.get("source_measurement") or {}).get("value")
             if isinstance(mag, (int, float)):
                 sev = "critical" if mag >= 7.0 else "active" if mag >= 6.5 else "watch" if mag >= 6.0 else "low"
+        elif mode == "voidly_censorship":
+            score = (row.get("source_measurement") or {}).get("value")
+            if isinstance(score, (int, float)):
+                sev = "high" if score >= 60 else "watch" if score >= 40 else "low"
+        elif mode == "phantom_airspace":
+            sev = "watch"
         rid = (
             f"gpsjam:corridor:{(row.get('source_measurement') or {}).get('corridor_id')}"
             if mode == "gpsjam" and (row.get("source_measurement") or {}).get("corridor_id")
@@ -875,7 +881,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
             )
             if mode == "official" and bucket["official"] is None:
                 bucket["official"] = row
-            elif mode in ("ioda", "ooni", "gpsjam", "fx_stress", "wiki_chokepoint_revs", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
+            elif mode in ("ioda", "ooni", "voidly_censorship", "phantom_airspace", "gpsjam", "fx_stress", "wiki_chokepoint_revs", "live_maritime", "live_airspace", "commercial") and bucket["other"] is None:
                 bucket["other"] = row
         detail_text = (
             "Standing baseline travel advisory captured during initial catalog ingest; not a new day-of escalation."
