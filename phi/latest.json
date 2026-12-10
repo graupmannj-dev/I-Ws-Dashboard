@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-10T19:37:44.876239Z",
-  "source_build_generated_at": "2026-12-10T19:31:22+00:00",
+  "generated_at": "2026-12-10T21:21:23.702902Z",
+  "source_build_generated_at": "2026-12-10T21:13:53+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -271,7 +271,7 @@
         }
       ],
       "input_sha256": "87dcde85be1aa60434f1e73b138142e87d8c2c8e171f93aba12489f63ea43296",
-      "model_generated_at": "2026-12-10T19:32:45.169025Z",
+      "model_generated_at": "2026-12-10T21:15:02.124618Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
@@ -279,39 +279,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The situation between Ethiopia and Sudan may escalate beyond their borders, potentially leading to conflict involving other nations.",
-          "discriminator": "Monitor for any increase in military activity or border skirmishes involving third-party nations."
+          "meaning": "Spillover and possible interstate escalation",
+          "discriminator": "An observable independent verification step would be to monitor the frequency and intensity of cross-border incidents, such as clashes or skirmishes, between Ethiopia and Sudan. An increase in such incidents would support this hypothesis."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The tensions between Ethiopia and Sudan are likely rooted in internal conflicts, with diplomatic actions serving as a response rather than a direct cause for interstate war.",
-          "discriminator": "Investigate the internal conflicts within Ethiopia and Sudan to determine if diplomatic actions correlate with internal unrest."
+          "meaning": "Diplomatic retaliation and information campaigns in the context of existing internal conflicts rather than a decision for interstate war.",
+          "discriminator": "An observable independent verification step would be to analyze the diplomatic communications and public statements from both countries for evidence of retaliatory measures or information campaigns. A lack of direct military engagement and a focus on diplomatic channels would support this hypothesis."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:839d260ba55ede052dcd377d",
-          "observation": "Diplomatic relations between Ethiopia and Sudan have deteriorated, as evidenced by reciprocal consular closures. This could indicate a worsening situation that may lead to further escalation or be a response to internal conflicts.",
-          "verification_step": "Confirm the timing and reasons for consular closures to see if they align with internal conflict events or other interstate tensions.",
+          "observation": "Reciprocal consular closures indicate a diplomatic response, which could be part of a broader strategy of retaliation or information campaigns rather than an immediate escalation to war. This supports the second hypothesis over the first one, as it suggests a non-military approach to conflict resolution or retaliation.",
+          "verification_step": "Review the timeline and context of consular closures to determine if they align with a broader strategy of diplomatic retaliation or information campaigns.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:07ef2400009e244b5b965566",
-          "observation": "There are accusations of drone support between Ethiopia and Sudan. This could be a sign of escalating tensions or a response to internal conflicts.",
-          "verification_step": "Investigate the claims of drone support to determine if they are linked to internal conflicts or if they are indicative of a broader interstate conflict.",
+          "observation": "Accusations about drone support could be part of an information campaign or a prelude to further escalation. This evidence alone does not confirm an interstate war decision but suggests a potential for escalation.",
+          "verification_step": "Investigate the source and context of the accusations to determine if they are part of an information campaign or if they indicate a move towards military escalation.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:dc65a7d9402cdf6c0d0a",
+          "observation": "Wiki edits related to Port Sudan could indicate an increase in public attention and awareness, possibly as part of an information campaign. This does not directly support either hypothesis but suggests a non-military approach to conflict.",
+          "verification_step": "Analyze the content and timing of Wiki edits to assess if they are part of an information campaign or related to other non-military activities.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:c0af31425e389209baf0a14cba66",
+          "observation": "Wiki edits related to Port Sudan could indicate an increase in public attention and awareness, possibly as part of an information campaign. This does not directly support either hypothesis but suggests a non-military approach to conflict.",
+          "verification_step": "Examine the nature and frequency of Wiki edits to determine if they are part of an information campaign or related to other non-military activities.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
-          "observation": "Ethiopia has issued a Level 3 protective notice advising against travel to Sudan. This could be a response to internal conflicts or a sign of escalating tensions.",
-          "verification_step": "Examine the context and timing of the protective notice to see if it correlates with internal conflict events or other interstate tensions.",
+          "observation": "Ethiopia - Level 3: Reconsider Travel could be a protective notice aimed at citizens, possibly as part of an information campaign or a response to internal conflict. This does not directly support either hypothesis but suggests a non-military approach to conflict.",
+          "verification_step": "Investigate the reasons behind the protective notice to determine if it is part of an information campaign or related to internal conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:126e71c214b5b73731b76651a60b",
-          "observation": "Sudan has issued a Level 4 protective notice advising against travel to Ethiopia. This could be a response to internal conflicts or a sign of escalating tensions.",
-          "verification_step": "Examine the context and timing of the protective notice to see if it correlates with internal conflict events or other interstate tensions.",
+          "observation": "Sudan - Level 4: Do Not Travel could be a protective notice aimed at citizens, possibly as part of an information campaign or a response to internal conflict. This does not directly support either hypothesis but suggests a non-military approach to conflict.",
+          "verification_step": "Investigate the reasons behind the protective notice to determine if it is part of an information campaign or related to internal conflict.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -383,11 +395,41 @@
             }
           ],
           "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:c0af31425e389209baf0a14cba66",
+          "family_title": "Wiki edits (Port Sudan): 1 in 24h (2 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
+              "title": "Wiki edits (Port Sudan): 1 in 24h (2 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:dc65a7d9402cdf6c0d0a",
+          "family_title": "Wiki edits (Port Sudan): 1 in 24h (2 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
+              "title": "Wiki edits (Port Sudan): 1 in 24h (2 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "d69158e19c4cf6650541ded7b211b274f5c0c07c988f09faae0a9570bdcd3a67",
-      "model_generated_at": "2026-12-10T13:12:05.680590Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "d4509364f2597b016887df3704a3c8f35c131fccdbd3fee237329f7f4a9da50f",
+      "model_generated_at": "2026-12-10T21:15:02.124618Z",
+      "cache_status": "fresh_inference"
     },
     "afpak": {
       "status": "provisional_complete",
@@ -1214,6 +1256,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:4001b94234bebf80aef96bab8417",
+          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
+              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:57b01d317930997fbae7cf15ada6",
           "family_title": "Wiki edits (Kaliningrad): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
@@ -1229,6 +1286,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:3aa417457b8df54a6e47",
+          "family_title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
+              "title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:d8d323338b3251dd6633",
           "family_title": "Wiki edits (Kaliningrad): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1237,6 +1309,21 @@
             {
               "url": "https://en.wikipedia.org/wiki/Kaliningrad",
               "title": "Wiki edits (Kaliningrad): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:cc1422917ffa0316605c",
+          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
+              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
               "first_observed_at": "2026-12-10T13:37:11Z"
             }
@@ -1347,40 +1434,10 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:ea69a71db3a939e3264d",
-          "family_title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://niord.dma.dk/#/message/8f9d9a27-e326-4a48-8d4d-2e009012985e",
-              "title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning.",
-              "provider": "live_maritime",
-              "first_observed_at": "2026-12-04T07:26:12Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:cab194223d89c91478f9",
-          "family_title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://niord.dma.dk/#/message/d1d2fb22-e25e-4fc3-b772-d2ae581c21ac",
-              "title": "Denmark. The Baltic Sea. EK D 395 Raghammer. Firing exercises. Warning.",
-              "provider": "live_maritime",
-              "first_observed_at": "2026-12-04T07:26:12Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "3601f02888bbdaecd6e7d9e1f36ec52fdca0189984f95c90195e52b827adb6aa",
-      "model_generated_at": "2026-12-10T19:32:45.169025Z",
+      "input_sha256": "e2321207be81cf6c6b45084ec2287aae8bfd14a28d9b83276c4119bf6a96f68f",
+      "model_generated_at": "2026-12-10T21:15:02.124618Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
@@ -1680,51 +1737,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The situation involves a blockade, quarantine, or major armed attack.",
-          "discriminator": "Observe any official announcements or reports indicating a blockade, quarantine, or armed conflict in the Taiwan Strait or Bashi Channel corridor."
+          "meaning": "The first hypothesis suggests that Taiwan is facing a blockade, quarantine, or a major armed attack. This implies a significant threat to Taiwan's security and sovereignty, potentially involving military action or severe restrictions on movement and trade.",
+          "discriminator": "An observable independent verification step would be to monitor and analyze satellite imagery for unusual military activity or blockades in the Taiwan Strait and surrounding areas."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "There is persistent coercive activity without a decision to initiate a blockade.",
-          "discriminator": "Monitor for signs of coercive activity such as unusual military maneuvers or diplomatic tensions without evidence of a blockade or quarantine."
+          "meaning": "The second hypothesis posits that Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade. This implies ongoing pressure or interference, possibly through economic, political, or cyber means, without an overt military blockade.",
+          "discriminator": "An observable independent verification step would be to track and analyze any unusual patterns of cyber activity or economic disruptions that could indicate coercive tactics."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
-          "observation": "Taiwan - Level 1: Exercise Normal Precautions indicates normal operations and no immediate threat, suggesting no blockade or quarantine is currently in place.",
-          "verification_step": "Check for any deviation from normal operations or sudden changes in Taiwan's defensive posture.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:1f0ec735ccdce667b971",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes) suggests minimal GPS interference, which could be related to benign activities rather than coercive actions.",
-          "verification_step": "Investigate the nature of GPS interference and its correlation with any coercive activities.",
+          "observation": "Taiwan - Level 1: Exercise Normal Precautions. This suggests that Taiwan is taking standard protective measures, which could be indicative of a lower level of threat or coercive activity, but does not confirm or deny the hypotheses.",
+          "verification_step": "Monitor Taiwan's protective measures over time to see if they escalate, which could indicate an increase in threat level.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:4a43bac3a557760685c8",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes) indicates no GPS interference, which may imply a lack of coercive activity.",
-          "verification_step": "Assess the absence of GPS interference for any potential coercive activities.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:b51e740c43e206cffcac",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes) suggests minimal GPS interference, which could be related to benign activities rather than coercive actions.",
-          "verification_step": "Investigate the nature of GPS interference and its correlation with any coercive activities.",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes). This indicates no reported GPS interference in the Taiwan Strait, which could suggest a lack of coercive activity through GPS jamming.",
+          "verification_step": "Continue to monitor GPS interference reports in the Taiwan Strait to detect any changes in the level of interference.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:8dc797444caa83dc3886feb0e6a2",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes) indicates no GPS interference, which may imply a lack of coercive activity.",
-          "verification_step": "Assess the absence of GPS interference for any potential coercive activities.",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes). Similar to the previous note, this suggests no GPS interference, which could indicate a lack of coercive activity through GPS jamming.",
+          "verification_step": "Monitor GPS interference reports in the Taiwan Strait to detect any changes in the level of interference.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:d8d7545a042d4e9c44c38292362b",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes) suggests minimal GPS interference, which could be related to benign activities rather than coercive actions.",
-          "verification_step": "Investigate the nature of GPS interference and its correlation with any coercive activities.",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). This indicates a very small percentage of GPS interference, which could suggest minimal coercive activity through GPS jamming.",
+          "verification_step": "Monitor GPS interference reports in the Taiwan Strait to detect any changes in the level of interference.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:78d5020eeb43e1cf06c7",
+          "observation": "Taipower nationwide publicly reported current electricity load. This suggests that Taiwan's electricity load is stable, which could indicate normal operations and no significant coercive activity affecting the power grid.",
+          "verification_step": "Monitor Taiwan's electricity load and any disruptions to detect any unusual patterns that could indicate coercive activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
+          "observation": "Coast guard incursions increase. This suggests an increase in coast guard activities, which could indicate a higher level of threat or coercive activity in the Taiwan Strait.",
+          "verification_step": "Monitor and analyze coast guard activities in the Taiwan Strait to detect any unusual patterns or increases in incursions.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1778,6 +1835,21 @@
               "title": "Taipower nationwide publicly reported current electricity load",
               "provider": "tw_power",
               "first_observed_at": "2026-12-10T14:38:12+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:1e5aa7285a022adcf8af",
+          "family_title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
+          "family_mechanism": "information_controls",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#CN",
+              "title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2026-12-10T13:37:11+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1853,6 +1925,21 @@
               "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-09T17:55:30Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:b1eea40e3329feea086e1d1ab546",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-10T14:38:12Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1963,6 +2050,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:3216f31140c56805b60a",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-10T14:38:12Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:df1ecd89dff714b2c447",
           "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -2006,40 +2108,10 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:b51e740c43e206cffcac",
-          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-08",
-              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-09T17:55:30Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:1f0ec735ccdce667b971",
-          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-07",
-              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-09T17:55:30Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "b4c3caf895a3d689c4c83879e15d254fc99ab18d112f777b9ba34fb61cf054a0",
-      "model_generated_at": "2026-12-10T19:32:45.169025Z",
+      "input_sha256": "1e9e08e41c50424f4a179605e5a052bf941d614f86eb4a451869fc2bc858f8bf",
+      "model_generated_at": "2026-12-10T21:15:02.124618Z",
       "cache_status": "fresh_inference"
     },
     "korea": {
@@ -2048,7 +2120,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "15ba87c50d9ffa5cd22020fcd6aa0aa53adf2cd452f2a83c1af96742698a3e73",
+      "input_sha256": "cc791098b7a6fcb891c9e1ee57e9bb79b11365bfa577b8a1c49cdb63caa1d3c8",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -2191,8 +2263,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 6,
-    "new_provisional": 3,
+    "reused": 5,
+    "new_provisional": 4,
     "failed": 1
   }
 }
