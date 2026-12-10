@@ -330,7 +330,7 @@ function unifiedBalanceSection(c){
     (pb&&pbScale10!==null&&iw.manual===0)?
     ('Weighted evidence balance: '+fmt10(pbScale10)+' ('+escapeHtml(pb.support_count||0)+' sup w='+escapeHtml(pb.support_weight??"—")+' vs '+escapeHtml(pb.contradict_count||0)+' ctr w='+escapeHtml(pb.contradict_weight??"—")+' · '+escapeHtml(pb.independent_lineage_count||0)+' independent lineages)'+(screenedModes.length?' · Screened '+screenedModes.length+' feeds':'')):
     iw.rated>0?
-    ((iw.manual>0?'Working analyst score: ':'Auto-assessed score: ')+fmt10(iw.scale10)+' (+'+iw.sup+' sup · −'+iw.ctr+' ctr · '+iw.neu+' neutral across '+iw.rated+' families)'):
+    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed balance: ')+fmt10(iw.scale10)+' (+'+iw.sup+' sup · −'+iw.ctr+' ctr · '+iw.neu+' neutral across '+iw.rated+' families)'):
     'Awaiting analyst-reviewed direction';
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
     '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3></div>'+
