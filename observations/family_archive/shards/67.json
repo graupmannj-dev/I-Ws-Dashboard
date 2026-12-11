@@ -295,6 +295,53 @@
         }
       }
     },
+    "6734c02792e5380d3e544382f141b7e3a90424ddf79865bd7b1d60c375a8a773": {
+      "information_root": "cbp_wait:cbp_wait:240202:2026-12-11:00:35:48",
+      "members": {
+        "beh:06f424a5c64f1bf8c4edbc633de7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "us-border-port:240202",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:06f424a5c64f1bf8c4edbc633de7",
+          "information_root": "cbp_wait:cbp_wait:240202:2026-12-11:00:35:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/11/2026",
+            "reported_local_time": "00:35:48",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Paso Del Norte (PDN)"
+        }
+      }
+    },
     "6738ab08a2d8d0e03f05bcc7eaeccaf21fd9c3cbd195a75bc3021f4057d6136f": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ccce:115837-2026",
       "members": {
@@ -405,6 +452,51 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-25T01%3A47%3A15&updatedTo=2026-11-27T01%3A47%3A15",
           "title": "Supply and Installation of External Access/Exit Doors to Housing Plus Units · South Tyneside Borough Council"
+        }
+      }
+    },
+    "673df87736427789307b1231342745e8a745a8a66dc78edd330cf0f6a6eed18b": {
+      "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-10",
+      "members": {
+        "beh:1833cf6feba95cd0392eb53517ca": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T23:59:00Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "corridor:afpak_border",
+          "geography_label": "Afghanistan-Pakistan border corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:1833cf6feba95cd0392eb53517ca",
+          "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-10",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-10T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 210,
+            "bad_aircraft": 755,
+            "baseline_status": "not_calibrated",
+            "case_id": "afpak",
+            "corridor_id": "afpak_border",
+            "jam_hexes": 60,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-10",
+            "total_aircraft": 9516,
+            "unit": "percent",
+            "value": 7.93
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-10",
+          "title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)"
         }
       }
     },

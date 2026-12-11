@@ -1,5 +1,49 @@
 {
   "roots": {
+    "7802770c9755dc1fc65d335cd1252d6272b42c5a1b7634afcbeb529854ca7215": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:R-2501C:1402:traversed_between_samples:2026-12-10T20:54:33",
+      "members": {
+        "beh:a0ab2b20305c4e9bc3e27a277468": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-11T07:40:14Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2501c:1402",
+          "geography_label": "R-2501C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a0ab2b20305c4e9bc3e27a277468",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:R-2501C:1402:traversed_between_samples:2026-12-10T20:54:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-11T07:40:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2501C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in R-2501C (Special use airspace)"
+        }
+      }
+    },
     "780825331e774f699ef9fadb10e8a19c31497f7dd7f71bfdc4ff0dc090c5a5ca": {
       "information_root": "ripe:measurement:1001:20261208T18",
       "members": {
@@ -1324,6 +1368,53 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJI20261130002_alert.xml",
           "title": "Thunderstorm This Evening in Jambi"
+        }
+      }
+    },
+    "78d55a749f7e2dd5f4b78a93dbee07ba0a206a1c99b86248bd531002d57ca7f5": {
+      "information_root": "cbp_wait:cbp_wait:380002:2026-12-11:02:35:48",
+      "members": {
+        "beh:ccf5d5b7d9a9c9688272ddbb5502": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "us-border-port:380002",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:ccf5d5b7d9a9c9688272ddbb5502",
+          "information_root": "cbp_wait:cbp_wait:380002:2026-12-11:02:35:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/11/2026",
+            "reported_local_time": "02:35:48",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Windsor Tunnel"
         }
       }
     },

@@ -131,6 +131,53 @@
         }
       }
     },
+    "d0130d38bc4e47070faf76a4067b50cbc4070edbd8e995ad85b7048f01651b47": {
+      "information_root": "cbp_wait:cbp_wait:260802:2026-12-11:00:35:48",
+      "members": {
+        "beh:44a81c1119d6c4d296f7fd3a1910": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "us-border-port:260802",
+          "geography_label": "San Luis",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:44a81c1119d6c4d296f7fd3a1910",
+          "information_root": "cbp_wait:cbp_wait:260802:2026-12-11:00:35:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/11/2026",
+            "reported_local_time": "00:35:48",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Luis / San Luis II"
+        }
+      }
+    },
     "d017ed3828922c572cb9fd3d2a58f89a56eaa46a1f0b4db42fea6f41ba888689": {
       "information_root": "cbp_wait:cbp_wait:250608:2026-11-25:19:37:47",
       "members": {
@@ -419,6 +466,53 @@
           "source_updated_at": null,
           "source_url": "https://manifold.markets/cash/will-the-us-invade-iran-before-the-zs06u6hptc",
           "title": "U.S. ground invasion of Iran by end-2026"
+        }
+      }
+    },
+    "d04693a795b5bdd486c9622376e6794c629d5fc378ffe0e301b118a22ff9d7ee": {
+      "information_root": "ons_br:ons_br:NE:20261210T030000Z",
+      "members": {
+        "beh:4556449e7400def8e785d7062cd9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T03:00:00Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:4556449e7400def8e785d7062cd9",
+          "information_root": "ons_br:ons_br:NE:20261210T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-09",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 18679.47
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
         }
       }
     },

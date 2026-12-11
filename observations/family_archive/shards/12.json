@@ -370,6 +370,53 @@
         }
       }
     },
+    "123199e6fdad327e29b92695052c663f244a7afbf11bc103831debdc96fa530b": {
+      "information_root": "cbp_wait:cbp_wait:250401:2026-12-10:23:35:48",
+      "members": {
+        "beh:496bcc5675efb24b91aea2311386": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "us-border-port:250401",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:496bcc5675efb24b91aea2311386",
+          "information_root": "cbp_wait:cbp_wait:250401:2026-12-10:23:35:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/10/2026",
+            "reported_local_time": "23:35:48",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro"
+        }
+      }
+    },
     "123936ec8ab5532b99f6c0fb58b4a8237f4b6eae3729d44a9790c883df9adb1b": {
       "information_root": "wiki_edits:wiki_edits:ru:20261128T23",
       "members": {
@@ -1605,6 +1652,51 @@
           "source_updated_at": null,
           "source_url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
           "title": "Kuwait - Level 3: Reconsider Travel"
+        }
+      }
+    },
+    "12ef7f4a810bbb18baf0e3343019ba28e6f7111b85b68b62639923eaffb64a0d": {
+      "information_root": "gpsjam:gpsjam:corridor:levant_eastern_med:2026-12-10",
+      "members": {
+        "beh:17f1c53b364ae1e254f86eaddb6a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T23:59:00Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "corridor:levant_eastern_med",
+          "geography_label": "Eastern Mediterranean / Levant corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:17f1c53b364ae1e254f86eaddb6a",
+          "information_root": "gpsjam:gpsjam:corridor:levant_eastern_med:2026-12-10",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-10T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 183,
+            "bad_aircraft": 954,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "levant_eastern_med",
+            "jam_hexes": 48,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-10",
+            "total_aircraft": 11107,
+            "unit": "percent",
+            "value": 8.59
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=34.0&lon=35.0&z=4&date=2026-12-10",
+          "title": "GPSJam Eastern Mediterranean / Levant corridor: 8.6% bad aircraft (48 active hexes)"
         }
       }
     },

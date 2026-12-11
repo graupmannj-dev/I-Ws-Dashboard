@@ -1119,6 +1119,50 @@
         }
       }
     },
+    "a795720b736beb2b4dd4b6a7fceb72dccc23dc9dcc1cc4d0cd6ec8ed2a6e785d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-102L:666:entered:2026-12-10T21:54:33",
+      "members": {
+        "beh:be4d3b707d7c57d2d1ee3eea7803": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-11T07:40:14Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-102l:666",
+          "geography_label": "W-102L",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:be4d3b707d7c57d2d1ee3eea7803",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-102L:666:entered:2026-12-10T21:54:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-11T07:40:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-102L",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM201N in W-102L (Special use airspace)"
+        }
+      }
+    },
     "a7957e456f74a7c49ea5a1ba682acb6acfe698cafab22f79ba01bbb944284318": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:e2456c0f837437c7c0d177a0dad9",
       "members": {
@@ -1194,6 +1238,45 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CPT20261128003_alert.xml",
           "title": "Thunderstorm Tonight in Papua Tengah"
+        }
+      }
+    },
+    "a7a7c0c002a147257625db0a9e1243cfa4c159cb76adc70bb8d981a0faff6eff": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:ad4dbe68d5b4ffdecbcc231a4c78",
+      "members": {
+        "beh:2f83b94883485e6112068b3fd8f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T06:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2f83b94883485e6112068b3fd8f5",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:ad4dbe68d5b4ffdecbcc231a4c78",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-11T06:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CGT20261211002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Gorontalo"
         }
       }
     },

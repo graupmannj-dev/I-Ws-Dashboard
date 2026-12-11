@@ -455,6 +455,50 @@
         }
       }
     },
+    "874150d6f67fa2208d134cba64f63a483da24e3291e1444f03e8b135c0768e38": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:POWDER RIVER 2 HIGH MOA:1224:traversed_between_samples:2026-12-10T19:14:36",
+      "members": {
+        "beh:76dfce50a02202d5c2eb64eeb905": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-11T07:40:14Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:powder river 2 high moa:1224",
+          "geography_label": "POWDER RIVER 2 HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:76dfce50a02202d5c2eb64eeb905",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:POWDER RIVER 2 HIGH MOA:1224:traversed_between_samples:2026-12-10T19:14:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-11T07:40:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "POWDER RIVER 2 HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in POWDER RIVER 2 HIGH MOA (Special use airspace)"
+        }
+      }
+    },
     "875382a2d614dcb99a4ebf2d9682551f72cba0a0afacdf0249d9afea3863c699": {
       "information_root": "cbp_wait:cbp_wait:090101:2026-12-05:13:04:20",
       "members": {
@@ -737,6 +781,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — BOTA CARGO FACILITY / BRIDGE OF AMERICAS CARGO FACILITY"
+        }
+      }
+    },
+    "877cb20ed3d5b7449cdee2ea68dd54b2acf379360c4cdb5c84c8c586a4b8d993": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:df58f3545d7450f09eca810bec13",
+      "members": {
+        "beh:6e91a3c8d38dd8bbe1331307770c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T06:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6e91a3c8d38dd8bbe1331307770c",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:df58f3545d7450f09eca810bec13",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-11T06:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSL20261211002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Sulawesi Selatan"
         }
       }
     },

@@ -1309,6 +1309,52 @@
         }
       }
     },
+    "c0c11ad15f278945edacb1f590782a58280f899bc33e21bc71058dd90faf93d1": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261211T05",
+      "members": {
+        "beh:8ed30771770b4f0ff427c215b97c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:8ed30771770b4f0ff427c215b97c",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261211T05",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-11T05:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 10515261,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
+        }
+      }
+    },
     "c0c134ef8f97bd6da8b6ac0ec11a5352dbc02cc01c275de0ade4a165ef67442a": {
       "information_root": "inmet_br:inmet_br:2aea7e37973bd8d2c6d1045be702",
       "members": {
@@ -1570,6 +1616,45 @@
           "source_updated_at": null,
           "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
           "title": "BMKG earthquake M5.2 · 6 km BaratLaut LEBONG-BENGKULU"
+        }
+      }
+    },
+    "c0ea3636166c6de0c4b3c53de091b67d24346a89b39518ddd78736f8da581866": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:2a83982bc85213b01e766a6d02f4",
+      "members": {
+        "beh:f038fcd886086d543017d93dc67e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T04:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f038fcd886086d543017d93dc67e",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:2a83982bc85213b01e766a6d02f4",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-11T04:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CLG20261211001_alert.xml",
+          "title": "Thunderstorm This Afternoon in Lampung"
         }
       }
     },

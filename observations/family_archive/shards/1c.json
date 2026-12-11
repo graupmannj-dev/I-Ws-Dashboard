@@ -160,6 +160,51 @@
         }
       }
     },
+    "1c0fd1e5828eae29dd97298312992745a3f823f1f68d1b3f8eddd9d77f3db443": {
+      "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-10",
+      "members": {
+        "beh:dcd6ac47f80faf72f115bf09c2f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-10T23:59:00Z",
+          "first_observed_at": "2026-12-11T07:43:18+00:00",
+          "geography_key": "corridor:hormuz_persian_gulf",
+          "geography_label": "Strait of Hormuz / Persian Gulf corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:dcd6ac47f80faf72f115bf09c2f5",
+          "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-10",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-10T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 358,
+            "bad_aircraft": 4452,
+            "baseline_status": "not_calibrated",
+            "case_id": "iran_gulf",
+            "corridor_id": "hormuz_persian_gulf",
+            "jam_hexes": 103,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-10",
+            "total_aircraft": 40218,
+            "unit": "percent",
+            "value": 11.07
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-10",
+          "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.1% bad aircraft (103 active hexes)"
+        }
+      }
+    },
     "1c12a18bb7bb03ff8e1595b809879efe015ed4d3814f1c153e4ea3f59feec115": {
       "information_root": "cbp_wait:cbp_wait:240301:2026-11-28:01:55:07",
       "members": {
@@ -372,6 +417,45 @@
           "source_updated_at": null,
           "source_url": "https://tr.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia tr public article-edit activity (sampled)"
+        }
+      }
+    },
+    "1c1fdd0be0c83d92fd5f2ff7765949415e66005140c5c0e53cd30005d0628a3b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:9b354309db38ccc156f2524995c0",
+      "members": {
+        "beh:af5eec43e82dbdb19f52842ac58f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T05:34:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:af5eec43e82dbdb19f52842ac58f",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:9b354309db38ccc156f2524995c0",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-11T05:34:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CML20261211004_alert.xml",
+          "title": "Thunderstorm This Afternoon in Maluku"
         }
       }
     },
