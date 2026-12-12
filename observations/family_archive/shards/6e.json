@@ -152,6 +152,52 @@
         }
       }
     },
+    "6e13c4df45c83a5024738b1237dea33a30880cb1a5d192f51259611ec0ffa473": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261212T15",
+      "members": {
+        "beh:7a9dcfe8eac34a32cba7eae61d1b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:7a9dcfe8eac34a32cba7eae61d1b",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261212T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-12T15:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 65364,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
+        }
+      }
+    },
     "6e1b2ce01a2fb33f381579df00f3138fea2a96bc728d03756689494dd5350a50": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-068a04:111884-2026",
       "members": {
@@ -1321,6 +1367,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — BOTA CARGO FACILITY / BRIDGE OF AMERICAS CARGO FACILITY"
+        }
+      }
+    },
+    "6eb0ecebfcf10bb64118c087fb833c00ae97443bc73a116d13d3ddddf636c0d3": {
+      "information_root": "gdacs:gdacs:WF1034320",
+      "members": {
+        "beh:f15b4df18d7826c3c332da82bb35": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-12T17:28:32Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": null,
+          "geography_label": "South Sudan",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:f15b4df18d7826c3c332da82bb35",
+          "information_root": "gdacs:gdacs:WF1034320",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-12T17:28:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "South Sudan",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034320/cap_1034320.xml",
+          "title": "GDACS Green WF: Green forest fire notification in South Sudan"
         }
       }
     },

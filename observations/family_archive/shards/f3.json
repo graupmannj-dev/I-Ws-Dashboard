@@ -1062,6 +1062,53 @@
         }
       }
     },
+    "f388b3f39e172d6e158f3b623a26b21a99a082a5a5e675c53fc5e173ccb278c7": {
+      "information_root": "cbp_wait:cbp_wait:535501:2026-12-12:12:32:04",
+      "members": {
+        "beh:6d278908d53bb64cfe3c958c5aa7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:535501",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6d278908d53bb64cfe3c958c5aa7",
+          "information_root": "cbp_wait:cbp_wait:535501:2026-12-12:12:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "12:32:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / B&M"
+        }
+      }
+    },
     "f38db5ed6d72ba108706ec51f4dd7fcc637717e3c5ee8d706edf8e89608901b1": {
       "information_root": "wiki_edits:wiki_edits:es:20261209T21",
       "members": {
@@ -1134,6 +1181,81 @@
           "source_updated_at": null,
           "source_url": "https://es.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia es public article-edit activity (sampled)"
+        }
+      }
+    },
+    "f396c70520984d6a651dd07a8caf372080fc7b2c9c9754e69efab53fa594f830": {
+      "information_root": "wiki_edits:wiki_edits:id:20261212T18",
+      "members": {
+        "beh:36ed0a747397ac337d548e4e0950": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-12T18:31:35Z",
+          "first_observed_at": "2026-12-12T18:31:35+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:36ed0a747397ac337d548e4e0950",
+          "information_root": "wiki_edits:wiki_edits:id:20261212T18",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-12T18:31:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 90,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 4,
+                "title": "Grand Theft Auto VI"
+              },
+              {
+                "count": 4,
+                "title": "Insiden Iwate"
+              },
+              {
+                "count": 4,
+                "title": "Kepolisian Resor Maros"
+              },
+              {
+                "count": 3,
+                "title": "Andi Sudirman Sulaiman"
+              },
+              {
+                "count": 3,
+                "title": "BabyTV"
+              },
+              {
+                "count": 3,
+                "title": "Daftar stasiun radio di Jawa Timur"
+              },
+              {
+                "count": 3,
+                "title": "Eleonor Magdalene dari Pfalz-Neuburg"
+              },
+              {
+                "count": 3,
+                "title": "Invasi Korea oleh Jepang (1592–1598)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 129
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
         }
       }
     },

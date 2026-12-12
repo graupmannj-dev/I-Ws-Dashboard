@@ -276,6 +276,50 @@
         }
       }
     },
+    "51326a59a6ef723c9d8764eb84be2580ec119c9005402922a955f8360d69d529": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-107B:678:entered:2026-12-12T17:55:26",
+      "members": {
+        "beh:762091eba91c03e2580b50a79929": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107b:678",
+          "geography_label": "W-107B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:762091eba91c03e2580b50a79929",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-107B:678:entered:2026-12-12T17:55:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR988 in W-107B (Special use airspace)"
+        }
+      }
+    },
     "51365eee5beb5f6b77af55009041f87ed2a5330ddff6b1e60195c17b04df17b0": {
       "information_root": "ioda:42e1926b1677d5dfcc75b81e",
       "members": {
@@ -610,6 +654,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — International Falls"
+        }
+      }
+    },
+    "5156de75c4fdade52510a7ea625cde627cf54a3d79512dc7145ba63e3992fb8b": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-12-12:11:32:04",
+      "members": {
+        "beh:2603f2d04a1e786846cb907e6f90": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:2603f2d04a1e786846cb907e6f90",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-12-12:11:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 4,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am MST",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "11:32:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
         }
       }
     },
@@ -1302,6 +1393,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-21T13%3A10%3A09&updatedTo=2026-11-23T13%3A10%3A09",
           "title": "The Provision of Cleaning Services for Gutters and Emergency Escapes · Loughborough University"
+        }
+      }
+    },
+    "51a680abe340b2f476a61300a1108c273461ab9ca00c6e69e7400c60e92fee5f": {
+      "information_root": "cbp_wait:cbp_wait:250601:2026-12-12:10:32:04",
+      "members": {
+        "beh:7c5e8bfdacb06ffe2b51c5680f17": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:250601",
+          "geography_label": "Otay Mesa",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:7c5e8bfdacb06ffe2b51c5680f17",
+          "information_root": "cbp_wait:cbp_wait:250601:2026-12-12:10:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "10:32:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa / Passenger"
         }
       }
     },

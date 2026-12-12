@@ -948,6 +948,50 @@
         }
       }
     },
+    "8b52c7f83f06a5c5306100237b28b06087707a76ccd42ab071bee56cc1f2c905": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:MISTY 2 MOA:192:exited:2026-12-12T03:29:49",
+      "members": {
+        "beh:d1ad6071e1bd00296a03e7c13bcb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:misty 2 moa:192",
+          "geography_label": "MISTY 2 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d1ad6071e1bd00296a03e7c13bcb",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:MISTY 2 MOA:192:exited:2026-12-12T03:29:49",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "MISTY 2 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM216",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM216 in MISTY 2 MOA (Special use airspace)"
+        }
+      }
+    },
     "8b57826ec3d8f6f0d4effd3db870f26d4dbc86413405beb0c75b85189caf8464": {
       "information_root": "niord:6d24b482-144d-4132-a360-95b2c206d6cc:2:0:0",
       "members": {
@@ -1224,6 +1268,81 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0fe566f7de9bb701b753de4d1259546b366d1ed3.001.1",
           "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
+    "8b69143aa14fdbd4b150df72e6e91458b1b672c538d519d26586139f83997421": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261212T18",
+      "members": {
+        "beh:951b01a40c4869f0a62f0d4a95c9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:31:55+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:951b01a40c4869f0a62f0d4a95c9",
+          "information_root": "wiki_edits:wiki_edits:fa:20261212T18",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 446,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 6,
+                "title": "مسیر پشتی آندروژن"
+              },
+              {
+                "count": 5,
+                "title": "عملیات پرده دود"
+              },
+              {
+                "count": 4,
+                "title": "آزمون نقطه‌ای (گلسنگ)"
+              },
+              {
+                "count": 4,
+                "title": "ایزولیکنان"
+              },
+              {
+                "count": 4,
+                "title": "تبرج"
+              },
+              {
+                "count": 4,
+                "title": "رقیه چهره‌آزاد"
+              },
+              {
+                "count": 4,
+                "title": "کلی‌فیس (فیلم)"
+              },
+              {
+                "count": 3,
+                "title": "شکافتن ماه (شق‌القمر)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
         }
       }
     },

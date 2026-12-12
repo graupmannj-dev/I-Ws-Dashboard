@@ -1297,6 +1297,50 @@
         }
       }
     },
+    "85b896df220e7b24c44acb5ba16a57818921bbeb45fce37585f7f65cb88e1926": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:TUPPER SOUTH MOA:280:exited:2026-12-12T03:44:48",
+      "members": {
+        "beh:95cc11fe77c2ea8616611f67ec7e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:tupper south moa:280",
+          "geography_label": "TUPPER SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:95cc11fe77c2ea8616611f67ec7e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:TUPPER SOUTH MOA:280:exited:2026-12-12T03:44:48",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "TUPPER SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM216",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM216 in TUPPER SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
     "85bfd46d7e7972213eaf72c430d59e842a456964a0b7378d71edd87f6f1cda87": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cca2:115765-2026",
       "members": {
@@ -1848,6 +1892,47 @@
           "source_updated_at": null,
           "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
+    "85e445d84d3a455658eac4fa985813a1be9de89257e382a2290457e7a2629205": {
+      "information_root": "gdacs:gdacs:WF1034268",
+      "members": {
+        "beh:f76ed059c65d70505023ea79998d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-12T17:47:27Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": null,
+          "geography_label": "Australia",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:f76ed059c65d70505023ea79998d",
+          "information_root": "gdacs:gdacs:WF1034268",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-12T17:47:27Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Australia",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034268/cap_1034268.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Australia"
         }
       }
     },

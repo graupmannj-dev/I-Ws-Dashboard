@@ -1,5 +1,52 @@
 {
   "roots": {
+    "680772abf5fe61a24b913f5f6800ee5529d4c66d9a43c6c7fdc62ea128dc9973": {
+      "information_root": "cbp_wait:cbp_wait:231002:2026-12-12:12:32:04",
+      "members": {
+        "beh:7b598237158af640f76ec55cc042": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:231002",
+          "geography_label": "ROMA TEXAS",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:7b598237158af640f76ec55cc042",
+          "information_root": "cbp_wait:cbp_wait:231002:2026-12-12:12:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "12:32:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — ROMA TEXAS / ROMA TEXAS"
+        }
+      }
+    },
     "6809ebab6f01bb10fa22188b9c0e2d6282a0bb03ed9cf8334536fb8c7ea9f496": {
       "information_root": "usace:214847",
       "members": {
@@ -608,6 +655,50 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSB20261123001_alert.xml",
           "title": "Thunderstorm This Morning in Sumatera Barat"
+        }
+      }
+    },
+    "6846a3bada237477345f9250a52bed8c1634fbcd6e48fdf7ecabcb91ac6d177a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:R-5201:551:traversed_between_samples:2026-12-12T09:34:52",
+      "members": {
+        "beh:e25a4cb30d0297764c5b48ad0868": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5201:551",
+          "geography_label": "R-5201",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e25a4cb30d0297764c5b48ad0868",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:R-5201:551:traversed_between_samples:2026-12-12T09:34:52",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5201",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR982",
+            "icao24": "0101db",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR982 in R-5201 (Special use airspace)"
         }
       }
     },

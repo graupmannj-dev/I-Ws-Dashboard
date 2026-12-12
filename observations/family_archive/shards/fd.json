@@ -1,5 +1,45 @@
 {
   "roots": {
+    "fd031cf9e94eb140be6e8c22266889c75854fd7131b5a8fa6a68a860df83a235": {
+      "information_root": "coops:9414290:20261212T1824Z",
+      "members": {
+        "beh:2f29e248f242e0839f68ff1c607a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:24:00Z",
+          "first_observed_at": "2026-12-12T18:24:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2f29e248f242e0839f68ff1c607a",
+          "information_root": "coops:9414290:20261212T1824Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-12T18:24:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "9414290",
+            "unit": "meters_MLLW",
+            "value": 1.707
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290",
+          "title": "San Francisco, CA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "fd0ef8c3a72dcefb5636a1045780c4e85f5ce6a307cecc847a24b149e21df3f9": {
       "information_root": "cbp_wait:cbp_wait:240104:2026-11-24:16:50:49",
       "members": {
@@ -91,6 +131,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
+    "fd10ce060273d7e49e3b4d1510752b8f66d5bf7c8d790291e57537847616bbf1": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-105B:672:traversed_between_samples:2026-12-12T18:05:29",
+      "members": {
+        "beh:aa5bedb2ec6d51511ff1a2fa2ea1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105b:672",
+          "geography_label": "W-105B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:aa5bedb2ec6d51511ff1a2fa2ea1",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-105B:672:traversed_between_samples:2026-12-12T18:05:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR988 in W-105B (Special use airspace)"
         }
       }
     },

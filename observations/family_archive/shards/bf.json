@@ -654,6 +654,53 @@
         }
       }
     },
+    "bf42cbe71e76d6276d2254318ac7b38a7a6f63b6dd60f2411539802ec75e098a": {
+      "information_root": "cbp_wait:cbp_wait:331001:2026-12-12:11:32:04",
+      "members": {
+        "beh:464d8a5a83b5fe12d07ba5a326b8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:331001",
+          "geography_label": "Sweetgrass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:464d8a5a83b5fe12d07ba5a326b8",
+          "information_root": "cbp_wait:cbp_wait:331001:2026-12-12:11:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am MST",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "11:32:04",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sweetgrass"
+        }
+      }
+    },
     "bf447724e6823270d57a83ab5ba70f529e4a3bee324f4ceb9d6564fcbccf5a85": {
       "information_root": "cbp_wait:cbp_wait:250201:2026-11-26:09:00:02",
       "members": {
@@ -2010,6 +2057,89 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Massena"
+        }
+      }
+    },
+    "bfe85173ae92f44cb08f27e120d99fe7b33ebfb03041d06977cf88d1e42d6767": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-105A:671:entered:2026-12-12T18:30:29",
+      "members": {
+        "beh:fda85027a51477ca1a4bc95bdf9c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:fda85027a51477ca1a4bc95bdf9c",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-105A:671:entered:2026-12-12T18:30:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-105A (Special use airspace)"
+        }
+      }
+    },
+    "bfeadba9901d9753c11dd1cce16ad0f8a30638a6f4e7382c38b076a44c941d3b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:240c138d94afdfd684899fbcbb80",
+      "members": {
+        "beh:c76c1e32a305fc2518adc8ceb33e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T14:45:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c76c1e32a305fc2518adc8ceb33e",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:240c138d94afdfd684899fbcbb80",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-12T14:45:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSL20261212006_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Selatan"
         }
       }
     },

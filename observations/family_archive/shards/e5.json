@@ -709,6 +709,50 @@
         }
       }
     },
+    "e5461372de0c1017ca1fca0de356efa4a12f5df47f0533095b8701203ff3ec91": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-106D:676:exited:2026-12-12T18:05:29",
+      "members": {
+        "beh:ba597ccf9cc7a0a7855ddf92902c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106d:676",
+          "geography_label": "W-106D",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:ba597ccf9cc7a0a7855ddf92902c",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-106D:676:exited:2026-12-12T18:05:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106D",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR988 in W-106D (Special use airspace)"
+        }
+      }
+    },
     "e54719e1dc2527a7cb0f5d413b3cd87bd04d144c703c1d480fa8e6d48a02d5e4": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c858:113824-2026",
       "members": {
@@ -1089,6 +1133,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
+        }
+      }
+    },
+    "e5858d08eba91e82617ccaf7894bb265923590b7dca9f9071cb0e883c1fa9a0e": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261212T18",
+      "members": {
+        "beh:833047973816acec11e32719ca53": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-12T18:31:31Z",
+          "first_observed_at": "2026-12-12T18:31:31+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:833047973816acec11e32719ca53",
+          "information_root": "wiki_edits:wiki_edits:sw:20261212T18",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-12T18:31:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 59,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 2,
+                "title": "Cagayan Valley"
+              },
+              {
+                "count": 2,
+                "title": "Mpoki"
+              },
+              {
+                "count": 2,
+                "title": "Nueva Vizcaya"
+              },
+              {
+                "count": 2,
+                "title": "Santiago, Isabela"
+              },
+              {
+                "count": 1,
+                "title": "Batanes"
+              },
+              {
+                "count": 1,
+                "title": "Brother Will Hairston"
+              },
+              {
+                "count": 1,
+                "title": "Cagayan"
+              },
+              {
+                "count": 1,
+                "title": "Carlos Maldonado Curti"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 63
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
         }
       }
     },

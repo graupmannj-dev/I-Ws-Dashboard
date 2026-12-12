@@ -1,5 +1,51 @@
 {
   "roots": {
+    "9c01b56856dd4123ea779b15ec04d994114aeb25edd2d36ffc2e3ae5aeef2166": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261212T15",
+      "members": {
+        "beh:630cb6e711686cbbbc49bc7824fe": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:630cb6e711686cbbbc49bc7824fe",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261212T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-12T15:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 11493,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
     "9c039754c15c820d8524197c6a158323fa1578e4b74e470466a7636186cb8f50": {
       "information_root": "cbp_wait:cbp_wait:230302:2026-11-29:01:35:53",
       "members": {
@@ -1582,6 +1628,50 @@
         }
       }
     },
+    "9cc08de68974a9b6d35908b337ea5bf60378b286c99f0f152e5733c6ee0af891": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:R-5201:551:entered:2026-12-12T17:40:33",
+      "members": {
+        "beh:84a7f9713c053d232997b0a4bffc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5201:551",
+          "geography_label": "R-5201",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:84a7f9713c053d232997b0a4bffc",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:R-5201:551:entered:2026-12-12T17:40:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5201",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR996",
+            "icao24": "0101e0",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR996 in R-5201 (Special use airspace)"
+        }
+      }
+    },
     "9cc5c3981499938a88b347e0800f3189d04bed07b3cfef3a36b759ef1076c513": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:acffefa48e196b91bc40d91de2f3",
       "members": {
@@ -1918,6 +2008,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Del Rio"
+        }
+      }
+    },
+    "9ce98f85d290c34d8a59cb3b2defed44b4873a143138fce11137e6d87cc07995": {
+      "information_root": "cbp_wait:cbp_wait:250409:2026-12-12:10:32:04",
+      "members": {
+        "beh:5548c4a63f90a12fa19812def274": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:250409",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5548c4a63f90a12fa19812def274",
+          "information_root": "cbp_wait:cbp_wait:250409:2026-12-12:10:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "10:32:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / Cross Border Express"
         }
       }
     },

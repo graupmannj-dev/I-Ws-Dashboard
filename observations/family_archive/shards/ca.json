@@ -339,6 +339,39 @@
         }
       }
     },
+    "ca31e257b7c9c3a4ca9bc208d0977d4ab29393fb12659fe58125a950d6c69d49": {
+      "information_root": "nws:f87ae7f8deab8e9920e8f497",
+      "members": {
+        "beh:e76623e08a8c5f15a9b7b125dbf2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-12T15:04:00Z",
+          "first_observed_at": "2026-12-12T15:04:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e76623e08a8c5f15a9b7b125dbf2",
+          "information_root": "nws:f87ae7f8deab8e9920e8f497",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-12T15:04:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.13eb2fe1b2fab8a29bffa58c6a00da5a9bf5b750.001.1",
+          "title": "Flood Warning - Seminole, FL"
+        }
+      }
+    },
     "ca37f7747d68b6352e901ef8bbffd4239e00cdcceb8fa3c6e699fa144a2caece": {
       "information_root": "cbp_wait:cbp_wait:250609:2026-12-09:11:47:49",
       "members": {
@@ -512,6 +545,50 @@
           "source_updated_at": null,
           "source_url": "https://maritime-executive.com/article/study-shipping-can-avoid-endangered-species-habitat-at-minimal-cost",
           "title": "Study: Shipping Can Avoid Endangered-Species Habitat at Minimal Cost"
+        }
+      }
+    },
+    "ca4c335a8a8d17c7eb5ce9676fec8b839c9d6867a066076a1e7c7e24d291c01b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:MISTY 1 MOA:191:entered:2026-12-12T03:19:48",
+      "members": {
+        "beh:da3f3c01cd8872c82af03e0ce270": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:misty 1 moa:191",
+          "geography_label": "MISTY 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:da3f3c01cd8872c82af03e0ce270",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:MISTY 1 MOA:191:entered:2026-12-12T03:19:48",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "MISTY 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM216",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM216 in MISTY 1 MOA (Special use airspace)"
         }
       }
     },

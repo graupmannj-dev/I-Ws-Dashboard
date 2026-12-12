@@ -431,6 +431,53 @@
         }
       }
     },
+    "2a2336f0ddbe4a48dd898db7e71ea9c1ba93bf6a316de69f04c4cfe29271effb": {
+      "information_root": "cbp_wait:cbp_wait:360401:2026-12-12:12:32:04",
+      "members": {
+        "beh:ec23584afca70aa7fc7ac3d6920e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:360401",
+          "geography_label": "International Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:ec23584afca70aa7fc7ac3d6920e",
+          "information_root": "cbp_wait:cbp_wait:360401:2026-12-12:12:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 pm CST",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "12:32:04",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — International Falls"
+        }
+      }
+    },
     "2a29fe901850de35b305f43666a4fe3d74a0dc9200ee3d15d3024ccf877c44c7": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-069c08:115345-2026",
       "members": {
@@ -796,6 +843,50 @@
           "source_updated_at": null,
           "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
+    "2a560af761b28eeaec5b0bec9c70bbb87d4bdd7b3f73ede253aaf5c7d132cc5e": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:YANKEE 1 MOA:308:traversed_between_samples:2026-12-12T18:00:32",
+      "members": {
+        "beh:68e4db94d562cf89a14baa828011": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:yankee 1 moa:308",
+          "geography_label": "YANKEE 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:68e4db94d562cf89a14baa828011",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:YANKEE 1 MOA:308:traversed_between_samples:2026-12-12T18:00:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "YANKEE 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR996",
+            "icao24": "0101e0",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR996 in YANKEE 1 MOA (Special use airspace)"
         }
       }
     },

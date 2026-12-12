@@ -774,6 +774,50 @@
         }
       }
     },
+    "ae5584fcfd5137d01a34c9535a7f73fffdef93a0a7cbdd506f5f3d23234485f0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:R-5202A:552:entered:2026-12-12T17:40:33",
+      "members": {
+        "beh:6a04424fd2d61ca86cf714b134cd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5202a:552",
+          "geography_label": "R-5202A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:6a04424fd2d61ca86cf714b134cd",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:R-5202A:552:entered:2026-12-12T17:40:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5202A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR996",
+            "icao24": "0101e0",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR996 in R-5202A (Special use airspace)"
+        }
+      }
+    },
     "ae55abf1fd655ad7e5f84792bedb3b4ec84e8c0c0b28cc922b3a94add98bab27": {
       "information_root": "cbp_wait:cbp_wait:380001:2026-12-09:12:49:12",
       "members": {
@@ -1295,6 +1339,53 @@
           "source_updated_at": "2026-11-25T00:21:54Z",
           "source_url": "https://niord.dma.dk/#/message/5e5a14bd-f0dd-4482-8caf-294c563bca1f",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "aebb4fabf3af860e9809c4d4430c7804c2e25f857fd5c0ebb03ca6d2d8f994b7": {
+      "information_root": "cbp_wait:cbp_wait:250407:2026-12-12:10:32:04",
+      "members": {
+        "beh:cea5cb8ea7e07355184ee1711a88": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "us-border-port:250407",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:cea5cb8ea7e07355184ee1711a88",
+          "information_root": "cbp_wait:cbp_wait:250407:2026-12-12:10:32:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/12/2026",
+            "reported_local_time": "10:32:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / PedWest"
         }
       }
     },

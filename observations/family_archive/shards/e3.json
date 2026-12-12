@@ -878,6 +878,45 @@
         }
       }
     },
+    "e368aceaf8c9958908847e2a3d694e44aed7fa878ce318f4662130b584f70f8e": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:af1fc43db58b43ed0ca5ea22a4d2",
+      "members": {
+        "beh:845db03181f63254eed0b7ca226e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T15:37:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:845db03181f63254eed0b7ca226e",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:af1fc43db58b43ed0ca5ea22a4d2",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-12T15:37:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CPB20261212001_alert.xml",
+          "title": "Thunderstorm Tonight in Papua Barat"
+        }
+      }
+    },
     "e36cc28f15e9ddb3b051ff32c25431a0b0ab2c1a86909b165ac545d12d1bac22": {
       "information_root": "ioda:6cc212c054244bbb9b8d96b7",
       "members": {
@@ -1532,6 +1571,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Bridge of the Americas Port of Entry"
+        }
+      }
+    },
+    "e3b5c7432c83de1aaf8906998f2814b5a4a872df7031ee99c7e1ab0161ec26ed": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:LOWVILLE MOA:179:exited:2026-12-12T03:39:57",
+      "members": {
+        "beh:929cfd425117cf28fc828b62ba6a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T18:31:55Z",
+          "first_observed_at": "2026-12-12T18:34:19+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:lowville moa:179",
+          "geography_label": "LOWVILLE MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:929cfd425117cf28fc828b62ba6a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:LOWVILLE MOA:179:exited:2026-12-12T03:39:57",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T18:31:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "LOWVILLE MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM216",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM216 in LOWVILLE MOA (Special use airspace)"
         }
       }
     },
