@@ -108,6 +108,39 @@
         }
       }
     },
+    "9405a7477eb6669b08665dd473ed5d6dba9cb7015a491b39b40929b423d987b6": {
+      "information_root": "nws:96916ccb220ea017ba0806f0",
+      "members": {
+        "beh:a463a7bd9d9b598563b5cb2682fd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-11T07:54:00Z",
+          "first_observed_at": "2026-12-11T07:54:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a463a7bd9d9b598563b5cb2682fd",
+          "information_root": "nws:96916ccb220ea017ba0806f0",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-11T07:54:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5992f7b84682c2d2ba96430a1191658a796cb479.001.1",
+          "title": "Beach Hazards Statement - Coastal Volusia; Coastal Indian River; Coastal St. Lucie; Coastal Martin; Mainland Northern Brevard;"
+        }
+      }
+    },
     "940b864e478ae07b0665f732b2fcb1e25af3dacf9d6ce676d4e9251ed4e66524": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:f59c6d7175e876db7a520563d397",
       "members": {
@@ -177,6 +210,44 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country IL"
+        }
+      }
+    },
+    "9410576c301cb984026ba691a60f180b61a047c46efd2c2ad38cc583740ff4bd": {
+      "information_root": "usgs:us7000u5s0",
+      "members": {
+        "beh:79fffce3223c8718f6f24cbc1ad0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T01:20:31Z",
+          "first_observed_at": "2026-12-12T01:20:31+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:79fffce3223c8718f6f24cbc1ad0",
+          "information_root": "usgs:us7000u5s0",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-12T01:38:23Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5s0",
+          "title": "M 5.0 - 178 km NW of Tobelo, Indonesia"
         }
       }
     },
@@ -438,6 +509,53 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uec7",
           "title": "M 4.5 - 61 km NNW of Yelizovo, Russia"
+        }
+      }
+    },
+    "94315302c0ee7579cdfc3ea4b3d115033c3186ea37b4f3713fbfc5b2576eee78": {
+      "information_root": "cbp_wait:cbp_wait:l24501:2026-12-11:19:27:55",
+      "members": {
+        "beh:9ee552350ecbae7d239f89d16fac": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T02:39:38+00:00",
+          "geography_key": "us-border-port:l24501",
+          "geography_label": "Fort Hancock",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:9ee552350ecbae7d239f89d16fac",
+          "information_root": "cbp_wait:cbp_wait:l24501:2026-12-11:19:27:55",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/11/2026",
+            "reported_local_time": "19:27:55",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Fort Hancock / Fort Hancock"
         }
       }
     },
@@ -1099,6 +1217,39 @@
           "source_updated_at": null,
           "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
           "title": "BMKG earthquake M5.2 · 138 km BaratDaya MALUKUTENGGARA"
+        }
+      }
+    },
+    "9467131698e9614729c04e078687ae75f9c862ab5d76d63b20c6bf099651a823": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d0f8:117792-2026",
+      "members": {
+        "beh:dd011727f6eaa11c894ff06439bb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-11T15:44:37+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:dd011727f6eaa11c894ff06439bb",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d0f8:117792-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-11T15:44:37Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-10T02%3A36%3A23&updatedTo=2026-12-12T02%3A36%3A23",
+          "title": "ICT Support - Media Tape Library Disposal Service · UK Research and Innovation"
         }
       }
     },
@@ -2115,6 +2266,44 @@
           "source_updated_at": null,
           "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
           "title": "BMKG earthquake M5.4 · 136 km BaratDaya GUNUNGKIDUL-DIY"
+        }
+      }
+    },
+    "94e5eba6e07dbb38912c11452af7406d455eb944ebae4169a52a5c9da6cb0814": {
+      "information_root": "usgs:us7000u5lg",
+      "members": {
+        "beh:549656f58a63429418a3490a115c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-11T13:20:00Z",
+          "first_observed_at": "2026-12-11T13:20:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:549656f58a63429418a3490a115c",
+          "information_root": "usgs:us7000u5lg",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-12T01:30:09Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5.1
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg",
+          "title": "M 5.1 - 238 km W of Adak, Alaska"
         }
       }
     },

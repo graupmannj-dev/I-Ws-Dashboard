@@ -73,6 +73,50 @@
         }
       }
     },
+    "80125e05346267174ee6fb91c493e916aec9b0a59a16a22d6a0c336962782915": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-104A:668:traversed_between_samples:2026-12-11T22:54:46",
+      "members": {
+        "beh:13532ebeca5438c79abd1c650209": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T02:36:23Z",
+          "first_observed_at": "2026-12-12T02:39:38+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104a:668",
+          "geography_label": "W-104A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:13532ebeca5438c79abd1c650209",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-104A:668:traversed_between_samples:2026-12-11T22:54:46",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-12T02:36:23Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM219W in W-104A (Special use airspace)"
+        }
+      }
+    },
     "80187a24f3ecaa1fb584b32124fcd9cd2a919ba09a3da58bb28b2e42c0d4e0a0": {
       "information_root": "cbp_wait:cbp_wait:230302:2026-12-04:16:36:44",
       "members": {
@@ -1419,6 +1463,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Veterans International"
+        }
+      }
+    },
+    "80a3d3a635bbef9a6ba7a6dd10dba8a5e1e9e5697f16d635ad94f423712b76a4": {
+      "information_root": "cbp_wait:cbp_wait:360401:2026-12-11:20:27:54",
+      "members": {
+        "beh:5f5eeb5bf6b24a0ede55b132f712": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T02:39:38+00:00",
+          "geography_key": "us-border-port:360401",
+          "geography_label": "International Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5f5eeb5bf6b24a0ede55b132f712",
+          "information_root": "cbp_wait:cbp_wait:360401:2026-12-11:20:27:54",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 10:00 pm CST",
+            "reported_local_date": "12/11/2026",
+            "reported_local_time": "20:27:54",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — International Falls"
         }
       }
     },

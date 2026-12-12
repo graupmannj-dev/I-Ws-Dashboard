@@ -223,6 +223,53 @@
         }
       }
     },
+    "08132c270ab66f62dceaa1d804294c66a521735c7d768737bc0429d0fc1da369": {
+      "information_root": "cbp_wait:cbp_wait:250409:2026-12-11:18:27:55",
+      "members": {
+        "beh:9dbf4f5ada9f62b04620eaa1482f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-12T02:39:38+00:00",
+          "geography_key": "us-border-port:250409",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:9dbf4f5ada9f62b04620eaa1482f",
+          "information_root": "cbp_wait:cbp_wait:250409:2026-12-11:18:27:55",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/11/2026",
+            "reported_local_time": "18:27:55",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / Cross Border Express"
+        }
+      }
+    },
     "081f036a0a79dd70463aa3a1c05d0dbd354c0c81ad9447f27cd504569514869b": {
       "information_root": "cbp_wait:cbp_wait:230901:2026-12-04:16:36:44",
       "members": {
@@ -746,6 +793,39 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS7303"
+        }
+      }
+    },
+    "0855f911049f993d2e42dfd6d545fca6f18bec74121443c5396e04f88eb84581": {
+      "information_root": "nws:59650ff01933295993a847e4",
+      "members": {
+        "beh:796e69a7ef8f6f5e66af2f53480a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-11T22:06:00Z",
+          "first_observed_at": "2026-12-11T22:06:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:796e69a7ef8f6f5e66af2f53480a",
+          "information_root": "nws:59650ff01933295993a847e4",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-11T22:06:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc67bc967168143891c5cacd5edda7c4a711d915.001.1",
+          "title": "Coastal Flood Advisory - Eastern Putnam"
         }
       }
     },

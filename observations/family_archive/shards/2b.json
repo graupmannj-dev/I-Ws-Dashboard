@@ -869,6 +869,44 @@
         }
       }
     },
+    "2b9cc012dbf8edbb9d7c92ca6efb3fccdebdc1219c3c907ed615e7160b891f71": {
+      "information_root": "usgs:us7000u5m4",
+      "members": {
+        "beh:c374be77ba2bbb7b8923291cb49d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-11T16:24:55Z",
+          "first_observed_at": "2026-12-11T16:24:55+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:c374be77ba2bbb7b8923291cb49d",
+          "information_root": "usgs:us7000u5m4",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-11T16:41:07Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.9
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5m4",
+          "title": "M 4.9 - 120 km SSE of Sarangani, Philippines"
+        }
+      }
+    },
     "2ba145ad695c85b225e991136e104e8bf2ccfc6445a7377ea9f894db1949d741": {
       "information_root": "cbp_wait:cbp_wait:260402:2026-11-22:12:38:51",
       "members": {
@@ -913,6 +951,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Nogales / Mariposa"
+        }
+      }
+    },
+    "2ba4129c9b87b2fb4fdc008e0795b00d276dd6ab136bf2ec0f144e1a342a8d91": {
+      "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-11",
+      "members": {
+        "beh:3081f2fe1b580230b787c52f04af": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-11T23:59:00Z",
+          "first_observed_at": "2026-12-12T02:39:38+00:00",
+          "geography_key": "corridor:hormuz_persian_gulf",
+          "geography_label": "Strait of Hormuz / Persian Gulf corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:3081f2fe1b580230b787c52f04af",
+          "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-11",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-11T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 375,
+            "bad_aircraft": 3737,
+            "baseline_status": "not_calibrated",
+            "case_id": "iran_gulf",
+            "corridor_id": "hormuz_persian_gulf",
+            "jam_hexes": 60,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-11",
+            "total_aircraft": 47310,
+            "unit": "percent",
+            "value": 7.9
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-11",
+          "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.9% bad aircraft (60 active hexes)"
         }
       }
     },
