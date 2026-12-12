@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-12T07:27:38.475073Z",
-  "source_build_generated_at": "2026-12-12T07:13:39+00:00",
+  "generated_at": "2026-12-12T09:53:56.687562Z",
+  "source_build_generated_at": "2026-12-12T09:39:57+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -12,7 +12,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "b0ab1ba5c86eec9a3e4bcde0ab5adb9bfd28f8a8760972a43d2a31095e2d0383",
+      "input_sha256": "e70f7dbf20240f234b87a790794315f8fb046973dabd81283f6ccbb90ece1561",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -171,7 +171,7 @@
       ],
       "input_sha256": "23f4deb07dc16c5482d4c8d04c272ecb7d1a0f43615a0864ed3726f723827a0a",
       "model_generated_at": "2026-12-12T07:14:41.953050Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "afpak": {
       "status": "provisional_complete",
@@ -245,7 +245,7 @@
           "evidence_key": "family:b5a9a71b3f21e78be30d",
           "family_title": "iso:AF · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "stale_or_unavailable",
+          "source_health": "current",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -434,8 +434,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "a3a65ba68837bdc2bd76bbf9f96ee194678ab5a6ddfd1ebf0b17aabe3ca36a4b",
-      "model_generated_at": "2026-12-12T07:14:41.953050Z",
+      "input_sha256": "1def7f88790f0e676be42e8685a9374bac6bd10c43dbe80578c0b052dbcd628e",
+      "model_generated_at": "2026-12-12T09:41:12.146200Z",
       "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
@@ -549,7 +549,7 @@
           "evidence_key": "family:28bb6025e5e43c9de56c",
           "family_title": "iso:CD · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "stale_or_unavailable",
+          "source_health": "current",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -612,19 +612,124 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "0c7e4aa79be80454b4bb2fc3734dfb25932cd960dc4a2712de2605bc0be77f6f",
-      "model_generated_at": "2026-12-11T15:14:51.053448Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "2f4c9fd1e490fc988555bcd28237d967d836f4e8eedee6169469cf10f738d453",
+      "model_generated_at": "2026-12-12T09:41:12.146200Z",
+      "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
-      "status": "model_or_validation_failed",
-      "error_code": "phi_runtime_unavailable",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "The conflict between Thailand and Cambodia has escalated due to a breakdown in the ceasefire agreement, leading to renewed fighting along their border.",
+          "discriminator": "An observable independent verification step would be to monitor and confirm reports of active military engagements or skirmishes along the Thailand-Cambodia border."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "The apparent conflict is a result of internal political maneuvers within each country, with negotiations continuing under the guise of a ceasefire that remains technically in place.",
+          "discriminator": "An observable independent verification step would be to analyze internal political communications and statements from both Thailand and Cambodia to discern if there is a disconnect between public posturing and actual ceasefire compliance."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "dossier:6af632f2ae7e6a37b61da7da",
+          "observation": "Bilateral military implementation talks indicate ongoing diplomatic efforts to resolve the conflict, suggesting that the ceasefire is still considered valid by both parties.",
+          "verification_step": "Monitor the outcomes and progress of these diplomatic talks to see if they lead to a de-escalation of hostilities.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:41ecd9ec387fd2cff47f92d72bec",
+          "observation": "Cambodia has issued a protective notice advising caution, which may imply a heightened sense of vulnerability or anticipation of conflict.",
+          "verification_step": "Assess whether there has been an increase in military readiness or defensive measures in Cambodia following this notice.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
+          "observation": "Thailand has issued a protective notice advising normal precautions, which could indicate a readiness to defend itself while maintaining a semblance of normalcy.",
+          "verification_step": "Investigate if Thailand has increased its military presence or activities along the border in response to this notice.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
+          "observation": "Disputes over temple and maritime claims persist, which could be a contributing factor to the tension between Thailand and Cambodia.",
+          "verification_step": "Examine if there have been recent incidents or escalations related to these territorial disputes.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:6af632f2ae7e6a37b61da7da",
+          "family_title": "Bilateral military implementation talks",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-thailand-cambodia-disputes-ongoing-one-year-after",
+              "title": "Bilateral military implementation talks",
+              "provider": "CSIS",
+              "first_observed_at": "2026-10-28"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
+          "family_title": "Continuing disputes over temple and maritime claims",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-thailand-cambodia-disputes-ongoing-one-year-after",
+              "title": "Continuing disputes over temple and maritime claims",
+              "provider": "CSIS",
+              "first_observed_at": "2026-10-29"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:41ecd9ec387fd2cff47f92d72bec",
+          "family_title": "Cambodia - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.khm.html",
+              "title": "Cambodia - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
+          "family_title": "Thailand - Level 1: Exercise Normal Precautions",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tha.html",
+              "title": "Thailand - Level 1: Exercise Normal Precautions",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "65da750abc44c8699703bf531ac641c639013fadf92384a93705427902d5485a",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-12T09:41:12.146200Z",
+      "cache_status": "fresh_inference"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -645,13 +750,13 @@
         {
           "evidence_key": "dossier:087124e2a731652ec6bcfa21",
           "observation": "NATO finds no imminent conventional threat",
-          "verification_step": "Monitor NATO's official statements and press releases for any changes in their assessment of conventional threats.",
+          "verification_step": "Monitor NATO's official statements and reports for any changes in threat assessment.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:9b9b732e9f1e4d9a1e51095d88aa",
           "observation": "Poland - Level 1: Exercise Normal Precautions",
-          "verification_step": "Observe Poland's official communications and public advisories for any indications of escalated tensions or defensive measures.",
+          "verification_step": "Observe Poland's security measures and public announcements for any escalation or de-escalation.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -735,6 +840,21 @@
               "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.9% bad aircraft (96 active hexes)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-11T07:43:18Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f50c20723f731ef3f03f7f134253",
+          "family_title": "IODA detected connectivity anomaly: country UA",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country UA",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-12T09:27:20Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -905,21 +1025,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:65a8d7fc08b6cb174a089e4569dd",
-          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
-              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:cc1422917ffa0316605c",
           "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1010,8 +1115,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "2b21df192cffef9f39c4645e3c9dfc6143152816eb7a024df46802582e39c237",
-      "model_generated_at": "2026-12-12T07:14:41.953050Z",
+      "input_sha256": "f8e9f2b875e36abaadef1f13a8d55cc8aba5643032b79892dbe8a470c9f275e1",
+      "model_generated_at": "2026-12-12T09:41:12.146200Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
@@ -1019,51 +1124,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict between Iran and other parties.",
-          "discriminator": "An observable independent verification step would be to monitor for an increase in military engagements or escalations in the region."
+          "meaning": "There is a possibility of a broader escalation in the ongoing armed conflict involving Iran and potentially other actors.",
+          "discriminator": "An observable independent verification step would be to monitor for an increase in military activity or conflict-related incidents in the region."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
-          "discriminator": "An observable independent verification step would be to monitor for targeted strikes or military movements that do not indicate a broader campaign."
+          "meaning": "There may be a reinforcement of deterrence or localized strikes without escalating to a wider theater-wide campaign.",
+          "discriminator": "An observable independent verification step would be to monitor for targeted strikes or military maneuvers that are limited in scope and do not indicate a broader escalation."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "Warnings to partners and force reinforcement could indicate preparation for wider conflict escalation, but this is not definitive evidence of such escalation occurring.",
-          "verification_step": "Monitor for increased military activity or engagements in the region.",
+          "observation": "This evidence suggests there are warnings to partners and force reinforcement, which could indicate preparation for a broader conflict escalation or localized actions to deter aggression.",
+          "verification_step": "Monitor communications and military movements for signs of broader conflict escalation or targeted localized actions.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "The U.S.–Iran Hormuz agreement by December 31 could suggest a de-escalation or a temporary halt in hostilities, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any breaches of the agreement or continuation of hostilities.",
+          "observation": "The U.S.–Iran Hormuz agreement by December 31 could indicate a market expectation of de-escalation or a localized conflict scenario.",
+          "verification_step": "Monitor market trends and diplomatic communications for indications of de-escalation or localized conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "observation": "The U.S.–Iran Hormuz agreement by November 30 could suggest a de-escalation or a temporary halt in hostilities, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any breaches of the agreement or continuation of hostilities.",
+          "observation": "The U.S.–Iran Hormuz agreement by November 30 could also indicate a market expectation of de-escalation or a localized conflict scenario.",
+          "verification_step": "Monitor market trends and diplomatic communications for indications of de-escalation or localized conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:6128c98726376bc8799e1a3badc5",
+          "observation": "IODA detected connectivity anomaly in country IL, which could be unrelated to the Iran-Gulf conflict but may indicate broader geopolitical tensions.",
+          "verification_step": "Investigate the nature of the connectivity anomaly and its potential relation to broader geopolitical tensions.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:ac750d598ca5ecfbcc9f",
-          "observation": "The currency stress in Israel could be related to regional tensions, but it does not directly indicate the presence or absence of conflict escalation.",
-          "verification_step": "Monitor for any correlation between currency stress and military activities in the region.",
+          "observation": "The ECB FX USD/ILS +1.17% on 2026-12-11 (+1.67σ) — Israel could indicate economic stress related to the Iran-Gulf conflict.",
+          "verification_step": "Monitor economic indicators and currency fluctuations for signs of economic stress related to the Iran-Gulf conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:3354f4f0e13d6d1b5191",
-          "observation": "The lack of Wiki edits related to the Strait of Hormuz could indicate a decrease in public attention or awareness, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any increase in public attention or awareness related to the Strait of Hormuz.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "family:d2a42d8b441abb576405",
-          "observation": "The lack of Wiki edits related to the Strait of Hormuz could indicate a decrease in public attention or awareness, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any increase in public attention or awareness related to the Strait of Hormuz.",
+          "observation": "Zero Wiki edits (Strait of Hormuz) in 24h (0 in 72h) could indicate a lack of public attention or awareness of the conflict.",
+          "verification_step": "Monitor public attention and awareness levels regarding the Iran-Gulf conflict through social media and news outlets.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1177,6 +1282,21 @@
               "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.1% bad aircraft (103 active hexes)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-11T07:43:18Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:6128c98726376bc8799e1a3badc5",
+          "family_title": "IODA detected connectivity anomaly: country IL",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country IL",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-12T09:27:20Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1332,8 +1452,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "d2c874a4294c9066a220e4aa0004cbe93a582a66d5a9f20edbb687120b3ecb5f",
-      "model_generated_at": "2026-12-12T07:14:41.953050Z",
+      "input_sha256": "3953789d6426c4f9f24eb15d59c78a8641f84e8e616eab7914c0b275e1f1f045",
+      "model_generated_at": "2026-12-12T09:41:12.146200Z",
       "cache_status": "fresh_inference"
     },
     "taiwan": {
@@ -1716,7 +1836,7 @@
       ],
       "input_sha256": "e677878012ddee381006dee4f1ab8f9a4d0497247cbbfbae2379b6d2a599fb1b",
       "model_generated_at": "2026-12-12T07:14:41.953050Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "korea": {
       "status": "provisional_complete",
@@ -1799,7 +1919,7 @@
           "evidence_key": "family:e773422e68943318b913",
           "family_title": "iso:KP · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "stale_or_unavailable",
+          "source_health": "current",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -2042,8 +2162,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "d10abc5fc92ade04584117909f08e8b8f7f14495d1fc0810daaf92185aaf32b3",
-      "model_generated_at": "2026-12-12T07:14:41.953050Z",
+      "input_sha256": "dc8a1c4b59000090292a5c157afcc01cee45f644093adb36df98263abd1fda3b",
+      "model_generated_at": "2026-12-12T09:41:12.146200Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -2185,8 +2305,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 2,
+    "reused": 3,
     "new_provisional": 6,
-    "failed": 2
+    "failed": 1
   }
 }
