@@ -1,0 +1,61 @@
+{
+  "case_counts": {
+    "unlocated": {
+      "maritime_restriction": 6
+    }
+  },
+  "collected_at": "2026-12-13T01:32:24Z",
+  "coverage": "partial",
+  "health": {
+    "amsa": {
+      "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
+      "checked_at": "2026-12-13T01:32:24Z",
+      "error": null,
+      "records": 6,
+      "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
+      "status": "collected",
+      "truncated": false
+    },
+    "ioda": {
+      "caveat": "Upstream unavailable or unsupported; NOT evidence of zero activity.",
+      "checked_at": "2026-12-13T01:32:24Z",
+      "error": "TimeoutError: The read operation timed out",
+      "records": null,
+      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1797111144&until=1797125544&entityType=country&limit=100&page=0&extendWindowSeconds=0",
+      "status": "unavailable",
+      "truncated": null
+    },
+    "nga": {
+      "caveat": "Upstream unavailable or unsupported; NOT evidence of zero activity.",
+      "checked_at": "2026-12-13T01:32:24Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "records": null,
+      "source_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
+      "status": "unavailable",
+      "truncated": null
+    }
+  },
+  "new_records": [
+    {
+      "case_id": null,
+      "collected_at": "2026-12-13T01:32:24Z",
+      "event_at": "2026-12-12T22:26:00Z",
+      "family": "maritime_restriction",
+      "first_seen_at": "2026-12-13T01:32:24Z",
+      "id": "amsa:788c4b0ded0c2172ae5e56fc",
+      "kind": "navigation_safety_notice",
+      "location_precision": "NAVAREA X regional warning; no point geolocation inferred.",
+      "provider": "amsa",
+      "review_level": "official_notice_not_kinetic_confirmation",
+      "root": "amsa:NAVAREA-X:26:135",
+      "source": "Australian Maritime Safety Authority (NAVAREA X)",
+      "source_published_at": "2026-12-12T22:26:00Z",
+      "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
+      "summary": "FM JRCC AUSTRALIA 122226Z DEC 26 NAVAREA X 135/26 CHART AUS4714 - COCOS KEELING ISLANDS TO ILE SAINT PAUL SPACE DEBRIS DANGER AREA BOUNDED BY: 24-57.39S 070-55.71E 27-29.03S 072-07.66E 22-31.79S 085-38.97E 15-55.91S 098-31.41E 15-17.56S 098-14.07E 15-15.89S 095-26.02E 20-42.39S 083-30.04E 24-57.39S 070-55.71E HAZARDOUS OPERATIONS SPACE DEBRIS RE-ENTRY BETWEEN 2108 UTC AND 2330 UTC ON 20 TO 22 DEC 2026 AND 04 TO 07 JAN 2027. NNNNNNNN Part 3. Coastal warnings: AUSCOAST coastal warning - area A: nil AUSCOAST coastal warning - area B: nil AUSCOAST coastal warning - area C: SECURITE FM JRCC AUSTRALIA 062301Z DEC 26 AUSCOAST WARNING 389/26 1. MILITARY EXERCISES (INCLUDING LIVE FIRINGS) 070001 TO 132359 UTC DEC 2026 IN AREA BOUND BY: A. 34-55.50 S 150-51.50 E B. 35-13.50 S 150-33.50 E C. 36-59.50",
+      "title": "NAVAREA X 135/26 official warning"
+    }
+  ],
+  "note": "Only successful sources appear in records. Missing sources remain unavailable.",
+  "record_count": 6,
+  "schema_version": 1
+}
