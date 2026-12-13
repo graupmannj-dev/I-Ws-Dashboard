@@ -723,7 +723,7 @@
       "</div>" +
       '<div class="cairn-field-row">' +
       `<input class="cairn-input" id="aorModesInput" placeholder="Optional feed filter (e.g. gpsjam, ooni, phantom_airspace, ris_bgp)" value="${esc((editing?.source_modes || []).join(", "))}">` +
-      `<input class="cairn-input" id="aorThreshInput" type="number" min="0.05" max="10" step="0.25" style="max-width:170px;flex:0.4" value="${esc(editing?.alert_threshold ?? 1.5)}" title="Email shift alert threshold on -10 to +10 scale">` +
+      `<input class="cairn-input" id="aorThreshInput" type="number" min="0.05" max="10" step="any" style="max-width:170px;flex:0.4" value="${esc(editing?.alert_threshold ?? 1.5)}" title="Email shift alert threshold on -10 to +10 scale">` +
       '<button type="submit" class="cairn-util-btn" id="cairnSaveAorBtn">' + (editing ? "Update &amp; Apply AOR" : "Save &amp; Apply AOR") + "</button>" +
       (editing ? '<button type="button" class="cairn-util-btn secondary" id="cairnCancelEditAorBtn">Cancel</button>' : "") +
       "</div></form>" +
