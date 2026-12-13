@@ -370,6 +370,45 @@
         }
       }
     },
+    "32336387d0c59ec41b1949ad1a8e3373e9e0c5b740243c7f6dce662e64a2b429": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:537b42d6be6d844da0e6c1601392",
+      "members": {
+        "beh:547aaf2afa1846403b0cb44084c9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T07:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:547aaf2afa1846403b0cb44084c9",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:537b42d6be6d844da0e6c1601392",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-13T07:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBK20261213004_alert.xml",
+          "title": "Thunderstorm This Evening in Bengkulu"
+        }
+      }
+    },
     "3234c7b7c5c08f4d6e12903fa08d670b6a88f662479b0efe794fdd4678964670": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-0775ab:113220-2026",
       "members": {
@@ -1212,6 +1251,53 @@
           "source_updated_at": null,
           "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia sw public article-edit activity (sampled)"
+        }
+      }
+    },
+    "3289ad567990aaf60b0891677509282b44514a048045e49f5dee06aac22fe2ba": {
+      "information_root": "ons_br:ons_br:NE:20261212T030000Z",
+      "members": {
+        "beh:2279977b13090e228118dda90cf5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T03:00:00Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:2279977b13090e228118dda90cf5",
+          "information_root": "ons_br:ons_br:NE:20261212T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-11",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 18268.627
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
         }
       }
     },

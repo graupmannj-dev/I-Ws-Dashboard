@@ -1046,6 +1046,51 @@
         }
       }
     },
+    "e494c38a75fbf63e222214f78c68cd77799e911f4f54b2e1c27d2630f805fbb8": {
+      "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-12",
+      "members": {
+        "beh:cfce8301b8d389611172f05821ef": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T23:59:00Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "corridor:caribbean_essequibo",
+          "geography_label": "Southern Caribbean / Essequibo corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:cfce8301b8d389611172f05821ef",
+          "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-12",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-12T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 725,
+            "bad_aircraft": 1,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "caribbean_essequibo",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-12",
+            "total_aircraft": 7610,
+            "unit": "percent",
+            "value": 0.01
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=8.5&lon=-63.0&z=4&date=2026-12-12",
+          "title": "GPSJam Southern Caribbean / Essequibo corridor: 0.0% bad aircraft (0 active hexes)"
+        }
+      }
+    },
     "e49b2855d4c15b367b6c14ede08ca454a2cf790961973292e5eeb0b6193d7f8c": {
       "information_root": "cbp_wait:cbp_wait:300403:2026-12-06:16:18:40",
       "members": {
@@ -1184,6 +1229,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Derby Line / Derby Line I-91"
+        }
+      }
+    },
+    "e4a5391cdae8981d4d5195b9537db53edfa2a152d736f713f6e678be73b50811": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:GOOSE SOUTH MOA:134:exited:2026-12-12T19:40:30",
+      "members": {
+        "beh:1f66789fe0955202c4418eca6c2d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:goose south moa:134",
+          "geography_label": "GOOSE SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:1f66789fe0955202c4418eca6c2d",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:GOOSE SOUTH MOA:134:exited:2026-12-12T19:40:30",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "GOOSE SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR984 in GOOSE SOUTH MOA (Special use airspace)"
         }
       }
     },

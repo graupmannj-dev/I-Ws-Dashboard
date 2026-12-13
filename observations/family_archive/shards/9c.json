@@ -423,6 +423,47 @@
         }
       }
     },
+    "9c2b925de9a46e38297e24efcf10ceff1ff445d93e98731415f655308b641fd1": {
+      "information_root": "gdacs:gdacs:WF1034341",
+      "members": {
+        "beh:13ac53961dcbe72c13773d1df4dc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T08:53:08Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": null,
+          "geography_label": "Australia",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:13ac53961dcbe72c13773d1df4dc",
+          "information_root": "gdacs:gdacs:WF1034341",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-13T08:53:08Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Australia",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034341/cap_1034341.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Australia"
+        }
+      }
+    },
     "9c348a52b2c18ce6b1e14d30f35bf521d8dc0a41334b17b25211d22db9fecc54": {
       "information_root": "cbp_wait:cbp_wait:240207:2026-11-29:17:21:57",
       "members": {
@@ -1294,6 +1335,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-25T12%3A43%3A32&updatedTo=2026-11-27T12%3A43%3A32",
           "title": "GMCA1832 Breathing Apparatus · Greater Manchester Combined Authority"
+        }
+      }
+    },
+    "9c9c9c956a3a9c3af3267131cbdb81907ccf7c5a37ee4313b8db423cbe096f9a": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261213T05",
+      "members": {
+        "beh:94586864cbca0956606a902014b0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:94586864cbca0956606a902014b0",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261213T05",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-13T05:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 4553043,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
         }
       }
     },

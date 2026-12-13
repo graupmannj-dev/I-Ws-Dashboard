@@ -246,6 +246,45 @@
         }
       }
     },
+    "ee22dc0b5ee9185eda7e79d444ffd2a279e26ff7077baa4fae8b81f5360d1a3b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:69f5d4ef0e53da6f344c377430cf",
+      "members": {
+        "beh:a997c3885aabff7304d092f96c62": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T07:20:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a997c3885aabff7304d092f96c62",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:69f5d4ef0e53da6f344c377430cf",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-13T07:20:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSB20261213002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Sumatera Barat"
+        }
+      }
+    },
     "ee29ed32ea252c1e4c44cbf8d7022b13f9014846f2e39e8729784edf486f67d7": {
       "information_root": "niord:fbcc5283-72c1-46cf-847c-5c2eface7b46:1:0:0",
       "members": {
@@ -797,6 +836,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Veterans International"
+        }
+      }
+    },
+    "ee5829649461019aed6cd62a6128b3c1dc08bd031dd0d0eb37f6f7e76cdadfae": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:DEVILS LAKE EAST MOA:839:exited:2026-12-13T03:55:32",
+      "members": {
+        "beh:45898a577a5b1459b274c56af7fc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:devils lake east moa:839",
+          "geography_label": "DEVILS LAKE EAST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:45898a577a5b1459b274c56af7fc",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:DEVILS LAKE EAST MOA:839:exited:2026-12-13T03:55:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "DEVILS LAKE EAST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR984 in DEVILS LAKE EAST MOA (Special use airspace)"
         }
       }
     },

@@ -1006,6 +1006,45 @@
         }
       }
     },
+    "526eaa7e818a56950f5d3d46a4dabc0415c4165d963cc7fb385c616cc1930df5": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:b81d0ae1cf626bf66331f4b3e1b9",
+      "members": {
+        "beh:3ce70091c2bf4d31a954bf9031db": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T07:39:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3ce70091c2bf4d31a954bf9031db",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:b81d0ae1cf626bf66331f4b3e1b9",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-13T07:39:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSK20261213002_alert.xml",
+          "title": "Thunderstorm This Evening in Sulawesi Barat"
+        }
+      }
+    },
     "527173718ec8c29496ca5288114a5eb874fabb7f9176dbdb98a2748bc986f29c": {
       "information_root": "ioda:28391a97b33d3f0c56923cc2",
       "members": {
@@ -2368,6 +2407,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Marcelino Serna / Tornillo"
+        }
+      }
+    },
+    "52ee62d828c101714cbb06091c2ea25d7f97f731095bc8e02736c703538dc15a": {
+      "information_root": "cbp_wait:cbp_wait:021201:2026-12-13:04:04:54",
+      "members": {
+        "beh:a10453faf4e07c9286bbc3ad3856": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "us-border-port:021201",
+          "geography_label": "Highgate Springs",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a10453faf4e07c9286bbc3ad3856",
+          "information_root": "cbp_wait:cbp_wait:021201:2026-12-13:04:04:54",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/13/2026",
+            "reported_local_time": "04:04:54",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Highgate Springs"
         }
       }
     },

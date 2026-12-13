@@ -995,6 +995,50 @@
         }
       }
     },
+    "2589015e1746e8c2562e8bcde838e38d2e1aae6a1a6731a6bab2448a63c20665": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-105B:672:exited:2026-12-13T02:05:28",
+      "members": {
+        "beh:ae9e68ef1f52a3f329222bb43874": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105b:672",
+          "geography_label": "W-105B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:ae9e68ef1f52a3f329222bb43874",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-105B:672:exited:2026-12-13T02:05:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM201N in W-105B (Special use airspace)"
+        }
+      }
+    },
     "259113972f0dd8f23f165f694960ba34249ed95a8ae81d2995c6a16db40c56ae": {
       "information_root": "cbp_wait:cbp_wait:535501:2026-11-26:11:00:02",
       "members": {
@@ -1471,6 +1515,88 @@
           "source_updated_at": null,
           "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia id public article-edit activity (sampled)"
+        }
+      }
+    },
+    "25c74debc323b8c5732c914ff8e8dcea9449109f226fc93cb56f3685e5afefcb": {
+      "information_root": "gdacs:gdacs:WF1034381",
+      "members": {
+        "beh:b16620a99c3aae5cfb1cae7d1ea8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T08:55:00Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": null,
+          "geography_label": "Nigeria",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:b16620a99c3aae5cfb1cae7d1ea8",
+          "information_root": "gdacs:gdacs:WF1034381",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-13T08:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Nigeria",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034381/cap_1034381.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Nigeria"
+        }
+      }
+    },
+    "25c8fdeb149cc864f07522c20c6cede3ba3e53fd9ec86192360736762ae23d73": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-12",
+      "members": {
+        "beh:f0e101f9387296c543bd523fac4e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-12T23:59:00Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:f0e101f9387296c543bd523fac4e",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-12",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-12T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-12",
+            "robust_z_vs_28d": 0.57,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 605
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-12: 605 bad-aircraft hexes"
         }
       }
     },

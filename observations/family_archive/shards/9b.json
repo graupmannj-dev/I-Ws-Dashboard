@@ -430,6 +430,50 @@
         }
       }
     },
+    "9b690756062cd8ae8c1e80f26d82bba7997db3520ac49cd211de544b5ba399ad": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:REDHAWK C MOA:1378:entered:2026-12-12T19:15:30",
+      "members": {
+        "beh:4b8f1a79b5404598e2f00de93a75": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:redhawk c moa:1378",
+          "geography_label": "REDHAWK C MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4b8f1a79b5404598e2f00de93a75",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:REDHAWK C MOA:1378:entered:2026-12-12T19:15:30",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "REDHAWK C MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR984 in REDHAWK C MOA (Special use airspace)"
+        }
+      }
+    },
     "9b6af418935ea02a011d829a6c9209dcad51ae35ebb11279e90d3892626682b8": {
       "information_root": "cbp_wait:cbp_wait:250501:2026-11-23:18:14:19",
       "members": {
@@ -1067,6 +1111,47 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-30T03%3A00%3A30&updatedTo=2026-12-02T03%3A00%3A30",
           "title": "Treatment and Disposal of Garden Waste · South Ayrshire Council"
+        }
+      }
+    },
+    "9badf10110f94192d05ffae0d1b05df817e173b737e03f51820cad8918bd368a": {
+      "information_root": "gdacs:gdacs:WF1034319",
+      "members": {
+        "beh:ffc29a01d78928d673684c2f21ab": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T08:53:40Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": null,
+          "geography_label": "South Sudan",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:ffc29a01d78928d673684c2f21ab",
+          "information_root": "gdacs:gdacs:WF1034319",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-13T08:53:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "South Sudan",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034319/cap_1034319.xml",
+          "title": "GDACS Green WF: Green forest fire notification in South Sudan"
         }
       }
     },

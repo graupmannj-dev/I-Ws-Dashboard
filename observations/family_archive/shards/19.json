@@ -1105,6 +1105,53 @@
         }
       }
     },
+    "196f8dcf533ce50d5bd440cbb459d7c643b7a75a5add30996cdbeb675589ce03": {
+      "information_root": "cbp_wait:cbp_wait:070801:2026-12-13:04:04:54",
+      "members": {
+        "beh:c7fb6d695e1efeb101203230096c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "us-border-port:070801",
+          "geography_label": "Alexandria Bay",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c7fb6d695e1efeb101203230096c",
+          "information_root": "cbp_wait:cbp_wait:070801:2026-12-13:04:04:54",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 3:00 am EST",
+            "reported_local_date": "12/13/2026",
+            "reported_local_time": "04:04:54",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Alexandria Bay / Thousand Islands Bridge"
+        }
+      }
+    },
     "1970770afa5cab6cf789c95a0af039248dd41b9c505e7c20ff2212e994d7a52a": {
       "information_root": "ioda:b1223492c0d196e387888406",
       "members": {
@@ -2314,6 +2361,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Paso Del Norte"
+        }
+      }
+    },
+    "19ff4ef05986512b2742a6c71ce0cbb94a770b3eff661124502ab2f0b7d3637c": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261213T09",
+      "members": {
+        "beh:1ef1483c1ab8abe45c55dab7de7d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T09:10:06Z",
+          "first_observed_at": "2026-12-13T09:10:06+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1ef1483c1ab8abe45c55dab7de7d",
+          "information_root": "wiki_edits:wiki_edits:sw:20261213T09",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-13T09:10:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 500,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 1,
+                "title": "Andrew Ridgeley"
+              },
+              {
+                "count": 1,
+                "title": "Andrew Roborecki"
+              },
+              {
+                "count": 1,
+                "title": "Andrew Sabiston"
+              },
+              {
+                "count": 1,
+                "title": "Andrew Scott"
+              },
+              {
+                "count": 1,
+                "title": "Andrew Simpson (mkufunzi wa wanyama)"
+              },
+              {
+                "count": 1,
+                "title": "Andrew Tarimo"
+              },
+              {
+                "count": 1,
+                "title": "Andrew Turay"
+              },
+              {
+                "count": 1,
+                "title": "Andrew W.K."
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
         }
       }
     }

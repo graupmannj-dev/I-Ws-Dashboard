@@ -192,6 +192,50 @@
         }
       }
     },
+    "361f2bf5ac15f0a4b6fce61027537578210709667793a8701ef40268d86b175c": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-105A:671:exited:2026-12-12T18:40:29",
+      "members": {
+        "beh:93a0b20f0448d37c4b1bb8d25330": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:93a0b20f0448d37c4b1bb8d25330",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-105A:671:exited:2026-12-12T18:40:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR777",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR777 in W-105A (Special use airspace)"
+        }
+      }
+    },
     "3620a6313bbdd2464f2710fd908a019b67f43421c36bc585782f3101d38b8ba8": {
       "information_root": "nws:c7fc431a09347efb73d4f3fd",
       "members": {
@@ -335,6 +379,44 @@
           "source_updated_at": "2026-12-03T11:21:54Z",
           "source_url": "https://niord.dma.dk/#/message/224b3cd2-940b-4f17-8924-8ae613c80e8b",
           "title": "Denmark. The North Sea. EK R 33 Vejers. Firing exercises. Warning."
+        }
+      }
+    },
+    "3630b8406336d0ebc13170adc744261096aea2b8fbf61d5dd447df9d2f6c7f3c": {
+      "information_root": "usgs:us7000u5x9",
+      "members": {
+        "beh:ccb16c2587e261a58d26fae1e13c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T00:32:25Z",
+          "first_observed_at": "2026-12-13T00:32:25+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:ccb16c2587e261a58d26fae1e13c",
+          "information_root": "usgs:us7000u5x9",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-13T01:13:45Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5x9",
+          "title": "M 4.5 - 36 km WNW of Ollagüe, Chile"
         }
       }
     },

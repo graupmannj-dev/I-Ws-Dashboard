@@ -167,6 +167,50 @@
         }
       }
     },
+    "dc221ca678851357986d7da4ed12cace2d5071851af89029002ddb6a0cff9173": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-105A:671:exited:2026-12-13T02:25:24",
+      "members": {
+        "beh:b3156ac6a4a44c2a6f8a0cd90283": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b3156ac6a4a44c2a6f8a0cd90283",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-105A:671:exited:2026-12-13T02:25:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM201N in W-105A (Special use airspace)"
+        }
+      }
+    },
     "dc252daf7b206fddac943d193c9b0d9b02799b46f0e0402ca439642377ad5b56": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-077f64:117153-2026",
       "members": {
@@ -399,6 +443,53 @@
         }
       }
     },
+    "dc3591cde8c9135aa7350b8a35b083e26d05a25c8375a174fc6bf3733eae4836": {
+      "information_root": "cbp_wait:cbp_wait:230403:2026-12-13:03:04:55",
+      "members": {
+        "beh:11d4e8c664e1d7669913446a6077": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "us-border-port:230403",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:11d4e8c664e1d7669913446a6077",
+          "information_root": "cbp_wait:cbp_wait:230403:2026-12-13:03:04:55",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/13/2026",
+            "reported_local_time": "03:04:55",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
+        }
+      }
+    },
     "dc36f3202d640b2a05048802fe001f0fbc18f18de6b8ed5c32c31604a350e8f7": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-104C:670:entered:2026-12-11T22:49:47",
       "members": {
@@ -533,6 +624,39 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country NG"
+        }
+      }
+    },
+    "dc5aa778dee258045003cd230df2d8243a90eeed21e141be1e8c73006a1f9397": {
+      "information_root": "nws:9a3a281c1eeefa6a70aaea53",
+      "members": {
+        "beh:10031d11d2817d6b6d7b285d2aaf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T07:14:00Z",
+          "first_observed_at": "2026-12-13T07:14:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:10031d11d2817d6b6d7b285d2aaf",
+          "information_root": "nws:9a3a281c1eeefa6a70aaea53",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-13T07:14:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9d658c72d5991127fc92c770b86eef727d55a67e.002.1",
+          "title": "Rip Current Statement - Coastal Franklin"
         }
       }
     },

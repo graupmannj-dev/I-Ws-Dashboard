@@ -620,6 +620,39 @@
         }
       }
     },
+    "805ef918aa5ba9e0242d3276c63879afd8eb545b8d36dc3e1bc2fe55596aabef": {
+      "information_root": "nws:1f9fee8d3448e3d509448eed",
+      "members": {
+        "beh:ec26968368704aa028bdf94c30c2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T08:00:00Z",
+          "first_observed_at": "2026-12-13T08:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ec26968368704aa028bdf94c30c2",
+          "information_root": "nws:1f9fee8d3448e3d509448eed",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-13T08:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2d74a96b54bcd008e8e96921d3a856250b48ecb4.001.2",
+          "title": "Rip Current Statement - Coastal Palm Beach County; Coastal Broward County"
+        }
+      }
+    },
     "806069c26f3314add3f59e4082cf8b959a0da165cfa923cc8345c6f622bda1c7": {
       "information_root": "niord:7710cd2f-1cf0-4b1a-84bb-d29be0f06b30:3:0:0",
       "members": {
@@ -1554,6 +1587,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — International Falls"
+        }
+      }
+    },
+    "80a4e9764528b864b9d5221f815c4e89fc39cbb092ead95d18bfef6b9e958704": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:R-5403C:581:entered:2026-12-13T03:50:24",
+      "members": {
+        "beh:d2b2bf66ed7df118b928182a920d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T09:10:11Z",
+          "first_observed_at": "2026-12-13T09:12:34+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5403c:581",
+          "geography_label": "R-5403C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d2b2bf66ed7df118b928182a920d",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:R-5403C:581:entered:2026-12-13T03:50:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-13T09:10:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5403C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR984 in R-5403C (Special use airspace)"
         }
       }
     },
