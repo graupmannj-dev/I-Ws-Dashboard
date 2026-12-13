@@ -20,6 +20,41 @@ if str(REPO_ROOT) not in sys.path:
 from dashboard.weekly_rollup import render_email_html, render_email_text
 
 
+def _load_supabase_subscribers() -> list[dict[str, Any]]:
+    sb_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    sb_secret = (os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    if not (sb_url.startswith("https://") and sb_secret):
+        return []
+    headers = {
+        "apikey": sb_secret,
+        "Authorization": f"Bearer {sb_secret}",
+        "Accept": "application/json",
+    }
+    try:
+        prof_req = urllib.request.Request(f"{sb_url}/rest/v1/user_profiles?select=*", headers=headers)
+        with urllib.request.urlopen(prof_req, timeout=20) as r:
+            profiles = json.loads(r.read().decode("utf-8"))
+        aor_req = urllib.request.Request(f"{sb_url}/rest/v1/user_aors?select=*", headers=headers)
+        with urllib.request.urlopen(aor_req, timeout=20) as r:
+            aors = json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return []
+    aors_by_user: dict[str, list[dict[str, Any]]] = {}
+    for row in (aors if isinstance(aors, list) else []):
+        if isinstance(row, dict) and row.get("user_id"):
+            aors_by_user.setdefault(str(row["user_id"]), []).append(row)
+    out: list[dict[str, Any]] = []
+    for prof in (profiles if isinstance(profiles, list) else []):
+        if not isinstance(prof, dict) or not prof.get("email"):
+            continue
+        uid = str(prof.get("user_id") or "")
+        out.append({
+            **prof,
+            "aors": aors_by_user.get(uid, []),
+        })
+    return out
+
+
 def _load_subscribers() -> list[dict[str, Any]]:
     subs: list[dict[str, Any]] = []
     raw_json = os.environ.get("CAIRN_SUBSCRIBERS_JSON", "").strip()
@@ -42,6 +77,7 @@ def _load_subscribers() -> list[dict[str, Any]]:
                 subs.extend(x for x in payload if isinstance(x, dict) and x.get("email"))
             elif isinstance(payload, dict) and isinstance(payload.get("subscribers"), list):
                 subs.extend(x for x in payload["subscribers"] if isinstance(x, dict) and x.get("email"))
+    subs.extend(_load_supabase_subscribers())
     deduped: dict[str, dict[str, Any]] = {}
     for entry in subs:
         email = str(entry.get("email", "")).strip().lower()
@@ -54,30 +90,58 @@ def _hash_email(email: str) -> str:
     return hashlib.sha256(email.strip().lower().encode("utf-8")).hexdigest()[:16]
 
 
+def _aor_matches_mover(aor: dict[str, Any], mover: dict[str, Any]) -> bool:
+    countries = [str(c).strip().lower() for c in (aor.get("countries") or []) if str(c).strip()]
+    keywords = [str(k).strip().lower() for k in (aor.get("keywords") or []) if str(k).strip()]
+    if not countries and not keywords:
+        return False
+    blob = " ".join([
+        str(mover.get("title") or ""),
+        str(mover.get("hypothesis") or ""),
+        str(mover.get("overview") or ""),
+        " ".join(str(x) for x in (mover.get("regions") or [])),
+        " ".join(str(x) for x in (mover.get("topics") or [])),
+    ]).lower()
+    return any(term in blob for term in countries + keywords)
+
+
 def evaluate_threshold_matches(
     rollup: dict[str, Any],
     subscriber: dict[str, Any],
     prior_scores: dict[str, float] | None = None,
 ) -> list[dict[str, Any]]:
-    """Return hypothesis shifts exceeding subscriber threshold within chosen regions/topics."""
+    """Return hypothesis shifts exceeding subscriber region/topic or custom AOR thresholds."""
     threshold = float(subscriber.get("threshold") or 0.20)
     sel_regions = set(subscriber.get("regions") or [])
     sel_topics = set(subscriber.get("topics") or [])
+    user_aors = [a for a in (subscriber.get("aors") or []) if isinstance(a, dict) and a.get("alert_enabled", True)]
     prior = prior_scores or {}
     matches: list[dict[str, Any]] = []
     for mover in rollup.get("hypothesis_movers") or []:
         cid = mover.get("id") or ""
+        cur = mover.get("current_score")
+        prev = prior.get(cid, mover.get("prior_score"))
+        if cur is None or prev is None:
+            continue
+        delta = round(float(cur) - float(prev), 3)
+
+        matched_aor_names = [str(a.get("name") or "AOR") for a in user_aors if _aor_matches_mover(a, mover)]
+        if matched_aor_names:
+            # Custom AOR thresholds can be specified on 0..10 scale (>=1.0) or normalized 0..1 scale.
+            best_thresh = min(
+                (float(a.get("alert_threshold") or 1.5) / 10.0 if float(a.get("alert_threshold") or 1.5) > 1.0 else float(a.get("alert_threshold") or 0.20))
+                for a in user_aors if _aor_matches_mover(a, mover)
+            )
+            if abs(delta) >= best_thresh:
+                matches.append({**mover, "evaluated_prior": prev, "evaluated_delta": delta, "matched_aors": matched_aor_names})
+                continue
+
         m_regions = set(mover.get("regions") or [])
         m_topics = set(mover.get("topics") or [])
         if sel_regions and "Global" not in sel_regions and not (m_regions & sel_regions):
             continue
         if sel_topics and not (m_topics & sel_topics):
             continue
-        cur = mover.get("current_score")
-        prev = prior.get(cid, mover.get("prior_score"))
-        if cur is None or prev is None:
-            continue
-        delta = round(float(cur) - float(prev), 3)
         if abs(delta) >= threshold:
             matches.append({**mover, "evaluated_prior": prev, "evaluated_delta": delta})
     return matches

@@ -52,6 +52,27 @@ const assert = require("node:assert/strict");
     assert.ok(savedProfile.regions.includes("Korean Peninsula"));
     assert.equal(savedProfile.threshold, 0.15);
 
+    // Switch to Account & Custom AORs tab inside modal, verify Auth UI & create custom AOR
+    await page.click('[data-subtab="aors"]');
+    await page.waitForSelector("#cairnAuthForm");
+    await page.fill("#aorNameInput", "Hormuz Test");
+    await page.fill("#aorCountriesInput", "iran");
+    await page.fill("#aorKeywordsInput", "hormuz, maritime");
+    await page.click("#cairnSaveAorBtn");
+    await page.waitForSelector("#cairnAorStatus");
+    const aorState = await page.evaluate(() => ({
+      list: JSON.parse(localStorage.getItem("cairn_custom_aors_v1") || "[]"),
+      active: window.CAIRN_PROFILE?.getActiveAor?.(),
+      quickSelect: document.getElementById("cairnQuickAorSelect")?.value || "",
+      cookieStillEmpty: document.cookie,
+    }));
+    assert.equal(aorState.list.length, 1);
+    assert.equal(aorState.active?.name, "Hormuz Test");
+    assert.ok(aorState.quickSelect, "Quick AOR select should reflect newly created AOR");
+    assert.equal(aorState.cookieStillEmpty, "");
+    await page.click('[data-activate-aor]');
+    assert.equal(await page.evaluate(() => window.CAIRN_PROFILE?.getActiveAor?.()), null);
+
     // Close modal & test bottom footer Traffic & Privacy trigger
     await page.click("#cairnCloseModalBtn");
     await page.click("#cairnFooterPrivacyBtn");
