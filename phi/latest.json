@@ -1,71 +1,308 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-13T05:53:20.157448Z",
-  "source_build_generated_at": "2026-12-13T05:44:45+00:00",
+  "generated_at": "2026-12-13T21:58:17.733251Z",
+  "source_build_generated_at": "2026-12-13T21:44:53+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "An observable independent verification step would be to monitor satellite imagery for evidence of troop movements and clashes near the Ethiopia-Eritrea border. This would help distinguish between internal fighting and cross-border escalation."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "An observable independent verification step would be to confirm the presence of Tigrayan forces in the reported areas of conflict. This would help distinguish between internal Ethiopian conflict and a new Ethiopia–Eritrea war."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "observation": "Ethiopia - Level 3: Reconsider Travel",
+          "verification_step": "Monitor travel advisories and restrictions for changes that may indicate escalating tensions or conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "observation": "Eritrea - Level 2: Exercise Increased Caution",
+          "verification_step": "Monitor travel advisories and restrictions for changes that may indicate escalating tensions or conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:083ac1822187cd201c55",
+          "observation": "GDACS Orange DR: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+          "verification_step": "Monitor drought conditions and humanitarian crises in the region, as these may exacerbate tensions and lead to conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:8c482b4ab2dda7491f99",
+          "observation": "Voidly Censorship Index: Eritrea (ER) score 44/100 (medium; Web Access)",
+          "verification_step": "Monitor internet censorship levels and access to information in Eritrea, as these may impact the ability to report on or respond to conflict.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "b0ab1ba5c86eec9a3e4bcde0ab5adb9bfd28f8a8760972a43d2a31095e2d0383",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:f3c000f5d4ff2dd71268",
+          "family_title": "iso:ER · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-09T04:43:54+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-10T08:14:20+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:34968c9af7a42fef4721",
+          "family_title": "iso:ET · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:8c482b4ab2dda7491f99",
+          "family_title": "Voidly Censorship Index: Eritrea (ER) score 44/100 (medium; Web Access)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#ER",
+              "title": "Voidly Censorship Index: Eritrea (ER) score 44/100 (medium; Web Access)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2026-12-11T07:43:18Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:083ac1822187cd201c55",
+          "family_title": "GDACS Orange DR: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://www.gdacs.org/contentdata/resources/DR/1027450/cap_1027450.xml",
+              "title": "GDACS Orange DR: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+              "provider": "gdacs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-10T08:14:20Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "cc920853449604d0ebbb6b3356b5e79f5cabe002a95cd496131658be7e220271",
+      "model_generated_at": "2026-12-13T21:45:51.621470Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Spillover and possible interstate escalation",
-          "discriminator": "An observable independent verification step would be to monitor for any increase in cross-border incidents or military movements that could indicate an escalation of tensions between Ethiopia and Sudan."
+          "meaning": "The situation between Ethiopia and Sudan may escalate beyond their borders, potentially leading to conflict between the two nations.",
+          "discriminator": "Monitor for any increase in military activity or border skirmishes between Ethiopia and Sudan."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Diplomatic retaliation and information campaigns in the context of existing internal conflicts rather than a decision for interstate war.",
-          "discriminator": "An observable independent verification step would be to analyze the content and timing of diplomatic communications and information campaigns to determine if they are primarily aimed at internal conflict dynamics rather than interstate conflict."
+          "meaning": "The tensions between Ethiopia and Sudan are likely rooted in internal conflicts within each country, with diplomatic actions serving as a response rather than a direct cause for interstate conflict.",
+          "discriminator": "Investigate the internal conflicts within Ethiopia and Sudan to determine if diplomatic actions are a response to these conflicts."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:839d260ba55ede052dcd377d",
-          "observation": "Reciprocal consular closures could be a sign of escalating tensions or a diplomatic response to an incident, which may support the hypothesis of interstate escalation or retaliation in the context of internal conflicts, respectively. Independent verification would involve confirming the closure of consulates and assess",
-          "verification_step": "Confirm consulate closures and assess reasons through diplomatic channels or official statements.",
+          "observation": "Diplomatic relations between Ethiopia and Sudan have deteriorated, as evidenced by reciprocal consular closures. This could indicate a worsening of relations that may lead to interstate conflict if not managed diplomatically.",
+          "verification_step": "Confirm the closure of consulates in both countries and assess the current diplomatic dialogue between them.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:07ef2400009e244b5b965566",
-          "observation": "Accusations about drone support could indicate a form of retaliation or an escalation of tensions. Independent verification would involve investigating the claims of drone support, including the origin, purpose, and impact of the alleged drone activity.",
-          "verification_step": "Investigate claims of drone support, including origin, purpose, and impact.",
+          "observation": "There are accusations of drone support between Ethiopia and Sudan. This could be a factor in escalating tensions and potentially leading to interstate conflict.",
+          "verification_step": "Investigate the claims of drone support and determine if there is any evidence of such support being exchanged between the two countries.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:dc65a7d9402cdf6c0d0a",
-          "observation": "The lack of Wiki edits related to Port Sudan suggests there may not be significant public attention or media coverage on this topic, which could indicate that the situation is not escalating or that it is being managed quietly. Independent verification would involve monitoring Wiki edits and media coverage for any chan",
-          "verification_step": "Monitor Wiki edits and media coverage for changes in public attention.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:d89582c09f07b02997c198f2eb9e",
-          "observation": "The absence of Wiki edits related to Port Sudan could suggest that there is no significant public attention or media coverage on this topic, which could indicate that the situation is not escalating or that it is being managed quietly. Independent verification would involve monitoring Wiki edits and media coverage for",
-          "verification_step": "Monitor Wiki edits and media coverage for changes in public attention.",
+          "observation": "There have been no Wiki edits related to Port Sudan in the last 24 hours, suggesting that there may not be significant public discourse or media coverage about the situation there.",
+          "verification_step": "Monitor Wiki edits and media coverage related to Port Sudan to assess the level of public discourse and media attention.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
-          "observation": "The protective notice for Ethiopia could be a response to an incident or a general precautionary measure. Independent verification would involve assessing the reasons behind the protective notice through official statements or travel advisories.",
-          "verification_step": "Assess reasons behind protective notice through official statements or travel advisories.",
+          "observation": "Ethiopia has issued a Level 3 protective notice advising against travel to Sudan, indicating a heightened level of concern for safety in Sudan.",
+          "verification_step": "Assess the current situation in Sudan to determine if the protective notice is warranted.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:126e71c214b5b73731b76651a60b",
-          "observation": "The protective notice for Sudan could be a response to an incident or a general precautionary measure. Independent verification would involve assessing the reasons behind the protective notice through official statements or travel advisories.",
-          "verification_step": "Assess reasons behind protective notice through official statements or travel advisories.",
+          "observation": "Sudan has issued a Level 4 protective notice advising against travel to Ethiopia, suggesting a significant level of concern for safety in Ethiopia.",
+          "verification_step": "Assess the current situation in Ethiopia to determine if the protective notice is warranted.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -139,21 +376,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:d89582c09f07b02997c198f2eb9e",
-          "family_title": "Wiki edits (Port Sudan): 0 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
-              "title": "Wiki edits (Port Sudan): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:dc65a7d9402cdf6c0d0a",
           "family_title": "Wiki edits (Port Sudan): 0 in 24h (1 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -169,274 +391,19 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "23f4deb07dc16c5482d4c8d04c272ecb7d1a0f43615a0864ed3726f723827a0a",
-      "model_generated_at": "2026-12-13T04:34:23.990924Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "f53c6a4fded6f5977ff8125725ff29003d36e2e314e05168cdd1b704ed18179d",
+      "model_generated_at": "2026-12-13T21:45:51.621470Z",
+      "cache_status": "fresh_inference"
     },
     "afpak": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The FCDO's travel advisories against all travel within 10 miles of the Pakistan-Afghanistan border and within 5 miles of the Pakistan-India border suggest a heightened security concern that could be indicative of an ongoing conflict or insurgency activity.",
-          "discriminator": "A sudden increase in the number of travel advisories issued by FCDO for the Pakistan-Afghanistan border region compared to historical data could indicate a new escalation in cross-border conflict."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The advisories against travel near the Pakistan-India border, with exceptions for specific routes and ceremonies, may reflect targeted counterinsurgency efforts rather than a full-scale conventional interstate war.",
-          "discriminator": "Evidence of targeted strikes or security measures near the Pakistan-India border, as opposed to widespread advisories against all travel in the region, could support the hypothesis of counterinsurgency actions."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "transport_or_unclassified_error",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "observation": "The presence of a protective notice for Afghanistan suggests a significant security concern that could be related to the hypotheses of cross-border conflict or counterinsurgency actions.",
-          "verification_step": "Review historical travel advisories for Afghanistan to determine if there has been a recent increase in protective notices.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:a9f047aae28bd835558bd0e8d085",
-          "observation": "The advisories against travel near the Pakistan-India border, with exceptions for specific routes, may indicate targeted security measures rather than a general conflict.",
-          "verification_step": "Investigate the specific routes and ceremonies that are exceptions to the travel advisories to understand the nature of the security concerns.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 2,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
-          "family_title": "Border mortar and drone strike accusations",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
-              "title": "Border mortar and drone strike accusations",
-              "provider": "CFR Global Conflict Tracker",
-              "first_observed_at": "2026-10-29"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:ad91751fcec87bbd7b0bea0d",
-          "family_title": "Emergency rule in Khyber Pakhtunkhwa",
-          "family_mechanism": "Institutional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
-              "title": "Emergency rule in Khyber Pakhtunkhwa",
-              "provider": "CFR Global Conflict Tracker",
-              "first_observed_at": "2026-10-11"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:b5a9a71b3f21e78be30d",
-          "family_title": "iso:AF · connectivity / anomaly",
-          "family_mechanism": "internet_reachability",
-          "source_health": "stale_or_unavailable",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-06T00:55:44+00:00"
-            },
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-06T17:48:43+00:00"
-            },
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-09T04:43:54+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:1833cf6feba95cd0392eb53517ca",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-10",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:a9f047aae28bd835558bd0e8d085",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 9.1% bad aircraft (59 active hexes)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-11",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 9.1% bad aircraft (59 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "family_title": "Afghanistan - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
-              "title": "Afghanistan - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:3ef0335aa391a59c3ad47c1f55f9",
-          "family_title": "Pakistan",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gov.uk/foreign-travel-advice/pakistan",
-              "title": "Pakistan",
-              "provider": "official",
-              "first_observed_at": "2026-11-18T20:34:35Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:f484cbeac74a33ff4c3f2c3b25ac",
-          "family_title": "Pakistan - Level 3: Reconsider Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
-              "title": "Pakistan - Level 3: Reconsider Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:4e3264eab03b571b2a97",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 9.1% bad aircraft (59 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-11",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 9.1% bad aircraft (59 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:04e03336c51d0b1560d4",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-10",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:3189459371c640a328bc",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (52 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-09",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (52 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-10T13:37:11Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:b7d94feb9c985aef27c8",
-          "family_title": "IODA detected connectivity anomaly: country AF",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-10T08:14:20Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:8667d2d770aca3f4cfed",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 8.1% bad aircraft (56 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-07",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 8.1% bad aircraft (56 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-09T17:55:30Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:85bd286e8529c0bb3817",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 5.8% bad aircraft (44 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-08",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 5.8% bad aircraft (44 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-09T17:55:30Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "a3a65ba68837bdc2bd76bbf9f96ee194678ab5a6ddfd1ebf0b17aabe3ca36a4b",
-      "model_generated_at": "2026-12-13T05:46:11.789947Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "e76795db333b19027f22493effdcab02417e0deee5417a8f4e989c8215702772",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -750,13 +717,13 @@
         {
           "evidence_key": "dossier:087124e2a731652ec6bcfa21",
           "observation": "NATO finds no imminent conventional threat",
-          "verification_step": "Monitor NATO's official statements and press releases for any changes in their assessment of conventional threats.",
+          "verification_step": "Monitor NATO's official statements and reports for any changes in threat assessment.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:9b9b732e9f1e4d9a1e51095d88aa",
           "observation": "Poland - Level 1: Exercise Normal Precautions",
-          "verification_step": "Observe Poland's official communications and public advisories for any indications of escalated tensions or defensive measures.",
+          "verification_step": "Observe Poland's security measures and public announcements for any escalation or de-escalation.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -830,16 +797,16 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:fce163ee19967a8f29d41843318e",
-          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.9% bad aircraft (96 active hexes)",
+          "evidence_key": "beh:810dba4340e3bd65449d944205fe",
+          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (108 active hexes)",
           "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-10",
-              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.9% bad aircraft (96 active hexes)",
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-12",
+              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (108 active hexes)",
               "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -980,61 +947,46 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:246b5db5c13a65df9b906f099c53",
-          "family_title": "Wiki edits (Kaliningrad): 1 in 24h (3 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
-              "title": "Wiki edits (Kaliningrad): 1 in 24h (3 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:48e880359d7eb20d269f9873163c",
-          "family_title": "Wiki edits (Kerch Strait): 0 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
-              "title": "Wiki edits (Kerch Strait): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:65a8d7fc08b6cb174a089e4569dd",
-          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
-              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:cc1422917ffa0316605c",
-          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+          "family_title": "Wiki edits (Suwałki Gap): 1 in 24h (1 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
               "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
-              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+              "title": "Wiki edits (Suwałki Gap): 1 in 24h (1 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:3b28ae4ea19605b81273",
+          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (108 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-12",
+              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 9.2% bad aircraft (108 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-13T09:12:34Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:d8d323338b3251dd6633",
+          "family_title": "Wiki edits (Kaliningrad): 0 in 24h (3 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
+              "title": "Wiki edits (Kaliningrad): 0 in 24h (3 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1070,21 +1022,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:d8d323338b3251dd6633",
-          "family_title": "Wiki edits (Kaliningrad): 2 in 24h (3 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
-              "title": "Wiki edits (Kaliningrad): 2 in 24h (3 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:7f06ffbe828fe040c64b",
           "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 7.9% bad aircraft (96 active hexes)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1098,25 +1035,10 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:1312c91375b5d96969a7",
-          "family_title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 8.9% bad aircraft (102 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-09",
-              "title": "GPSJam Baltic / Kaliningrad / Suwalki corridor: 8.9% bad aircraft (102 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-10T13:37:11Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "42e8f4ddfbc1f34839224033eb28087f003f0f94538e9e092355336a04f8a79b",
-      "model_generated_at": "2026-12-13T05:46:11.789947Z",
+      "input_sha256": "3a6e86616a89061b58a804ada1e2c4d1520d922eb4bb48577622a8e71e9d6485",
+      "model_generated_at": "2026-12-13T21:45:51.621470Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
@@ -1124,51 +1046,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict between Iran and other parties.",
-          "discriminator": "An observable independent verification step would be to monitor for an increase in military engagements or escalations in the region."
+          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the region.",
+          "discriminator": "An observable independent verification step would be to monitor for an increase in military activity or incidents in the region that are not isolated events but part of a larger pattern of escalation."
         },
         {
           "hypothesis_index": 1,
           "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
-          "discriminator": "An observable independent verification step would be to monitor for targeted strikes or military movements that do not indicate a broader campaign."
+          "discriminator": "An observable independent verification step would be to track any new military exercises or strikes that are localized and do not indicate a broader escalation."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "Warnings to partners and force reinforcement could indicate preparation for wider conflict escalation, but this is not definitive evidence of such escalation occurring.",
-          "verification_step": "Monitor for increased military activity or engagements in the region.",
+          "observation": "Warnings to partners and force reinforcement could indicate preparation for a wider escalation in armed conflict, but this alone does not confirm it as a new theater-wide campaign is not indicated in the evidence provided.",
+          "verification_step": "Monitor for any new military exercises or strikes that are localized and do not indicate a broader escalation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "The U.S.–Iran Hormuz agreement by December 31 could suggest a de-escalation or a temporary halt in hostilities, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any breaches of the agreement or continuation of hostilities.",
+          "observation": "U.S.–Iran Hormuz agreement by December 31 suggests a market expectation of a potential escalation, but this does not confirm it as a new theater-wide campaign.",
+          "verification_step": "Monitor for any new military exercises or strikes that are localized and do not indicate a broader escalation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "observation": "The U.S.–Iran Hormuz agreement by November 30 could suggest a de-escalation or a temporary halt in hostilities, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any breaches of the agreement or continuation of hostilities.",
+          "observation": "U.S.–Iran Hormuz agreement by November 30 suggests a market expectation of a potential escalation, but this does not confirm it as a new theater-wide campaign.",
+          "verification_step": "Monitor for any new military exercises or strikes that are localized and do not indicate a broader escalation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "family:ac750d598ca5ecfbcc9f",
-          "observation": "The currency stress in Israel could be related to regional tensions, but it does not directly indicate the presence or absence of conflict escalation.",
-          "verification_step": "Monitor for any correlation between currency stress and military activities in the region.",
+          "observation": "ECB FX USD/ILS +1.17% on 2026-12-11 (+1.67σ) — Israel indicates currency stress, which could be related to economic impacts of conflict but does not confirm a new theater-wide campaign.",
+          "verification_step": "Monitor for any new military exercises or strikes that are localized and do not indicate a broader escalation.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "family:3354f4f0e13d6d1b5191",
-          "observation": "The lack of Wiki edits related to the Strait of Hormuz could indicate a decrease in public attention or awareness, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any increase in public attention or awareness related to the Strait of Hormuz.",
+          "evidence_key": "beh:3081f2fe1b580230b787c52f04af",
+          "observation": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.9% bad aircraft (60 active hexes) indicates GNSS interference, which could be related to military activity but does not confirm a new theater-wide campaign.",
+          "verification_step": "Monitor for any new military exercises or strikes that are localized and do not indicate a broader escalation.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "family:d2a42d8b441abb576405",
-          "observation": "The lack of Wiki edits related to the Strait of Hormuz could indicate a decrease in public attention or awareness, but it does not confirm the absence of conflict.",
-          "verification_step": "Monitor for any increase in public attention or awareness related to the Strait of Hormuz.",
+          "evidence_key": "beh:ff10c49e3d51c6f0142b00e557c3",
+          "observation": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.3% bad aircraft (57 active hexes) indicates GNSS interference, which could be related to military activity but does not confirm a new theater-wide campaign.",
+          "verification_step": "Monitor for any new military exercises or strikes that are localized and do not indicate a broader escalation.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1212,10 +1134,25 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:3b95efa9158a055ee0af",
+          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-13T09:12:34+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "family:3354f4f0e13d6d1b5191",
           "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
-          "source_health": "current_partial",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
@@ -1242,21 +1179,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "family:d2a42d8b441abb576405",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-11T07:43:18+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:3081f2fe1b580230b787c52f04af",
           "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.9% bad aircraft (60 active hexes)",
           "family_mechanism": "gnss_interference",
@@ -1272,16 +1194,16 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:dcd6ac47f80faf72f115bf09c2f5",
-          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.1% bad aircraft (103 active hexes)",
+          "evidence_key": "beh:ff10c49e3d51c6f0142b00e557c3",
+          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.3% bad aircraft (57 active hexes)",
           "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-10",
-              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 11.1% bad aircraft (103 active hexes)",
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-12",
+              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.3% bad aircraft (57 active hexes)",
               "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1347,6 +1269,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:098e83da49a22145ce3c",
+          "family_title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.3% bad aircraft (57 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-12",
+              "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 7.3% bad aircraft (57 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-13T09:12:34Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:642142630ad92385a4d3",
           "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1356,7 +1293,7 @@
               "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
               "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1437,60 +1374,60 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "d2c874a4294c9066a220e4aa0004cbe93a582a66d5a9f20edbb687120b3ecb5f",
-      "model_generated_at": "2026-12-13T04:34:23.990924Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "886cdf909944604d4b5a2331ec7e904b9f78c7829ef3b7d6de87330dde16219e",
+      "model_generated_at": "2026-12-13T21:45:51.621470Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The first hypothesis suggests that there is a blockade, quarantine, or a major armed attack occurring in Taiwan.",
-          "discriminator": "An observable independent verification step would be to monitor and analyze international shipping and military movements in the Taiwan Strait and Bashi Channel corridors for unusual activity or congestion."
+          "meaning": "The first hypothesis suggests that there is a blockade, quarantine, or a major armed attack occurring in Taiwan. This would imply significant military or governmental action that restricts movement or access to the region.",
+          "discriminator": "An observable independent verification step would be to monitor international shipping and military movements in the Taiwan Strait and Bashi Channel corridors. A sudden increase in military presence or a blockade would be observable through satellite imagery or reports from international shipping companies."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The second hypothesis posits that there is persistent coercive activity in Taiwan without a decision to initiate a blockade.",
-          "discriminator": "An observable independent verification step would be to monitor and analyze the frequency and nature of coast guard incursions into Taiwan's territorial waters for unusual activity."
+          "meaning": "The second hypothesis posits that there is persistent coercive activity without a decision to initiate a blockade. This implies ongoing pressure or interference that does not necessarily involve a formal blockade but could still significantly impact the region's operations.",
+          "discriminator": "An observable independent verification step would be to monitor for unusual or persistent interference in GPS signals specifically in the Taiwan Strait and Bashi Channel corridors. A consistent pattern of GPS interference without a corresponding increase in military presence would support this hypothesis."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
-          "observation": "Taiwan - Level 1: Exercise Normal Precautions",
-          "verification_step": "Monitor Taiwan's official communications for any changes in their level of precautionary measures.",
+          "observation": "Taiwan - Level 1: Exercise Normal Precautions. This suggests that Taiwan is taking normal precautions, which could indicate that there is no immediate threat or blockade, but it does not confirm or deny the presence of coercive activity or a blockade decision.",
+          "verification_step": "Monitor Taiwan's official communications for any changes in their level of precaution, which could indicate a change in the situation.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:55701644f3a9801a0e03",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes). This indicates no reported GPS interference from aircraft, which could suggest that there is no coercive activity involving aircraft in the region.",
+          "verification_step": "Continue to monitor for GPS interference from aircraft in the Taiwan Strait and Bashi Channel corridors.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:a39be420d27ffbd135d4",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
-          "verification_step": "Analyze GPS data for unusual aircraft activity in the Taiwan Strait and Bashi Channel corridors.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:f0788d91afa9f1aea575",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
-          "verification_step": "Compare GPS data over time to identify any increase in bad aircraft activity in the Taiwan Strait and Bashi Channel corridors.",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). This indicates a very low level of GPS interference from aircraft, which could suggest minimal coercive activity involving aircraft in the region.",
+          "verification_step": "Continue to monitor for GPS interference from aircraft in the Taiwan Strait and Bashi Channel corridors.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:46bbe8dc9a8192a437593e81e190",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)",
-          "verification_step": "Investigate the source and nature of the GPS interference in the Taiwan Strait and Bashi Channel corridors.",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes). This indicates a very low level of GPS interference from aircraft, which could suggest minimal coercive activity involving aircraft in the region.",
+          "verification_step": "Continue to monitor for GPS interference from aircraft in the Taiwan Strait and Bashi Channel corridors.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "beh:68e98393c6db134869c53ceb8834",
-          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
-          "verification_step": "Monitor for any changes in GPS interference patterns in the Taiwan Strait and Bashi Channel corridors.",
+          "evidence_key": "beh:ae1e0a3a059e396ed44b85d2019e",
+          "observation": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes). This indicates no reported GPS interference from aircraft, which could suggest that there is no coercive activity involving aircraft in the region.",
+          "verification_step": "Continue to monitor for GPS interference from aircraft in the Taiwan Strait and Bashi Channel corridors.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:78d5020eeb43e1cf06c7",
-          "observation": "Taipower nationwide publicly reported current electricity load",
-          "verification_step": "Analyze Taiwan's electricity load data for any unusual patterns or spikes that could indicate increased activity.",
+          "observation": "Taipower nationwide publicly reported current electricity load. This suggests that there is no significant disruption to Taiwan's electricity supply, which could indicate that there is no major coercive activity affecting the region's infrastructure.",
+          "verification_step": "Monitor Taiwan's electricity supply for any significant disruptions or changes in load.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1534,6 +1471,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:3c2530f12136b0fc607d",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "grid_load",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-13T09:12:34+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:db1530fb062680918b40",
+          "family_title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
+          "family_mechanism": "information_controls",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#CN",
+              "title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2026-12-13T09:12:34+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "family:70683a713d4e32d85876",
           "family_title": "Taipower nationwide publicly reported current electricity load",
           "family_mechanism": "grid_load",
@@ -1567,28 +1534,13 @@
           "evidence_key": "family:74f196051f338f85e3d1",
           "family_title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
           "family_mechanism": "information_controls",
-          "source_health": "current_partial",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://voidly.ai/censorship-index#CN",
               "title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
               "provider": "voidly_censorship",
               "first_observed_at": "2026-12-12T02:39:38+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:2238e58dac93e14e434e",
-          "family_title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
-          "family_mechanism": "information_controls",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://voidly.ai/censorship-index#CN",
-              "title": "Voidly Censorship Index: China (CN) score 57/100 (high; Signal, Tor, WhatsApp, Telegram, Web Access)",
-              "provider": "voidly_censorship",
-              "first_observed_at": "2026-12-11T07:43:18+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1609,16 +1561,16 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:68e98393c6db134869c53ceb8834",
+          "evidence_key": "beh:ae1e0a3a059e396ed44b85d2019e",
           "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
           "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-10",
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-12",
               "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
               "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1684,31 +1636,31 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:07d57359c5d8e7b8c4c6db208f0d",
-          "family_title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
+          "evidence_key": "history:3216f31140c56805b60a",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://en.wikipedia.org/wiki/Kinmen",
-              "title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:64e5c651d3ac78f0aa13b36aea37",
-          "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
+          "evidence_key": "history:55701644f3a9801a0e03",
+          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
-              "title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-12",
+              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1723,22 +1675,22 @@
               "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
               "title": "Taipower nationwide publicly reported current electricity load",
               "provider": "tw_power",
-              "first_observed_at": "2026-12-12T18:34:19Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:3216f31140c56805b60a",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "evidence_key": "history:ed556ebc735247a9e242",
+          "family_title": "Wiki edits (Kinmen): 1 in 24h (1 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4134",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-12T18:34:19Z"
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 1 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1753,7 +1705,7 @@
               "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
               "title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1772,41 +1724,11 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:ed556ebc735247a9e242",
-          "family_title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kinmen",
-              "title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f0788d91afa9f1aea575",
-          "family_title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-10",
-              "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.0% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "1a33bb5f015a630e57637b3f6c43dd1f118bb7c0020580d74eabf3ae7731845f",
-      "model_generated_at": "2026-12-13T04:34:23.990924Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "0f650492e26a03864e2f0bf07038ac6a786e8ab056de2c1ce95db2941922272c",
+      "model_generated_at": "2026-12-13T21:45:51.621470Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
@@ -1819,7 +1741,7 @@
         {
           "hypothesis_index": 1,
           "meaning": "Testing and political coercion rather than attack execution.",
-          "discriminator": "Observation of a protective notice level 1 issued by South Korea, suggesting a precautionary stance rather than an active conflict."
+          "discriminator": "Observation of low GPS interference levels in the DMZ corridor, suggesting non-military testing or political maneuvers."
         }
       ],
       "evaluations": [],
@@ -1827,37 +1749,37 @@
         {
           "evidence_key": "beh:20f26a7114bdc8113b1ebbd2f872",
           "observation": "Increased GPS interference in the DMZ corridor, indicating potential military activity or conflict.",
-          "verification_step": "Monitor GPS signal quality and interference levels in the DMZ corridor for sudden changes or patterns indicative of military maneuvers.",
+          "verification_step": "Monitor GPS interference levels in the DMZ corridor for sudden increases or patterns indicative of military activity.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "beh:d778da214961d0d423664289629b",
-          "observation": "Increased GPS interference in the DMZ corridor, indicating potential military activity or conflict.",
-          "verification_step": "Monitor GPS signal quality and interference levels in the DMZ corridor for sudden changes or patterns indicative of military maneuvers.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:1eaf5c4ec80b3408f4e8",
-          "observation": "Increased GPS interference in the DMZ corridor, indicating potential military activity or conflict.",
-          "verification_step": "Monitor GPS signal quality and interference levels in the DMZ corridor for sudden changes or patterns indicative of military maneuvers.",
+          "evidence_key": "beh:6cb6002e8c3cdcb5798799c9e5e6",
+          "observation": "Low GPS interference levels in the DMZ corridor, suggesting non-military testing or political maneuvers.",
+          "verification_step": "Monitor GPS interference levels in the DMZ corridor for low or stable levels, indicative of non-military activities.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:5edda9300590d74c4424",
-          "observation": "Increased GPS interference in the DMZ corridor, indicating potential military activity or conflict.",
-          "verification_step": "Monitor GPS signal quality and interference levels in the DMZ corridor for sudden changes or patterns indicative of military maneuvers.",
+          "observation": "Case-linked history; provisional association only.",
+          "verification_step": "Review historical GPS interference data in the DMZ corridor for patterns that correlate with past incidents of border clashes or political coercion.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:73d02ed43a4603e95722",
-          "observation": "Increased GPS interference in the DMZ corridor, indicating potential military activity or conflict.",
-          "verification_step": "Monitor GPS signal quality and interference levels in the DMZ corridor for sudden changes or patterns indicative of military maneuvers.",
+          "observation": "Case-linked history; provisional association only.",
+          "verification_step": "Review historical GPS interference data in the DMZ corridor for patterns that correlate with past incidents of border clashes or political coercion.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:f2c92ff89dd273bb560c",
+          "observation": "Case-linked history; provisional association only.",
+          "verification_step": "Review historical GPS interference data in the DMZ corridor for patterns that correlate with past incidents of border clashes or political coercion.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:099584c782d6318a83638d3767c7",
-          "observation": "South Korea has issued a Level 1 protective notice, suggesting a precautionary stance rather than an active conflict.",
-          "verification_step": "Review official communications and protective notices issued by South Korean authorities for any changes in the level of precautionary measures.",
+          "observation": "South Korea - Level 1: Exercise Normal Precautions.",
+          "verification_step": "Monitor official travel advisories and protective notices issued by South Korea for changes in level of precautions that may indicate escalating tensions.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1922,21 +1844,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "family:69700e871223ce223213",
-          "family_title": "ECB FX USD/KRW +0.21% on 2026-12-10 (+1.37σ) — South Korea",
-          "family_mechanism": "currency_stress",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://www.frankfurter.app/",
-              "title": "ECB FX USD/KRW +0.21% on 2026-12-10 (+1.37σ) — South Korea",
-              "provider": "fx_stress",
-              "first_observed_at": "2026-12-11T07:43:18+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:20f26a7114bdc8113b1ebbd2f872",
           "family_title": "GPSJam Korean Peninsula / DMZ corridor: 1.1% bad aircraft (0 active hexes)",
           "family_mechanism": "gnss_interference",
@@ -1952,16 +1859,16 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:d778da214961d0d423664289629b",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.2% bad aircraft (0 active hexes)",
+          "evidence_key": "beh:6cb6002e8c3cdcb5798799c9e5e6",
+          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
           "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-10",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.2% bad aircraft (0 active hexes)",
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-12",
+              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
               "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2012,31 +1919,16 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:327373b577a552eeb65cb2131bf1",
-          "family_title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Panmunjom",
-              "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f410465482cce65e1736",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
+          "evidence_key": "history:f2c92ff89dd273bb560c",
+          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4766",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-12T18:34:19Z"
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-12",
+              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.0% bad aircraft (0 active hexes)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2051,7 +1943,22 @@
               "url": "https://en.wikipedia.org/wiki/Panmunjom",
               "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-12T02:39:38Z"
+              "first_observed_at": "2026-12-13T09:12:34Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:f410465482cce65e1736",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4766",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-13T09:12:34Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2100,25 +2007,10 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:1eaf5c4ec80b3408f4e8",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.1% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-09",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.1% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-10T13:37:11Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "f02e65c69d55de80f74b29dfa16bcafb23a8ac276732267575c2da603f54b64a",
-      "model_generated_at": "2026-12-13T05:46:11.789947Z",
+      "input_sha256": "9726a38bc6a4b7d2de18f19eb2d92bc71f928f65a750bfab991e2db42df606da",
+      "model_generated_at": "2026-12-13T21:45:51.621470Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -2260,8 +2152,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 6,
-    "new_provisional": 3,
+    "reused": 3,
+    "new_provisional": 6,
     "failed": 1
   }
 }
