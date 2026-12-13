@@ -128,6 +128,25 @@ class TestWeeklyRollupAndNotifications(unittest.TestCase):
         sub_other_region = {**sub_match, "regions": ["Korean Peninsula"]}
         self.assertEqual(evaluate_threshold_matches(rollup, sub_other_region), [])
 
+        # Custom Supabase user AORs match by country/keyword & 10-point alert_threshold
+        sub_custom_aor = {
+            "email": "aor@example.org",
+            "regions": ["Korean Peninsula"],
+            "topics": ["OSINT Social Radar"],
+            "threshold": 0.90,
+            "aors": [{
+                "name": "Gulf Maritime Watch",
+                "countries": ["iran"],
+                "keywords": ["hormuz"],
+                "alert_enabled": True,
+                "alert_threshold": 2.5,
+            }],
+        }
+        aor_hits = evaluate_threshold_matches(rollup, sub_custom_aor)
+        self.assertEqual(len(aor_hits), 1)
+        self.assertEqual(aor_hits[0]["id"], "iran_gulf")
+        self.assertIn("Gulf Maritime Watch", aor_hits[0]["matched_aors"])
+
 
 if __name__ == "__main__":
     unittest.main()

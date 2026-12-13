@@ -53,6 +53,8 @@ jobs:
           CAIRN_SUBSCRIBERS_JSON: ${{ secrets.CAIRN_SUBSCRIBERS_JSON }}
           CAIRN_SUBSCRIBERS_ENDPOINT: ${{ secrets.CAIRN_SUBSCRIBERS_ENDPOINT }}
           CAIRN_SUBSCRIBERS_TOKEN: ${{ secrets.CAIRN_SUBSCRIBERS_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -60,6 +62,14 @@ jobs:
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
         run: |
+          python - <<'PY' || true
+          import json, pathlib, urllib.request
+          cfg = json.loads(pathlib.Path("data/site_integrations.json").read_text(encoding="utf-8")).get("supabase") or {}
+          u, k = cfg.get("url"), cfg.get("publishable_key")
+          if u and k:
+              req = urllib.request.Request(f"{u}/auth/v1/health", headers={"apikey": k})
+              urllib.request.urlopen(req, timeout=10).read()
+          PY
           mode="threshold-alerts"
           if [ "${{ github.event_name }}" = "schedule" ]; then
             mode="weekly-rollup"

@@ -260,19 +260,38 @@ function dayWindow(){
   return {start:clamp(state.startDay,state.minDay,state.maxDay),
           end:clamp(state.endDay,state.minDay,state.maxDay)};
 }
+function activeAor(){
+  return window.CAIRN_PROFILE?.getActiveAor?.()||null;
+}
+function aorAllows(aor,opts){
+  if(!aor||typeof window.CAIRN_PROFILE?.matchesAor!=="function")return true;
+  return window.CAIRN_PROFILE.matchesAor(aor,opts);
+}
+function aorBannerHtml(aor, count){
+  if(!aor)return "";
+  return '<div class="cairn-active-aor-banner" id="atlasAorBanner"><span>AOR: <strong>'+safe(aor.name)+'</strong> ('+count+' shown)</span><button type="button" id="clearAtlasAorBtn">Show Global</button></div>';
+}
 function currentReports(){
   const {start,end}=dayWindow();
-  return state.atlas.reports.filter(r=>{const d=dayNum(r.date);return d!==null&&d>=start&&d<=end;});
+  const aor=activeAor();
+  return state.atlas.reports.filter(r=>{
+    const d=dayNum(r.date);
+    if(d===null||d<start||d>end)return false;
+    return aorAllows(aor,{text:[r.title,r.place,r.source,r.case_hint].join(" "),lon:r.lon,lat:r.lat,severity:r.severity||"low",mode:r.source_mode||r.source||""});
+  });
 }
 function selectedHotspots(){
   const a=state.atlas?.hotspots||[];
+  const aor=activeAor();
   return a.filter(h=>(state.severity==="all"||h.severity===state.severity)
-                   &&(!$("changedOnly").checked||h.new_evidence||frictionIsReview(h.id)));
+                   &&(!$("changedOnly").checked||h.new_evidence||frictionIsReview(h.id))
+                   &&aorAllows(aor,{text:[h.name,h.country,h.summary,h.id].join(" "),lon:h.lon,lat:h.lat,severity:h.severity||"watch"}));
 }
 function selectedGlobeEvents(){
   const list=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
   const {start,end}=dayWindow();
   const hasRange=state.maxDay>0&&state.maxDay>=state.minDay;
+  const aor=activeAor();
   return list.filter(e=>{
     if(state.severity!=="all"&&e.severity!==state.severity)return false;
     if($("changedOnly").checked&&!(e.fresh||e.severity==="high"||e.severity==="active"||e.severity==="critical"))return false;
@@ -280,7 +299,7 @@ function selectedGlobeEvents(){
       const d=eventDayNum(e);
       if(d!==null&&(d<start||d>end))return false;
     }
-    return true;
+    return aorAllows(aor,{text:[e.title,e.category,e.provider,e.detail].join(" "),lon:e.lon,lat:e.lat,severity:e.severity||"low",mode:e.provider||e.category||""});
   });
 }
 function drawFrame(timestamp){
@@ -1922,8 +1941,16 @@ function renderGlobeEventsList(){
   }
   $("watchCount").textContent="("+evs.length+")";
   $("watchFoot").textContent="Global signals grouped by Critical, Active, Escalation, Watch, and Other signals · centroid precision labeled.";
+  const aor=activeAor();
+  if(aor){
+    const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,evs.length);
+    if(ban.firstElementChild)list.appendChild(ban.firstElementChild);
+    list.querySelector("#clearAtlasAorBtn")?.addEventListener("click",()=>{void window.CAIRN_PROFILE?.setActiveAor?.(null);});
+  }
   if(!evs.length){
-    list.innerHTML='<p class="empty">No plotted global signals match the active severity filter.</p>';
+    const emptyMsg=document.createElement("p");emptyMsg.className="empty";
+    emptyMsg.textContent=aor?"No plotted signals match your active AOR filter.":"No plotted global signals match the active severity filter.";
+    list.appendChild(emptyMsg);
     return;
   }
   for(const ev of evs.slice(0,120)){
@@ -1970,6 +1997,12 @@ function updateWatchlist(){
   }
   $("watchCount").textContent="("+hs.length+")";
   $("watchFoot").textContent=state.atlas.algorithmic_unlocated_count+" GDELT + "+(state.atlas.unlocated_analyst_leads||[]).length+" analyst unlocated leads";
+  const aor=activeAor();
+  if(aor){
+    const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,hs.length);
+    if(ban.firstElementChild)list.appendChild(ban.firstElementChild);
+    list.querySelector("#clearAtlasAorBtn")?.addEventListener("click",()=>{void window.CAIRN_PROFILE?.setActiveAor?.(null);});
+  }
   if(!hs.length){
     if(state.watchTab==="new"){
       const box=document.createElement("div");box.className="behavior-funnel";
@@ -2357,6 +2390,26 @@ async function init(){
     if(typeof ResizeObserver==="function"){
       new ResizeObserver(()=>resize()).observe($("globeWrap"));
     }else window.addEventListener("resize",resize);
+    window.addEventListener("cairn:aor-change",(ev)=>{
+      const aor=ev.detail||activeAor();
+      state.staticValid=false;
+      updateKpis();
+      updateWatchlist();
+      renderExecutiveBrief();
+      if(aor){
+        const evs=selectedGlobeEvents();
+        const hs=selectedHotspots();
+        const pts=[...evs,...hs].filter(x=>Number.isFinite(x?.lon)&&Number.isFinite(x?.lat)).map(x=>[x.lon,x.lat]);
+        if(pts.length){
+          const ctr=geographicCenter(pts);
+          if(ctr)centerOnPosition(ctr[0],ctr[1],Math.max(state.zoom,2.1));
+        }else if(aor.bbox&&typeof aor.bbox.minLon==="number"&&typeof aor.bbox.maxLon==="number"&&typeof aor.bbox.minLat==="number"&&typeof aor.bbox.maxLat==="number"){
+          centerOnPosition((aor.bbox.minLon+aor.bbox.maxLon)/2,(aor.bbox.minLat+aor.bbox.maxLat)/2,2.2);
+        }
+      }else{
+        resize();
+      }
+    });
     state.animationId=requestAnimationFrame(drawFrame);
   }catch(err){
     $("watchlist").innerHTML='<p class="empty">Map data unavailable. The classic watchboard remains accessible.</p>';

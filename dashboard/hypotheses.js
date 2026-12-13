@@ -37,11 +37,13 @@ function setCaseWeight(caseId,key,val){
   if(val===null)delete all[caseId][key];
   else all[caseId][key]=val;
   try{localStorage.setItem(WEIGHTS_STORAGE_KEY,JSON.stringify(all));}catch(_){}
+  void window.CAIRN_PROFILE?.syncAchWeights?.(all);
 }
 function clearCaseWeights(caseId){
   const all=loadWeights();
   delete all[caseId];
   try{localStorage.setItem(WEIGHTS_STORAGE_KEY,JSON.stringify(all));}catch(_){}
+  void window.CAIRN_PROFILE?.syncAchWeights?.(all);
 }
 function sortTimestamp(v){const n=Date.parse(String(v||""));return Number.isFinite(n)?n:null;}
 function familyTimestamp(f){
@@ -773,6 +775,7 @@ function pill(value,cls) {
 function listCases() {
   const query=$("caseSearch").value.trim().toLowerCase(),filter=$("caseFilter").value;
   const sortOrder=$("caseSort")?$("caseSort").value:"criticality";
+  const aor=window.CAIRN_PROFILE?.getActiveAor?.()||null;
   const shown=rows.filter(c=>(filter==="all" ||
       (filter==="dynamic"&&c.origin==="dynamic_emergent") ||
       (filter==="reviewed"&&c.balance.direction!=="not_assessed") ||
@@ -782,6 +785,10 @@ function listCases() {
         (c.competing_screen?.summary?.escalation_signpost_nominations||0)+
         (c.competing_screen?.summary?.alternative_signpost_nominations||0)+
         (c.competing_screen?.summary?.ambiguous_signpost_nominations||0)>0))) &&
+    (!aor||typeof window.CAIRN_PROFILE?.matchesAor!=="function"||window.CAIRN_PROFILE.matchesAor(aor,{
+      text:[c.title,c.hypothesis,c.event_bluf||"",...(c.families||[]).map(f=>[f.title,f.source_mechanism].join(" "))].join(" "),
+      severity:c.standing_state||"watch"
+    })) &&
     (!query||([c.title,c.hypothesis,c.standing_state,c.origin||"",...c.families.map(f=>f.title)]
       .join(" ").toLowerCase().includes(query))));
   if(sortOrder==="newest"||sortOrder==="oldest"){
@@ -794,8 +801,14 @@ function listCases() {
   }else if(sortOrder==="criticality"){
     shown.sort((a,b)=>caseCriticalityScore(b)-caseCriticalityScore(a));
   }
-  $("caseCount").textContent=shown.length+" of "+rows.length+" hypotheses";
+  $("caseCount").textContent=shown.length+" of "+rows.length+" hypotheses"+(aor?" · AOR: "+aor.name:"");
   const host=$("caseList");host.replaceChildren();
+  if(aor){
+    const ban=document.createElement("div");ban.className="cairn-active-aor-banner";
+    ban.innerHTML='<span>AOR: <strong>'+escapeHtml(aor.name)+'</strong></span><button type="button" id="clearHypAorBtn">Show Global</button>';
+    host.appendChild(ban);
+    ban.querySelector("#clearHypAorBtn")?.addEventListener("click",()=>{void window.CAIRN_PROFILE?.setActiveAor?.(null);});
+  }
   for(const c of shown) {
     const b=document.createElement("button");b.type="button";
     b.className="case-tile"+(selected===c.id?" active":"");
@@ -1398,7 +1411,13 @@ function renderPreNewsWorkbench(syn){
   const host=$("preNewsWorkbench");
   if(!host||!syn){if(host)host.hidden=true;return;}
   const q=radarFilterText.trim().toLowerCase();
-  const matchQ=txt=>!q||String(txt||"").toLowerCase().includes(q);
+  const aor=window.CAIRN_PROFILE?.getActiveAor?.()||null;
+  const matchQ=txt=>{
+    const s=String(txt||"");
+    if(q&&!s.toLowerCase().includes(q))return false;
+    if(aor&&typeof window.CAIRN_PROFILE?.matchesAor==="function")return window.CAIRN_PROFILE.matchesAor(aor,{text:s});
+    return true;
+  };
   const emergent=(Array.isArray(syn.emergent_hypotheses)?syn.emergent_hypotheses:[]).filter(eh=>
     matchQ([eh.title,eh.hypothesis_primary,eh.trigger_source].join(" ")));
   const claims=(Array.isArray(syn.narrative_checks)?syn.narrative_checks:[]).filter(nc=>
@@ -1560,6 +1579,16 @@ async function start(){
     $("tabGlobalRadar")?.addEventListener("click",()=>switchWorkspaceTab("radar"));
     renderPreNewsWorkbench(preNewsData);
     showCase(rows.some(c=>c.id===initial)?initial:rows[0]?.id);
+    window.addEventListener("cairn:aor-change",()=>{
+      listCases();
+      const aor=window.CAIRN_PROFILE?.getActiveAor?.();
+      if(aor){
+        const firstBtn=document.querySelector("#caseList .case-tile[data-case-id]");
+        if(firstBtn&&firstBtn.dataset.caseId&&firstBtn.dataset.caseId!==selected)showCase(firstBtn.dataset.caseId);
+      }
+      if(preNewsData)renderPreNewsWorkbench(preNewsData);
+    });
+    window.addEventListener("cairn:auth-change",()=>{if(selected)showCase(selected);});
     if(wantView==="radar")switchWorkspaceTab("radar");
     if(initial&&!rows.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
     if(payload.phi_async_enabled===true){
