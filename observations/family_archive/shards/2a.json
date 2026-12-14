@@ -1391,6 +1391,50 @@
         }
       }
     },
+    "2a9611750e0fb17592af5a0b6a190ffed17acdaccfd43379f17c55ce778ccae9": {
+      "information_root": "tw_power:tw_power:20261214T1930Z",
+      "members": {
+        "beh:a37e2ef32ca8710539bf6c07d137": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_power_snapshot_not_outage_attribution",
+          "collection_mode": "tw_power",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "country:TW",
+          "geography_label": "Taiwan",
+          "geography_precision": "national_not_facility",
+          "id": "beh:a37e2ef32ca8710539bf6c07d137",
+          "information_root": "tw_power:tw_power:20261214T1930Z",
+          "origin": "behavioral_registry",
+          "provider": "tw_power",
+          "published_at": "2026-12-14T19:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_national_power_snapshot",
+          "source_family": "grid_load",
+          "source_kind": "national_grid_load_aggregate_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "measurement_clock_distinct_from_release_not_verified": true,
+            "name": "nationwide_reported_current_load",
+            "not_grid_frequency_or_outage_attribution": true,
+            "observation_coverage": "single_national_snapshot_not_24h",
+            "reported_utilization_percent": 67.0,
+            "source_published_clock": "2026-12-14T19:30:00Z",
+            "source_value_10k_kilowatts": 2404.8,
+            "unit": "MW",
+            "value": 24048.0
+          },
+          "source_scope": "Taiwan Taipower public nationwide current load snapshot and publisher release clock, not power-station or local outage data",
+          "source_updated_at": null,
+          "source_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+          "title": "Taipower nationwide publicly reported current electricity load"
+        }
+      }
+    },
     "2a968aab7cde88ed3294854eb067140febdb9cb655879ed375966ed52d7a6371": {
       "information_root": "ris_bgp:ris_bgp:AS7303:20261213T05",
       "members": {
@@ -1824,6 +1868,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-08T13%3A34%3A35&updatedTo=2026-12-10T13%3A34%3A35",
           "title": "CP2861-26 Advocacy and Independent Visitor Support for Children in Need, Looked After Children and Young People · Devon County Council"
+        }
+      }
+    },
+    "2aec910b0b0cf80700c1cdd276addec791c4b1576b23478f3b31c003e7204307": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261214T15",
+      "members": {
+        "beh:a25e720489e67864e2c122c954b5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:a25e720489e67864e2c122c954b5",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261214T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-14T15:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 25714496,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
         }
       }
     },

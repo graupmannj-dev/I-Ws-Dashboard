@@ -1264,6 +1264,53 @@
         }
       }
     },
+    "d89a23fa583ca255d106e292761be59b622284cafd1e17cc344eeeb5214b2574": {
+      "information_root": "cbp_wait:cbp_wait:260301:2026-12-14:11:33:04",
+      "members": {
+        "beh:78cb052c3ea117843486e6d7f2d6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "us-border-port:260301",
+          "geography_label": "Naco",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:78cb052c3ea117843486e6d7f2d6",
+          "information_root": "cbp_wait:cbp_wait:260301:2026-12-14:11:33:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon PST",
+            "reported_local_date": "12/14/2026",
+            "reported_local_time": "11:33:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 1
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
     "d89adac2b87497ec7b9b4f0e53b52ca5685e5964098e8737c307f4fbf930f8eb": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:105d2457f6f677c0bb2f2050d07d",
       "members": {
@@ -1786,6 +1833,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T23%3A56%3A51&updatedTo=2026-11-24T23%3A56%3A51",
           "title": "Rubrik for SaaS Applications · Coventry University"
+        }
+      }
+    },
+    "d8ceb8c9955a222b64b40c77afee56857d0ede3e840c67592c403f8570d9fc80": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:exited:2026-12-14T18:06:29",
+      "members": {
+        "beh:e41dcd3418befaf3ee7e2dad11a1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka high moa:113",
+          "geography_label": "EUREKA HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e41dcd3418befaf3ee7e2dad11a1",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:exited:2026-12-14T18:06:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: ZSXTR in EUREKA HIGH MOA (Special use airspace)"
         }
       }
     },

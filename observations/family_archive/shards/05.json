@@ -343,6 +343,45 @@
         }
       }
     },
+    "0527728a74d2037ef44ef930289a422a8d52b4f0d25ed1c8aaa785dd5155c332": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:a2667231ebeaed6fb6f2f7355c6a",
+      "members": {
+        "beh:af6e88750da0353dd3d89a6a2812": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T16:55:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:af6e88750da0353dd3d89a6a2812",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:a2667231ebeaed6fb6f2f7355c6a",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-14T16:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CLG20261214008_alert.xml",
+          "title": "Thunderstorm Tonight in Lampung"
+        }
+      }
+    },
     "052aff53355fe704d62ea9513badd94c5da48a8f03c691cc89017a4d5081bc6a": {
       "information_root": "cbp_wait:cbp_wait:l24501:2026-12-08:22:54:33",
       "members": {
@@ -1428,6 +1467,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Tecate"
+        }
+      }
+    },
+    "05a656eef545a44fab23c66dee9039e79ddfa52636a8c109483b6f1d94acbf8d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010230:faa_special_use_airspace:W-497B:1167:inside_window_start:2026-12-14T01:45:07",
+      "members": {
+        "beh:be8e6ce26379c7a40feda71a9c28": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1167",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:be8e6ce26379c7a40feda71a9c28",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010230:faa_special_use_airspace:W-497B:1167:inside_window_start:2026-12-14T01:45:07",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "EGY01",
+            "icao24": "010230",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "inside_window_start",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace inside_window_start: EGY01 in W-497B (Special use airspace)"
         }
       }
     },

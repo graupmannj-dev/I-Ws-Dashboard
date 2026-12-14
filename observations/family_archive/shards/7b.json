@@ -903,6 +903,49 @@
         }
       }
     },
+    "7b45a80b36043908aa0f21dac46019392d1b499ca01f68a7aaf1b5f1bd719f45": {
+      "information_root": "ooni:ooni:telegram:LR",
+      "members": {
+        "beh:df8098aa68a576b40980a9312d95": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "country:LR",
+          "geography_label": "LR",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:df8098aa68a576b40980a9312d95",
+          "information_root": "ooni:ooni:telegram:LR",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 29,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 30,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "LR",
+            "test_name": "telegram",
+            "unit": "ratio",
+            "value": 0.9667
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=LR&test_name=telegram",
+          "title": "OONI LR telegram probe anomaly 96.7% (29/30)"
+        }
+      }
+    },
     "7b467c888624a220afa6aa8c234fa482e812dca128ec3a4cdec3b3fd105675c0": {
       "information_root": "wiki_edits:wiki_edits:es:20261209T17",
       "members": {
@@ -3107,6 +3150,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Paso Del Norte (PDN)"
+        }
+      }
+    },
+    "7bf830c5c9d3ee2eaf5e72d650e2643c6051f053bb6724243bd88964cb0c4efa": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261214T19",
+      "members": {
+        "beh:33270e1f3a08b23e021bc3a02d04": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:37:43+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:33270e1f3a08b23e021bc3a02d04",
+          "information_root": "wiki_edits:wiki_edits:fa:20261214T19",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 488,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 4,
+                "title": "ویراستی"
+              },
+              {
+                "count": 3,
+                "title": "تاریخ نظامی گوگوریو"
+              },
+              {
+                "count": 3,
+                "title": "توت‌خپررع ششنق"
+              },
+              {
+                "count": 3,
+                "title": "صدراعظم آلمان"
+              },
+              {
+                "count": 2,
+                "title": "آتشفشان"
+              },
+              {
+                "count": 2,
+                "title": "دارا (داراب کهین)"
+              },
+              {
+                "count": 2,
+                "title": "رزیدنت ایول روستا"
+              },
+              {
+                "count": 1,
+                "title": "آدام پین"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
         }
       }
     }

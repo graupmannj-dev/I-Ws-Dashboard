@@ -606,6 +606,51 @@
         }
       }
     },
+    "65462901d2eed313020559c0d874dd1f6d6c71f7fad750f4d1c4def59d03922c": {
+      "information_root": "gpsjam:gpsjam:corridor:caspian_caucasus:2026-12-13",
+      "members": {
+        "beh:12b4184821539ecbdc8d4e354962": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T23:59:00Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "corridor:caspian_caucasus",
+          "geography_label": "Caucasus / Caspian corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:12b4184821539ecbdc8d4e354962",
+          "information_root": "gpsjam:gpsjam:corridor:caspian_caucasus:2026-12-13",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-13T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 198,
+            "bad_aircraft": 294,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "caspian_caucasus",
+            "jam_hexes": 14,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-13",
+            "total_aircraft": 11865,
+            "unit": "percent",
+            "value": 2.48
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=40.8&lon=47.0&z=4&date=2026-12-13",
+          "title": "GPSJam Caucasus / Caspian corridor: 2.5% bad aircraft (14 active hexes)"
+        }
+      }
+    },
     "654960ca756be2340bb1cfd99591ce1b0270bf0ed7754303e1199b499a4d2122": {
       "information_root": "wiki_edits:wiki_edits:id:20261210T13",
       "members": {
@@ -1098,6 +1143,50 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace entered: MSR984 in R-3202 LOW (Special use airspace)"
+        }
+      }
+    },
+    "6596a91423818280fbec96d32b9d669ad4f8bf57c29b123f01ae70361ec6d572": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:entered:2026-12-14T19:15:26",
+      "members": {
+        "beh:4cd2ea7efb40cb5edd7cac5506b1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-103:667",
+          "geography_label": "W-103",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4cd2ea7efb40cb5edd7cac5506b1",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:entered:2026-12-14T19:15:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-103",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-103 (Special use airspace)"
         }
       }
     },

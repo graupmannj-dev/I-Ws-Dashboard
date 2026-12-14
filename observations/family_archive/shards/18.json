@@ -1339,6 +1339,50 @@
         }
       }
     },
+    "18a08b0a66e3e1b44c02cb68a5c653245479365d68f166e8c1f6ed4a9ea2879c": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:exited:2026-12-14T17:10:05",
+      "members": {
+        "beh:ca134e7256046bdf20d97daeef03": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka low moa:114",
+          "geography_label": "EUREKA LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:ca134e7256046bdf20d97daeef03",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:exited:2026-12-14T17:10:05",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: ZSXTR in EUREKA LOW MOA (Special use airspace)"
+        }
+      }
+    },
     "18a1915a66236edf6157644f75d87d1c3a04216d835e2c71fb229df0ace08c43": {
       "information_root": "cbp_wait:cbp_wait:240104:2026-12-08:22:54:33",
       "members": {
@@ -1781,6 +1825,44 @@
         }
       }
     },
+    "18caf5311f1add9fb6eb03c3de0effd2bb2438151b8bb21abd292631ffb895cc": {
+      "information_root": "usgs:us7000u639",
+      "members": {
+        "beh:3620d52bf7ab9bc42f893cb56708": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T04:55:58Z",
+          "first_observed_at": "2026-12-14T04:55:58+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:3620d52bf7ab9bc42f893cb56708",
+          "information_root": "usgs:us7000u639",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-14T05:12:05Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5.1
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639",
+          "title": "M 5.1 - 108 km WNW of Gizo, Solomon Islands"
+        }
+      }
+    },
     "18d434fd67c428e023d66978baae00922d8b4d93259d87d4325edcfcb9d983d1": {
       "information_root": "cbp_wait:cbp_wait:260802:2026-12-13:17:54:45",
       "members": {
@@ -2013,6 +2095,53 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country DE"
+        }
+      }
+    },
+    "18f32b0f7d4b562c8ff0cdfdfd3a6c42da396d53c858c5d555afee3ab1f6ea37": {
+      "information_root": "cbp_wait:cbp_wait:260801:2026-12-14:12:33:04",
+      "members": {
+        "beh:d772d6f787ba795c5de8e2043ff3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "us-border-port:260801",
+          "geography_label": "San Luis",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d772d6f787ba795c5de8e2043ff3",
+          "information_root": "cbp_wait:cbp_wait:260801:2026-12-14:12:33:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/14/2026",
+            "reported_local_time": "12:33:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Luis / San Luis I"
         }
       }
     },

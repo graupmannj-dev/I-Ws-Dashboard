@@ -675,6 +675,39 @@
         }
       }
     },
+    "0e3426434a1a2ea75d60ef31280b15d9c91212c2eb11f6325a5320efceb3693f": {
+      "information_root": "nws:75d6e53855f7ad5c5b17b86c",
+      "members": {
+        "beh:9415a599e90e92f65b9de6715e06": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T06:21:00Z",
+          "first_observed_at": "2026-12-14T06:21:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:9415a599e90e92f65b9de6715e06",
+          "information_root": "nws:75d6e53855f7ad5c5b17b86c",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-14T06:21:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f0169148cd4c4d0b19ebbfbe840dc8830ee5af86.001.2",
+          "title": "Rip Current Statement - Coastal Palm Beach County; Coastal Broward County"
+        }
+      }
+    },
     "0e393ea58dffe62cbb108e5b61a921919f0575936bf6be045c35a8814042527c": {
       "information_root": "faa:6/7689:0:0",
       "members": {
@@ -1243,6 +1276,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — B&M Bridge / B&M Bridge"
+        }
+      }
+    },
+    "0e674f4ece4c5b3f23dd5ab003a537ce3462dda54206a1cb8633117b5b0f48d2": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:RUBY 1 MOA:247:exited:2026-12-14T01:35:27",
+      "members": {
+        "beh:80a1829a678d8f67e3cde49cb0e6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:ruby 1 moa:247",
+          "geography_label": "RUBY 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:80a1829a678d8f67e3cde49cb0e6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:RUBY 1 MOA:247:exited:2026-12-14T01:35:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "RUBY 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "XABAF",
+            "icao24": "00abaf",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: XABAF in RUBY 1 MOA (Special use airspace)"
         }
       }
     },
@@ -1870,6 +1947,53 @@
         }
       }
     },
+    "0ec2f8944ca0217fc70b9641ec7f82f79e90726384698573b1ff2d11d056eda8": {
+      "information_root": "cbp_wait:cbp_wait:070801:2026-12-14:14:33:03",
+      "members": {
+        "beh:6194f00e15f30ba819071d2e1fd8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "us-border-port:070801",
+          "geography_label": "Alexandria Bay",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6194f00e15f30ba819071d2e1fd8",
+          "information_root": "cbp_wait:cbp_wait:070801:2026-12-14:14:33:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 3:00 pm EST",
+            "reported_local_date": "12/14/2026",
+            "reported_local_time": "14:33:03",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Alexandria Bay / Thousand Islands Bridge"
+        }
+      }
+    },
     "0ec68ff0ba9161ecb526d96215d489f769db990707e4971c7c9a78fe0839745b": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c405:111840-2026",
       "members": {
@@ -2093,6 +2217,39 @@
         }
       }
     },
+    "0edfb98034b15f13796c650929da22e73a00bda6519ccf34663ebb50ee3fd25b": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d20b:118291-2026",
+      "members": {
+        "beh:7cee4c2fbcf547f7e74b8c5431a0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T16:05:43+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:7cee4c2fbcf547f7e74b8c5431a0",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d20b:118291-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-14T16:05:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-12T19%3A37%3A43&updatedTo=2026-12-14T19%3A37%3A43",
+          "title": "Dorset 24/7 Palliative and End of Life Care Telephone Support and Advice Line · NHS Dorset Integrated Care Board"
+        }
+      }
+    },
     "0ee5dced667f8dd5336125eb5e48e1dc6398cf346543a35f60b0476320acd92d": {
       "information_root": "cbp_wait:cbp_wait:240104:2026-11-24:06:50:03",
       "members": {
@@ -2137,6 +2294,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
+    "0ef1e581b38de7934f7bcb6aa3b4e0b1b434bb12b65277c8764e1e343e1ed80e": {
+      "information_root": "nws:a6d16ec8a1fbbb5401ca9df3",
+      "members": {
+        "beh:bd73834faf41ad55dbaccac1769e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T06:23:00Z",
+          "first_observed_at": "2026-12-14T06:23:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:bd73834faf41ad55dbaccac1769e",
+          "information_root": "nws:a6d16ec8a1fbbb5401ca9df3",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-14T06:23:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7690c38ad48836ab3283ba67b3cf130015db3926.001.2",
+          "title": "Rip Current Statement - Coastal Volusia; Coastal Indian River; Coastal St. Lucie; Coastal Martin; Mainland Northern Brevard;"
         }
       }
     },

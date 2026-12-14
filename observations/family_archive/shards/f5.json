@@ -1636,6 +1636,86 @@
         }
       }
     },
+    "f5b15a2e25abb155cf0e9400c7dd0f8d7cb5ef1811d473ec4f9c8387645b9d5c": {
+      "information_root": "cbp_wait:cbp_wait:260201:2026-12-14:12:33:04",
+      "members": {
+        "beh:883506b7b14ec27c92b6d821aebf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "us-border-port:260201",
+          "geography_label": "Lukeville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:883506b7b14ec27c92b6d821aebf",
+          "information_root": "cbp_wait:cbp_wait:260201:2026-12-14:12:33:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon MST",
+            "reported_local_date": "12/14/2026",
+            "reported_local_time": "12:33:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Lukeville"
+        }
+      }
+    },
+    "f5b2f538f59c2c3b80e34744423b362f38d8b63dd487d6a2e8a72e8d08f99c1c": {
+      "information_root": "nws:7b3e7ead3cb07e2d244c4616",
+      "members": {
+        "beh:1126f5e76d0018cc11e896dc385a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T18:39:00Z",
+          "first_observed_at": "2026-12-14T18:39:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1126f5e76d0018cc11e896dc385a",
+          "information_root": "nws:7b3e7ead3cb07e2d244c4616",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-14T18:39:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c299e6cb55563d235366c800ab6c374d3f2c6a41.001.1",
+          "title": "Flood Advisory - Citrus, FL; Hernando, FL; Sumter, FL"
+        }
+      }
+    },
     "f5bdd013e3166054a712fad07832472bb135b886339c8c7341e4dc5427c50367": {
       "information_root": "niord:7f9cc237-957c-4c9c-b0dd-475e2480f67e:3:0:0",
       "members": {
@@ -2006,6 +2086,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Rio Grande City"
+        }
+      }
+    },
+    "f5e59579cf423058014d18fa2116e58079da070737af9c512b2893d707a4a8df": {
+      "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-13",
+      "members": {
+        "beh:06ecb6e167ebbed51b8cd89ed4a6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T23:59:00Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "corridor:afpak_border",
+          "geography_label": "Afghanistan-Pakistan border corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:06ecb6e167ebbed51b8cd89ed4a6",
+          "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-13",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-13T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 210,
+            "bad_aircraft": 806,
+            "baseline_status": "not_calibrated",
+            "case_id": "afpak",
+            "corridor_id": "afpak_border",
+            "jam_hexes": 63,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-13",
+            "total_aircraft": 10476,
+            "unit": "percent",
+            "value": 7.69
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-13",
+          "title": "GPSJam Afghanistan-Pakistan border corridor: 7.7% bad aircraft (63 active hexes)"
         }
       }
     },

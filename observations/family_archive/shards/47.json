@@ -1429,6 +1429,53 @@
         }
       }
     },
+    "47c3da016cb75f7670fe81c68aa69aa29876b775bce53c33444e66bf56fe0624": {
+      "information_root": "cbp_wait:cbp_wait:250501:2026-12-14:11:33:04",
+      "members": {
+        "beh:4686d5ef82061dd24806cf270137": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "us-border-port:250501",
+          "geography_label": "Tecate",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:4686d5ef82061dd24806cf270137",
+          "information_root": "cbp_wait:cbp_wait:250501:2026-12-14:11:33:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am PST",
+            "reported_local_date": "12/14/2026",
+            "reported_local_time": "11:33:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Tecate"
+        }
+      }
+    },
     "47c3e98fdbf38bd6828796361f231946cfb3b00aa344ed97092a66a9ffc41a89": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-0687e6:114336-2026",
       "members": {
@@ -1641,6 +1688,50 @@
           "source_updated_at": "2026-11-13T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/fd585098-74b9-49ea-a826-82951a0a3ad3",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "47df8f29fab0b1fa13306378523011d424956071d3bb29aa3cac34cf14edf317": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:CARTHAGE WEST MOA:69:traversed_between_samples:2026-12-14T03:30:22",
+      "members": {
+        "beh:a1b72a097581113ff10466d62acf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:carthage west moa:69",
+          "geography_label": "CARTHAGE WEST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a1b72a097581113ff10466d62acf",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:CARTHAGE WEST MOA:69:traversed_between_samples:2026-12-14T03:30:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CARTHAGE WEST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM211B",
+            "icao24": "0201a3",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM211B in CARTHAGE WEST MOA (Special use airspace)"
         }
       }
     },

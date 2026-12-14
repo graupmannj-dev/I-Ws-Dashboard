@@ -451,6 +451,50 @@
         }
       }
     },
+    "1335129ebffcc2b92dab20fc7481d3bc7523205848bee74f8a70a5a5817bf5d2": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:W-102L:666:entered:2026-12-14T04:00:21",
+      "members": {
+        "beh:86d0442a08dc07b111691dba3537": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-102l:666",
+          "geography_label": "W-102L",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:86d0442a08dc07b111691dba3537",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:W-102L:666:entered:2026-12-14T04:00:21",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-102L",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM211B",
+            "icao24": "0201a3",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM211B in W-102L (Special use airspace)"
+        }
+      }
+    },
     "133bab01046bfd29773c7891261e25bc02a9246bd8e8c46e8f82dcdce4c6b3d3": {
       "information_root": "coops:8724580:20261210T1430Z",
       "members": {
@@ -1759,6 +1803,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
+        }
+      }
+    },
+    "13c8ac9c7a6a2f52e78f07ae8a8510dabb3c440bb073c7bc0ac7400fada283ad": {
+      "information_root": "nws:f7e9d0b27654b56567a61207",
+      "members": {
+        "beh:7b633617a7bbf699eca7fa12ba24": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T18:35:00Z",
+          "first_observed_at": "2026-12-14T18:35:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:7b633617a7bbf699eca7fa12ba24",
+          "information_root": "nws:f7e9d0b27654b56567a61207",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-14T18:35:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed12ed31742b27bbaa9e085e6014ba81f5fe470f.001.1",
+          "title": "Flood Advisory - Dixie, FL; Lafayette, FL; Taylor, FL"
         }
       }
     },

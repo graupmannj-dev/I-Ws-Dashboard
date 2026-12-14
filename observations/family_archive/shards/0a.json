@@ -1,5 +1,49 @@
 {
   "roots": {
+    "0a03b345446776cf314d30bb36f50f7c67131a920858ecf19657d25f57c0b01b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:inside_window_start:2026-12-13T22:58:44",
+      "members": {
+        "beh:f6c79daa63104df04152b45f4991": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka high moa:113",
+          "geography_label": "EUREKA HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f6c79daa63104df04152b45f4991",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:inside_window_start:2026-12-13T22:58:44",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "inside_window_start",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace inside_window_start: ZSXTR in EUREKA HIGH MOA (Special use airspace)"
+        }
+      }
+    },
     "0a03f18cbae852524928190c99658cf0fdcbb507318e9077fbbe0fff287a8dff": {
       "information_root": "niord:2c888089-1e84-4fb1-b59f-1434fa20afc3:3:0:0",
       "members": {
@@ -466,6 +510,53 @@
         }
       }
     },
+    "0a33b05d80640ed27780cc46766bc1aff6c2f9e5091708283a5c9085f7b7f6ef": {
+      "information_root": "cbp_wait:cbp_wait:230502:2026-12-14:13:33:03",
+      "members": {
+        "beh:bb8a42dfebabd2433b5347656016": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "us-border-port:230502",
+          "geography_label": "Hidalgo/Pharr",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:bb8a42dfebabd2433b5347656016",
+          "information_root": "cbp_wait:cbp_wait:230502:2026-12-14:13:33:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 5,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 10:00 am CST",
+            "reported_local_date": "12/14/2026",
+            "reported_local_time": "13:33:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 45
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Hidalgo/Pharr / Pharr"
+        }
+      }
+    },
     "0a364a6715769ecc67e04ba268c09793947b84c3c12f03fcd3458d1a8c2679d9": {
       "information_root": "cbp_wait:cbp_wait:240104:2026-12-07:21:20:16",
       "members": {
@@ -596,6 +687,39 @@
           "source_updated_at": null,
           "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56478",
           "title": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
+    "0a4643faf50e0975ce092df6b644709b74041540f85d3398a241a42a97ddda35": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d223:118335-2026",
+      "members": {
+        "beh:5c4cf47190c232fd9bd88358d676": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T16:51:31+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:5c4cf47190c232fd9bd88358d676",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d223:118335-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-14T16:51:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-12T19%3A37%3A43&updatedTo=2026-12-14T19%3A37%3A43",
+          "title": "Grounds Maintenance (Grass Cutting, Pruning, Weed Control) · Hillhead Housing Association 2000"
         }
       }
     },
@@ -1482,6 +1606,39 @@
           "source_updated_at": null,
           "source_url": "https://data.gov.sg/datasets/d_8f264219109e61fffa87ac64dd5a9a65/view",
           "title": "Singapore MPA 2026-10 Bulk Carrier vessel arrivals (>75 GT)"
+        }
+      }
+    },
+    "0a87d23bd9462f24ef4ec463ca89bd5e4fcc9fa5e06934347d23231f7eafdb4a": {
+      "information_root": "nws:2e86fa1d5b71b8d881252751",
+      "members": {
+        "beh:155714d9cbe844fd42df61601049": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T06:21:00Z",
+          "first_observed_at": "2026-12-14T06:21:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:155714d9cbe844fd42df61601049",
+          "information_root": "nws:2e86fa1d5b71b8d881252751",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-14T06:21:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f0169148cd4c4d0b19ebbfbe840dc8830ee5af86.002.1",
+          "title": "Rip Current Statement - Coastal Miami Dade County"
         }
       }
     },

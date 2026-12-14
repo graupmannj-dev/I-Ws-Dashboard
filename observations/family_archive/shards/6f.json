@@ -1,5 +1,49 @@
 {
   "roots": {
+    "6f02327d713bd6e35a56f9cbaf80835e5f06304b08c9664c1ffbab55245866ee": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-497B:1167:exited:2026-12-14T05:35:14",
+      "members": {
+        "beh:0cd67ff6fe608456bd1f016ebb23": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T19:37:43Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1167",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0cd67ff6fe608456bd1f016ebb23",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-497B:1167:exited:2026-12-14T05:35:14",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T19:37:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM210B",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM210B in W-497B (Special use airspace)"
+        }
+      }
+    },
     "6f024513bb0912344de986f95d2be928f7d6f89f8f9208b0f009deaed2a20ba4": {
       "information_root": "cbp_wait:cbp_wait:011502:2026-12-06:19:18:40",
       "members": {
@@ -270,6 +314,49 @@
           "source_updated_at": "2026-11-29T00:21:51Z",
           "source_url": "https://niord.dma.dk/#/message/06aa87cd-5cff-4235-9197-48e3a6bb50b1",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "6f1dc0ed57f7b628505e94f8612fecc14d7d1462355e6163c0f6650d02b67109": {
+      "information_root": "fx_stress:fx_stress:CNY:2026-12-14",
+      "members": {
+        "beh:6de981d8b6b0c8326d6d3f2ae1b0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "official_fx_reference_move_not_crisis_prediction",
+          "collection_mode": "fx_stress",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T00:00:00Z",
+          "first_observed_at": "2026-12-14T19:40:35+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "CN",
+          "geography_precision": "national_currency_scope_not_incident",
+          "id": "beh:6de981d8b6b0c8326d6d3f2ae1b0",
+          "information_root": "fx_stress:fx_stress:CNY:2026-12-14",
+          "origin": "behavioral_registry",
+          "provider": "fx_stress",
+          "published_at": "2026-12-14T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ecb_daily_fx_reference_rate_series",
+          "source_family": "currency_stress",
+          "source_kind": "fx_daily_move",
+          "source_measurement": {
+            "baseline_status": "trailing_20d_robust_z",
+            "country_name": "China",
+            "currency": "CNY",
+            "name": "fx_usd_daily_pct_move",
+            "period": "2026-12-14",
+            "robust_z": 1.18,
+            "spot_rate": 6.692,
+            "unit": "percent",
+            "value": 0.171
+          },
+          "source_scope": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
+          "source_updated_at": null,
+          "source_url": "https://www.frankfurter.app/",
+          "title": "ECB FX USD/CNY +0.17% on 2026-12-14 (+1.18σ) — China"
         }
       }
     },
