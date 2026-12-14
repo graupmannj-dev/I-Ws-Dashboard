@@ -1,65 +1,308 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-14T05:36:27.531732Z",
-  "source_build_generated_at": "2026-12-14T05:18:20+00:00",
+  "generated_at": "2026-12-14T14:29:22.525836Z",
+  "source_build_generated_at": "2026-12-14T14:15:52+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "An observable independent verification step would be to monitor satellite imagery for evidence of troop movements and clashes near the Ethiopia-Eritrea border. This would help distinguish between internal fighting and cross-border escalation."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "An observable independent verification step would be to confirm the presence of Tigrayan forces in the reported areas of conflict. This would help distinguish between internal Ethiopian conflict and a new Ethiopia–Eritrea war."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "observation": "Ethiopia - Level 3: Reconsider Travel",
+          "verification_step": "Monitor travel advisories and restrictions for changes that may indicate escalating tensions or conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "observation": "Eritrea - Level 2: Exercise Increased Caution",
+          "verification_step": "Monitor travel advisories and restrictions for changes that may indicate escalating tensions or conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:083ac1822187cd201c55",
+          "observation": "GDACS Orange DR: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+          "verification_step": "Monitor drought conditions and humanitarian crises in the region, as these may exacerbate tensions and lead to conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:8c482b4ab2dda7491f99",
+          "observation": "Voidly Censorship Index: Eritrea (ER) score 44/100 (medium; Web Access)",
+          "verification_step": "Monitor internet censorship levels and access to information in Eritrea, as these may impact the ability to report on or respond to conflict.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "0d28ca8984ca156fbc42f493cd58de0e6cc8f0e72c8deb968919c544e529476b",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:f3c000f5d4ff2dd71268",
+          "family_title": "iso:ER · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-09T04:43:54+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-10T08:14:20+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:34968c9af7a42fef4721",
+          "family_title": "iso:ET · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ET",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-05T10:35:08+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:8c482b4ab2dda7491f99",
+          "family_title": "Voidly Censorship Index: Eritrea (ER) score 44/100 (medium; Web Access)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#ER",
+              "title": "Voidly Censorship Index: Eritrea (ER) score 44/100 (medium; Web Access)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2026-12-11T07:43:18Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:083ac1822187cd201c55",
+          "family_title": "GDACS Orange DR: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://www.gdacs.org/contentdata/resources/DR/1027450/cap_1027450.xml",
+              "title": "GDACS Orange DR: Drought is on going in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+              "provider": "gdacs",
+              "first_observed_at": "2026-12-10T13:37:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-10T08:14:20Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "cc920853449604d0ebbb6b3356b5e79f5cabe002a95cd496131658be7e220271",
+      "model_generated_at": "2026-12-14T14:16:53.164353Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The situation may escalate into an interstate conflict due to spillover effects from internal conflicts, potentially leading to diplomatic retaliation and information campaigns.",
-          "discriminator": "Observe if there are any new diplomatic incidents or escalations in the region that could indicate a move towards interstate conflict."
+          "meaning": "The situation between Ethiopia and Sudan may escalate beyond their borders, potentially leading to conflict between the two nations.",
+          "discriminator": "Monitor for any increase in military activity or border skirmishes between Ethiopia and Sudan."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The actions taken by the involved states are more likely to be diplomatic responses to internal conflicts rather than a deliberate decision to engage in interstate war.",
-          "discriminator": "Monitor the tone and content of diplomatic communications for indications of a defensive posture rather than aggressive intentions."
+          "meaning": "The tensions between Ethiopia and Sudan are likely rooted in internal conflicts within each country, with diplomatic actions serving as a response rather than a direct cause for interstate conflict.",
+          "discriminator": "Investigate the internal conflicts within Ethiopia and Sudan to see if they are the primary drivers of the diplomatic tensions."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:839d260ba55ede052dcd377d",
-          "observation": "Check for any new instances of reciprocal consular closures between Ethiopia and Sudan as a sign of escalating diplomatic tensions or retaliation, which could support the hypothesis of interstate escalation or diplomatic retaliation as a response to internal conflicts.",
-          "verification_step": "Monitor diplomatic channels for any announcements or official statements regarding consular closures.",
+          "observation": "Diplomatic relations between Ethiopia and Sudan have deteriorated, as evidenced by reciprocal consular closures. This could indicate a worsening situation that may escalate to interstate conflict if not managed diplomatically.",
+          "verification_step": "Confirm the status of consular offices in both countries to assess the current state of diplomatic relations.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:07ef2400009e244b5b965566",
-          "observation": "Investigate any new accusations about drone support between Ethiopia and Sudan, as this could indicate a shift towards more aggressive diplomatic actions, supporting the hypothesis of interstate escalation.",
-          "verification_step": "Review recent diplomatic statements or official documents for any new accusations or confirmations regarding drone support.",
+          "observation": "There are accusations of drone support between Ethiopia and Sudan. This could be a factor in the tensions and may contribute to the potential for interstate conflict.",
+          "verification_step": "Investigate the claims of drone support to determine if they are substantiated and if they are contributing to the tensions.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "beh:f9f4a3fe579eec43c7e7f3dec11b",
-          "observation": "Examine public attention and social media activity related to Wiki edits about Port Sudan to assess the level of public concern or awareness, which could reflect the public's perception of the situation's severity.",
-          "verification_step": "Analyze social media trends and public discourse related to Port Sudan for any significant changes in public attention.",
+          "evidence_key": "history:dc65a7d9402cdf6c0d0a",
+          "observation": "There have been no Wiki edits related to Port Sudan in the past 24 hours. This suggests that there may not be a significant public interest or concern about the situation in Port Sudan at this time.",
+          "verification_step": "Monitor Wiki edits and public interest in Port Sudan to assess the level of concern or interest in the region.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
-          "observation": "Look for any new protective notices issued by Ethiopia, such as travel advisories, which could indicate a defensive response to perceived threats rather than an aggressive stance towards Sudan.",
-          "verification_step": "Check official government websites or news outlets for any new travel advisories issued by Ethiopia.",
+          "observation": "Ethiopia has issued a Level 3 protective notice advising against travel to the country. This could indicate a worsening situation that may escalate to interstate conflict if not managed diplomatically.",
+          "verification_step": "Confirm the status of protective notices in Ethiopia to assess the current state of the situation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:126e71c214b5b73731b76651a60b",
-          "observation": "Investigate any new protective notices issued by Sudan, such as travel advisories, which could indicate a defensive response to perceived threats rather than an aggressive stance towards Ethiopia.",
-          "verification_step": "Check official government websites or news outlets for any new travel advisories issued by Sudan.",
+          "observation": "Sudan has issued a Level 4 protective notice advising against travel to the country. This could indicate a worsening situation that may escalate to interstate conflict if not managed diplomatically.",
+          "verification_step": "Confirm the status of protective notices in Sudan to assess the current state of the situation.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -133,21 +376,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:f9f4a3fe579eec43c7e7f3dec11b",
-          "family_title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
-              "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-14T01:09:22Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:dc65a7d9402cdf6c0d0a",
           "family_title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -163,8 +391,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "8f6ccde553ded45365ed103ec692c968a7bc46c32bf3c8a524f08d401bb2324e",
-      "model_generated_at": "2026-12-14T05:19:23.702141Z",
+      "input_sha256": "32c7256a5da087eb3cee654c0fbabee0c146599c93be1f5de367fe85b25d3bd1",
+      "model_generated_at": "2026-12-14T14:16:53.164353Z",
       "cache_status": "fresh_inference"
     },
     "afpak": {
@@ -353,7 +581,7 @@
       ],
       "input_sha256": "0c7e4aa79be80454b4bb2fc3734dfb25932cd960dc4a2712de2605bc0be77f6f",
       "model_generated_at": "2026-12-14T05:19:23.702141Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "thailand_cambodia": {
       "status": "provisional_complete",
@@ -468,7 +696,7 @@
       ],
       "input_sha256": "65da750abc44c8699703bf531ac641c639013fadf92384a93705427902d5485a",
       "model_generated_at": "2026-12-14T05:19:23.702141Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -704,51 +932,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:1333fa155e2df6820a650332afe2",
-          "family_title": "Wiki edits (Kaliningrad): 0 in 24h (2 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
-              "title": "Wiki edits (Kaliningrad): 0 in 24h (2 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-14T01:09:22Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:6863c7c890529dbc3f1aa222c773",
-          "family_title": "Wiki edits (Suwałki Gap): 1 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
-              "title": "Wiki edits (Suwałki Gap): 1 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-14T01:09:22Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:df5a2a33208d8eac6cf32da7d8f1",
-          "family_title": "Wiki edits (Kerch Strait): 0 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
-              "title": "Wiki edits (Kerch Strait): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-14T01:09:22Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:3aa417457b8df54a6e47",
           "family_title": "Wiki edits (Kerch Strait): 0 in 24h (1 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -839,8 +1022,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "9178412571502f95cdba99feef2aa66cbee5f0b59db639e2835a34a07378232d",
-      "model_generated_at": "2026-12-14T05:19:23.702141Z",
+      "input_sha256": "471fa6de03d64969c11fef9a386831aa3199a944e7da99fbe7362dcee0a1a2ce",
+      "model_generated_at": "2026-12-14T14:16:53.164353Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
@@ -939,7 +1122,7 @@
           "evidence_key": "family:79c72d11fc8c78f74998",
           "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
-          "source_health": "current_partial",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
@@ -954,7 +1137,7 @@
           "evidence_key": "family:3b95efa9158a055ee0af",
           "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
-          "source_health": "current_partial",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
@@ -1161,8 +1344,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "6c1e8b8fd041b81598d554eea6fc78d1692608a88be11d896dd5627d19f27737",
-      "model_generated_at": "2026-12-14T05:19:23.702141Z",
+      "input_sha256": "8aec0875c75cd4447a683aa64bbe6ef11276a5606e77904d8c8730abe3d060cd",
+      "model_generated_at": "2026-12-14T14:16:53.164353Z",
       "cache_status": "fresh_inference"
     },
     "taiwan": {
@@ -1171,7 +1354,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "a5c3825be6f2e1ed3f34d2c3f5ecf23b28907f9f4339eeba4af464ccd538a747",
+      "input_sha256": "78b86b2676d47880c6c8f22bfa187e05be7aabc52674326e997ef666e04fc1e4",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -1280,21 +1463,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:d97d124c812858d974db538ffd86",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
-          "family_mechanism": "internet_routing",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4766",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-14T01:09:22Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:052579e88488ff8f251db7cda0ff",
           "family_title": "North Korea - Level 4: Do Not Travel",
           "family_mechanism": "protective_notice",
@@ -1335,21 +1503,6 @@
               "title": "South Korea",
               "provider": "official",
               "first_observed_at": "2026-12-09T11:28:17Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:3d54a646dedc44fa9990df3c4d58",
-          "family_title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Panmunjom",
-              "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-14T01:09:22Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1445,8 +1598,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "cf313901765136b8c30cdac1396974cfcccecb94c98c3c945c4af75d631c2979",
-      "model_generated_at": "2026-12-14T05:19:23.702141Z",
+      "input_sha256": "24b81b5a113e872b4584edadf629799afebdf23788f6feacfca41ec568a849b8",
+      "model_generated_at": "2026-12-14T14:16:53.164353Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -1583,13 +1736,13 @@
       ],
       "input_sha256": "ebcb4d6bc5a86f9f752e56c940c7c560f18260ca5de528b5b157f9d4429ff113",
       "model_generated_at": "2026-12-14T05:19:23.702141Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     }
   },
   "summary": {
     "cases": 10,
-    "reused": 0,
-    "new_provisional": 7,
-    "failed": 3
+    "reused": 3,
+    "new_provisional": 5,
+    "failed": 2
   }
 }
