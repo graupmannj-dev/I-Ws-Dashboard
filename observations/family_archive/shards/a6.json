@@ -372,6 +372,39 @@
         }
       }
     },
+    "a623f191882936add78f624a36f454b9e81930d59f0056f2a1ab1873cdbbae7b": {
+      "information_root": "nws:4e8feab0e3ef3bade64ded92",
+      "members": {
+        "beh:c7d8854b6fa9d44f150add308096": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T21:00:00Z",
+          "first_observed_at": "2026-12-13T19:34:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c7d8854b6fa9d44f150add308096",
+          "information_root": "nws:4e8feab0e3ef3bade64ded92",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-13T19:34:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.816d8f07c8e9ab3ab2a77cc4e2661edbf9b4fd8e.001.1",
+          "title": "Coastal Flood Advisory - Coastal Franklin"
+        }
+      }
+    },
     "a6269a7eefc52b269f66c86b2da2a8a231cc77e54c92b51047d81c6c40f11bc0": {
       "information_root": "wiki_edits:wiki_edits:zh:20261130T13",
       "members": {
@@ -612,6 +645,92 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa / Passenger"
+        }
+      }
+    },
+    "a645b772fb6b84eb3aac4e9c01f1ee1c38011afca607b4ac2b34fc9a205f8fe7": {
+      "information_root": "inmet_br:inmet_br:52267afe548642b390efa3b07982",
+      "members": {
+        "beh:f5b05aebd60d41dd4050247f9b7d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T00:01:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f5b05aebd60d41dd4050247f9b7d",
+          "information_root": "inmet_br:inmet_br:52267afe548642b390efa3b07982",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-14T00:01:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56680",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
+    "a64ac85e8d7149be07d60a34b4d5841a5f6217422e81f1bfe92af9c871a26f0f": {
+      "information_root": "cbp_wait:cbp_wait:090103:2026-12-13:19:54:44",
+      "members": {
+        "beh:c50268c7ea72b8c70fa983adc530": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "us-border-port:090103",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c50268c7ea72b8c70fa983adc530",
+          "information_root": "cbp_wait:cbp_wait:090103:2026-12-13:19:54:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/13/2026",
+            "reported_local_time": "19:54:44",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Whirlpool Bridge"
         }
       }
     },
@@ -2195,6 +2314,50 @@
           "source_updated_at": null,
           "source_url": "https://ru.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia ru public article-edit activity (sampled)"
+        }
+      }
+    },
+    "a6f6b3e7f51c91ca596f7d167054e975920872effe7907a83c2ca36185375c38": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:entered:2026-12-13T14:00:24",
+      "members": {
+        "beh:f95b4722583cf9d26e77b9b61206": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T01:06:14Z",
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka low moa:114",
+          "geography_label": "EUREKA LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f95b4722583cf9d26e77b9b61206",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:entered:2026-12-13T14:00:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T01:06:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ZSXTR in EUREKA LOW MOA (Special use airspace)"
         }
       }
     },

@@ -127,6 +127,52 @@
         }
       }
     },
+    "930dc7d2fc240c07a47a0fc02450766a7873f022f9b8a81f01e1cf15975945c0": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261213T21",
+      "members": {
+        "beh:66074851f970526c0e8353755d60": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:66074851f970526c0e8353755d60",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261213T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-13T21:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 5271439,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
+        }
+      }
+    },
     "930e4cbf625c67f4cf39aebbed4b188e34092f69877403c25a3fbf6b052e708a": {
       "information_root": "cbp_wait:cbp_wait:230201:2026-12-01:20:52:02",
       "members": {
@@ -1431,6 +1477,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-07T17%3A52%3A41&updatedTo=2026-12-09T17%3A52%3A41",
           "title": "Human Performance System Enterprise Agreement (HPS EA) · Ministry of Defence"
+        }
+      }
+    },
+    "939f239e95b29e95bdbf3488aaaee0eea235e4cc93347fd1f2fc0d4e46c3e3c2": {
+      "information_root": "cbp_wait:cbp_wait:021201:2026-12-13:19:54:44",
+      "members": {
+        "beh:851f9a51e606628ea9732cd35daf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "us-border-port:021201",
+          "geography_label": "Highgate Springs",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:851f9a51e606628ea9732cd35daf",
+          "information_root": "cbp_wait:cbp_wait:021201:2026-12-13:19:54:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 4:00 pm EST",
+            "reported_local_date": "12/13/2026",
+            "reported_local_time": "19:54:44",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Highgate Springs"
         }
       }
     },

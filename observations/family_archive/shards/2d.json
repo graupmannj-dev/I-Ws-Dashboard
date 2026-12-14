@@ -563,6 +563,46 @@
         }
       }
     },
+    "2d3b02ead1520836c1d64aec2b5630a7175d7b0f0513acecda861f7b25531adc": {
+      "information_root": "coops:8724580:20261214T0100Z",
+      "members": {
+        "beh:2e45f09fb82994472cb0413e20d8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T01:00:00Z",
+          "first_observed_at": "2026-12-14T01:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2e45f09fb82994472cb0413e20d8",
+          "information_root": "coops:8724580:20261214T0100Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-14T01:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.529
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
     "2d3e291dedc704be106f668a54714f440d4bd38e3eb0c8a6fcc1d75f6d978ede": {
       "information_root": "nws:5d70990546caea7fa55b2b2a",
       "members": {
@@ -1774,6 +1814,50 @@
           "source_updated_at": null,
           "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=RU&test_name=whatsapp",
           "title": "OONI RU whatsapp probe anomaly 82.9% (11639/14039)"
+        }
+      }
+    },
+    "2db61ed37a7b7cd8a4102b67439ef2c7d0e1d60a3dc9ed1345b0f6b0f9b87c54": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:W-102H:665:entered:2026-12-13T20:05:30",
+      "members": {
+        "beh:b8f2cd7106a86a09ce5643ded894": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T01:06:14Z",
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-102h:665",
+          "geography_label": "W-102H",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b8f2cd7106a86a09ce5643ded894",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:W-102H:665:entered:2026-12-13T20:05:30",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T01:06:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-102H",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-102H (Special use airspace)"
         }
       }
     },

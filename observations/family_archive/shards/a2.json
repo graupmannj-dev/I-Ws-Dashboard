@@ -943,6 +943,50 @@
         }
       }
     },
+    "a2678e881af497016c10a54543b77021b1f9f5bf7049cf41ff66d94f9856e8e1": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:MINNOW MOA:880:traversed_between_samples:2026-12-13T17:05:30",
+      "members": {
+        "beh:f5ee9a3a1c662f6e612ce45d83d8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T01:06:14Z",
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:minnow moa:880",
+          "geography_label": "MINNOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f5ee9a3a1c662f6e612ce45d83d8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:MINNOW MOA:880:traversed_between_samples:2026-12-13T17:05:30",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-14T01:06:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "MINNOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR948",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR948 in MINNOW MOA (Special use airspace)"
+        }
+      }
+    },
     "a267cba9fbf1da7c30186dbb2c2e37835fd08185e78f038a647a3f24213343e7": {
       "information_root": "usgs:us6000ucy6",
       "members": {
@@ -1011,6 +1055,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-08T14%3A35%3A24&updatedTo=2026-12-10T14%3A35%3A24",
           "title": "Fire Alarms and Emergency Lighting Replacement at Harlow Police Station · The Police, Fire and Crime Commissioner for Essex"
+        }
+      }
+    },
+    "a26abd073404c4ff3d954f96d24df9df0c686aeb1e6232280c94d8abd029647e": {
+      "information_root": "wiki_edits:wiki_edits:tr:20261214T01",
+      "members": {
+        "beh:c1854bcfb01f7a87d58e153205de": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T01:05:50Z",
+          "first_observed_at": "2026-12-14T01:05:50+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c1854bcfb01f7a87d58e153205de",
+          "information_root": "wiki_edits:wiki_edits:tr:20261214T01",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-14T01:05:50Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 266,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 6,
+                "title": "Parite (fizik)"
+              },
+              {
+                "count": 5,
+                "title": "Muhammed Suiçmez"
+              },
+              {
+                "count": 4,
+                "title": "1965-66 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "1966-67 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "1967-68 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "1969-70 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "1970-71 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "1971-72 Copa del Generalísimo"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 321
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://tr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia tr public article-edit activity (sampled)"
         }
       }
     },
@@ -1891,6 +2010,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
+    "a2c833955118d84a5de1b20958ec2417853351387b014eee903eb776c4ae8375": {
+      "information_root": "gdacs:gdacs:WF1034279",
+      "members": {
+        "beh:b26f233bb1c58dc676b60e2def58": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T00:57:22Z",
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": null,
+          "geography_label": "Central African Republic, South Sudan, Sudan",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:b26f233bb1c58dc676b60e2def58",
+          "information_root": "gdacs:gdacs:WF1034279",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-14T00:57:22Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Central African Republic, South Sudan, Sudan",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034279/cap_1034279.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Central African Republic, South Sudan, Sudan"
         }
       }
     },

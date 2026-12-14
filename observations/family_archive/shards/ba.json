@@ -543,6 +543,39 @@
         }
       }
     },
+    "ba36e6550b96418fa1f741329dfe7fcdfabd86f9215018a455c6fde111f540f3": {
+      "information_root": "nws:8afea07a3f80d1ce8a30a200",
+      "members": {
+        "beh:024e3e7da2c01e2967d619ec8715": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T23:10:00Z",
+          "first_observed_at": "2026-12-13T23:10:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:024e3e7da2c01e2967d619ec8715",
+          "information_root": "nws:8afea07a3f80d1ce8a30a200",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-13T23:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.db96167bd706af0b3070630e5d2cccc205ca84b2.002.1",
+          "title": "Wind Advisory - Mobile Central; Baldwin Central; Mobile Coastal; Baldwin Coastal; Escambia Inland; Escambia Coastal;"
+        }
+      }
+    },
     "ba397d45288383163229ad1688ea03704f7b5d060cf852320a91ce93fed80087": {
       "information_root": "cbp_wait:cbp_wait:250401:2026-12-05:10:04:20",
       "members": {
@@ -786,6 +819,57 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "ba58c5a787410c4521c556c3942099513a3e5c0766edc5cb526bbfb1aacd0378": {
+      "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-14",
+      "members": {
+        "beh:bacbc45e7a6c74a618a354f35e47": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T23:30:07Z",
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "China (CN)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:bacbc45e7a6c74a618a354f35e47",
+          "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-14",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-13T23:30:07Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "Signal",
+              "Telegram",
+              "Tor",
+              "WhatsApp",
+              "Web Access"
+            ],
+            "level": "high",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 243978,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.5586,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 56.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CN",
+          "title": "Voidly Censorship Index: China (CN) score 56/100 (high; Signal, Telegram, Tor, WhatsApp, Web Access)"
         }
       }
     },

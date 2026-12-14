@@ -306,6 +306,39 @@
         }
       }
     },
+    "dd3226c746d19c83886a927f123fc1df15ed4fcad1865750451ec61992fcaaf5": {
+      "information_root": "nws:be60061da525612875295f5e",
+      "members": {
+        "beh:1ec8df482c5e2d5fed6747894610": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-13T16:53:00Z",
+          "first_observed_at": "2026-12-13T16:53:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1ec8df482c5e2d5fed6747894610",
+          "information_root": "nws:be60061da525612875295f5e",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-13T16:53:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9f5cc6bea29c2d7b59e5a21d9f8eeb1ef2cd8b89.001.1",
+          "title": "Flood Warning - Seminole, FL"
+        }
+      }
+    },
     "dd35aa4dff3e31523b80a1f955b8c34964ed60e61bb77ea69edd7324f81550ec": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c6af:113047-2026",
       "members": {
@@ -697,6 +730,52 @@
           "source_updated_at": null,
           "source_url": "https://www.gov.uk/foreign-travel-advice/naoero",
           "title": "Naoero"
+        }
+      }
+    },
+    "dd5c05f88b4856d28c7a67ec601f72df1a838373fc454e837ab0c055418543cb": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261213T21",
+      "members": {
+        "beh:103ba659ddd5bb6544c5d67015b2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:103ba659ddd5bb6544c5d67015b2",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261213T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-13T21:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 7396,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
         }
       }
     },

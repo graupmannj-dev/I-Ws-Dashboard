@@ -744,6 +744,53 @@
         }
       }
     },
+    "8e718308c98ccd463caf184283e371581cc58087f57060991b70b3c2977fd700": {
+      "information_root": "ons_br:ons_br:NE:20261213T030000Z",
+      "members": {
+        "beh:261bff185dff78762314f494bb52": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-13T03:00:00Z",
+          "first_observed_at": "2026-12-14T01:09:22+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:261bff185dff78762314f494bb52",
+          "information_root": "ons_br:ons_br:NE:20261213T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-12",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 17712.781
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
+        }
+      }
+    },
     "8e7522facffa3cc42dedbc45ee7acfd4ed6dbcbb0bc32327bea3762b4440a8a2": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cf74:117093-2026",
       "members": {
@@ -901,6 +948,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
+        }
+      }
+    },
+    "8e7c0ae48b14c0823f1405ed11d6c5976d45b850abc84f7e46eea8c7505d20af": {
+      "information_root": "wiki_edits:wiki_edits:en:20261214T01",
+      "members": {
+        "beh:db09365b841f38f44f573ae6894e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-14T01:06:14Z",
+          "first_observed_at": "2026-12-14T01:06:14+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:db09365b841f38f44f573ae6894e",
+          "information_root": "wiki_edits:wiki_edits:en:20261214T01",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-14T01:06:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 476,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 4,
+                "title": "Michael McDowell (racing driver)"
+              },
+              {
+                "count": 3,
+                "title": "List of National Wrestling Alliance pay-per-view events"
+              },
+              {
+                "count": 3,
+                "title": "Psychedelic Venus Church"
+              },
+              {
+                "count": 2,
+                "title": "2026 NCAA Division I women's volleyball tournament"
+              },
+              {
+                "count": 2,
+                "title": "Again, The Snake Bridegroom"
+              },
+              {
+                "count": 2,
+                "title": "Anton Lada"
+              },
+              {
+                "count": 2,
+                "title": "Aoba Fujino"
+              },
+              {
+                "count": 2,
+                "title": "Archie Panjabi"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia en public article-edit activity (sampled)"
         }
       }
     },
