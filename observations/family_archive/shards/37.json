@@ -339,6 +339,53 @@
         }
       }
     },
+    "37348f5b74ff2e9e65c7f659db44e1f7c0faa312df6562769a7df726b5c16fdd": {
+      "information_root": "cbp_wait:cbp_wait:230403:2026-12-15:09:22:11",
+      "members": {
+        "beh:583bed08354b55900ac69a6d8494": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "us-border-port:230403",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:583bed08354b55900ac69a6d8494",
+          "information_root": "cbp_wait:cbp_wait:230403:2026-12-15:09:22:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 5,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 am CST",
+            "reported_local_date": "12/15/2026",
+            "reported_local_time": "09:22:11",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
+        }
+      }
+    },
     "373b36bab89f3f986c808a6903d0ac922cd58996fcfff63402010aa5f9ff8125": {
       "information_root": "cbp_wait:cbp_wait:380001:2026-12-11:02:35:48",
       "members": {
@@ -1371,6 +1418,50 @@
         }
       }
     },
+    "37b6de9f89b2f9fa8b2fea9ea966195694d77032c0007d5c80d0eb56e50aef7f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:W-107A:677:exited:2026-12-14T23:20:20",
+      "members": {
+        "beh:50f6df3bc93f8461067ace0da0c8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107a:677",
+          "geography_label": "W-107A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:50f6df3bc93f8461067ace0da0c8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:W-107A:677:exited:2026-12-14T23:20:20",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200cb",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM219W in W-107A (Special use airspace)"
+        }
+      }
+    },
     "37b783f0246c9eae2c551502b062c899b6f5b665e53f3eeda246fc02ec8a36e1": {
       "information_root": "commercial:31bbb87fc9385c8d3774",
       "members": {
@@ -1832,6 +1923,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Blaine / Point Roberts"
+        }
+      }
+    },
+    "37f8ab5d3eef180d629c845210e684e4b86324b4047ae9683db6bd8627cc2ec3": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:entered:2026-12-15T14:50:06",
+      "members": {
+        "beh:fe4c992e81172b51bb68487915ee": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka high moa:113",
+          "geography_label": "EUREKA HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:fe4c992e81172b51bb68487915ee",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:entered:2026-12-15T14:50:06",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ZSXTR in EUREKA HIGH MOA (Special use airspace)"
         }
       }
     },

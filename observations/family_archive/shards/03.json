@@ -126,6 +126,44 @@
         }
       }
     },
+    "03094245a5431d4c6101bf73242c64e877e4418fd091a66e2082f2434370fa4b": {
+      "information_root": "usgs:us7000u66t",
+      "members": {
+        "beh:9baa82827db06bada8b880a6ab3e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T20:42:22Z",
+          "first_observed_at": "2026-12-14T20:42:22+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:9baa82827db06bada8b880a6ab3e",
+          "information_root": "usgs:us7000u66t",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-14T21:07:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u66t",
+          "title": "M 4.5 - east of the Kuril Islands"
+        }
+      }
+    },
     "0314a2c6fa30f38df56878b7f304d27471caff0a4bf29babf685eb991ba95391": {
       "information_root": "ioda:cc0032ef49d5d25f9e003069",
       "members": {
@@ -740,6 +778,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "0346361aab6f7441b710da9edd1a8089f88ea75154791cbe17fc8dedeb813e71": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:entered:2026-12-15T15:25:13",
+      "members": {
+        "beh:b73a6eff0f183f6b7a24000f103c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka low moa:114",
+          "geography_label": "EUREKA LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b73a6eff0f183f6b7a24000f103c",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:entered:2026-12-15T15:25:13",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ZSXTR in EUREKA LOW MOA (Special use airspace)"
         }
       }
     },

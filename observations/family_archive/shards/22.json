@@ -641,6 +641,39 @@
         }
       }
     },
+    "22603af5687a798dee3ce29af569f35ffcedcd5c4885ba33bcdbb5cb5a18f676": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-0696cb:118729-2026",
+      "members": {
+        "beh:f76a0d7232a38a1af91e6e0bc571": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T14:55:59+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f76a0d7232a38a1af91e6e0bc571",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-0696cb:118729-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-15T14:55:59Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-13T15%3A29%3A28&updatedTo=2026-12-15T15%3A29%3A28",
+          "title": "Continuation of the North Kensington Young People's Contract for the Medium to High Support Supported Housing Services for Young People with Complex Needs · The Royal Borough of Kensington and Chelsea"
+        }
+      }
+    },
     "226622bebd4fa548a9e78c5a0b2609e2dd242ad97b8a1c5970a947e0a520ddd8": {
       "information_root": "cbp_wait:cbp_wait:535502:2026-12-02:20:31:20",
       "members": {
@@ -1776,6 +1809,92 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Gateway"
+        }
+      }
+    },
+    "22dd0d07921347a7accea66bf9aeae297de23e54959dc6833dd0b6805a7b7161": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:c7d31559cc1d5baf253a6ecfa10f",
+      "members": {
+        "beh:e6403783c6ff2753d28b76fb72cb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T14:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e6403783c6ff2753d28b76fb72cb",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:c7d31559cc1d5baf253a6ecfa10f",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-15T14:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJT20261215009_alert.xml",
+          "title": "Thunderstorm Tonight in Jawa Timur"
+        }
+      }
+    },
+    "22deba88345f1aa48ce82f690b8e666589ed12df6329cecc945deb0e082088ce": {
+      "information_root": "cbp_wait:cbp_wait:535501:2026-12-15:09:22:10",
+      "members": {
+        "beh:5404559b95c775bc4e948406e77c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "us-border-port:535501",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5404559b95c775bc4e948406e77c",
+          "information_root": "cbp_wait:cbp_wait:535501:2026-12-15:09:22:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/15/2026",
+            "reported_local_time": "09:22:10",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / B&M"
         }
       }
     },

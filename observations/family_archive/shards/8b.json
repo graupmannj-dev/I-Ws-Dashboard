@@ -1,5 +1,50 @@
 {
   "roots": {
+    "8b00bb85efe978677e3c55b75d4d3c253b8031e1e8a4c998590128ec573af9be": {
+      "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-14",
+      "members": {
+        "beh:e6c667f6262883d89e6b32765ff2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T23:59:00Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "corridor:hormuz_persian_gulf",
+          "geography_label": "Strait of Hormuz / Persian Gulf corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:e6c667f6262883d89e6b32765ff2",
+          "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-14",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-14T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 390,
+            "bad_aircraft": 1957,
+            "baseline_status": "not_calibrated",
+            "case_id": "iran_gulf",
+            "corridor_id": "hormuz_persian_gulf",
+            "jam_hexes": 12,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-14",
+            "total_aircraft": 46710,
+            "unit": "percent",
+            "value": 4.19
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-14",
+          "title": "GPSJam Strait of Hormuz / Persian Gulf corridor: 4.2% bad aircraft (12 active hexes)"
+        }
+      }
+    },
     "8b03372f46221b6274b75b81a2e87ee5d2dcc00b4f5f03ba02cac888b8a33563": {
       "information_root": "inmet_br:inmet_br:c8abc902b1f7bccccaf4b1fdaa49",
       "members": {
@@ -2417,6 +2462,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / World Trade Bridge"
+        }
+      }
+    },
+    "8bf2ad1d738eca8683ccd57ed303aee25fd4ad5784aa9590136cc2cbbae41258": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:entered:2026-12-15T14:50:06",
+      "members": {
+        "beh:39e2b63b863d2741804fb17ff3e1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka low moa:114",
+          "geography_label": "EUREKA LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:39e2b63b863d2741804fb17ff3e1",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:entered:2026-12-15T14:50:06",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ZSXTR in EUREKA LOW MOA (Special use airspace)"
         }
       }
     },

@@ -1769,6 +1769,50 @@
         }
       }
     },
+    "f185d8e87df781e8a129883b9a74c02ad4046ea99b6661224b6eb05689c4b7e0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:VOLK EAST MOA:1280:entered:2026-12-15T12:10:27",
+      "members": {
+        "beh:c13bd6d2b0c7f79b14f5858987d7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:volk east moa:1280",
+          "geography_label": "VOLK EAST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c13bd6d2b0c7f79b14f5858987d7",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:VOLK EAST MOA:1280:entered:2026-12-15T12:10:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "VOLK EAST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM250L in VOLK EAST MOA (Special use airspace)"
+        }
+      }
+    },
     "f18ce6b9c22a2e10b4afcfde1af61d86a9e347c8a845b0ffae60d0bd9815ad5f": {
       "information_root": "wiki_edits:wiki_edits:ko:20261204T22",
       "members": {
@@ -1841,6 +1885,45 @@
           "source_updated_at": null,
           "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia ko public article-edit activity (sampled)"
+        }
+      }
+    },
+    "f19559ab6060d795172f1142b4d0c938a8fd6c453fa036a09c30df8c44f8f485": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:e024e831c61235566e7879868716",
+      "members": {
+        "beh:c3911830e7adeb0823a107bae55a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T13:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c3911830e7adeb0823a107bae55a",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:e024e831c61235566e7879868716",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-15T13:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSL20261215005_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Selatan"
         }
       }
     },

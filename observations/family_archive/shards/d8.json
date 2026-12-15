@@ -124,6 +124,86 @@
         }
       }
     },
+    "d819b2abaf5403ffb81575068f9f05dddb218a1cce6d37e478a1af2a563c9ee5": {
+      "information_root": "cbp_wait:cbp_wait:231001:2026-12-15:09:22:11",
+      "members": {
+        "beh:6937d2fa30cca75dbcefac50c9aa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "us-border-port:231001",
+          "geography_label": "Roma",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6937d2fa30cca75dbcefac50c9aa",
+          "information_root": "cbp_wait:cbp_wait:231001:2026-12-15:09:22:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/15/2026",
+            "reported_local_time": "09:22:11",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Roma"
+        }
+      }
+    },
+    "d81c05411dc71d42c06ddba74754df8dada064a11c7e9f31e174f3e22e4d6f1c": {
+      "information_root": "nws:d14cb2f8575103f8532844b1",
+      "members": {
+        "beh:c5c64a1979a39cfefac723c3f2d4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-15T15:06:00Z",
+          "first_observed_at": "2026-12-15T15:06:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c5c64a1979a39cfefac723c3f2d4",
+          "information_root": "nws:d14cb2f8575103f8532844b1",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-15T15:06:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ae3f95e1d69a7e89d4ac414d144a8e47e03451f.001.1",
+          "title": "Flood Warning - Seminole, FL"
+        }
+      }
+    },
     "d81ef22134fdcc9930a3d628a264eeade7618e2e1d5f96ae047003ec5eb654eb": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:f9f28426814d8196c9724dae0971",
       "members": {
@@ -243,6 +323,44 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSS20261205001_alert.xml",
           "title": "Thunderstorm This Afternoon in Sumatera Selatan"
+        }
+      }
+    },
+    "d822268bde26a30379b762235661633850a6537a3e18c0ec0b711413dc7bddfa": {
+      "information_root": "usgs:us7000u66z",
+      "members": {
+        "beh:d2a302e2b2c65b5a572d5b3dff5e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-14T21:03:25Z",
+          "first_observed_at": "2026-12-14T21:03:25+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:d2a302e2b2c65b5a572d5b3dff5e",
+          "information_root": "usgs:us7000u66z",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-15T00:37:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.8
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u66z",
+          "title": "M 4.8 - Mid-Indian Ridge"
         }
       }
     },
@@ -1497,6 +1615,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T02%3A19%3A12&updatedTo=2026-11-24T02%3A19%3A12",
           "title": "Fleet Replacement Consultancy · Transport for Wales Rail Limited (Utility Buyer)"
+        }
+      }
+    },
+    "d8af8724fe9d70739149ceec7ba48384bbb877388857da258eb826df8860368f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:STEELHEAD LOW NORTH MOA:1526:entered:2026-12-15T11:35:21",
+      "members": {
+        "beh:45357baf2d5d565acc57eb6c0450": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:steelhead low north moa:1526",
+          "geography_label": "STEELHEAD LOW NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:45357baf2d5d565acc57eb6c0450",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:STEELHEAD LOW NORTH MOA:1526:entered:2026-12-15T11:35:21",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "STEELHEAD LOW NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM250L in STEELHEAD LOW NORTH MOA (Special use airspace)"
         }
       }
     },

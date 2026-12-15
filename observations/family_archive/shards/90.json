@@ -636,6 +636,45 @@
         }
       }
     },
+    "9039e6b455ea5ac49343c6159f001f7d2b65ce55fdf347a1174eb1c33af78e43": {
+      "information_root": "inmet_br:inmet_br:ceed6883ea79bfb37cd5f7bc6b21",
+      "members": {
+        "beh:39820e0085a88ce09c19d3aff07e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:39820e0085a88ce09c19d3aff07e",
+          "information_root": "inmet_br:inmet_br:ceed6883ea79bfb37cd5f7bc6b21",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-15T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56697",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "903ed016f69d7a0d71f980068d07a1d42fdb67c7962c2ed40fca471fa5754a66": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:5eeb604983fe90d02f996d749016",
       "members": {
@@ -1694,6 +1733,50 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country BY"
+        }
+      }
+    },
+    "90c01d488af840938a3bc1d9b3297c017915c6a06aef400c70cfb6fd385cc00d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:W-105A:671:entered:2026-12-14T22:45:28",
+      "members": {
+        "beh:2f89299afc563c3a609cbd8c4316": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:2f89299afc563c3a609cbd8c4316",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:W-105A:671:entered:2026-12-14T22:45:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200cb",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-105A (Special use airspace)"
         }
       }
     },

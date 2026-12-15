@@ -1254,6 +1254,53 @@
         }
       }
     },
+    "cb96bb16f03fca89fcfcb404a255d58967ab448f21fa54f1c9d6c99f5a729eb7": {
+      "information_root": "cbp_wait:cbp_wait:090102:2026-12-15:10:22:10",
+      "members": {
+        "beh:fb4f92f9fd80ea50b7f20a520783": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "us-border-port:090102",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fb4f92f9fd80ea50b7f20a520783",
+          "information_root": "cbp_wait:cbp_wait:090102:2026-12-15:10:22:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/15/2026",
+            "reported_local_time": "10:22:10",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Rainbow Bridge"
+        }
+      }
+    },
     "cb97af5326bbd37356772e742ea704d2d9bf3c7b91e8fbce25e87b2f3fa7988a": {
       "information_root": "ioda:48a96a449ecfc537382599fe",
       "members": {
@@ -1314,6 +1361,49 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-10T02%3A36%3A23&updatedTo=2026-12-12T02%3A36%3A23",
           "title": "Homelessness and Social Inclusion Services 2027 - 2030 · Basingstoke and Deane Borough Council"
+        }
+      }
+    },
+    "cba9131589c310e5a55593d55b87dfff9d5f2ca75a3d6b1d30cb6c5b6febab30": {
+      "information_root": "fx_stress:fx_stress:KRW:2026-12-15",
+      "members": {
+        "beh:1c76cf4ba0964e6ea124fc5053ac": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "official_fx_reference_move_not_crisis_prediction",
+          "collection_mode": "fx_stress",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T00:00:00Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "country:KR",
+          "geography_label": "KR",
+          "geography_precision": "national_currency_scope_not_incident",
+          "id": "beh:1c76cf4ba0964e6ea124fc5053ac",
+          "information_root": "fx_stress:fx_stress:KRW:2026-12-15",
+          "origin": "behavioral_registry",
+          "provider": "fx_stress",
+          "published_at": "2026-12-15T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ecb_daily_fx_reference_rate_series",
+          "source_family": "currency_stress",
+          "source_kind": "fx_daily_move",
+          "source_measurement": {
+            "baseline_status": "trailing_20d_robust_z",
+            "country_name": "South Korea",
+            "currency": "KRW",
+            "name": "fx_usd_daily_pct_move",
+            "period": "2026-12-15",
+            "robust_z": 3.27,
+            "spot_rate": 1341.55,
+            "unit": "percent",
+            "value": 1.22
+          },
+          "source_scope": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
+          "source_updated_at": null,
+          "source_url": "https://www.frankfurter.app/",
+          "title": "ECB FX USD/KRW +1.22% on 2026-12-15 (+3.27σ) — South Korea"
         }
       }
     },

@@ -1,5 +1,45 @@
 {
   "roots": {
+    "1808a9a44371b017f488969da2c47cdca5ae1222554236a862d6c8d710ac3cd9": {
+      "information_root": "coops:9414290:20261215T1524Z",
+      "members": {
+        "beh:5bac1c7028a0a4e10b4089d2c7b1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:24:00Z",
+          "first_observed_at": "2026-12-15T15:24:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:5bac1c7028a0a4e10b4089d2c7b1",
+          "information_root": "coops:9414290:20261215T1524Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-15T15:24:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "9414290",
+            "unit": "meters_MLLW",
+            "value": 1.318
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290",
+          "title": "San Francisco, CA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "180b173793032055849950e0c318a92f49bee2f66b016ead30833fe290e4882b": {
       "information_root": "cbp_wait:cbp_wait:090101:2026-12-06:02:47:16",
       "members": {
@@ -403,6 +443,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Champlain"
+        }
+      }
+    },
+    "1832691e13b2811f7c357cd6272c76893c153880dc72e6d5bf3795e7c825b369": {
+      "information_root": "cbp_wait:cbp_wait:250401:2026-12-15:07:22:11",
+      "members": {
+        "beh:0154224db223a3c91d5cb3e9b231": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "us-border-port:250401",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:0154224db223a3c91d5cb3e9b231",
+          "information_root": "cbp_wait:cbp_wait:250401:2026-12-15:07:22:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/15/2026",
+            "reported_local_time": "07:22:11",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro"
         }
       }
     },
@@ -2095,6 +2182,50 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country DE"
+        }
+      }
+    },
+    "18f260da1177dcc9c09a594fe1ac78364e26789a5ed0de586b0e101d5b22b69f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:P-40:316:traversed_between_samples:2026-12-15T02:45:22",
+      "members": {
+        "beh:10e3c82c4e89dc1e49be5e691c26": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:p-40:316",
+          "geography_label": "P-40",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:10e3c82c4e89dc1e49be5e691c26",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:P-40:316:traversed_between_samples:2026-12-15T02:45:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "P-40",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200cb",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM219W in P-40 (Special use airspace)"
         }
       }
     },

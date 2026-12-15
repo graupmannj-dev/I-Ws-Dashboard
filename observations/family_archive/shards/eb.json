@@ -1153,6 +1153,50 @@
         }
       }
     },
+    "eb7db2757b872fc0aa1df14c5332e6fcd3777833fdf082d5c455465cbbfa0cb6": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:exited:2026-12-15T15:05:19",
+      "members": {
+        "beh:96c18e435c38d874b7a8534f01fd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T15:29:28Z",
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:eureka high moa:113",
+          "geography_label": "EUREKA HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:96c18e435c38d874b7a8534f01fd",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:exited:2026-12-15T15:05:19",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-15T15:29:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EUREKA HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ZSXTR",
+            "icao24": "00becc",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: ZSXTR in EUREKA HIGH MOA (Special use airspace)"
+        }
+      }
+    },
     "eb7e4e9c68fac4dbbb864000166097d59631341c17680136faf85beff4301778": {
       "information_root": "ris_bgp:ris_bgp:AS7552:20261121T15",
       "members": {
@@ -1674,6 +1718,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Del Rio"
+        }
+      }
+    },
+    "ebb5fac127a1d60cc678b4e5ecd0dfe1577d41dbeb7cc40bae65a80d36ab21db": {
+      "information_root": "nws:f1ed120e8bb458da5cfabb9e",
+      "members": {
+        "beh:569090cb1fe614430bc9113095c8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-15T15:28:00Z",
+          "first_observed_at": "2026-12-15T15:28:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:569090cb1fe614430bc9113095c8",
+          "information_root": "nws:f1ed120e8bb458da5cfabb9e",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-15T15:28:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2e308e2b6041d9e4cff5b5843158e81a3073e6c2.008.1",
+          "title": "Flood Warning - Citrus, FL"
         }
       }
     },

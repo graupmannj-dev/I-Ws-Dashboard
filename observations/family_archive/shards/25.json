@@ -204,6 +204,44 @@
         }
       }
     },
+    "251f08221ac317011d46959fc767db3506a3dc388f4d3bb7b70d183a8ae76185": {
+      "information_root": "usgs:us7000u6bw",
+      "members": {
+        "beh:44cea0bc895ff2f5c7cfd5bfedc2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-15T14:11:57Z",
+          "first_observed_at": "2026-12-15T14:11:57+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:44cea0bc895ff2f5c7cfd5bfedc2",
+          "information_root": "usgs:us7000u6bw",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-15T14:31:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5.2
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw",
+          "title": "M 5.2 - South Sandwich Islands region"
+        }
+      }
+    },
     "2522a0a9eea6633c4421978b6dbef3cec1009bdb59a4837d77cd0085a7d642d4": {
       "information_root": "ioda:e66b5f961a3a270ead5dcaf0",
       "members": {
@@ -1813,6 +1851,53 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS7552"
+        }
+      }
+    },
+    "25eb096b9381364694cea55cec0f0db7395f39fdf6d5e3ca30d08bda58fe70be": {
+      "information_root": "cbp_wait:cbp_wait:260403:2026-12-15:08:22:11",
+      "members": {
+        "beh:5135b3dd8e920a34cbd4e98c5054": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-15T15:32:00+00:00",
+          "geography_key": "us-border-port:260403",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5135b3dd8e920a34cbd4e98c5054",
+          "information_root": "cbp_wait:cbp_wait:260403:2026-12-15:08:22:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/15/2026",
+            "reported_local_time": "08:22:11",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Morley Gate"
         }
       }
     },
