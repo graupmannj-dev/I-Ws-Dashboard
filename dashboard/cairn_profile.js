@@ -986,11 +986,29 @@
       });
     }
 
-    if (upserts.length) {
+    const normalizeLeadRow = (raw) => ({
+      fingerprint: String(raw.fingerprint || ""),
+      title: String(raw.title || "CAIRN lead").slice(0, 180),
+      country: raw.country ? String(raw.country).trim().toLowerCase() : null,
+      topic: raw.topic ? String(raw.topic).slice(0, 100) : null,
+      status: String(raw.status || "pre_news_open"),
+      first_detected_at: raw.first_detected_at || nowIso,
+      mainstream_matched_at: raw.mainstream_matched_at || null,
+      lead_hours: Number.isFinite(Number(raw.lead_hours)) && raw.lead_hours !== null ? Number(raw.lead_hours) : null,
+      alt_sources: Array.isArray(raw.alt_sources) ? raw.alt_sources.filter(Boolean) : [],
+      gdelt_status: raw.gdelt_status ? String(raw.gdelt_status).slice(0, 220) : null,
+      gdelt_ratio: Number.isFinite(Number(raw.gdelt_ratio)) && raw.gdelt_ratio !== null ? Number(raw.gdelt_ratio) : null,
+      evidence_urls: Array.isArray(raw.evidence_urls) ? raw.evidence_urls.filter(Boolean) : [],
+      summary: raw.summary ? String(raw.summary).slice(0, 420) : null,
+      updated_at: nowIso,
+    });
+
+    const normalizedUpserts = upserts.slice(0, 40).map(normalizeLeadRow);
+    if (normalizedUpserts.length) {
       await sbFetch("/rest/v1/lead_time_examples?on_conflict=fingerprint", {
         method: "POST",
         headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-        body: upserts.slice(0, 40),
+        body: normalizedUpserts,
       });
     }
     const ltRows = await sbFetch("/rest/v1/lead_time_examples?select=*&order=first_detected_at.desc&limit=120");
