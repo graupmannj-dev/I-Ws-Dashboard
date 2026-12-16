@@ -319,3 +319,21 @@ input,select{background:#0c1826;color:#edf4fa;border:1px solid #40576a;border-ra
 .custom-hyp-creator label{display:block;font-size:12px;font-weight:700;color:#b8d4ea;margin:10px 0 4px}
 .custom-hyp-creator input,.custom-hyp-creator textarea{width:100%;box-sizing:border-box;background:#0b1724;color:#edf6ff;border:1px solid #365672;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
 .custom-hyp-creator-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+/* Progressive disclosure drilldowns & quiet audit footer */
+.cf-compact{padding:10px 14px;margin:10px 0}
+.cf-compact .cf-falsify{margin-top:4px;padding:7px 10px;font-size:12px}
+.cf-drill{margin-top:8px;font-size:12px}
+.cf-drill summary{cursor:pointer;color:#9fd7fb;font-weight:650}
+.cairn-drill{margin:10px 0;border:1px solid #2b4760;border-radius:10px;background:#0e1e2e;padding:9px 13px}
+.cairn-drill-summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#dcecfb;list-style:none}
+.cairn-drill-summary::before{content:"▸ ";color:#7cc4f5;margin-right:4px}
+.cairn-drill[open]>.cairn-drill-summary::before{content:"▾ "}
+.cairn-drill .analytics-section,.cairn-drill .case-scoped-radar{margin:10px 0 2px;border:0;padding:6px 0 0;background:transparent}
+.audit-footer-block{margin-top:16px;padding-top:12px;border-top:1px solid #233c53;opacity:0.92}
+.audit-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.audit-pair-grid .review-activity{margin:0;padding:10px 12px;font-size:11.5px}
+.audit-pair-grid .review-activity h3{font-size:12.5px}
+.audit-pair-grid .review-activity-counts strong{font-size:15px}
+.semantic-compact{padding:10px 13px;margin:0}
+.semantic-compact h3{font-size:13.5px}
+@media(max-width:900px){.audit-pair-grid{grid-template-columns:1fr}}
