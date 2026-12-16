@@ -58,6 +58,14 @@ _THEATER_KEYWORDS = (
     ("thailand", ("thailand", "bangkok", "border clash")),
     ("turkey", ("turkey", "türkiye", "ankara", "bosphorus")),
     ("venezuela", ("venezuela", "caracas", "essequibo")),
+    ("sahel", ("mali", "niger", "burkina faso", "sahel", "bamako", "niamey")),
+    ("somalia", ("somalia", "mogadishu", "al-shabaab", "somaliland", "berbera")),
+    ("azerbaijan", ("azerbaijan", "armenia", "baku", "yerevan", "caucasus")),
+    ("india", ("india", "new delhi", "ladakh", "kashmir", "indian ocean")),
+    ("japan", ("japan", "tokyo", "senkaku", "okinawa")),
+    ("egypt", ("egypt", "suez", "sinai", "cairo")),
+    ("georgia", ("georgia", "tbilisi", "abkhazia", "south ossetia")),
+    ("haiti", ("haiti", "port-au-prince")),
 )
 
 _DOMAIN_RULES = (
