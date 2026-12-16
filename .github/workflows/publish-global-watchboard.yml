@@ -337,6 +337,14 @@ jobs:
       - run: python dashboard/build_atlas.py --site _site --state ops-state/observations
         env:
           AIBA_LAYER_FEED_URL: ${{ vars.AIBA_LAYER_FEED_URL || 'layers.json' }}
+      - name: Sync longitudinal lead-time examples to private admin vault
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python cairn_lead_tracker.py --hypotheses _site/hypotheses.json --push
       - name: Publish no-paid-API semantic fallback receipt
         run: python dashboard/semantic_ach.py --site _site --max-cases 40
         # Never permit an accidentally configured hosted API to run in CAIRN publishing.

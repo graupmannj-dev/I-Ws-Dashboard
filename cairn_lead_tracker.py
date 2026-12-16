@@ -146,10 +146,39 @@ def evaluate_lead_times(
     ]
 
 
+def _supabase_creds(url: str | None = None, service_key: str | None = None) -> tuple[str, str]:
+    sb_url = (url or os.environ.get("SUPABASE_URL") or "").strip().rstrip("/")
+    sb_key = (
+        service_key
+        or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+        or os.environ.get("SUPABASE_SECRET_KEY")
+        or ""
+    ).strip()
+    return sb_url, sb_key
+
+
+def fetch_existing_from_supabase(*, url: str | None = None, service_key: str | None = None) -> list[dict]:
+    """Fetch existing lead-time rows from Supabase so scheduled CI can resolve T0->T1 leads."""
+    sb_url, sb_key = _supabase_creds(url, service_key)
+    if not sb_url or not sb_key:
+        return []
+    req = urllib.request.Request(
+        f"{sb_url}/rest/v1/lead_time_examples?select=fingerprint,title,country,topic,status,first_detected_at,alt_sources,evidence_urls,summary&limit=500",
+        headers={
+            "apikey": sb_key,
+            "Authorization": f"Bearer {sb_key}",
+            "Accept": "application/json",
+        },
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return data if isinstance(data, list) else []
+
+
 def push_to_supabase(rows: list[dict], *, url: str | None = None, service_key: str | None = None) -> dict:
     """Upsert evaluated lead-time rows into Supabase when admin service credentials exist."""
-    sb_url = (url or os.environ.get("SUPABASE_URL") or "").strip().rstrip("/")
-    sb_key = (service_key or os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "").strip()
+    sb_url, sb_key = _supabase_creds(url, service_key)
     if not sb_url or not sb_key:
         return {"status": "skipped_no_service_key", "upserted": 0}
     if not rows:
@@ -179,8 +208,9 @@ def main() -> int:
         print(f"Hypotheses JSON not found: {p}")
         return 0
     payload = json.loads(p.read_text(encoding="utf-8"))
-    rows = evaluate_lead_times(payload)
-    print(f"Evaluated {len(rows)} lead-time candidate(s).")
+    existing = fetch_existing_from_supabase() if args.push else []
+    rows = evaluate_lead_times(payload, existing_rows=existing)
+    print(f"Evaluated {len(rows)} lead-time candidate(s) (loaded {len(existing)} existing).")
     if args.push:
         res = push_to_supabase(rows)
         print("Supabase sync:", res)

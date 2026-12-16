@@ -6,7 +6,7 @@ from pathlib import Path
 
 from alternative_sensor_pipeline import entry
 from cairn_grid_and_bgp import dynamic_asn_discovery_url, extract_country_asns, ris
-from cairn_lead_tracker import evaluate_lead_times
+from cairn_lead_tracker import _supabase_creds, evaluate_lead_times
 from cairn_prenews_indicators import adapt_gpsjam, adapt_wiki_top_pageviews
 from cairn_social_osint import _tag_item
 from dashboard.hypothesis_evidence import promote_emergent_hypotheses
@@ -153,6 +153,19 @@ class DynamicGlobalPipelineTests(unittest.TestCase):
         self.assertEqual(len(confirmed), 1)
         self.assertEqual(confirmed[0]["status"], "strong_lead")
         self.assertEqual(confirmed[0]["lead_hours"], 30.0)
+        import os
+        old_env = {k: os.environ.get(k) for k in ("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEY")}
+        try:
+            os.environ["SUPABASE_URL"] = "https://example.supabase.co/"
+            os.environ.pop("SUPABASE_SERVICE_ROLE_KEY", None)
+            os.environ["SUPABASE_SECRET_KEY"] = "secret_fallback_test"
+            self.assertEqual(_supabase_creds(), ("https://example.supabase.co", "secret_fallback_test"))
+        finally:
+            for k, v in old_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 if __name__ == "__main__":
