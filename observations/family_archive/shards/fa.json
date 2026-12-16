@@ -1573,6 +1573,57 @@
         }
       }
     },
+    "fadd81311b760777b838e937bc81d9556fc8b7b033d1304f6dafdd2a039de4e4": {
+      "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-16",
+      "members": {
+        "beh:7947a67fbdb2532607d02333ce18": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-16T07:30:07Z",
+          "first_observed_at": "2026-12-16T18:06:46+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "China (CN)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:7947a67fbdb2532607d02333ce18",
+          "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-16",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-16T07:30:07Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "Signal",
+              "Telegram",
+              "Tor",
+              "WhatsApp",
+              "Web Access"
+            ],
+            "level": "high",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 255941,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.5461,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 55.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CN",
+          "title": "Voidly Censorship Index: China (CN) score 55/100 (high; Signal, Telegram, Tor, WhatsApp, Web Access)"
+        }
+      }
+    },
     "fae08fc90bc1aec57a11b64bd30f52fb6034b420362a2bbc09a385b7e1df2ff0": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:35edd0baaf1bffe0fa052fb92530",
       "members": {
@@ -1656,6 +1707,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Pembina"
+        }
+      }
+    },
+    "faec2a76684899f155df96ed16317e70d9a54bdb174f9daf240a3bd0ce0f2f5e": {
+      "information_root": "gdacs:gdacs:WF1034465",
+      "members": {
+        "beh:014e353b538ea46ecf7bfd59070b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-16T08:28:42Z",
+          "first_observed_at": "2026-12-16T18:06:46+00:00",
+          "geography_key": null,
+          "geography_label": "Central African Republic",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:014e353b538ea46ecf7bfd59070b",
+          "information_root": "gdacs:gdacs:WF1034465",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-16T08:28:42Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Central African Republic",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034465/cap_1034465.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Central African Republic"
         }
       }
     },
