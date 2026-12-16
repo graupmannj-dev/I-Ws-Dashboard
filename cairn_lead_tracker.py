@@ -157,6 +157,23 @@ def _supabase_creds(url: str | None = None, service_key: str | None = None) -> t
     return sb_url, sb_key
 
 
+def _supabase_headers(sb_key: str, *, json_body: bool = False, prefer: str | None = None) -> dict[str, str]:
+    headers = {
+        "apikey": sb_key,
+        "Accept": "application/json",
+        "User-Agent": "CAIRN-LeadTracker/1.0 (+https://github.com/graupmannj-dev/I-Ws-Dashboard)",
+    }
+    # Legacy service_role JWTs (eyJ...) go in both apikey & Authorization: Bearer;
+    # modern sb_secret_... keys authenticate via apikey alone.
+    if not sb_key.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {sb_key}"
+    if json_body:
+        headers["Content-Type"] = "application/json"
+    if prefer:
+        headers["Prefer"] = prefer
+    return headers
+
+
 def fetch_existing_from_supabase(*, url: str | None = None, service_key: str | None = None) -> list[dict]:
     """Fetch existing lead-time rows from Supabase so scheduled CI can resolve T0->T1 leads."""
     sb_url, sb_key = _supabase_creds(url, service_key)
@@ -164,11 +181,7 @@ def fetch_existing_from_supabase(*, url: str | None = None, service_key: str | N
         return []
     req = urllib.request.Request(
         f"{sb_url}/rest/v1/lead_time_examples?select=fingerprint,title,country,topic,status,first_detected_at,alt_sources,evidence_urls,summary&limit=500",
-        headers={
-            "apikey": sb_key,
-            "Authorization": f"Bearer {sb_key}",
-            "Accept": "application/json",
-        },
+        headers=_supabase_headers(sb_key),
         method="GET",
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -186,12 +199,7 @@ def push_to_supabase(rows: list[dict], *, url: str | None = None, service_key: s
     req = urllib.request.Request(
         f"{sb_url}/rest/v1/lead_time_examples?on_conflict=fingerprint",
         data=json.dumps(rows[:50]).encode("utf-8"),
-        headers={
-            "apikey": sb_key,
-            "Authorization": f"Bearer {sb_key}",
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates,return=minimal",
-        },
+        headers=_supabase_headers(sb_key, json_body=True, prefer="resolution=merge-duplicates,return=minimal"),
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
@@ -208,12 +216,21 @@ def main() -> int:
         print(f"Hypotheses JSON not found: {p}")
         return 0
     payload = json.loads(p.read_text(encoding="utf-8"))
-    existing = fetch_existing_from_supabase() if args.push else []
-    rows = evaluate_lead_times(payload, existing_rows=existing)
-    print(f"Evaluated {len(rows)} lead-time candidate(s) (loaded {len(existing)} existing).")
-    if args.push:
-        res = push_to_supabase(rows)
-        print("Supabase sync:", res)
+    try:
+        existing = fetch_existing_from_supabase() if args.push else []
+        rows = evaluate_lead_times(payload, existing_rows=existing)
+        print(f"Evaluated {len(rows)} lead-time candidate(s) (loaded {len(existing)} existing).")
+        if args.push:
+            res = push_to_supabase(rows)
+            print("Supabase sync:", res)
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="replace")[:350]
+        except Exception:
+            pass
+        print(f"Supabase sync HTTP {exc.code}: {body}")
+        return 1
     return 0
 
 
