@@ -478,9 +478,9 @@ function unifiedBalanceSection(c){
   const summaryLine=assessed?
     (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting signed review strength'):
     (pb&&pbScale10!==null&&iw.manual===0)?
-    ('Weighted evidence balance: '+fmt10(pbScale10)+' ('+escapeHtml(pb.support_count||0)+' sup w='+escapeHtml(pb.support_weight??"—")+' vs '+escapeHtml(pb.contradict_count||0)+' ctr w='+escapeHtml(pb.contradict_weight??"—")+' · '+escapeHtml(pb.independent_lineage_count||0)+' independent lineages)'+(screenedModes.length?' · Screened '+screenedModes.length+' feeds':'')+' · Awaiting analyst-reviewed direction'):
+    (fmt10(pbScale10)+' provisional · +'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+' collected signals · Awaiting analyst-reviewed direction'):
     iw.rated>0?
-    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed balance: ')+fmt10(iw.scale10)+' (+'+iw.sup+' sup · −'+iw.ctr+' ctr · '+iw.neu+' neutral across '+iw.rated+' families) · Awaiting analyst-reviewed direction'):
+    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed balance: ')+fmt10(iw.scale10)+' (+'+iw.sup+' / −'+iw.ctr+') · Awaiting analyst-reviewed direction'):
     'Awaiting analyst-reviewed direction';
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
     '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3></div>'+
@@ -488,13 +488,13 @@ function unifiedBalanceSection(c){
     '<div class="balance-track is-clickable" id="balanceTrackTrigger" role="img" tabindex="0" title="Click to inspect which indicators triggered this shift" aria-label="'+escapeHtml(hasMarker?"Evidence scale "+activeScale10.toFixed(1)+" out of 10":"No approved directional review")+'">'+
       '<span class="balance-mid"></span>'+markerHtml+
     '</div>'+
-    '<div class="balance-axis"><span>−10 Contradicting / Alternative</span><span>−5</span><span>0 Mixed / Neutral</span><span>+5</span><span>+10 Supporting</span></div>'+
+    '<div class="balance-axis"><span>−10 Contradicting</span><span>0 Mixed</span><span>+10 Supporting</span></div>'+
     '<p class="balance-summary">'+summaryLine+'</p>'+
     '<div class="balance-actions">'+
-      '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Open evidence &amp; adjust (−2 to +2) ('+escapeHtml(c.family_count||0)+')</button>'+
-      '<button type="button" class="btn-ghost-small" id="toggleAttributionBtn" aria-expanded="'+String(attributionExpanded)+'">Signal attribution &amp; weights</button>'+
-      (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset to auto-analysis</button>':"")+
-      (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy weighted review JSON</button>':"")+
+      '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Adjust evidence ('+escapeHtml(c.family_count||0)+')</button>'+
+      '<button type="button" class="btn-ghost-small" id="toggleAttributionBtn" aria-expanded="'+String(attributionExpanded)+'">Signal attribution</button>'+
+      (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset</button>':"")+
+      (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy JSON</button>':"")+
     '</div>'+
     hypothesesBarsHtml(c, activeScale10, assessed, iw)+
     ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+(screenedModes.length?' · '+escapeHtml(screenedModes.length)+' active feeds screened':'')+')</summary>'+
@@ -568,15 +568,16 @@ function confidenceFalsificationHtml(c){
   const sup=(supArr.length?supArr.join(" · "):(typeof cf.supporting_summary==="string"?cf.supporting_summary:""))||"None currently weighed toward H1.";
   const ctr=(ctrArr.length?ctrArr.join(" · "):(typeof cf.contradicting_summary==="string"?cf.contradicting_summary:""))||"No active contradicting observations weighed.";
   const falsify=cf.falsification_criteria||c.next_discriminators||"Specific falsification trigger pending explicit quantitative threshold.";
-  return '<section class="cf-card" aria-label="Hypothesis confidence and falsification criteria">'+
-    '<div class="cf-head"><h3>Confidence &amp; falsification criteria</h3>'+
+  return '<section class="cf-card cf-compact" aria-label="Hypothesis confidence and falsification criteria">'+
+    '<div class="cf-head"><h3>Falsification &amp; confidence</h3>'+
       '<span class="pill context">'+escapeHtml(tier)+'</span></div>'+
-    '<div class="cf-grid">'+
-      '<div class="cf-box support"><h4>Supporting indicators</h4><p>'+escapeHtml(sup)+'</p></div>'+
-      '<div class="cf-box contradict"><h4>Contradicting / Alternative indicators</h4><p>'+escapeHtml(ctr)+'</p></div>'+
-    '</div>'+
-    '<div class="cf-falsify"><strong>Falsification criteria (what proves this hypothesis wrong):</strong> '+
+    '<div class="cf-falsify"><strong>Proves H1 wrong:</strong> '+
       '<span>'+escapeHtml(falsify)+'</span></div>'+
+    '<details class="cf-drill"><summary>Supporting &amp; contradicting summary ('+escapeHtml(supArr.length)+' sup · '+escapeHtml(ctrArr.length)+' ctr)</summary>'+
+      '<div class="cf-grid">'+
+        '<div class="cf-box support"><h4>Supporting indicators</h4><p>'+escapeHtml(sup)+'</p></div>'+
+        '<div class="cf-box contradict"><h4>Contradicting / Alternative indicators</h4><p>'+escapeHtml(ctr)+'</p></div>'+
+      '</div></details>'+
     '</section>';
 }
 function filterPointsByWindow(points, days){
@@ -664,10 +665,18 @@ function caseTrendsAndBacktestHtml(c){
   const globalSeries=(trendData&&Array.isArray(trendData.global_series))?trendData.global_series:[];
   const combined=caseSeries.length?caseSeries:globalSeries;
   const eps=((backtestData&&Array.isArray(backtestData.episodes))?backtestData.episodes:[]).filter(ep=>!ep.case_id||ep.case_id===c.id);
-  const btHtml=backtestSectionHtml(eps.length?eps:(backtestData?.episodes||[]).slice(0,2),"Historical backtesting / indicator lead timeline");
-  return '<section class="analytics-section" aria-label="Trend analysis and historical track record">'+
+  const btEps=eps.length?eps:(backtestData?.episodes||[]).slice(0,2);
+  const btHtml=backtestSectionHtml(btEps,"Historical backtesting / indicator lead timeline");
+  const active=(combined.find(s=>s.id===selectedCaseSeriesId)||combined[0]);
+  const pts=active?filterPointsByWindow(active.points,trendWindowDays):[];
+  const lastPt=pts.length?pts[pts.length-1]:null;
+  const summaryTag=(lastPt?(escapeHtml(active.label||"Trend")+': '+escapeHtml(lastPt.value)+' '+escapeHtml(active.unit||"")+' · '):"")+
+    escapeHtml(btEps.length)+' backtest episode(s)';
+  return '<details class="cairn-drill" aria-label="Trend analysis and historical track record">'+
+    '<summary class="cairn-drill-summary"><span><strong>Trends &amp; backtesting</strong></span><span class="muted">'+summaryTag+'</span></summary>'+
+    '<section class="analytics-section">'+
     renderSvgTrendCard("30 / 60 / 90-day trend analysis",combined,selectedCaseSeriesId,"case")+
-    btHtml+'</section>';
+    btHtml+'</section></details>';
 }
 function globalAnalyticsWorkbenchHtml(){
   const globalSeries=(trendData&&Array.isArray(trendData.global_series))?trendData.global_series:[];
@@ -965,15 +974,14 @@ function listCases() {
     b.setAttribute("aria-pressed",selected===c.id?"true":"false");
     b.dataset.caseId=c.id;
     const header=document.createElement("strong");header.textContent=c.title||c.id;
-    const desc=document.createElement("span");desc.textContent=c.hypothesis||"Hypothesis not specified";
     const meta=document.createElement("small");
     const pb=c.provisional_balance;
     const pbVal=(pb&&typeof pb.scale_10==="number")?pb.scale_10:(pb&&typeof pb.score==="number"?pb.score*10:null);
-    const pbTxt=(pbVal!==null)?
-      ((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10 (+"+(pb.support_count||0)+"/−"+(pb.contradict_count||0)+") · "):"";
-    const originPrefix=c.origin==="user_custom"?"Saved hypothesis · ":(c.origin==="dynamic_emergent"?"Auto-generated · ":"");
-    meta.textContent=originPrefix+pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' families';
-    b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
+    const pbTxt=(pbVal!==null)?((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10 · "):"";
+    const originPrefix=c.origin==="user_custom"?"Saved · ":(c.origin==="dynamic_emergent"?"Auto · ":"");
+    const shortSt=c.balance?.direction!=="not_assessed"?caseLabel(c):(c.standing_state||"Unreviewed");
+    meta.textContent=originPrefix+pbTxt+shortSt+' · '+(c.family_count||0)+' families';
+    b.append(header,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
     if(analystIssues.length){
       const wrap=document.createElement("div");wrap.className="case-tile-row";
@@ -1260,16 +1268,12 @@ function semanticSection(c){
       '<p><strong>Verify:</strong> '+escapeHtml(n.verification_step)+'</p>'+
       '<div class="semantic-source-links">'+links+'</div></li>';
   }).join("");
-  return '<section class="semantic-panel"><div class="ach-head"><h3>'+
+  return '<section class="semantic-panel semantic-compact"><div class="ach-head"><h3>'+
     (localPhi?'Local Phi · hypothesis interpretation':'AI-assisted hypothesis comparison')+'</h3>'+
-    '<span class="pill context">Provisional · analyst review required</span></div>'+
-    (localPhi&&d.model_generated_at?
-      '<p class="muted">Model generated '+escapeHtml(d.model_generated_at)+
-      ' · '+escapeHtml(d.cache_status==="reused_exact_input"?"Exact evidence packet reused":"New model inference")+
-      '. Source data may have a newer publication time.</p>':'')+
-    '<p>'+(localPhi?
-       'On-runner, source-title screening only (not independent source verification). No evidence direction, independent corroboration or event truth is established by Phi. The model cannot modify approved ACH evidence.':
-       'Candidate interpretations and evidence comparisons. These do not change reviewed evidence direction.')+'</p>'+
+    '<span class="pill context">Provisional</span></div>'+
+    '<p class="muted" style="margin:4px 0 8px">'+(localPhi&&d.model_generated_at?
+      'Model generated '+escapeHtml(d.model_generated_at)+' · Source-title screening only; does not change reviewed ACH.':
+      'Provisional AI interpretation notes · click a hypothesis to expand; never alters reviewed ACH.')+'</p>'+
     html+(localPhi?'<details class="semantic-hypothesis"><summary>Source-linked verification leads ('+
        notes.length+')</summary><ul class="semantic-verdicts">'+leads+'</ul></details>':'')+
     '</section>';
@@ -1345,9 +1349,10 @@ function caseScopedPreNewsSection(c){
   const osint=(Array.isArray(preNewsData.osint_early_leads)?preNewsData.osint_early_leads:[]).filter(ol=>
     kws.includes(String(ol.country||"").toLowerCase())||caseMatchesText(c,ol.headline));
   if(!claims.length&&!divs.length&&!osint.length){
-    return '<section class="case-scoped-radar"><header><h3>GDELT &amp; OSINT signals ('+escapeHtml(c.title||c.id)+')</h3>'+
+    return '<details class="cairn-drill"><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">0 matching alerts</span></summary>'+
+      '<section class="case-scoped-radar"><header><h3>GDELT &amp; OSINT signals ('+escapeHtml(c.title||c.id)+')</h3>'+
       '<button type="button" class="btn-ghost-small" data-open-radar="1">World radar →</button></header>'+
-      '<p class="muted">No matching surges or social clusters in this snapshot.</p></section>';
+      '<p class="muted">No matching surges or social clusters in this snapshot.</p></section></details>';
   }
   const listItems=[
     ...divs.map(d=>'<li><span class="provisional-origin">Pre-media · '+escapeHtml(d.provider||"sensor")+'</span> '+
@@ -1360,9 +1365,10 @@ function caseScopedPreNewsSection(c){
       escapeHtml(nc.label)+' — '+escapeHtml((nc.verdict||"").replace(/_/g," "))+
       '<small>'+escapeHtml(nc.summary||"")+'</small></li>')
   ];
-  return '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
+  return '<details class="cairn-drill"><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">'+escapeHtml(listItems.length)+' matching signal(s)</span></summary>'+
+    '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
     '<button type="button" class="btn-ghost-small" data-open-radar="1">Open Global Pre-News Radar →</button></header>'+
-    '<ul class="provisional-list">'+listItems.join("")+'</ul></section>';
+    '<ul class="provisional-list">'+listItems.join("")+'</ul></section></details>';
 }
 function refreshAchPanel(c){
   const host=$("caseDetail"),panel=$("achMatrixPanel");
@@ -1448,22 +1454,25 @@ function bindInteractiveActions(c){
 function showCase(id){
   selected=id;listCases();const c=allCases().find(x=>x.id===id);
   const host=$("caseDetail");if(!c)return;
-  const supplementary='<details class="technical-details"><summary>Detailed source diagnostics and collection context</summary>'+
+  const supplementary='<details class="technical-details"><summary>Detailed source diagnostics, discriminators &amp; collection context</summary>'+
+    '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     gdeltSection(c)+competingSection(c)+autoSection(c)+evidenceHistory(c)+
     '<p class="muted">Collection coverage and machine nominations are not approved directional judgments. Missing data are not counterevidence.</p></details>';
-  const achCollapsibleHtml='<details class="ach-collapsible" open><summary class="ach-collapsible-summary">Expandable Analysis of Competing Hypotheses (ACH) matrix · Click rows to inspect or adjust evidence</summary>'+
+  const achCollapsibleHtml='<details class="ach-collapsible" open><summary class="ach-collapsible-summary">Analysis of Competing Hypotheses (ACH) matrix · Click any row to inspect &amp; rate evidence</summary>'+
     achTable(c)+'</details>';
   host.innerHTML=
     situationBlufHtml(c)+
     unifiedBalanceSection(c)+
     attributionBreakdownHtml(c)+
-    achCollapsibleHtml+
     confidenceFalsificationHtml(c)+
+    achCollapsibleHtml+
     caseTrendsAndBacktestHtml(c)+
-    semanticSection(c)+
-    reviewActivity(c)+reviewedEvidenceAccounting(c)+
-    '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
-    caseScopedPreNewsSection(c)+supplementary;
+    caseScopedPreNewsSection(c)+
+    '<div class="audit-footer-block">'+
+      semanticSection(c)+
+      '<div class="audit-pair-grid">'+reviewActivity(c)+reviewedEvidenceAccounting(c)+'</div>'+
+    '</div>'+
+    supplementary;
   bindInteractiveActions(c);
   bindAnalyticsActions(c);
   host.scrollTop=0;

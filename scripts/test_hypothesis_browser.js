@@ -28,6 +28,11 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator(".case-detail").innerText(),/Direction of reviewed evidence/i);
     assert.match(await page.locator(".case-detail").innerText(),/No reviewed directional evidence/i);
     assert.match(await page.locator(".case-detail").innerText(),/Analysis of competing hypotheses/i);
+    // Secondary trend & GDELT/OSINT panels start collapsed into concise 1-line drilldowns
+    assert.ok(await page.locator(".cairn-drill").count()>=1);
+    assert.equal(await page.locator(".cairn-drill[open]").count(),0);
+    await page.locator(".cairn-drill > summary").first().click();
+    assert.equal(await page.locator(".cairn-drill[open]").count(),1);
     assert.ok(await page.locator(".ach-table thead .analyst-origin").count()===1);
     const caution=page.locator(".ach-table thead .analyst-caution");
     assert.equal(await caution.count(),1);
