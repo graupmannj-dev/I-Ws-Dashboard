@@ -177,12 +177,18 @@ function caseLatestTimestamp(c){
   return best;
 }
 function caseCriticalityScore(c){
+  if(c?.origin==="user_custom")return 450;
   const st=String(c?.standing_state||"").toLowerCase();
-  const tier=st.includes("critical")?400:st.includes("active")?300:st.includes("escalat")||st.includes("high")?200:st.includes("watch")?100:0;
   const pb=c?.provisional_balance||{};
   const sigCount=(pb.support_count||0)+(pb.contradict_count||0);
-  const absBal=typeof pb.score==="number"?Math.abs(pb.score)*10:0;
-  return tier+sigCount+absBal+(c?.family_count||0)*0.1;
+  const absBal=typeof pb.score==="number"?Math.abs(pb.score)*12:0;
+  const autoNew=c?.automated_screen?.new_matching_records||0;
+  const baseTier=st.includes("critical")?260:st.includes("active")?210:st.includes("escalat")||st.includes("high")?155:st.includes("watch")?85:20;
+  // Natural cooling decay: quiet standing dossiers without recent or live activity sink below active emergent clusters
+  const isQuietLegacy=(c?.origin!=="dynamic_emergent"&&sigCount===0&&autoNew===0);
+  const effectiveTier=isQuietLegacy?baseTier*0.25:baseTier;
+  const dynBoost=c?.origin==="dynamic_emergent"?(35+Math.min(40,sigCount*4)):0;
+  return effectiveTier+dynBoost+sigCount*6+absBal+Math.min(25,autoNew*3)+(c?.family_count||0)*0.1;
 }
 function autoAssessmentFor(f, c){
   if(!f)return {weight:0,direction:"context",altDirection:"context",rationale:"Context"};

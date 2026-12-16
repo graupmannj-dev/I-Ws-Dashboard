@@ -17,12 +17,14 @@ import re
 
 try:
     from .evidence_facets import facets, qualified_metric
+    from .world_gazetteer import COUNTRIES_TITLE_SET
 except ImportError:
     from evidence_facets import facets, qualified_metric
+    from world_gazetteer import COUNTRIES_TITLE_SET
 
-# An explicit positive allowlist prevents a headline's first clause (a port,
-# region, publisher or phenomenon) being silently treated as a country.
-# Extend via source-adapter evidence and tests, not free-form text similarity.
+# Explicit global UN/ISO-3166 country allowlist prevents arbitrary first clauses
+# (a port, region, or publisher) from masquerading as countries while still
+# supporting automatic clustering across every country worldwide.
 COUNTRIES = frozenset(name.replace("_", " ") for name in (
     "Denmark Norway Sweden Finland Iceland Germany Poland Netherlands Belgium "
     "France Spain Portugal Italy Greece Turkey Ukraine Russia Belarus Estonia "
@@ -35,7 +37,7 @@ COUNTRIES = frozenset(name.replace("_", " ") for name in (
     "Mozambique Angola Namibia Nigeria Ghana Senegal South_Africa "
     "Saudi_Arabia United_Arab_Emirates Iran Iraq Israel Jordan Oman Qatar "
     "Bahrain Kuwait Yemen South_Korea North_Korea United_States United_Kingdom"
-).split())
+).split()) | COUNTRIES_TITLE_SET
 TITLE_COUNTRY = re.compile(r"^([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,3})\.\s")
 FIRING = re.compile(r"\b(?:firing exercises?|gunnery practice|live[- ]fire exercises?|weapons? firing exercises?)\b", re.I)
 

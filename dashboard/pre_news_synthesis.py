@@ -25,54 +25,21 @@ try:
     from .evidence_scoring import compute_weighted_balance
 except ImportError:
     from evidence_scoring import compute_weighted_balance
+try:
+    from .world_gazetteer import COUNTRY_ALIASES_FULL, ISO2_TO_COUNTRY_FULL, match_countries_in_text
+except ImportError:
+    from world_gazetteer import COUNTRY_ALIASES_FULL, ISO2_TO_COUNTRY_FULL, match_countries_in_text
 
 SCHEMA = "cairn.pre-news-synthesis.v1"
 
-# Common GDELT CAMEO / ISO-3 country labels mapped to normalized country names.
 GDELT_COUNTRY_ALIASES = {
-    "afg": "afghanistan", "afr": "africa", "aus": "australia", "aze": "azerbaijan",
-    "bdi": "burundi", "bfa": "burkina faso", "blr": "belarus", "bra": "brazil",
-    "can": "canada", "chn": "china", "cod": "democratic republic of the congo",
-    "drc": "democratic republic of the congo", "egy": "egypt", "eri": "eritrea",
-    "est": "estonia", "eth": "ethiopia", "fra": "france", "gbr": "united kingdom",
-    "geo": "georgia", "guy": "guyana", "idn": "indonesia", "ind": "india",
-    "irn": "iran", "irq": "iraq", "isr": "israel", "jpn": "japan", "ken": "kenya",
-    "khm": "cambodia", "kor": "south korea", "lbn": "lebanon", "lby": "libya",
-    "ltu": "lithuania", "lva": "latvia", "mex": "mexico", "mli": "mali",
-    "mmr": "myanmar", "mya": "myanmar", "ner": "niger", "nga": "nigeria",
-    "nor": "norway", "pak": "pakistan", "phl": "philippines", "pol": "poland",
-    "prk": "north korea", "pse": "palestine", "rus": "russia", "rwa": "rwanda",
-    "sau": "saudi arabia", "sdn": "sudan", "som": "somalia", "ssd": "south sudan",
-    "sud": "sudan", "syr": "syria", "tha": "thailand", "tur": "turkey",
-    "twn": "taiwan", "ukr": "ukraine", "usa": "united states of america",
-    "ven": "venezuela", "vnm": "vietnam", "yem": "yemen", "zaf": "south africa",
-    "ethiopia": "ethiopia", "eritrea": "eritrea", "sudan": "sudan",
-    "pakistan": "pakistan", "afghanistan": "afghanistan", "rwanda": "rwanda",
-    "thailand": "thailand", "cambodia": "cambodia", "russia": "russia",
-    "iran": "iran", "taiwan": "taiwan", "israel": "israel", "mali": "mali",
-    "burundi": "burundi", "venezuela": "venezuela", "ukraine": "ukraine",
-    "lebanon": "lebanon", "syria": "syria", "saudi arabia": "saudi arabia",
-    "south africa": "south africa", "australia": "australia", "china": "china",
-    "united states": "united states of america", "dr congo": "democratic republic of the congo",
-    "south korea": "south korea", "north korea": "north korea",
+    **COUNTRY_ALIASES_FULL,
+    "afr": "africa",
+    "africa": "africa",
 }
 
 ISO2_TO_COUNTRY = {
-    "AF": "afghanistan", "AU": "australia", "BD": "bangladesh", "BI": "burundi",
-    "BF": "burkina faso", "BR": "brazil", "BY": "belarus", "CA": "canada",
-    "CD": "democratic republic of the congo", "CN": "china", "DE": "germany",
-    "EE": "estonia", "EG": "egypt", "ER": "eritrea", "ET": "ethiopia",
-    "FI": "finland", "FR": "france", "GB": "united kingdom", "ID": "indonesia",
-    "IL": "israel", "IN": "india", "IQ": "iraq", "IR": "iran", "JP": "japan",
-    "KE": "kenya", "KH": "cambodia", "KP": "north korea", "KR": "south korea",
-    "LB": "lebanon", "LT": "lithuania", "LV": "latvia", "LY": "libya",
-    "ML": "mali", "MM": "myanmar", "MX": "mexico", "HU": "hungary", "NA": "namibia",
-    "NE": "niger", "NG": "nigeria", "NO": "norway", "PK": "pakistan",
-    "PL": "poland", "PS": "palestine", "RU": "russia", "RW": "rwanda",
-    "SA": "saudi arabia", "SD": "sudan", "SO": "somalia", "SS": "south sudan",
-    "SY": "syria", "TH": "thailand", "TR": "turkey", "TW": "taiwan",
-    "UA": "ukraine", "US": "united states of america", "VE": "venezuela",
-    "VN": "vietnam", "YE": "yemen", "ZA": "south africa",
+    **ISO2_TO_COUNTRY_FULL,
 }
 
 HAZARD_MODES = frozenset({"usgs", "bmkg_quake", "eonet", "nws", "imd_in", "inmet_br", "saws_za", "bmkg_nowcast", "gdacs", "swpc"})
@@ -179,6 +146,9 @@ def _record_country(row, country_centers=None):
     label = str(geo.get("label") or "").strip().lower()
     if label in GDELT_COUNTRY_ALIASES:
         return GDELT_COUNTRY_ALIASES[label]
+    text_countries = match_countries_in_text(f"{title} {label}")
+    if text_countries:
+        return text_countries[0]
     if country_centers:
         lat, lon = geo.get("latitude"), geo.get("longitude")
         near = _nearest_country_by_coords(lat, lon, country_centers)
@@ -335,6 +305,7 @@ def build(
     country_centers=None,
     social_clusters=None,
     page_diffs=None,
+    dynamic_families=None,
     generated_at=None,
 ):
     """Build unified pre-news divergence checks, GDELT claim verification, and emergent hypotheses."""
@@ -831,6 +802,88 @@ def build(
                     "provisional_balance": _score_bucket(sup_items, ctr_items, country_hint=country_norm),
                     "analyst_approved": False,
                 })
+
+    # 3B. Direct Indicator-Family -> Hypothesis Promotion across ALL dynamic_bins clusters worldwide
+    fam_list = [f for f in ((dynamic_families or {}).get("families") or []) if isinstance(f, dict)]
+    for fam in fam_list:
+        if len(emergent_hypotheses) >= 30:
+            break
+        if fam.get("state") not in ("emerging", "monitoring"):
+            continue
+        sfams = sorted({str(x) for x in (fam.get("source_families") or []) if x})
+        provs = sorted({str(x) for x in (fam.get("providers") or []) if x})
+        roots_n = int(fam.get("information_root_count") or 0)
+        dm = fam.get("anomaly_metric") or {}
+        z_score = dm.get("z_score") if dm.get("status") == "calibrated_metric" else None
+        is_extreme = isinstance(z_score, (int, float)) and abs(z_score) >= 2.0
+        # Require either multi-feed convergence or strong novelty + multiple roots
+        if not ((len(sfams) >= 2 or len(provs) >= 2 or is_extreme) and (fam.get("new_activity") or is_extreme) and roots_n >= 2):
+            continue
+        fam_title = _clean(fam.get("title"), 160)
+        if not fam_title:
+            continue
+        c_matches = match_countries_in_text(f"{fam.get('country') or ''} {fam_title}")
+        c_norm = c_matches[0] if c_matches else str(fam.get("country") or "").split(",")[0].replace("iso:", "").strip().lower()
+        if c_norm and c_norm in ISO2_TO_COUNTRY.values():
+            pass
+        elif len(c_norm) == 2 and c_norm.upper() in ISO2_TO_COUNTRY:
+            c_norm = ISO2_TO_COUNTRY[c_norm.upper()]
+        ekey = f"ev:{c_norm}:{bool(is_extreme)}"
+        fam_eid = f"emergent:family:{str(fam.get('id') or '')[:32]}"
+        if ekey in seen_emergent or any(e.get("id") == fam_eid for e in emergent_hypotheses):
+            continue
+        seen_emergent.add(ekey)
+        sup_items = []
+        for s in (fam.get("sources") or [])[:10]:
+            if not isinstance(s, dict):
+                continue
+            sup_items.append({
+                "title": _clean(s.get("title") or fam_title, 180),
+                "source_url": _safe_url(s.get("source_url")),
+                "origin": f"Indicator family ({s.get('collection_mode') or s.get('provider') or 'feed'})",
+                "reason": _clean(fam.get("reason") or "Multi-source dynamic cluster activity", 200),
+            })
+        if not sup_items:
+            continue
+        ctr_items = []
+        for hrow in (hazards_by_country.get(c_norm) or [])[:2]:
+            ctr_items.append({
+                "title": _clean(hrow.get("title"), 180),
+                "source_url": _safe_url(hrow.get("source_url")),
+                "origin": f"Environmental confounder ({hrow.get('collection_mode')})",
+                "reason": "Co-occurring environmental hazard may explain baseline disruption.",
+            })
+        if c_norm and c_norm not in gdelt_surge_countries:
+            ctr_items.append({
+                "title": "GDELT mainstream discovery volume remains near baseline",
+                "source_url": "https://data.gdeltproject.org/events/",
+                "origin": "GDELT baseline check",
+                "reason": "Alternative indicator cluster active ahead of mainstream GDELT surge.",
+            })
+        lat_lon = centers.get(c_norm, (None, None))
+        modes_label = ", ".join(sfams[:3]).replace("_", " ") or "multi-source indicators"
+        f_primary = f"Recent {modes_label} cluster activity around {fam_title} reflects an emerging operational development across {len(provs)} providers."
+        f_alt = "Routine seasonal operations, scheduled maintenance, or coincidental multi-feed reporting without strategic intent."
+        conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, f_alt, fam_title)
+        emergent_hypotheses.append({
+            "id": fam_eid,
+            "title": fam_title,
+            "trigger_source": f"Dynamic Indicator Family ({roots_n} roots, {len(provs)} providers)",
+            "tier": "active" if (is_extreme or len(sfams) >= 2) else "high",
+            "tier_label": "Active" if (is_extreme or len(sfams) >= 2) else "Escalation",
+            "lat": lat_lon[0],
+            "lon": lat_lon[1],
+            "coordinate_precision": "Subject-country centroid or unlocated dynamic cluster; NOT incident GPS",
+            "hypothesis_primary": f_primary,
+            "hypothesis_alternative": f_alt,
+            "event_bluf": f"{f_primary} Competing explanation: {f_alt[0].lower() + f_alt[1:]}",
+            "confidence_tier": conf_tier,
+            "falsification_criteria": falsify,
+            "supporting_items": sup_items,
+            "contradicting_items": ctr_items,
+            "provisional_balance": _score_bucket(sup_items, ctr_items, country_hint=c_norm),
+            "analyst_approved": False,
+        })
 
     # Rank narrative_checks so highest ratio & strongest corroboration rise first.
     narrative_checks.sort(

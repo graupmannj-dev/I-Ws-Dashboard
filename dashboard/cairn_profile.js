@@ -197,6 +197,10 @@
   let cachedIntegrations = null;
   let cloudAors = null;
   let cloudHypotheses = null;
+  let isAdminUser = false;
+  let cloudLeadTimes = [];
+  let leadFilterStatus = "all";
+  let showAddLeadForm = false;
   let editingAorId = null;
   let activeSubTab = "rollup";
   let authMode = "signin"; // 'signin' | 'signup' | 'magic'
@@ -450,6 +454,21 @@
       cloudHypotheses = Array.isArray(hypRows) ? hypRows : [];
       saveLocalUserHypotheses(cloudHypotheses);
 
+      // Check RLS-enforced admin role & private lead-time examples
+      try {
+        const admRows = await sbFetch(`/rest/v1/admin_users?user_id=eq.${encodeURIComponent(uid)}&select=username,role&limit=1`);
+        isAdminUser = Boolean(Array.isArray(admRows) && admRows.length > 0);
+        if (isAdminUser) {
+          const ltRows = await sbFetch("/rest/v1/lead_time_examples?select=*&order=first_detected_at.desc&limit=120");
+          cloudLeadTimes = Array.isArray(ltRows) ? ltRows : [];
+        } else {
+          cloudLeadTimes = [];
+        }
+      } catch {
+        isAdminUser = false;
+        cloudLeadTimes = [];
+      }
+
       notifyAuthChanged();
       notifyAorChanged();
       window.dispatchEvent(new CustomEvent("cairn:hypotheses-change", { detail: listUserHypotheses() }));
@@ -479,13 +498,16 @@
 
   async function saveUserHypothesis(payload) {
     const stmt = String(payload?.statement || "").trim().slice(0, 1200);
+    const scope = payload?.scope_type === "standalone" ? "standalone" : "alternative";
     const cid = String(payload?.case_id || "").trim().slice(0, 120);
-    if (!cid || stmt.length < 15) throw new Error("Hypothesis statement must be at least 15 characters.");
+    if ((scope !== "standalone" && !cid) || stmt.length < 15) {
+      throw new Error("Hypothesis statement must be at least 15 characters.");
+    }
     const clean = {
-      case_id: cid,
+      case_id: cid || null,
       title: String(payload?.title || "").trim().slice(0, 180),
       statement: stmt,
-      scope_type: payload?.scope_type === "standalone" ? "standalone" : "alternative",
+      scope_type: scope,
       countries: Array.isArray(payload?.countries) ? payload.countries.filter(Boolean) : [],
       keywords: Array.isArray(payload?.keywords) ? payload.keywords.filter(Boolean) : [],
       ach_evaluations: (payload?.ach_evaluations && typeof payload.ach_evaluations === "object") ? payload.ach_evaluations : {},
@@ -741,9 +763,13 @@
       stripHost.appendChild(bar);
     }
     const aors = listAors();
+    const displayIdent = isAdminUser ? "admin" : sess?.user?.email;
     const userLabel = sess?.user?.email
-      ? `<span class="cairn-acct-pill is-signed-in" title="Synced with Supabase">${esc(sess.user.email)}</span>`
+      ? `<span class="cairn-acct-pill is-signed-in" title="Synced with Supabase">${esc(displayIdent)}</span>`
       : `<button type="button" class="cairn-acct-pill" data-cairn-open="aors">Sign in to sync AORs</button>`;
+    const adminBtn = isAdminUser
+      ? `<button type="button" class="cairn-admin-pill" data-cairn-open="leadtimes">Admin · Lead Times (${cloudLeadTimes.filter((x) => x.status === "strong_lead" || x.status === "confirmed_lead").length})</button>`
+      : "";
     const options = aors
       .map((a) => `<option value="${esc(a.id)}"${activeAor && String(activeAor.id) === String(a.id) ? " selected" : ""}>${esc(a.name)}</option>`)
       .join("");
@@ -751,7 +777,7 @@
       ? `<label class="cairn-aor-picker"><span>AOR:</span><select id="cairnQuickAorSelect" aria-label="Select Active Area of Responsibility"><option value="">Global (All)</option>${options}</select></label>`
       : "";
     const manageBtn = `<button type="button" class="cairn-acct-manage" data-cairn-open="aors">${aors.length ? "Manage AORs" : "+ Create AOR"}</button>`;
-    bar.innerHTML = `${userLabel}${selectHtml}${manageBtn}`;
+    bar.innerHTML = `${userLabel}${adminBtn}${selectHtml}${manageBtn}`;
     bar.querySelector("#cairnQuickAorSelect")?.addEventListener("change", (e) => {
       void setActiveAor(e.target.value || null);
     });
@@ -781,7 +807,7 @@
         "</div>" +
         '<form id="cairnAuthForm">' +
         '<div class="cairn-field-row">' +
-        '<input class="cairn-input" id="cairnAuthEmail" type="email" required placeholder="analyst@example.org" aria-label="Account email">' +
+        '<input class="cairn-input" id="cairnAuthEmail" type="text" autocomplete="username" required placeholder="Username (e.g. admin) or email" aria-label="Account username or email">' +
         (authMode !== "magic"
           ? '<input class="cairn-input" id="cairnAuthPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" aria-label="Account password">'
           : "") +
@@ -842,6 +868,243 @@
     return authCard + formCard;
   }
 
+  function normalizeAuthIdentifier(raw) {
+    const cleaned = String(raw || "").trim().toLowerCase();
+    if (cleaned === "admin") return "admin@cairn.internal";
+    return cleaned;
+  }
+
+  async function scanSnapshotForLeadTimes() {
+    if (!isAdminUser) throw new Error("Admin login required.");
+    const res = await fetch("hypotheses.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} loading hypotheses.json`);
+    const payload = await res.json();
+    const syn = payload?.pre_news_synthesis || {};
+    const nowIso = new Date().toISOString();
+    const nowMs = Date.parse(nowIso);
+    const existingByFp = new Map((cloudLeadTimes || []).map((x) => [x.fingerprint, x]));
+
+    // Build lookup of current GDELT surges by country
+    const surgeByCountry = new Map();
+    for (const nc of syn.narrative_checks || []) {
+      const ratio = Number(nc.media_share_ratio);
+      if (!(ratio >= 1.8 || String(nc.verdict || "").startsWith("corroborated"))) continue;
+      for (const c of nc.countries || []) {
+        const cn = String(c || "").trim().toLowerCase();
+        if (cn && !surgeByCountry.has(cn)) surgeByCountry.set(cn, nc);
+      }
+    }
+
+    const upserts = [];
+    // 1. Check existing open pre-media watches against current GDELT surges (T0 -> T1 match!)
+    for (const row of cloudLeadTimes || []) {
+      if (row.status !== "pre_news_open" || !row.country) continue;
+      const surge = surgeByCountry.get(String(row.country).toLowerCase());
+      if (!surge) continue;
+      const t0Ms = Date.parse(row.first_detected_at);
+      const hrs = Number.isFinite(t0Ms) ? Math.max(0.5, Math.round(((nowMs - t0Ms) / 3600000) * 10) / 10) : 0;
+      upserts.push({
+        fingerprint: row.fingerprint,
+        title: row.title,
+        country: row.country,
+        topic: row.topic,
+        status: hrs >= 6 ? "strong_lead" : "confirmed_lead",
+        first_detected_at: row.first_detected_at,
+        mainstream_matched_at: nowIso,
+        lead_hours: hrs,
+        alt_sources: row.alt_sources || [],
+        gdelt_status: `GDELT surged (${surge.media_share_ratio ?? "—"}×) matching prior CAIRN watch`,
+        gdelt_ratio: Number.isFinite(Number(surge.media_share_ratio)) ? Number(surge.media_share_ratio) : null,
+        evidence_urls: [...new Set([...(row.evidence_urls || []), ...(surge.sample_urls || [])])].slice(0, 6),
+        summary: `${row.summary || ""} Confirmed by GDELT surge ${hrs}h after CAIRN pre-media alert.`.trim(),
+        updated_at: nowIso,
+      });
+    }
+
+    // 2. Seed current Pre-Media Divergences (T0 open)
+    for (const d of syn.pre_news_divergences || []) {
+      const country = String(d.country || "").trim().toLowerCase();
+      if (!country) continue;
+      const fp = `pre:${country}:${String(d.provider || "alt").toLowerCase()}:${String(d.title || "").slice(0, 48).toLowerCase()}`;
+      if (existingByFp.has(fp)) continue;
+      upserts.push({
+        fingerprint: fp,
+        title: String(d.title || `${country.toUpperCase()} pre-media signal`).slice(0, 180),
+        country,
+        topic: String(d.provider || "alternative_sensor"),
+        status: "pre_news_open",
+        first_detected_at: d.observed_at || payload.generated_at || nowIso,
+        alt_sources: [String(d.provider || "sensor")],
+        gdelt_status: d.gdelt_status || "Quiet in GDELT discovery surges",
+        evidence_urls: d.source_url ? [d.source_url] : [],
+        summary: String(d.reason || "Alternative indicator active while GDELT remains quiet.").slice(0, 400),
+        updated_at: nowIso,
+      });
+    }
+
+    // 3. Seed current Emergent OSINT + Sensor & Multi-Source Family Leads
+    for (const eh of syn.emergent_hypotheses || []) {
+      const fp = `eh:${String(eh.id || eh.title || "").slice(0, 96)}`;
+      if (existingByFp.has(fp)) continue;
+      const srcs = (eh.supporting_items || []).map((x) => String(x.origin || "").split("(")[0].trim()).filter(Boolean);
+      const urls = (eh.supporting_items || []).map((x) => x.source_url).filter(Boolean).slice(0, 5);
+      upserts.push({
+        fingerprint: fp,
+        title: String(eh.title || "Emergent cluster").slice(0, 180),
+        country: (eh.id || "").includes(":") ? String(eh.id).split(":").pop() : null,
+        topic: String(eh.trigger_source || "emergent_hypothesis").slice(0, 90),
+        status: "pre_news_open",
+        first_detected_at: payload.generated_at || nowIso,
+        alt_sources: [...new Set(srcs)].slice(0, 8),
+        gdelt_status: "Pre-media emergent hypothesis watch",
+        evidence_urls: urls,
+        summary: String(eh.event_bluf || eh.hypothesis_primary || "").slice(0, 420),
+        updated_at: nowIso,
+      });
+    }
+
+    // 4. Import paired empirical historical archive pairs (when explicitly backed by CSV archive)
+    for (const ep of payload?.historical_backtesting?.episodes || []) {
+      if (String(ep.id || "").startsWith("backtest:dossier:")) continue;
+      const fp = `hist:${ep.id}`;
+      if (existingByFp.has(fp)) continue;
+      const hrs = Number(ep.lead_time_hours);
+      upserts.push({
+        fingerprint: fp,
+        title: String(ep.title || "Historical lead episode").slice(0, 180),
+        country: String(ep.country || "").toLowerCase() || null,
+        topic: String(ep.signal_basis || "historical_archive").slice(0, 100),
+        status: "historical_verified",
+        first_detected_at: `${ep.event_date || "2026-11-04"}T00:00:00Z`,
+        mainstream_matched_at: `${ep.event_date || "2026-11-04"}T00:00:00Z`,
+        lead_hours: Number.isFinite(hrs) ? hrs : null,
+        alt_sources: ["wikipedia_attention", "prediction_markets"],
+        gdelt_status: String(ep.outcome || "Verified retrospective archive window"),
+        evidence_urls: [],
+        summary: String(ep.outcome || "").slice(0, 420),
+        updated_at: nowIso,
+      });
+    }
+
+    if (upserts.length) {
+      await sbFetch("/rest/v1/lead_time_examples?on_conflict=fingerprint", {
+        method: "POST",
+        headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+        body: upserts.slice(0, 40),
+      });
+    }
+    const ltRows = await sbFetch("/rest/v1/lead_time_examples?select=*&order=first_detected_at.desc&limit=120");
+    cloudLeadTimes = Array.isArray(ltRows) ? ltRows : [];
+    return upserts.length;
+  }
+
+  async function updateLeadTimeRecord(id, patch) {
+    if (!isAdminUser) throw new Error("Admin required.");
+    await sbFetch(`/rest/v1/lead_time_examples?id=eq.${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: { ...patch, updated_at: new Date().toISOString() },
+    });
+    const ltRows = await sbFetch("/rest/v1/lead_time_examples?select=*&order=first_detected_at.desc&limit=120");
+    cloudLeadTimes = Array.isArray(ltRows) ? ltRows : [];
+    updateAccountBanner();
+  }
+
+  async function deleteLeadTimeRecord(id) {
+    if (!isAdminUser) throw new Error("Admin required.");
+    await sbFetch(`/rest/v1/lead_time_examples?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+    cloudLeadTimes = (cloudLeadTimes || []).filter((x) => String(x.id) !== String(id));
+    updateAccountBanner();
+  }
+
+  function renderLeadTimesTab() {
+    if (!isAdminUser) {
+      return '<div class="cairn-card-box"><h3>Admin Access Required</h3><p class="muted">Sign in with your administrator account under Account &amp; Custom AORs to access the private Lead-Time Examples Tracker.</p></div>';
+    }
+    const all = Array.isArray(cloudLeadTimes) ? cloudLeadTimes : [];
+    const confirmed = all.filter((x) => x.status === "strong_lead" || x.status === "confirmed_lead");
+    const openWatches = all.filter((x) => x.status === "pre_news_open");
+    const leadHoursList = confirmed.map((x) => Number(x.lead_hours)).filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+    const medianLead = leadHoursList.length ? leadHoursList[Math.floor(leadHoursList.length / 2)] : null;
+    const shown = leadFilterStatus === "all" ? all : all.filter((x) => x.status === leadFilterStatus);
+
+    const statusLabels = {
+      strong_lead: ["Strong Lead", "strong"],
+      confirmed_lead: ["Confirmed Lead", "confirmed"],
+      historical_verified: ["Historical Verified", "confirmed"],
+      pre_news_open: ["Pre-Media Watch (T0 Open)", ""],
+      false_positive: ["False Positive", "fp"],
+    };
+
+    const cardsHtml = shown.length
+      ? shown.map((item) => {
+        const [lbl, cls] = statusLabels[item.status] || [item.status, ""];
+        const hrsTxt = typeof item.lead_hours === "number" || (typeof item.lead_hours === "string" && item.lead_hours !== "")
+          ? ` · +${Number(item.lead_hours).toFixed(1)}h lead time`
+          : "";
+        const linksHtml = (item.evidence_urls || []).slice(0, 3).map((u, i) => {
+          try {
+            const p = new URL(u);
+            return p.protocol === "https:" ? `<a href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>` : "";
+          } catch {
+            return "";
+          }
+        }).filter(Boolean).join(" · ");
+        return `<div class="cairn-lead-card ${item.status === "strong_lead" ? "is-strong" : item.status === "confirmed_lead" ? "is-confirmed" : ""}">` +
+          `<div class="cairn-lead-head"><strong>${esc(item.title)}</strong>` +
+          `<span class="cairn-lead-badge ${cls}">${esc(lbl)}${esc(hrsTxt)}</span></div>` +
+          `<div class="cairn-lead-meta">${esc((item.country || "global").toUpperCase())} · Feeds: ${esc((item.alt_sources || []).join(", ") || item.topic || "sensor")} · Detected T0: ${esc(String(item.first_detected_at || "").slice(0, 16))}${item.mainstream_matched_at ? " · Matched T1: " + esc(String(item.mainstream_matched_at).slice(0, 16)) : ""}</div>` +
+          (item.summary ? `<p style="margin:4px 0;font-size:12.5px;color:#d6e7f7">${esc(item.summary)}</p>` : "") +
+          (item.gdelt_status ? `<div class="cairn-lead-meta">Media status: ${esc(item.gdelt_status)}${linksHtml ? " · " + linksHtml : ""}</div>` : "") +
+          `<div class="cairn-lead-actions">` +
+          `<input class="cairn-lead-note-input" data-lead-note-input="${esc(item.id)}" value="${esc(item.analyst_notes || "")}" placeholder="Analyst note (what did CAIRN catch ahead of news?)">` +
+          `<button type="button" class="cairn-util-btn secondary" data-lead-save-note="${esc(item.id)}">Save Note</button>` +
+          `<button type="button" class="cairn-util-btn" data-lead-status="${esc(item.id)}:strong_lead">Strong Lead</button>` +
+          (item.status === "pre_news_open" ? `<button type="button" class="cairn-util-btn secondary" data-lead-confirm-now="${esc(item.id)}">Confirm News Now</button>` : "") +
+          `<button type="button" class="cairn-util-btn secondary" data-lead-status="${esc(item.id)}:false_positive">Dismiss</button>` +
+          `<button type="button" class="cairn-util-btn secondary" data-lead-delete="${esc(item.id)}">Delete</button>` +
+          `</div></div>`;
+      }).join("")
+      : '<p class="muted" style="margin-top:10px">No recorded lead-time items in this view yet. Click "Scan Live Snapshot" to capture active pre-media signals and match GDELT catch-up events.</p>';
+
+    const addFormHtml = showAddLeadForm
+      ? '<form id="cairnManualLeadForm" class="cairn-card-box" style="margin-top:10px">' +
+        '<h4>Log a Custom Lead-Time Example</h4>' +
+        '<div class="cairn-field-row">' +
+        '<input class="cairn-input" id="leadTitleInput" required placeholder="Headline / development caught early">' +
+        '<input class="cairn-input" id="leadCountryInput" placeholder="Country (e.g. iran, taiwan)" style="max-width:190px">' +
+        '</div><div class="cairn-field-row">' +
+        '<input class="cairn-input" id="leadSourcesInput" placeholder="CAIRN indicators (e.g. gpsjam, ooni, bluesky)">' +
+        '<input class="cairn-input" id="leadHoursInput" type="number" step="0.5" min="0.5" placeholder="Measured lead hours (e.g. 24)" style="max-width:190px">' +
+        '</div><div class="cairn-field-row">' +
+        '<input class="cairn-input" id="leadSummaryInput" placeholder="Brief summary of CAIRN lead vs mainstream coverage">' +
+        '<button type="submit" class="cairn-util-btn">Save Strong Lead</button>' +
+        '</div></form>'
+      : "";
+
+    return '<div class="cairn-card-box">' +
+      '<h3>Private Admin Lead-Time Examples Tracker</h3>' +
+      '<p class="muted">Tracks timestamped pre-media CAIRN detections (T0) against subsequent mainstream GDELT discovery surges (T1) strictly inside your admin RLS-protected Supabase vault.</p>' +
+      '<div class="cairn-lead-kpis">' +
+      `<div class="cairn-lead-kpi"><small>Confirmed / Strong Leads</small><strong>${confirmed.length}</strong></div>` +
+      `<div class="cairn-lead-kpi"><small>Historical Verified</small><strong>${all.filter((x) => x.status === "historical_verified").length}</strong></div>` +
+      `<div class="cairn-lead-kpi"><small>Active T0 Pre-Media Watches</small><strong>${openWatches.length}</strong></div>` +
+      `<div class="cairn-lead-kpi"><small>Median Verified Lead</small><strong>${medianLead !== null ? "+" + medianLead.toFixed(1) + "h" : "—"}</strong></div>` +
+      '</div>' +
+      '<div class="cairn-field-row">' +
+      '<button type="button" class="cairn-util-btn" id="cairnScanLeadsBtn">Scan Live Snapshot for Lead Times</button>' +
+      `<button type="button" class="cairn-util-btn secondary" id="cairnToggleAddLeadBtn">${showAddLeadForm ? "Hide Form" : "+ Log Custom Lead"}</button>` +
+      '<button type="button" class="cairn-util-btn secondary" id="cairnExportLeadsMdBtn">Export Markdown Report</button>' +
+      '<select class="cairn-input" id="cairnLeadFilterSelect" style="max-width:210px">' +
+      [["all", "All (" + all.length + ")"], ["strong_lead", "Strong Leads"], ["confirmed_lead", "Confirmed T0→T1"], ["historical_verified", "Historical Verified"], ["pre_news_open", "Pre-Media T0 Open"], ["false_positive", "Dismissed"]].map(([k, l]) =>
+        `<option value="${k}"${leadFilterStatus === k ? " selected" : ""}>${esc(l)}</option>`
+      ).join("") +
+      '</select></div>' +
+      (statusNotice ? `<p class="cairn-alert-hit" id="cairnLeadStatus">${esc(statusNotice)}</p>` : "") +
+      addFormHtml +
+      cardsHtml +
+      '</div>';
+  }
+
   function renderPanelContent(container) {
     const profile = loadProfile();
     const rollup = cachedRollup;
@@ -867,11 +1130,14 @@
       `<button type="button" class="cairn-subtab ${activeSubTab === "rollup" ? "is-active" : ""}" data-subtab="rollup">Sunday Roll-Up &amp; Email Signup</button>` +
       `<button type="button" class="cairn-subtab ${activeSubTab === "aors" ? "is-active" : ""}" data-subtab="aors">Account &amp; Custom AORs</button>` +
       `<button type="button" class="cairn-subtab ${activeSubTab === "profile" ? "is-active" : ""}" data-subtab="profile">Profile &amp; Shift Threshold Alerts</button>` +
+      (isAdminUser ? `<button type="button" class="cairn-subtab ${activeSubTab === "leadtimes" ? "is-active" : ""}" data-subtab="leadtimes">Lead-Time Tracker (Admin)</button>` : "") +
       `<button type="button" class="cairn-subtab ${activeSubTab === "traffic" ? "is-active" : ""}" data-subtab="traffic">Cookie-Free Traffic Privacy</button>` +
       "</div>";
 
     let bodyHtml = "";
-    if (activeSubTab === "aors") {
+    if (activeSubTab === "leadtimes") {
+      bodyHtml = renderLeadTimesTab();
+    } else if (activeSubTab === "aors") {
       bodyHtml = renderAorsTab(container);
     } else if (activeSubTab === "rollup") {
       const bullets = (rollup?.biggest_developments || ["Weekly roll-up data will populate after build."])
@@ -1001,9 +1267,15 @@
     if (authForm) {
       authForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const email = String(container.querySelector("#cairnAuthEmail")?.value || "").trim().toLowerCase();
+        const rawIdent = String(container.querySelector("#cairnAuthEmail")?.value || "").trim().toLowerCase();
+        const email = normalizeAuthIdentifier(rawIdent);
         const password = String(container.querySelector("#cairnAuthPassword")?.value || "");
         const submitBtn = container.querySelector("#cairnAuthSubmitBtn");
+        if ((authMode === "magic" || authMode === "signup") && !rawIdent.includes("@")) {
+          authNotice = "Enter a valid email address for new accounts or magic links.";
+          renderPanelContent(container);
+          return;
+        }
         if (submitBtn) submitBtn.disabled = true;
         try {
           await ensureDataLoaded();
@@ -1053,7 +1325,9 @@
               user: res.user,
             });
             await syncProfileFromCloud();
-            authNotice = `Signed in as ${email}. Your AORs & ACH weights are now synced.`;
+            authNotice = isAdminUser
+              ? "Signed in as Administrator. Private Lead-Time Examples Tracker unlocked."
+              : `Signed in as ${email}. Your AORs & ACH weights are now synced.`;
           }
         } catch (err) {
           authNotice = `Auth error: ${err.message}`;
@@ -1072,9 +1346,139 @@
       }
       saveSession(null);
       cloudAors = null;
+      cloudHypotheses = null;
+      isAdminUser = false;
+      cloudLeadTimes = [];
+      if (activeSubTab === "leadtimes") activeSubTab = "aors";
       authNotice = "Signed out cleanly.";
       notifyAuthChanged();
       notifyAorChanged();
+      renderPanelContent(container);
+    });
+
+    container.querySelector("#cairnLeadFilterSelect")?.addEventListener("change", (e) => {
+      leadFilterStatus = e.target.value || "all";
+      renderPanelContent(container);
+    });
+
+    container.querySelector("#cairnToggleAddLeadBtn")?.addEventListener("click", () => {
+      showAddLeadForm = !showAddLeadForm;
+      renderPanelContent(container);
+    });
+
+    container.querySelector("#cairnScanLeadsBtn")?.addEventListener("click", async () => {
+      try {
+        const count = await scanSnapshotForLeadTimes();
+        statusNotice = `Scanned live snapshot: processed ${count} lead-time update(s) into your admin vault.`;
+      } catch (err) {
+        statusNotice = `Lead scan error: ${err.message}`;
+      }
+      updateAccountBanner();
+      renderPanelContent(container);
+    });
+
+    container.querySelector("#cairnManualLeadForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const title = String(container.querySelector("#leadTitleInput")?.value || "").trim();
+        const country = String(container.querySelector("#leadCountryInput")?.value || "").trim().toLowerCase() || null;
+        const alt_sources = String(container.querySelector("#leadSourcesInput")?.value || "").split(",").map((x) => x.trim()).filter(Boolean);
+        const hrsRaw = container.querySelector("#leadHoursInput")?.value;
+        const hrs = hrsRaw ? Number(hrsRaw) : null;
+        const summary = String(container.querySelector("#leadSummaryInput")?.value || "").trim();
+        const nowIso = new Date().toISOString();
+        const fp = `manual:${Date.now().toString(36)}:${title.slice(0, 32).toLowerCase()}`;
+        await sbFetch("/rest/v1/lead_time_examples", {
+          method: "POST",
+          body: {
+            fingerprint: fp,
+            title,
+            country,
+            topic: "manual_admin_entry",
+            status: "strong_lead",
+            first_detected_at: Number.isFinite(hrs) && hrs > 0 ? new Date(Date.now() - hrs * 3600000).toISOString() : nowIso,
+            mainstream_matched_at: nowIso,
+            lead_hours: Number.isFinite(hrs) ? hrs : null,
+            alt_sources,
+            gdelt_status: "Admin-verified lead-time case study",
+            summary,
+          },
+        });
+        const ltRows = await sbFetch("/rest/v1/lead_time_examples?select=*&order=first_detected_at.desc&limit=120");
+        cloudLeadTimes = Array.isArray(ltRows) ? ltRows : [];
+        showAddLeadForm = false;
+        statusNotice = "Saved strong lead-time example to your private vault.";
+      } catch (err) {
+        statusNotice = `Could not save example: ${err.message}`;
+      }
+      updateAccountBanner();
+      renderPanelContent(container);
+    });
+
+    container.querySelectorAll("[data-lead-save-note]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-lead-save-note");
+        const val = container.querySelector(`[data-lead-note-input="${CSS.escape(id)}"]`)?.value || "";
+        await updateLeadTimeRecord(id, { analyst_notes: val });
+        statusNotice = "Saved analyst note.";
+        renderPanelContent(container);
+      });
+    });
+
+    container.querySelectorAll("[data-lead-status]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const [id, st] = String(btn.getAttribute("data-lead-status") || "").split(":");
+        if (!id || !st) return;
+        await updateLeadTimeRecord(id, { status: st });
+        statusNotice = `Updated status to ${st.replace(/_/g, " ")}.`;
+        renderPanelContent(container);
+      });
+    });
+
+    container.querySelectorAll("[data-lead-confirm-now]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-lead-confirm-now");
+        const row = (cloudLeadTimes || []).find((x) => String(x.id) === String(id));
+        if (!row) return;
+        const nowIso = new Date().toISOString();
+        const t0 = Date.parse(row.first_detected_at);
+        const hrs = Number.isFinite(t0) ? Math.max(0.5, Math.round(((Date.now() - t0) / 3600000) * 10) / 10) : null;
+        await updateLeadTimeRecord(id, {
+          status: "confirmed_lead",
+          mainstream_matched_at: nowIso,
+          lead_hours: hrs,
+          gdelt_status: "Confirmed by admin against mainstream coverage",
+        });
+        statusNotice = `Confirmed lead${hrs !== null ? " (+" + hrs + "h)" : ""}.`;
+        renderPanelContent(container);
+      });
+    });
+
+    container.querySelectorAll("[data-lead-delete]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-lead-delete");
+        await deleteLeadTimeRecord(id);
+        statusNotice = "Deleted lead-time entry.";
+        renderPanelContent(container);
+      });
+    });
+
+    container.querySelector("#cairnExportLeadsMdBtn")?.addEventListener("click", async () => {
+      const strong = (cloudLeadTimes || []).filter((x) => x.status !== "false_positive");
+      const lines = ["# CAIRN Verified & Tracked Lead-Time Examples", ""];
+      for (const x of strong) {
+        lines.push(`- **[${x.status}] ${x.title}** (${(x.country || "global").toUpperCase()})` +
+          (x.lead_hours != null ? ` — **+${x.lead_hours}h lead**` : "") +
+          ` · Sources: ${(x.alt_sources || []).join(", ") || "alt"}`);
+        if (x.summary) lines.push(`  - Summary: ${x.summary}`);
+        if (x.analyst_notes) lines.push(`  - Notes: ${x.analyst_notes}`);
+      }
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        statusNotice = `Copied Markdown report (${strong.length} entries) to clipboard.`;
+      } catch {
+        statusNotice = "Could not access clipboard in this browser.";
+      }
       renderPanelContent(container);
     });
 
