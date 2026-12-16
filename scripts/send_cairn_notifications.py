@@ -27,9 +27,11 @@ def _load_supabase_subscribers() -> list[dict[str, Any]]:
         return []
     headers = {
         "apikey": sb_secret,
-        "Authorization": f"Bearer {sb_secret}",
         "Accept": "application/json",
+        "User-Agent": "CAIRN-Notifications/1.0 (+https://github.com/graupmannj-dev/I-Ws-Dashboard)",
     }
+    if not sb_secret.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {sb_secret}"
     try:
         prof_req = urllib.request.Request(f"{sb_url}/rest/v1/user_profiles?select=*", headers=headers)
         with urllib.request.urlopen(prof_req, timeout=20) as r:
