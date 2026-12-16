@@ -7,6 +7,7 @@
   const ACTIVE_AOR_KEY = "cairn_active_aor_id_v1";
   const SESSION_KEY = "cairn.supabase.session.v1";
   const WEIGHTS_STORAGE_KEY = "cairn.analyst-weights.v1";
+  const LOCAL_HYPS_KEY = "cairn.user-hypotheses.v1";
 
   const DEFAULT_REGIONS = [
     "Middle East / Iran & Gulf",
@@ -195,6 +196,7 @@
   let cachedRollup = null;
   let cachedIntegrations = null;
   let cloudAors = null;
+  let cloudHypotheses = null;
   let editingAorId = null;
   let activeSubTab = "rollup";
   let authMode = "signin"; // 'signin' | 'signup' | 'magic'
@@ -423,11 +425,117 @@
       }
       cloudAors = Array.isArray(aorRows) ? aorRows : [];
       saveLocalAors(cloudAors);
+
+      // Sync custom user hypotheses (and migrate any guest-created local hypotheses)
+      let hypRows = await sbFetch(`/rest/v1/user_hypotheses?user_id=eq.${encodeURIComponent(uid)}&order=created_at.asc&select=*`);
+      const guestHyps = loadLocalUserHypotheses().filter((x) => String(x.id || "").startsWith("local-hyp-"));
+      if (Array.isArray(hypRows) && hypRows.length === 0 && guestHyps.length > 0) {
+        for (const hItem of guestHyps) {
+          await sbFetch("/rest/v1/user_hypotheses", {
+            method: "POST",
+            body: {
+              user_id: uid,
+              case_id: hItem.case_id,
+              title: hItem.title || "",
+              statement: hItem.statement,
+              scope_type: hItem.scope_type || "alternative",
+              countries: hItem.countries || [],
+              keywords: hItem.keywords || [],
+              ach_evaluations: hItem.ach_evaluations || {},
+            },
+          });
+        }
+        hypRows = await sbFetch(`/rest/v1/user_hypotheses?user_id=eq.${encodeURIComponent(uid)}&order=created_at.asc&select=*`);
+      }
+      cloudHypotheses = Array.isArray(hypRows) ? hypRows : [];
+      saveLocalUserHypotheses(cloudHypotheses);
+
       notifyAuthChanged();
       notifyAorChanged();
+      window.dispatchEvent(new CustomEvent("cairn:hypotheses-change", { detail: listUserHypotheses() }));
     } catch {
       // Fall back silently to local storage if offline.
     }
+  }
+
+  function loadLocalUserHypotheses() {
+    const arr = safeJsonParse(localStorage.getItem(LOCAL_HYPS_KEY), []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function saveLocalUserHypotheses(list) {
+    try {
+      localStorage.setItem(LOCAL_HYPS_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+    } catch {
+      // Ignore local storage errors.
+    }
+  }
+
+  function listUserHypotheses(caseId = null) {
+    const all = Array.isArray(cloudHypotheses) ? cloudHypotheses : loadLocalUserHypotheses();
+    if (!caseId) return all;
+    return all.filter((h) => h && h.case_id === caseId);
+  }
+
+  async function saveUserHypothesis(payload) {
+    const stmt = String(payload?.statement || "").trim().slice(0, 1200);
+    const cid = String(payload?.case_id || "").trim().slice(0, 120);
+    if (!cid || stmt.length < 15) throw new Error("Hypothesis statement must be at least 15 characters.");
+    const clean = {
+      case_id: cid,
+      title: String(payload?.title || "").trim().slice(0, 180),
+      statement: stmt,
+      scope_type: payload?.scope_type === "standalone" ? "standalone" : "alternative",
+      countries: Array.isArray(payload?.countries) ? payload.countries.filter(Boolean) : [],
+      keywords: Array.isArray(payload?.keywords) ? payload.keywords.filter(Boolean) : [],
+      ach_evaluations: (payload?.ach_evaluations && typeof payload.ach_evaluations === "object") ? payload.ach_evaluations : {},
+    };
+    const sess = await refreshSessionIfNeeded();
+    let saved = null;
+    if (sess?.user?.id) {
+      if (payload?.id && !String(payload.id).startsWith("local-hyp-")) {
+        const res = await sbFetch(`/rest/v1/user_hypotheses?id=eq.${encodeURIComponent(payload.id)}`, {
+          method: "PATCH",
+          headers: { Prefer: "return=representation" },
+          body: clean,
+        });
+        saved = Array.isArray(res) ? res[0] : null;
+      } else {
+        const res = await sbFetch("/rest/v1/user_hypotheses", {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: { user_id: sess.user.id, ...clean },
+        });
+        saved = Array.isArray(res) ? res[0] : null;
+      }
+      if (saved) {
+        const cur = listUserHypotheses().filter((x) => String(x.id) !== String(saved.id) && String(x.id) !== String(payload?.id || ""));
+        cur.push(saved);
+        cloudHypotheses = cur;
+        saveLocalUserHypotheses(cur);
+      }
+    } else {
+      const cur = loadLocalUserHypotheses();
+      const id = payload?.id || `local-hyp-${Date.now().toString(36)}`;
+      saved = { id, ...clean, created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+      const idx = cur.findIndex((x) => String(x.id) === String(id));
+      if (idx >= 0) cur[idx] = saved;
+      else cur.push(saved);
+      saveLocalUserHypotheses(cur);
+    }
+    window.dispatchEvent(new CustomEvent("cairn:hypotheses-change", { detail: listUserHypotheses() }));
+    return saved;
+  }
+
+  async function deleteUserHypothesis(id) {
+    const sess = await refreshSessionIfNeeded();
+    if (sess?.user?.id && !String(id).startsWith("local-hyp-")) {
+      await sbFetch(`/rest/v1/user_hypotheses?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+    }
+    const next = listUserHypotheses().filter((x) => String(x.id) !== String(id));
+    if (Array.isArray(cloudHypotheses)) cloudHypotheses = next;
+    saveLocalUserHypotheses(next);
+    window.dispatchEvent(new CustomEvent("cairn:hypotheses-change", { detail: next }));
   }
 
   async function pushProfileToCloud(overrides = {}) {
@@ -839,23 +947,18 @@
         '<div class="cairn-threshold-row">' +
         `<input type="range" id="cairnThresholdRange" min="0.05" max="1.00" step="0.05" value="${esc(profile.threshold)}">` +
         `<input type="number" class="cairn-input" style="max-width:96px;flex:0" id="cairnThresholdNumber" min="0.05" max="1.00" step="0.05" value="${esc(profile.threshold)}">` +
-        `<span class="muted">Trigger alert when normalized score shifts by ≥ <strong>${esc(Number(profile.threshold).toFixed(2))}</strong></span>` +
+        `<span class="muted">Trigger alert when normalized score shifts by ≥ <strong>${esc(Number(profile.threshold).toFixed(2))}</strong> (≈ <strong>${esc((Number(profile.threshold) * 10).toFixed(1))}</strong> pts on −10/+10 scale)</span>` +
         "</div>" +
         '<div class="cairn-field-row">' +
         '<button type="button" class="cairn-util-btn" id="cairnSaveProfileBtn">Save Region &amp; Threshold Profile</button>' +
         '<button type="button" class="cairn-util-btn secondary" id="cairnMarkBaselineBtn">Set Current Scores as My Baseline</button>' +
-        '<button type="button" class="cairn-util-btn secondary" id="cairnCopyProfileBtn">Copy Subscriber JSON</button>' +
+        '<button type="button" class="cairn-util-btn secondary" id="cairnCopyProfileBtn">Export Profile JSON</button>' +
         "</div>" +
         (statusNotice ? `<p class="cairn-alert-hit" id="cairnProfileStatus">${esc(statusNotice)}</p>` : "") +
         "</div>" +
         '<div class="cairn-card-box">' +
         `<h4>Matching hypotheses for your profile (${matched.length})</h4>` +
         hitsHtml +
-        "</div>" +
-        '<div class="cairn-card-box">' +
-        "<h4>Cloud Sync &amp; GitHub Actions Relay</h4>" +
-        '<p class="muted">Sign in on the <strong>Account &amp; Custom AORs</strong> tab to sync directly to CAIRN’s Supabase Postgres backend across devices, or copy this entry for <code>CAIRN_SUBSCRIBERS_JSON</code>.</p>' +
-        `<pre class="cairn-code-preview">${esc(exportEntry)}</pre>` +
         "</div>";
     } else {
       const compList = (telemetry.compliance || []).map((c) => `<li>${esc(c)}</li>`).join("");
@@ -1262,6 +1365,9 @@
     setActiveAor,
     matchesAor,
     syncAchWeights,
+    listUserHypotheses,
+    saveUserHypothesis,
+    deleteUserHypothesis,
     openModal,
   };
 

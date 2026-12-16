@@ -45,6 +45,122 @@ function clearCaseWeights(caseId){
   try{localStorage.setItem(WEIGHTS_STORAGE_KEY,JSON.stringify(all));}catch(_){}
   void window.CAIRN_PROFILE?.syncAchWeights?.(all);
 }
+const HYPS_STOPWORDS = new Set(["about","above","after","against","along","among","around","because","before","between","could","during","either","every","explain","explains","first","further","likely","might","never","other","rather","represents","should","since","still","their","there","these","those","through","under","until","where","which","while","within","without","would"]);
+function hypTokens(text){
+  return [...new Set(String(text||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!HYPS_STOPWORDS.has(w)))];
+}
+function evaluateHypothesisAgainstFamilies(statement, families, primaryHyp){
+  const stmtLow=String(statement||"").toLowerCase();
+  const sTokens=hypTokens(stmtLow);
+  const deescCue=/\b(routine|exercise|exercises|training|drill|maintenance|benign|de-?escalat|diplomat|withdraw|ceasefire|seasonal|unrelated|false alarm|technical fault|commercial)\b/.test(stmtLow);
+  const escCue=/\b(escalat|offensive|strike|attack|mobiliz|blockade|closure|incursion|disrupt|blackout|clampdown|retaliat|surge|kinetic|coerce|coercion)\b/.test(stmtLow);
+  const altCue=/\b(third[- ]party|cyber|criminal|accident|smuggl|domestic|economic|political|weather|protest|sanction)\b/.test(stmtLow);
+  const out={};
+  for(const f of Array.isArray(families)?families:[]){
+    if(!f?.evidence_key)continue;
+    const fText=[f.title,f.source_mechanism,...(f.sources||[]).map(s=>[s?.title,s?.provider,s?.assessment].join(" "))].join(" ").toLowerCase();
+    const shared=sTokens.filter(t=>fText.includes(t));
+    const auto=autoAssessmentFor(f,{hypothesis:primaryHyp});
+    let w=0, rationale="";
+    if(shared.length>=2){
+      const negInEvidence=/\b(routine|exercise|no closure|open|reopened|normal|resolved|ceasefire|diplomat)\b/.test(fText);
+      if(deescCue&&!negInEvidence&&auto.weight>0){
+        w=-1;
+        rationale="Observed "+shared.slice(0,2).join("/")+" anomaly conflicts with routine framing.";
+      }else{
+        w=shared.length>=3?2:1;
+        rationale="Shared evidence signals ("+shared.slice(0,3).join(", ")+").";
+      }
+    }else if(deescCue&&!escCue){
+      if(auto.weight<0){w=2;rationale="De-escalatory/alternative indicator supports this explanation.";}
+      else if(auto.weight>0){w=-Math.min(2,Math.abs(auto.weight));rationale="Escalatory indicator weakens routine/benign explanation.";}
+      else{w=0;rationale="Contextual signal; neutral for routine explanation.";}
+    }else if(escCue&&!deescCue){
+      if(auto.weight>0){w=Math.min(2,auto.weight);rationale="Elevated warning indicator aligns with escalation COA.";}
+      else if(auto.weight<0){w=-Math.min(2,Math.abs(auto.weight));rationale="De-escalatory/normalizing signal weighs against escalation COA.";}
+      else if(shared.length===1){w=1;rationale="Keyword overlap ("+shared[0]+") flagged for review.";}
+      else{w=0;rationale="Contextual indicator; non-diagnostic for this hypothesis.";}
+    }else if(shared.length===1){
+      w=altCue&&auto.weight<=0?1:(auto.weight<0?-1:1);
+      rationale="Single signal overlap ("+shared[0]+") linked in ACH screen.";
+    }else if(auto.weight!==0){
+      w=auto.weight>0?-1:1;
+      rationale="Default competing contrast against collected directional indicator.";
+    }else{
+      w=0;rationale="Contextual observation; non-diagnostic for proposed explanation.";
+    }
+    out[f.evidence_key]={
+      direction:w>0?"possibly_consistent":w<0?"possibly_inconsistent":"non_diagnostic",
+      weight:w,
+      rationale
+    };
+  }
+  return out;
+}
+function getCaseUserHypotheses(caseId){
+  const list=window.CAIRN_PROFILE?.listUserHypotheses?.(caseId);
+  return Array.isArray(list)?list:[];
+}
+function buildStandaloneCases(){
+  const allSaved=window.CAIRN_PROFILE?.listUserHypotheses?.(null)||[];
+  const standalone=allSaved.filter(h=>h.scope_type==="standalone");
+  return standalone.map(uh=>{
+    const kws=Array.isArray(uh.countries)&&uh.countries.length?uh.countries:hypTokens(uh.statement+" "+(uh.title||"")).slice(0,8);
+    const seenKeys=new Set(),matchedFamilies=[];
+    for(const r of rows){
+      if(r.origin==="user_custom")continue;
+      const caseText=[r.title,r.hypothesis,...(CASE_COUNTRIES[r.id]||[])].join(" ").toLowerCase();
+      const caseMatch=kws.some(k=>caseText.includes(k));
+      for(const f of r.families||[]){
+        if(!f?.evidence_key||seenKeys.has(f.evidence_key))continue;
+        const fText=[f.title,f.source_mechanism,...(f.sources||[]).map(s=>s?.title||"")].join(" ").toLowerCase();
+        if(caseMatch||kws.some(k=>fText.includes(k))){
+          seenKeys.add(f.evidence_key);
+          matchedFamilies.push(f);
+        }
+      }
+    }
+    const evals=uh.ach_evaluations&&typeof uh.ach_evaluations==="object"?uh.ach_evaluations:
+      evaluateHypothesisAgainstFamilies(uh.statement,matchedFamilies,uh.statement);
+    let wSup=0,wCtr=0,supC=0,ctrC=0,neuC=0;
+    const familiesWithAch=matchedFamilies.map(f=>{
+      const ev=evals[f.evidence_key]||{direction:"non_diagnostic",weight:0,rationale:"Contextual"};
+      if(ev.weight>0){wSup+=ev.weight;supC++;}
+      else if(ev.weight<0){wCtr+=Math.abs(ev.weight);ctrC++;}
+      else neuC++;
+      return {...f,provisional_assessment:{weight:ev.weight,direction:ev.weight>0?"supports":ev.weight<0?"contradicts":"context",alternative_direction:ev.weight>0?"contradicts":"supports",rationale:ev.rationale}};
+    });
+    const sc10=shrunkScale10(wSup,wCtr);
+    return {
+      id:uh.id,
+      user_hyp_id:uh.id,
+      origin:"user_custom",
+      title:uh.title||"Custom Hypothesis",
+      hypothesis:uh.statement,
+      event_bluf:uh.statement,
+      standing_state:"custom",
+      alternatives:["Activity reflects routine / unrelated baseline causes"],
+      families:familiesWithAch,
+      family_count:familiesWithAch.length,
+      reviewed_family_count:0,
+      balance:{direction:"not_assessed",signed_ordinal_balance:null,reviewed_directional_family_count:0,conflicting_dependency_groups_excluded:0},
+      provisional_balance:{
+        scale_10:sc10,
+        score:sc10!==null?Math.round((sc10/10)*1000)/1000:null,
+        direction:sc10===null?"mixed":sc10>=1.25?"leans_support":sc10<=-1.25?"leans_contradict":"mixed",
+        support_count:supC,contradict_count:ctrC,ambiguous_count:neuC,
+        support_weight:wSup,contradict_weight:wCtr,independent_lineage_count:matchedFamilies.length
+      },
+      automated_screen:{status:"screened",screened_at:uh.updated_at||uh.created_at,new_matching_records:matchedFamilies.length},
+      competing_screen:{summary:{}},
+      semantic_review:{status:"not_configured"},
+      next_discriminators:"Monitor live evidence families matching "+(kws.join(", ")||"custom keywords")+" and adjust weights (−2 to +2) to refine your ACH."
+    };
+  });
+}
+function allCases(){
+  return [...buildStandaloneCases(),...rows];
+}
 function sortTimestamp(v){const n=Date.parse(String(v||""));return Number.isFinite(n)?n:null;}
 function familyTimestamp(f){
   let best=null;
@@ -269,6 +385,30 @@ function computePerHypothesisBars(c, h1Scale10, h1Assessed, iw){
       cls:altVal===null?"neutral":altVal>=1.25?"supports":altVal<=-1.25?"contradicts":"mixed",
     });
   });
+
+  if(c.origin!=="user_custom"){
+    const userHyps=getCaseUserHypotheses(c.id).filter(h=>h.scope_type!=="standalone");
+    userHyps.forEach(uh=>{
+      const idx=out.length;
+      const evals=uh.ach_evaluations&&typeof uh.ach_evaluations==="object"?uh.ach_evaluations:{};
+      let supWeight=0,ctrWeight=0;
+      for(const f of families){
+        const ev=evals[f.evidence_key];
+        const w=typeof ev?.weight==="number"?ev.weight:0;
+        if(w>0)supWeight+=w;else if(w<0)ctrWeight+=Math.abs(w);
+      }
+      const val=shrunkScale10(supWeight,ctrWeight);
+      out.push({
+        key:"H"+(idx+1),
+        role:"Your hypothesis (ACH)",
+        statement:uh.statement,
+        userHypId:uh.id,
+        scale10:val,
+        badge:val===null?"Contextual (0.0 / 10)":"ACH score ("+(val>=0?"+":"")+val.toFixed(1)+" / 10)",
+        cls:val===null?"neutral":val>=1.25?"supports":val<=-1.25?"contradicts":"mixed"
+      });
+    });
+  }
   return out;
 }
 function hypothesesBarsHtml(c, h1Scale10, h1Assessed, iw){
@@ -284,9 +424,11 @@ function hypothesesBarsHtml(c, h1Scale10, h1Assessed, iw){
         const halfPct=Math.max(1.5,Math.min(50,(Math.abs(v)/10)*50));
         fillStyle=v>=0?("left:50%;width:"+halfPct.toFixed(1)+"%"):("left:"+(50-halfPct).toFixed(1)+"%;width:"+halfPct.toFixed(1)+"%");
       }
+      const delTarget=item.userHypId||(item.key==="H1"&&c.origin==="user_custom"?c.user_hyp_id:null);
       return '<div class="hyp-bar-card">'+
         '<div class="hyp-bar-top"><strong>'+escapeHtml(item.key)+' · '+escapeHtml(item.role)+'</strong>'+
-          '<span class="pill '+escapeHtml(item.cls==="supports"?"supports":item.cls==="contradicts"?"contradicts":"context")+'">'+escapeHtml(item.badge)+'</span></div>'+
+          '<span class="hyp-bar-actions"><span class="pill '+escapeHtml(item.cls==="supports"?"supports":item.cls==="contradicts"?"contradicts":"context")+'">'+escapeHtml(item.badge)+'</span>'+
+          (delTarget?'<button type="button" class="btn-hyp-del" data-delete-user-hyp="'+escapeHtml(delTarget)+'">Remove</button>':'')+'</span></div>'+
         '<p class="hyp-bar-stmt">'+escapeHtml(item.statement)+'</p>'+
         '<div class="hyp-bar-track" role="img" aria-label="'+escapeHtml(item.key+' '+item.badge)+'">'+
           '<span class="hyp-bar-mid"></span>'+
@@ -773,10 +915,12 @@ function pill(value,cls) {
   return '<span class="pill '+escapeHtml(cls||"")+'">'+escapeHtml(value)+'</span>';
 }
 function listCases() {
+  const cases=allCases();
   const query=$("caseSearch").value.trim().toLowerCase(),filter=$("caseFilter").value;
   const sortOrder=$("caseSort")?$("caseSort").value:"criticality";
   const aor=window.CAIRN_PROFILE?.getActiveAor?.()||null;
-  const shown=rows.filter(c=>(filter==="all" ||
+  const shown=cases.filter(c=>(filter==="all" ||
+      (filter==="custom"&&(c.origin==="user_custom"||getCaseUserHypotheses(c.id).length>0)) ||
       (filter==="dynamic"&&c.origin==="dynamic_emergent") ||
       (filter==="reviewed"&&c.balance.direction!=="not_assessed") ||
       (filter==="unassessed"&&c.balance.direction==="not_assessed") ||
@@ -801,7 +945,7 @@ function listCases() {
   }else if(sortOrder==="criticality"){
     shown.sort((a,b)=>caseCriticalityScore(b)-caseCriticalityScore(a));
   }
-  $("caseCount").textContent=shown.length+" of "+rows.length+" hypotheses"+(aor?" · AOR: "+aor.name:"");
+  $("caseCount").textContent=shown.length+" of "+cases.length+" hypotheses"+(aor?" · AOR: "+aor.name:"");
   const host=$("caseList");host.replaceChildren();
   if(aor){
     const ban=document.createElement("div");ban.className="cairn-active-aor-banner";
@@ -821,7 +965,7 @@ function listCases() {
     const pbVal=(pb&&typeof pb.scale_10==="number")?pb.scale_10:(pb&&typeof pb.score==="number"?pb.score*10:null);
     const pbTxt=(pbVal!==null)?
       ((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10 (+"+(pb.support_count||0)+"/−"+(pb.contradict_count||0)+") · "):"";
-    const originPrefix=c.origin==="dynamic_emergent"?"Auto-generated · ":"";
+    const originPrefix=c.origin==="user_custom"?"Saved hypothesis · ":(c.origin==="dynamic_emergent"?"Auto-generated · ":"");
     meta.textContent=originPrefix+pbTxt+caseLabel(c)+' · '+(c.family_count||0)+' families';
     b.append(header,desc,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
@@ -947,12 +1091,16 @@ function achTable(c){
     }
     return arr;
   };
-  const hypotheses=[c.hypothesis||"Primary hypothesis",...(c.alternatives||[]).slice(0,3)];
+  const userHyps=(c.origin!=="user_custom"?getCaseUserHypotheses(c.id).filter(h=>h.scope_type!=="standalone"):[]);
+  const baseHypotheses=[c.hypothesis||"Primary hypothesis",...(c.alternatives||[]).slice(0,3)];
+  const hypotheses=[...baseHypotheses,...userHyps.map(uh=>uh.statement)];
   const analystByIndex=new Map((c.analyst_hypotheses||[]).map(x=>[x.index,x]));
   const head=hypotheses.map((h,i)=>{
     const entry=analystByIndex.get(i);
+    const userHyp=i>=baseHypotheses.length?userHyps[i-baseHypotheses.length]:null;
     return '<th scope="col"><strong>H'+(i+1)+'</strong>'+
       (entry?'<small class="analyst-origin">Analyst</small>'+analystCaution(entry):'')+
+      (userHyp?'<small class="user-hyp-origin">Your hypothesis</small>':'')+
       '<span title="'+escapeHtml(h)+'">'+escapeHtml(h)+'</span></th>';
   }).join("");
   const body=[...groups].map(([name,rawFamilies],i)=>{
@@ -980,14 +1128,30 @@ function achTable(c){
     return '<tr><th scope="row"><button class="ach-family" type="button" data-ach-group="'+i+'" aria-expanded="false">'+escapeHtml(name)+' <span>'+families.length+' families · '+families.reduce((n,f)=>n+(f.sources||[]).length,0)+' records</span></button></th>'+
       '<td><button type="button" class="ach-cell '+(!isSigned?"ach-provisional ":"")+h1Cls+'" data-ach-group="'+i+'" title="'+escapeHtml(label)+'">'+mark+'<span class="sr-only">'+escapeHtml(label)+'</span></button></td>'+
       hypotheses.slice(1).map((h,j)=>{
-        const rv=families.map(f=>f.ach_reviews?.[String(j+1)]).filter(Boolean);
+        const colIdx=j+1;
+        if(colIdx>=baseHypotheses.length){
+          const userHyp=userHyps[colIdx-baseHypotheses.length];
+          const evals=userHyp?.ach_evaluations||{};
+          let uSup=0,uCtr=0;const reasons=[];
+          for(const f of families){
+            const ev=evals[f.evidence_key];
+            if(!ev)continue;
+            if(ev.weight>0)uSup++;else if(ev.weight<0)uCtr++;
+            if(ev.rationale&&reasons.length<2)reasons.push(ev.rationale);
+          }
+          const uMark=(uSup&&uCtr)?"±":uSup?"+":uCtr?"−":"—";
+          const uCls=(uSup&&uCtr)?"has-mixed":uSup?"has-support":uCtr?"has-counter":"";
+          const uLabel=(uSup||uCtr)?("Instant ACH match (+"+uSup+"/−"+uCtr+"): "+(reasons.join(" ")||"Matched against group")):"Contextual / non-diagnostic for your hypothesis";
+          return '<td><button type="button" class="ach-cell ach-provisional '+uCls+'" data-ach-group="'+i+'" title="'+escapeHtml(uLabel)+'">'+uMark+'</button></td>';
+        }
+        const rv=families.map(f=>f.ach_reviews?.[String(colIdx)]).filter(Boolean);
         const sup=rv.filter(x=>x.direction==="supports").length;
         const ctr=rv.filter(x=>x.direction==="contradicts").length;
-        const analyst=analystByIndex.get(j+1);
+        const analyst=analystByIndex.get(colIdx);
         const initial=(analyst?.initial_backfill?.evaluations||[]);
         const live=(c.semantic_review?.evaluations||[]);
         const provisional=!rv.length ? [...live,...initial].filter(x=>
-          (live.includes(x)?x.hypothesis_index===j+1:x.hypothesis_index===0) &&
+          (live.includes(x)?x.hypothesis_index===colIdx:x.hypothesis_index===0) &&
           families.some(f=>f.evidence_key===x.evidence_key)):[];
         let pos=provisional.filter(x=>x.direction==="possibly_consistent").length;
         let neg=provisional.filter(x=>x.direction==="possibly_inconsistent").length;
@@ -1255,6 +1419,19 @@ function bindBalanceActions(c){
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(out).then(()=>{expBtn.textContent="Copied review JSON!";}).catch(()=>{});
     else expBtn.textContent="Ready in local storage";
   });
+  host.querySelectorAll("[data-delete-user-hyp]").forEach(btn=>btn.addEventListener("click",async()=>{
+    const id=btn.getAttribute("data-delete-user-hyp");
+    if(!id)return;
+    await window.CAIRN_PROFILE?.deleteUserHypothesis?.(id);
+    const nextCases=allCases();
+    if(selected===id){
+      const nextId=nextCases[0]?.id;
+      if(nextId)showCase(nextId);
+      else{listCases();$("caseDetail").textContent="Select a hypothesis to examine the original evidence.";}
+    }else{
+      showCase(c.id);
+    }
+  }));
 }
 function bindInteractiveActions(c){
   const host=$("caseDetail");
@@ -1263,9 +1440,8 @@ function bindInteractiveActions(c){
   host.querySelectorAll("[data-open-radar]").forEach(btn=>btn.addEventListener("click",()=>switchWorkspaceTab("radar")));
 }
 function showCase(id){
-  selected=id;listCases();const c=rows.find(x=>x.id===id);
+  selected=id;listCases();const c=allCases().find(x=>x.id===id);
   const host=$("caseDetail");if(!c)return;
-  const title=escapeHtml(c.title||c.id);
   const supplementary='<details class="technical-details"><summary>Detailed source diagnostics and collection context</summary>'+
     gdeltSection(c)+competingSection(c)+autoSection(c)+evidenceHistory(c)+
     '<p class="muted">Collection coverage and machine nominations are not approved directional judgments. Missing data are not counterevidence.</p></details>';
@@ -1277,9 +1453,10 @@ function showCase(id){
     attributionBreakdownHtml(c)+
     achCollapsibleHtml+
     confidenceFalsificationHtml(c)+
-    reviewedEvidenceAccounting(c)+reviewActivity(c)+semanticSection(c)+
-    '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     caseTrendsAndBacktestHtml(c)+
+    semanticSection(c)+
+    reviewActivity(c)+reviewedEvidenceAccounting(c)+
+    '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     caseScopedPreNewsSection(c)+supplementary;
   bindInteractiveActions(c);
   bindAnalyticsActions(c);
@@ -1290,21 +1467,83 @@ function proposeHypothesis(c){
   if(existing){existing.remove();return;}
   const wrapper=document.createElement("section");
   wrapper.id="analystProposal";wrapper.className="analyst-proposal";
-  wrapper.innerHTML='<h3>Propose an alternative explanation</h3><label for="analystHypText">Analyst hypothesis</label>'+
-    '<textarea id="analystHypText" maxlength="1200" rows="4" placeholder="State the proposed explanation, actors and observable implications."></textarea>'+
-    '<p>Submitting opens an authenticated GitHub issue. After owner approval, CAIRN performs a one-time retained-evidence backfill and adds the hypothesis to this ACH for normal scheduled reviews. It never auto-signs reviewed evidence.</p>'+
-    '<button type="button" id="submitAnalystHyp">Open GitHub proposal</button>';
+  const signedIn=Boolean(window.CAIRN_PROFILE?.getUser?.());
+  wrapper.innerHTML='<h3>Propose a competing hypothesis / COA</h3><label for="analystHypText">Hypothesis or course of action</label>'+
+    '<textarea id="analystHypText" maxlength="1200" rows="4" placeholder="State actors, expected observable indicators, and what this hypothesis explains."></textarea>'+
+    '<p class="muted">'+(signedIn
+      ?'Runs an immediate ACH check against collected evidence families, adds a live H-column and −10/+10 bar, and saves privately to your signed-in account.'
+      :'Runs an immediate ACH check against collected evidence families in this browser. Sign in under Profile to sync custom hypotheses across devices.')+'</p>'+
+    '<button type="button" id="submitAnalystHyp">Run ACH &amp; Save Hypothesis</button>';
   $("addHypothesis").after(wrapper);
-  $("submitAnalystHyp").addEventListener("click",()=>{
+  $("submitAnalystHyp").addEventListener("click",async()=>{
     const statement=$("analystHypText").value.trim();
     if(statement.length<20){$("analystHypText").setCustomValidity("Enter a testable explanation of at least 20 characters.");$("analystHypText").reportValidity();return;}
     $("analystHypText").setCustomValidity("");
-    const heading="CAIRN analyst hypothesis: "+(c.title||c.id);
-    const body="Case ID: "+c.id+"\n\nProposed hypothesis:\n"+statement+
-      "\n\nAnalyst review required: interpret actors, geography, timeframe, expected discriminators, competing explanations and source provenance before accepting. Do not treat automated matching as approved evidence.";
-    const url="https://github.com/graupmannj-dev/I-Ws-Dashboard/issues/new?"+
-      new URLSearchParams({title:heading,body}).toString();
-    window.open(url,"_blank","noopener,noreferrer");
+    const btn=$("submitAnalystHyp");
+    btn.disabled=true;btn.textContent="Running ACH…";
+    const evals=evaluateHypothesisAgainstFamilies(statement,c.families||[],c.hypothesis);
+    const shortTitle=statement.split(/[.!?]/)[0].trim().slice(0,72)||("Alternative: "+(c.title||c.id));
+    await window.CAIRN_PROFILE?.saveUserHypothesis?.({
+      case_id:c.id,
+      title:shortTitle,
+      statement,
+      scope_type:"case_alternative",
+      countries:caseKeywordsFor(c),
+      ach_evaluations:evals
+    });
+    wrapper.remove();
+    showCase(c.id);
+  });
+}
+function openStandaloneHypothesisCreator(){
+  const host=$("caseDetail");
+  if(!host)return;
+  const signedIn=Boolean(window.CAIRN_PROFILE?.getUser?.());
+  host.innerHTML='<section class="custom-hyp-creator" id="customHypCreator">'+
+    '<span class="eyebrow">CUSTOM ANALYTICAL WORKBENCH</span>'+
+    '<h2>Create a custom hypothesis</h2>'+
+    '<p class="muted">CAIRN will immediately screen collected evidence families across all live monitors, build an initial ACH matrix, and calculate a −10 to +10 support score.</p>'+
+    '<label for="customHypTitle">Situation / topic title</label>'+
+    '<input id="customHypTitle" type="text" maxlength="120" placeholder="e.g., Red Sea cable rerouting &amp; naval coercion">'+
+    '<label for="customHypRegions">Regions, countries, or keywords (comma-separated, optional)</label>'+
+    '<input id="customHypRegions" type="text" maxlength="200" placeholder="e.g., yemen, hormuz, red sea, cable, disruption">'+
+    '<label for="customHypStmt">Hypothesis / course of action (min 20 characters)</label>'+
+    '<textarea id="customHypStmt" rows="4" maxlength="1200" placeholder="State the explanation, actors involved, and observable indicators that would support or refute it."></textarea>'+
+    '<div class="custom-hyp-creator-actions">'+
+      '<button type="button" class="btn-evidence-jump" id="saveStandaloneHypBtn">Create, Run ACH &amp; Save</button>'+
+      '<button type="button" class="btn-ghost-small" id="cancelStandaloneHypBtn">Cancel</button>'+
+      '<span class="muted" style="font-size:12px">'+(signedIn?'Saved privately to your Supabase account.':'Saved locally in this browser (Sign in under Profile to sync).')+'</span>'+
+    '</div></section>';
+  $("cancelStandaloneHypBtn")?.addEventListener("click",()=>{if(selected)showCase(selected);else showCase(allCases()[0]?.id);});
+  $("saveStandaloneHypBtn")?.addEventListener("click",async()=>{
+    const title=($("customHypTitle")?.value||"").trim()||"Custom Hypothesis";
+    const regRaw=($("customHypRegions")?.value||"").trim();
+    const stmt=($("customHypStmt")?.value||"").trim();
+    if(stmt.length<20){$("customHypStmt").setCustomValidity("Enter at least 20 characters.");$("customHypStmt").reportValidity();return;}
+    $("customHypStmt").setCustomValidity("");
+    const countries=regRaw?regRaw.split(/[,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean):hypTokens(title+" "+stmt).slice(0,6);
+    const seen=new Set(),matched=[];
+    for(const r of rows){
+      const caseHit=countries.some(k=>[r.title,r.hypothesis,...(CASE_COUNTRIES[r.id]||[])].join(" ").toLowerCase().includes(k));
+      for(const f of r.families||[]){
+        if(!f?.evidence_key||seen.has(f.evidence_key))continue;
+        if(caseHit||countries.some(k=>[f.title,f.source_mechanism,...(f.sources||[]).map(s=>s?.title||"")].join(" ").toLowerCase().includes(k))){
+          seen.add(f.evidence_key);matched.push(f);
+        }
+      }
+    }
+    const evals=evaluateHypothesisAgainstFamilies(stmt,matched,stmt);
+    const saved=await window.CAIRN_PROFILE?.saveUserHypothesis?.({
+      case_id:null,
+      title,
+      statement:stmt,
+      scope_type:"standalone",
+      countries,
+      keywords:hypTokens(stmt).slice(0,10),
+      ach_evaluations:evals
+    });
+    if(saved?.id){rememberCase(saved.id);showCase(saved.id);}
+    else{listCases();}
   });
 }
 
@@ -1575,10 +1814,12 @@ async function start(){
     $("caseSearch").addEventListener("input",listCases);
     $("caseFilter").addEventListener("change",listCases);
     $("caseSort")?.addEventListener("change",listCases);
+    $("newCustomHypBtn")?.addEventListener("click",openStandaloneHypothesisCreator);
     $("tabWorkbench")?.addEventListener("click",()=>switchWorkspaceTab("workbench"));
     $("tabGlobalRadar")?.addEventListener("click",()=>switchWorkspaceTab("radar"));
     renderPreNewsWorkbench(preNewsData);
-    showCase(rows.some(c=>c.id===initial)?initial:rows[0]?.id);
+    const avail=allCases();
+    showCase(avail.some(c=>c.id===initial)?initial:avail[0]?.id);
     window.addEventListener("cairn:aor-change",()=>{
       listCases();
       const aor=window.CAIRN_PROFILE?.getActiveAor?.();
@@ -1588,9 +1829,14 @@ async function start(){
       }
       if(preNewsData)renderPreNewsWorkbench(preNewsData);
     });
+    window.addEventListener("cairn:hypotheses-change",()=>{
+      const cur=allCases();
+      if(selected&&cur.some(x=>x.id===selected))showCase(selected);
+      else listCases();
+    });
     window.addEventListener("cairn:auth-change",()=>{if(selected)showCase(selected);});
     if(wantView==="radar")switchWorkspaceTab("radar");
-    if(initial&&!rows.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
+    if(initial&&!avail.some(c=>c.id===initial))$("snapshotStatus").textContent+=" · Prior selection unavailable in this publication";
     if(payload.phi_async_enabled===true){
       // The source view is ready without waiting for Phi. A missing/corrupt
       // sidecar is an explicit pending state, never an all-clear or cached fact.

@@ -46,6 +46,20 @@ const assert=require("node:assert/strict");
     await page.locator("#addHypothesis").click();
     await page.locator("#analystHypText").fill("Routine cross-border exercises can explain this activity without preparations for offensive action.");
     assert.ok(await page.locator("#submitAnalystHyp").isVisible());
+    // Instant ACH evaluation & persistence when submitting an alternative explanation
+    const barsBefore=await page.locator(".hyp-bar-card").count();
+    await page.locator("#submitAnalystHyp").click();
+    await page.waitForFunction((n)=>document.querySelectorAll(".hyp-bar-card").length===n+1,barsBefore);
+    assert.equal(await page.locator(".ach-table thead .user-hyp-origin").count(),1);
+    const savedLocal=await page.evaluate(()=>JSON.parse(localStorage.getItem("cairn.user-hypotheses.v1")||"[]"));
+    assert.equal(savedLocal.length,1);
+    assert.ok(savedLocal[0].ach_evaluations&&Object.keys(savedLocal[0].ach_evaluations).length>=1);
+    // Clean up saved hypothesis via UI button so subsequent counts stay consistent
+    await page.locator("[data-delete-user-hyp]").first().click();
+    await page.waitForFunction((n)=>document.querySelectorAll(".hyp-bar-card").length===n,barsBefore);
+    // Re-open one family drilldown to test evidence card & weight adjustment
+    await page.locator(".ach-family").first().click();
+    await page.locator(".evidence-card").first().locator("summary").click();
     assert.match(await page.locator(".evidence-card").first().innerText(),/Source check/i);
     assert.match(await page.locator(".evidence-card").first().innerText(),/historical_reference_not_live|Historical/i);
     // Test automatic ACH polarity & live interactive adjustment + sorting
