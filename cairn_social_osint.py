@@ -21,6 +21,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from cairn_national_sensors import _element_text, _iso, _stamp, xml_parse
+from dashboard.world_gazetteer import match_countries_in_text
 from ops_pipeline import write_json
 
 UTC = dt.timezone.utc
@@ -268,6 +269,9 @@ def _tag_item(item: dict) -> tuple[list[str], str]:
     for cname, kws in _THEATER_KEYWORDS:
         if any((k in low if any(ord(ch) > 127 for ch in k) else re.search(rf"\b{re.escape(k)}\b", low)) for k in kws):
             countries.append(cname)
+    for gcountry in match_countries_in_text(item["text"]):
+        if gcountry not in countries:
+            countries.append(gcountry)
     domain = "general_geopolitical"
     for dname, kws in _DOMAIN_RULES:
         if any(re.search(rf"\b{re.escape(k)}\b", low) for k in kws):

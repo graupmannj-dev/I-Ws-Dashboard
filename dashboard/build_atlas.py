@@ -526,6 +526,7 @@ def generate(site, generated=None, state_dir=None):
         country_centers=country_centers,
         social_clusters=social_clusters,
         page_diffs=page_diff_snapshot,
+        dynamic_families=dynamic_families,
         generated_at=now,
     )
     (site / "pre_news_synthesis.json").write_text(
@@ -698,22 +699,22 @@ def generate(site, generated=None, state_dir=None):
     shutil.copyfile(WEB / "source_status.js", asset_dir / "source_status.js")
     return payload
 
+try:
+    from .world_gazetteer import COUNTRY_ALIASES_FULL, ISO2_TO_COUNTRY_FULL
+except ImportError:
+    from world_gazetteer import COUNTRY_ALIASES_FULL, ISO2_TO_COUNTRY_FULL
+
 _ISO_COUNTRY_ALIASES = {
-    "AF": "afghanistan", "AR": "argentina", "AU": "australia", "BI": "burundi",
-    "BR": "brazil", "BW": "botswana", "CA": "canada", "CD": "democratic republic of the congo",
-    "CN": "china", "DE": "germany", "ER": "eritrea", "ET": "ethiopia", "FR": "france",
-    "GB": "united kingdom", "ID": "indonesia", "IL": "israel", "IN": "india",
-    "IR": "iran", "JP": "japan", "KE": "kenya", "KH": "cambodia", "KP": "north korea",
-    "KR": "south korea", "MM": "myanmar", "ML": "mali", "MX": "mexico", "HU": "hungary", "NA": "namibia", "NG": "nigeria",
-    "PK": "pakistan", "PL": "poland", "RU": "russia", "RW": "rwanda", "SD": "sudan",
-    "SS": "south sudan", "TH": "thailand", "TR": "turkey", "TW": "taiwan",
-    "TZ": "united republic of tanzania", "UA": "ukraine", "US": "united states of america",
-    "VE": "venezuela", "VN": "vietnam", "ZA": "south africa",
+    **ISO2_TO_COUNTRY_FULL,
+    "TZ": "united republic of tanzania",
 }
 _COUNTRY_NAME_ALIASES = {
-    "united states": "united states of america", "tanzania": "united republic of tanzania",
-    "republic of congo": "republic of the congo", "dr congo": "democratic republic of the congo",
-    "turkiye": "turkey", "czechia": "czech republic",
+    **COUNTRY_ALIASES_FULL,
+    "tanzania": "united republic of tanzania",
+    "republic of congo": "republic of the congo",
+    "dr congo": "democratic republic of the congo",
+    "turkiye": "turkey",
+    "czechia": "czech republic",
 }
 _STATION_COORDS = {
     "9414290": (37.806, -122.465), "8724580": (24.551, -81.808), "8638610": (36.947, -76.330),

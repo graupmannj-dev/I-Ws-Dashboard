@@ -467,18 +467,34 @@ def assign(rows, prior=None):
     return out
 
 
+_WEAK_TITLE_TERMS = frozenset((
+    "adopt", "adopted", "agency", "regarding", "ensure", "including",
+    "various", "situation", "across", "around", "against", "between",
+))
+
+
 def _title(seed,docs):
     counts=Counter()
     if len(docs)>1:
         for doc in docs:
             counts.update(set(doc["terms"])-GENERIC)
     seed_order={t:i for i,t in enumerate(_raw_tokens(seed.get("title","")))}
-    shared=sorted((t for t,n in counts.items() if n>=2),
+    shared=sorted((t for t,n in counts.items() if n>=2 and t not in _WEAK_TITLE_TERMS),
                   key=lambda t:(-counts[t],seed_order.get(t,999),t))
     if len(shared)<2:
-        shared=[t for t in seed.get("terms",{}) if t not in GENERIC]
+        shared=sorted((t for t,n in counts.items() if n>=2),
+                      key=lambda t:(-counts[t],seed_order.get(t,999),t))
+    if len(shared)<2:
+        shared=[t for t in seed.get("terms",{}) if t not in GENERIC and t not in _WEAK_TITLE_TERMS] or [
+            t for t in seed.get("terms",{}) if t not in GENERIC]
     area=sorted(seed.get("geo",[]))
-    prefix=(", ".join(area[:2])+" · ") if area else ""
+    if area:
+        pretty_area=[]
+        for a in area[:2]:
+            pretty_area.append(a.replace("iso:", "").upper() if a.startswith("iso:") else a.title())
+        prefix=", ".join(pretty_area)+" · "
+    else:
+        prefix=""
     # Explicit machine-generated topic label, not an analyst verified claim.
     return (prefix+" / ".join(shared[:4]))[:170] or seed.get("title","Unlabeled analytical topic")
 

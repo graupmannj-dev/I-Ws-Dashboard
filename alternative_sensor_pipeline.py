@@ -700,6 +700,34 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
             except (ValueError,TypeError,KeyError,TimeoutError,OSError,
                     urllib.error.URLError,json.JSONDecodeError) as exc:
                 errors.append(clean(type(exc).__name__+": "+str(exc),180))
+        if fetcher is json_get and mode=="wiki_chokepoint_revs":
+            try:
+                from cairn_prenews_indicators import adapt_wiki_top_pageviews, dynamic_wiki_top_urls
+                for turl in dynamic_wiki_top_urls(now):
+                    if urllib.parse.urlsplit(turl).hostname=="wikimedia.org":
+                        success.extend(adapt_wiki_top_pageviews(json_get(turl),now,turl,entry))
+            except Exception as exc:
+                errors.append(clean("WikiDynamic: "+str(exc),160))
+        if fetcher is json_get and mode=="ris_bgp":
+            try:
+                from cairn_grid_and_bgp import dynamic_asn_discovery_url, extract_country_asns, ris as ris_dynamic, urls as ris_urls
+                anomalous_ccs=[]
+                for src_mode in ("ooni","voidly_censorship"):
+                    prior_mod=load_json(state/"latest"/f"{src_mode}.json",{})
+                    for rec in (prior_mod.get("records") or []):
+                        gkey=str(((rec.get("geography") or {}).get("key")) or "")
+                        if gkey.startswith("country:") and gkey[8:].upper() not in anomalous_ccs:
+                            anomalous_ccs.append(gkey[8:].upper())
+                extra_asns={}
+                for cc in anomalous_ccs[:4]:
+                    durl=dynamic_asn_discovery_url(cc)
+                    if urllib.parse.urlsplit(durl).hostname=="stat.ripe.net":
+                        extra_asns.update(extract_country_asns(json_get(durl),cc,limit=2))
+                for dyn_url in ris_urls("ris_bgp",extra_asns=extra_asns):
+                    if any(asn in dyn_url for asn in extra_asns) and urllib.parse.urlsplit(dyn_url).hostname=="stat.ripe.net":
+                        success.extend(ris_dynamic(json_get(dyn_url),now,dyn_url,entry,allowed_asns=extra_asns))
+            except Exception as exc:
+                errors.append(clean("RipeDynamic: "+str(exc),160))
         # Provider responses are bounded and explicitly marked partial;
         # collection never silently truncates and claims exhaustive coverage.
         truncated=len(success)>MAX_RECORDS or len(errors)>0 or mode in ("usace","nws","eonet","coops","uk_tenders","wiki_edits","cbp_wait","sg_mpa","ons_br","tw_power","ris_bgp")+PRENEWS_MODES+NATIONAL_MODES

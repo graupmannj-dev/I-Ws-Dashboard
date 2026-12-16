@@ -55,6 +55,8 @@ const assert = require("node:assert/strict");
     // Switch to Account & Custom AORs tab inside modal, verify Auth UI & create custom AOR
     await page.click('[data-subtab="aors"]');
     await page.waitForSelector("#cairnAuthForm");
+    assert.equal(await page.locator('[data-subtab="leadtimes"]').count(), 0, "Admin Lead-Time Tracker tab must stay hidden for non-admin users");
+    assert.equal(await page.locator("#cairnAuthEmail").getAttribute("type"), "text", "Login input must support username like admin or email");
     await page.fill("#aorNameInput", "Hormuz Test");
     await page.fill("#aorCountriesInput", "iran");
     await page.fill("#aorKeywordsInput", "hormuz, maritime");

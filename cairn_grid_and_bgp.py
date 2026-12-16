@@ -25,13 +25,23 @@ SCOPE={
  "ris_bgp":"RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
 }
 
-def urls(mode):
+def urls(mode, extra_asns=None):
     if mode=="tw_power":return [TAIPOWER_URL]
     if mode=="ris_bgp":
+        targets = dict(RIPE_ASNS)
+        if isinstance(extra_asns, dict):
+            targets.update(extra_asns)
         return [RIPE_ROOT+urlencode({"resource":asn,"num_hours":6,
                  "max_samples":24,"hide_empty_samples":"false"})
-                for asn in RIPE_ASNS]
+                for asn in targets]
     raise ValueError("Unsupported source")
+
+def dynamic_asn_discovery_url(iso2):
+    """Return free RIPEstat country-resource-list URL for on-demand ASN lookup."""
+    cc = re.sub(r"[^A-Z]", "", str(iso2 or "").upper())[:2]
+    if len(cc) != 2:
+        raise ValueError("Invalid ISO2 country code")
+    return "https://stat.ripe.net/data/country-resource-list/data.json?" + urlencode({"resource": cc})
 
 def taiwan_release(value):
     """ROC calendar source publication time in Asia/Taipei, not load event time."""
@@ -94,10 +104,29 @@ def _parse(value):
         return v.astimezone(UTC) if v.tzinfo else v.replace(tzinfo=UTC)
     except ValueError:return None
 
-def ris(data,checked,url,entry):
+def extract_country_asns(data, iso2, limit=2):
+    """Extract top public ASNs for an ISO2 country from RIPEstat country-resource-list."""
+    if not isinstance(data, dict) or data.get("status") != "ok":
+        return {}
+    asns = ((data.get("data") or {}).get("resources") or {}).get("asn")
+    if not isinstance(asns, list):
+        return {}
+    cc = re.sub(r"[^A-Z]", "", str(iso2 or "").upper())[:2]
+    out = {}
+    for item in asns:
+        raw = str(item or "").strip().upper()
+        asn = raw if raw.startswith("AS") else (f"AS{raw}" if raw.isdigit() else None)
+        if asn and re.fullmatch(r"AS\d{1,10}", asn) and asn not in RIPE_ASNS:
+            out[asn] = cc
+            if len(out) >= limit:
+                break
+    return out
+
+def ris(data,checked,url,entry,allowed_asns=None):
+    valid_asns = allowed_asns if isinstance(allowed_asns, dict) else RIPE_ASNS
     query=parse_qs(urlsplit(url).query)
     asn=(query.get("resource") or [""])[0]
-    if asn not in RIPE_ASNS:raise ValueError("Unapproved RIPE target ASN")
+    if asn not in valid_asns:raise ValueError("Unapproved RIPE target ASN")
     if not isinstance(data,dict) or data.get("status")!="ok":
         raise ValueError("RIPEstat routing API status invalid")
     d=data.get("data")
@@ -127,7 +156,7 @@ def ris(data,checked,url,entry):
         "latitude":None,"longitude":None,"verified_iso":False},
       measurement={"name":"sampled_6h_bgp_announcements",
         "value":total,"unit":"announcements",
-        "target_asn":asn,"registered_network_country_hint":RIPE_ASNS[asn],
+        "target_asn":asn,"registered_network_country_hint":valid_asns[asn],
         "source_window_end":observed_end,
         "window_hours_requested":6,"returned_sampling_buckets":len(updates),
         "withdrawals_unavailable_for_asn":True,

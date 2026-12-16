@@ -19,9 +19,11 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from cairn_national_sensors import _element_text, _entries, _iso, _stamp
+from dashboard.world_gazetteer import match_countries_in_text
 
 ROOT = Path(__file__).resolve().parent
 CORRIDORS_PATH = ROOT / "data" / "gpsjam_corridors.json"
+H3_RES1_PATH = ROOT / "data" / "h3_res1_centers.json"
 
 PRENEWS_MODES = ("ooni", "gpsjam", "fx_stress", "gdacs", "wiki_chokepoint_revs", "voidly_censorship", "phantom_airspace")
 PRENEWS_SCOPE = {
@@ -63,6 +65,32 @@ _FX_COUNTRY = {
 }
 
 _CORRIDOR_CACHE: dict | None = None
+_H3_RES1_CACHE: dict | None = None
+
+
+def _load_h3_res1() -> dict:
+    global _H3_RES1_CACHE
+    if _H3_RES1_CACHE is not None:
+        return _H3_RES1_CACHE
+    try:
+        raw = json.loads(H3_RES1_PATH.read_text(encoding="utf-8"))
+        cells = raw.get("cells") if isinstance(raw, dict) else {}
+    except (OSError, ValueError):
+        cells = {}
+    _H3_RES1_CACHE = cells if isinstance(cells, dict) else {}
+    return _H3_RES1_CACHE
+
+
+def _res4_to_res1(hex_str: str) -> str | None:
+    """Convert an H3 res-4 hex index to its res-1 parent string via pure bitwise math."""
+    try:
+        val = int(hex_str, 16)
+    except ValueError:
+        return None
+    if ((val >> 52) & 0xF) != 4:
+        return None
+    parent = (val & ~(0xF << 52)) | (1 << 52) | ((1 << 42) - 1)
+    return format(parent, "x")
 
 
 def _load_corridors() -> dict:
@@ -317,13 +345,12 @@ def adapt_gpsjam(data, checked, url, entry):
         zid: {"good": 0, "bad": 0, "hexes": 0, "jam_hexes": 0}
         for zid in corridors
     }
+    unmapped_stats: dict[str, dict] = {}
+    h3_res1 = _load_h3_res1()
     row_count = 0
     for row in reader:
         row_count += 1
         hx = str(row.get("hex") or "").strip().lower()
-        targets = hex_map.get(hx)
-        if not targets:
-            continue
         try:
             good = int(row["count_good_aircraft"])
             bad = int(row["count_bad_aircraft"])
@@ -331,13 +358,22 @@ def adapt_gpsjam(data, checked, url, entry):
             continue
         if good < 0 or bad < 0:
             continue
-        for zid in targets:
-            s = stats[zid]
-            s["hexes"] += 1
-            s["good"] += good
-            s["bad"] += bad
-            if bad >= 2 and (good + bad) >= 5 and (bad / (good + bad)) >= 0.10:
-                s["jam_hexes"] += 1
+        targets = hex_map.get(hx)
+        if targets:
+            for zid in targets:
+                s = stats[zid]
+                s["hexes"] += 1
+                s["good"] += good
+                s["bad"] += bad
+                if bad >= 2 and (good + bad) >= 5 and (bad / (good + bad)) >= 0.10:
+                    s["jam_hexes"] += 1
+        elif h3_res1 and bad >= 2 and (good + bad) >= 5 and (bad / (good + bad)) >= 0.15:
+            r1 = _res4_to_res1(hx)
+            if r1 and r1 in h3_res1:
+                u = unmapped_stats.setdefault(r1, {"good": 0, "bad": 0, "jam_hexes": 0})
+                u["good"] += good
+                u["bad"] += bad
+                u["jam_hexes"] += 1
 
     if row_count == 0:
         raise ValueError("GPSJam daily H3 CSV contained no rows")
@@ -384,6 +420,58 @@ def adapt_gpsjam(data, checked, url, entry):
                 "active_hexes": s["hexes"],
                 "jam_hexes": s["jam_hexes"],
                 "baseline_status": "not_calibrated",
+            },
+        )
+        if row:
+            out.append(row)
+
+    # Surface dynamic global H3 GNSS anomalies anywhere outside the 12 corridors
+    dyn_candidates = []
+    for r1, u in unmapped_stats.items():
+        tot = u["good"] + u["bad"]
+        if tot < 20 or u["jam_hexes"] < 2 or u["bad"] < 5:
+            continue
+        pct = round(100.0 * u["bad"] / tot, 2)
+        if pct < 15.0:
+            continue
+        cell = h3_res1[r1]
+        dyn_candidates.append((pct, u["jam_hexes"], r1, u, tot, cell))
+    dyn_candidates.sort(key=lambda t: (-t[1], -t[0], t[2]))
+    for pct, jhex, r1, u, tot, cell in dyn_candidates[:12]:
+        cname = cell.get("country")
+        area_lbl = f"{cname.title()} ({cell['lat']:.1f}, {cell['lon']:.1f})" if cname else f"Sector ({cell['lat']:.1f}, {cell['lon']:.1f})"
+        row = entry(
+            "gpsjam",
+            f"dyn_res1:{r1}:{day}",
+            f"GPSJam Dynamic Cluster {area_lbl}: {pct:.1f}% bad aircraft ({jhex} active hexes)",
+            f"https://gpsjam.org/?lat={cell['lat']}&lon={cell['lon']}&z=5&date={day}",
+            checked,
+            event_at=stamp,
+            published=stamp,
+            kind="gnss_dynamic_global_cluster",
+            geo={
+                "key": f"h3res1:{r1}",
+                "kind": "dynamic_gnss_h3_cell",
+                "label": area_lbl,
+                "country": cname,
+                "precision": "h3_res1_cell_centroid_not_incident",
+                "latitude": cell["lat"],
+                "longitude": cell["lon"],
+                "verified_iso": False,
+            },
+            source_scope=PRENEWS_SCOPE["gpsjam"],
+            measurement={
+                "name": "gpsjam_bad_aircraft_pct",
+                "value": pct,
+                "unit": "percent",
+                "period": day,
+                "h3_res1": r1,
+                "country": cname,
+                "bad_aircraft": u["bad"],
+                "total_aircraft": tot,
+                "active_hexes": jhex,
+                "jam_hexes": jhex,
+                "baseline_status": "dynamic_unmapped_excursion",
             },
         )
         if row:
@@ -560,6 +648,83 @@ def adapt_gdacs(data, checked, url, entry):
         )
         if row:
             out.append(row)
+    return out
+
+
+_WIKI_CRISIS_HINTS = re.compile(
+    r"\b(?:conflicts?|wars?|crisis|crises|protests?|coups?|elections?|blockades?|straits?|borders?|"
+    r"missiles?|sanctions?|outages?|blackouts?|attacks?|strikes?|shipping|cyber|embargos?|embargoes|"
+    r"rebellions?|insurgenc(?:y|ies)|ceasefires?|unrest|clashes)\b",
+    re.I,
+)
+
+
+def dynamic_wiki_top_urls(now: dt.datetime) -> list[str]:
+    """Return Wikimedia free daily Top Pageviews endpoint URL for global dynamic interest spikes."""
+    d = (now.astimezone(dt.timezone.utc).date() - dt.timedelta(days=1))
+    return [f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{d.year:04d}/{d.month:02d}/{d.day:02d}"]
+
+
+def adapt_wiki_top_pageviews(data, checked, url, entry):
+    """Extract geo-attributed geopolitical/crisis pages from global Wikipedia Top Pageviews."""
+    items = data.get("items") if isinstance(data, dict) else None
+    if not isinstance(items, list) or not items:
+        return []
+    articles = items[0].get("articles") if isinstance(items[0], dict) else None
+    if not isinstance(articles, list):
+        return []
+    out = []
+    day = checked.date().isoformat()
+    for art in articles[:250]:
+        if not isinstance(art, dict):
+            continue
+        title = str(art.get("article") or "")
+        if not title or title.startswith(("Main_Page", "Special:", "Wikipedia:", "Portal:", "File:")) or title.isdigit():
+            continue
+        readable = title.replace("_", " ")
+        countries = match_countries_in_text(readable)
+        if not countries:
+            continue
+        if not _WIKI_CRISIS_HINTS.search(readable) and readable.lower() not in countries:
+            continue
+        views = int(art.get("views") or 0)
+        if views < 20000:
+            continue
+        cname = countries[0]
+        wiki_url = f"https://en.wikipedia.org/wiki/{urllib.parse.quote(title, safe='()_-')}"
+        row = entry(
+            "wiki_chokepoint_revs",
+            f"trending:{title.lower()}:{day}",
+            f"Wiki global top views ({readable}): {views:,} daily views — {cname.title()}",
+            wiki_url,
+            checked,
+            event_at=_iso(checked),
+            published=_iso(checked),
+            kind="encyclopedia_dynamic_global_attention",
+            geo={
+                "key": f"wiki:{title.lower()}",
+                "kind": "dynamic_trending_article",
+                "label": readable,
+                "country": cname,
+                "precision": "textual_subject_country_only",
+                "latitude": None,
+                "longitude": None,
+                "verified_iso": False,
+            },
+            source_scope=PRENEWS_SCOPE["wiki_chokepoint_revs"],
+            measurement={
+                "name": "wikipedia_daily_top_views",
+                "value": views,
+                "unit": "views_24h",
+                "rank": art.get("rank"),
+                "country": cname,
+                "baseline_status": "global_top_pageviews_dynamic",
+            },
+        )
+        if row:
+            out.append(row)
+        if len(out) >= 12:
+            break
     return out
 
 
