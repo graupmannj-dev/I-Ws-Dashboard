@@ -125,7 +125,25 @@ def evaluate_lead_times(
             "updated_at": now_iso,
         })
 
-    return updates
+    return [
+        {
+            "fingerprint": r["fingerprint"],
+            "title": r["title"],
+            "country": r.get("country"),
+            "topic": r.get("topic"),
+            "status": r["status"],
+            "first_detected_at": r["first_detected_at"],
+            "mainstream_matched_at": r.get("mainstream_matched_at"),
+            "lead_hours": r.get("lead_hours"),
+            "alt_sources": r.get("alt_sources") or [],
+            "gdelt_status": r.get("gdelt_status"),
+            "gdelt_ratio": r.get("gdelt_ratio"),
+            "evidence_urls": r.get("evidence_urls") or [],
+            "summary": r.get("summary"),
+            "updated_at": r["updated_at"],
+        }
+        for r in updates
+    ]
 
 
 def push_to_supabase(rows: list[dict], *, url: str | None = None, service_key: str | None = None) -> dict:
