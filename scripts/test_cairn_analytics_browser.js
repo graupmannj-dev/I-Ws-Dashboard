@@ -56,7 +56,9 @@ const assert = require("node:assert/strict");
     assert.ok(caseChecks.btCards >= 1, "Expected retrospective backtesting timeline card inside case detail");
     assert.ok(caseChecks.winBtns.includes("30") && caseChecks.winBtns.includes("60") && caseChecks.winBtns.includes("90"), "Expected 30/60/90 window buttons");
 
-    // Test clicking 60d window button keeps SVG rendered
+    // Expand Trends & Backtesting drilldown (collapsed by default) before testing 60d window button
+    await page.click('#caseDetail .cairn-drill[data-drill-id="trends"] > summary');
+    await page.waitForSelector('#caseDetail [data-trend-window="60"]');
     await page.click('#caseDetail [data-trend-window="60"]');
     await page.waitForFunction(() => document.querySelector('#caseDetail [data-trend-window="60"]')?.classList.contains("is-active"));
     assert.ok((await page.$$("#caseDetail svg.trend-svg")).length >= 1, "Expected SVG trend chart after 60d toggle");

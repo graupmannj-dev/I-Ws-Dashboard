@@ -8,7 +8,7 @@ const safeUrl = value => {
   try {const u = new URL(value);return u.protocol === "https:" && !u.username && !u.password ? u.href : null;}
   catch {return null;}
 };
-let rows = [], selected = null, preNewsData = null, backtestData = null, trendData = null, trendWindowDays = 30, selectedGlobalSeriesId = "", selectedCaseSeriesId = "", attributionExpanded = false, activeTab = "workbench", radarFilterText = "", evidenceSortOrder = "criticality";
+let rows = [], selected = null, preNewsData = null, backtestData = null, trendData = null, trendWindowDays = 30, selectedGlobalSeriesId = "", selectedCaseSeriesId = "", attributionExpanded = false, trendsDrillOpen = false, radarDrillOpen = false, activeTab = "workbench", radarFilterText = "", evidenceSortOrder = "criticality";
 const CASE_SELECTION_KEY="cairn.selected-case.v1";
 const WEIGHTS_STORAGE_KEY="cairn.analyst-weights.v1";
 const CASE_COUNTRIES={
@@ -569,9 +569,9 @@ function confidenceFalsificationHtml(c){
   const ctr=(ctrArr.length?ctrArr.join(" · "):(typeof cf.contradicting_summary==="string"?cf.contradicting_summary:""))||"No active contradicting observations weighed.";
   const falsify=cf.falsification_criteria||c.next_discriminators||"Specific falsification trigger pending explicit quantitative threshold.";
   return '<section class="cf-card cf-compact" aria-label="Hypothesis confidence and falsification criteria">'+
-    '<div class="cf-head"><h3>Falsification &amp; confidence</h3>'+
+    '<div class="cf-head"><h3>Confidence &amp; falsification</h3>'+
       '<span class="pill context">'+escapeHtml(tier)+'</span></div>'+
-    '<div class="cf-falsify"><strong>Proves H1 wrong:</strong> '+
+    '<div class="cf-falsify"><strong>Falsification criteria:</strong> '+
       '<span>'+escapeHtml(falsify)+'</span></div>'+
     '<details class="cf-drill"><summary>Supporting &amp; contradicting summary ('+escapeHtml(supArr.length)+' sup · '+escapeHtml(ctrArr.length)+' ctr)</summary>'+
       '<div class="cf-grid">'+
@@ -672,7 +672,7 @@ function caseTrendsAndBacktestHtml(c){
   const lastPt=pts.length?pts[pts.length-1]:null;
   const summaryTag=(lastPt?(escapeHtml(active.label||"Trend")+': '+escapeHtml(lastPt.value)+' '+escapeHtml(active.unit||"")+' · '):"")+
     escapeHtml(btEps.length)+' backtest episode(s)';
-  return '<details class="cairn-drill" aria-label="Trend analysis and historical track record">'+
+  return '<details class="cairn-drill" data-drill-id="trends"'+(trendsDrillOpen?' open':'')+' aria-label="Trend analysis and historical track record">'+
     '<summary class="cairn-drill-summary"><span><strong>Trends &amp; backtesting</strong></span><span class="muted">'+summaryTag+'</span></summary>'+
     '<section class="analytics-section">'+
     renderSvgTrendCard("30 / 60 / 90-day trend analysis",combined,selectedCaseSeriesId,"case")+
@@ -714,7 +714,7 @@ if(!window.__cairnAnalyticsDelegated){
         trendWindowDays=d;
         const wbEl=document.getElementById("preNewsWorkbench");
         if(wbEl&&!wbEl.hidden&&preNewsData)renderPreNewsWorkbench(preNewsData);
-        else if(selected)showCase(selected);
+        else if(selected){trendsDrillOpen=true;showCase(selected);}
       }
     }
   });
@@ -727,7 +727,7 @@ if(!window.__cairnAnalyticsDelegated){
         if(preNewsData)renderPreNewsWorkbench(preNewsData);
       }else{
         selectedCaseSeriesId=sel.value;
-        if(selected)showCase(selected);
+        if(selected){trendsDrillOpen=true;showCase(selected);}
       }
     }
   });
@@ -1349,7 +1349,7 @@ function caseScopedPreNewsSection(c){
   const osint=(Array.isArray(preNewsData.osint_early_leads)?preNewsData.osint_early_leads:[]).filter(ol=>
     kws.includes(String(ol.country||"").toLowerCase())||caseMatchesText(c,ol.headline));
   if(!claims.length&&!divs.length&&!osint.length){
-    return '<details class="cairn-drill"><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">0 matching alerts</span></summary>'+
+    return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">0 matching alerts</span></summary>'+
       '<section class="case-scoped-radar"><header><h3>GDELT &amp; OSINT signals ('+escapeHtml(c.title||c.id)+')</h3>'+
       '<button type="button" class="btn-ghost-small" data-open-radar="1">World radar →</button></header>'+
       '<p class="muted">No matching surges or social clusters in this snapshot.</p></section></details>';
@@ -1365,7 +1365,7 @@ function caseScopedPreNewsSection(c){
       escapeHtml(nc.label)+' — '+escapeHtml((nc.verdict||"").replace(/_/g," "))+
       '<small>'+escapeHtml(nc.summary||"")+'</small></li>')
   ];
-  return '<details class="cairn-drill"><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">'+escapeHtml(listItems.length)+' matching signal(s)</span></summary>'+
+  return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">'+escapeHtml(listItems.length)+' matching signal(s)</span></summary>'+
     '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
     '<button type="button" class="btn-ghost-small" data-open-radar="1">Open Global Pre-News Radar →</button></header>'+
     '<ul class="provisional-list">'+listItems.join("")+'</ul></section></details>';
@@ -1452,6 +1452,7 @@ function bindInteractiveActions(c){
   host.querySelectorAll("[data-open-radar]").forEach(btn=>btn.addEventListener("click",()=>switchWorkspaceTab("radar")));
 }
 function showCase(id){
+  if(selected!==id){trendsDrillOpen=false;radarDrillOpen=false;}
   selected=id;listCases();const c=allCases().find(x=>x.id===id);
   const host=$("caseDetail");if(!c)return;
   const supplementary='<details class="technical-details"><summary>Detailed source diagnostics, discriminators &amp; collection context</summary>'+
@@ -1475,6 +1476,11 @@ function showCase(id){
     supplementary;
   bindInteractiveActions(c);
   bindAnalyticsActions(c);
+  host.querySelectorAll('.cairn-drill[data-drill-id]').forEach(el=>el.addEventListener("toggle",()=>{
+    const did=el.getAttribute("data-drill-id");
+    if(did==="trends")trendsDrillOpen=el.open;
+    else if(did==="radar")radarDrillOpen=el.open;
+  }));
   host.scrollTop=0;
 }
 function proposeHypothesis(c){
