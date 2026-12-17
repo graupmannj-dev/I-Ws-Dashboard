@@ -84,7 +84,7 @@ const assert=require("node:assert/strict");
     });
     await page.goto("http://127.0.0.1:8765/hypotheses.html",{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>document.querySelectorAll(".case-tile").length>0);
-    assert.match(await page.locator("#snapshotStatus").innerText(),/Automated: screened/);
+    assert.match(await page.locator("#snapshotStatus").innerText(),/\d+\s+situations/i);
     const activity=page.locator(".review-activity:not(.reviewed-accounting)");
     assert.equal(await activity.isVisible(),true);
     const accounting=page.locator(".reviewed-accounting");
