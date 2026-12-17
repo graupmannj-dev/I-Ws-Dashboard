@@ -35,10 +35,10 @@
       <details class="cairn-nav-group" data-nav-group="briefings">
         <summary>Briefings ▾</summary>
         <div class="cairn-dropdown">
-          <a href="rollup.html">Sunday Roll-Up</a>
-          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest Signup</button>
-          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Custom Alert Profile</button>
-          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+          <a href="rollup.html">Weekly Roll-Up</a>
+          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest</button>
+          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Alert Profile</button>
+          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
         </div>
       </details>
     </nav>
@@ -65,26 +65,26 @@
   </details>
   <div class="layout">
     <aside class="sidebar">
-      <h2>Filter monitored mechanisms</h2>
-      <label for="coverageSearch">Search source, country, or observation type</label>
+      <h2>Filter sources</h2>
+      <label for="coverageSearch">Search source, country, or type</label>
       <input id="coverageSearch" type="search" autocomplete="off" placeholder="e.g. Brazil, Indonesia, network">
-      <label for="coverageClass">Declared geographic scope</label>
+      <label for="coverageClass">Geographic scope</label>
       <select id="coverageClass">
-        <option value="all">All source scopes</option>
-        <option value="national_sample">National bounded sample</option>
+        <option value="all">All scopes</option>
+        <option value="national_sample">National sample</option>
         <option value="regional">Regional source</option>
-        <option value="global_bounded">Global source — bounded</option>
-        <option value="global_unlocated">Global aggregate / unlocated</option>
-        <option value="narrative_only">Narrative context</option>
-        <option value="market_selected">Selected market contracts</option>
-        <option value="unknown">Unreviewed footprint</option>
+        <option value="global_bounded">Global source</option>
+        <option value="global_unlocated">Global / unlocated</option>
+        <option value="narrative_only">News &amp; text</option>
+        <option value="market_selected">Prediction markets</option>
+        <option value="unknown">Other</option>
       </select>
-      <label for="coverageStatus">Recent collector condition</label>
+      <label for="coverageStatus">Status</label>
       <select id="coverageStatus">
-        <option value="all">All health conditions</option>
-        <option value="current">Recent sample / check</option>
-        <option value="missing">Stale, missing, or unknown</option>
-        <option value="zero">Bounded sample returned zero</option>
+        <option value="all">All statuses</option>
+        <option value="current">Working</option>
+        <option value="missing">Stale or offline</option>
+        <option value="zero">Zero recent items</option>
       </select>
       <button id="coverageResetFilters" class="cairn-filter-reset" type="button" disabled>Reset filters</button>
       <p class="muted" id="coverageCount">—</p>
@@ -94,7 +94,7 @@
       </details>
     </aside>
     <section class="results">
-      <h2>Observation mechanisms and health</h2>
+      <h2>Monitored sources</h2>
       <p class="muted">Select a source to inspect its coverage, sampling and limitations.</p>
       <div id="coverageSelection" class="selection-notice" hidden>
         <p id="coverageSelectionText" role="status"></p>

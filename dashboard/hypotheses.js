@@ -319,10 +319,10 @@ function caseLabel(c) {
 
 function provisionalLabel(pb){
   const d=pb?.direction;
-  return d==="leans_support"?"Provisional: leans supporting":
-    d==="leans_contradict"?"Provisional: leans contradicting":
-    d==="mixed"?"Provisional: mixed evidence":
-    "No directional signals collected";
+  return d==="leans_support"?"Leans supporting":
+    d==="leans_contradict"?"Leans contradicting":
+    d==="mixed"?"Mixed evidence":
+    "No signals yet";
 }
 
 function twoSentenceBluf(c){
@@ -476,28 +476,28 @@ function unifiedBalanceSection(c){
         wBadge+(it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
     }).join("")+'</ul>';
   const summaryLine=assessed?
-    (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting signed review strength'):
+    (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting (analyst review)'):
     (pb&&pbScale10!==null&&iw.manual===0)?
-    (fmt10(pbScale10)+' provisional · +'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+' collected signals · Awaiting analyst-reviewed direction'):
+    (fmt10(pbScale10)+' · Auto-scored from collected signals'):
     iw.rated>0?
-    ((iw.manual>0?'Working analyst balance: ':'Auto-assessed balance: ')+fmt10(iw.scale10)+' (+'+iw.sup+' / −'+iw.ctr+') · Awaiting analyst-reviewed direction'):
-    'Awaiting analyst-reviewed direction';
+    ((iw.manual>0?'Working score: ':'Auto-scored: ')+fmt10(iw.scale10)+' (+'+iw.sup+' / −'+iw.ctr+')'):
+    'No signals scored yet';
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
-    '<div class="balance-title"><div><h3>Direction of reviewed evidence</h3></div>'+
+    '<div class="balance-title"><div><h3>Evidence balance</h3></div>'+
       '<div>'+statusPill+'</div></div>'+
-    '<div class="balance-track is-clickable" id="balanceTrackTrigger" role="img" tabindex="0" title="Click to inspect which indicators triggered this shift" aria-label="'+escapeHtml(hasMarker?"Evidence scale "+activeScale10.toFixed(1)+" out of 10":"No approved directional review")+'">'+
+    '<div class="balance-track is-clickable" id="balanceTrackTrigger" role="img" tabindex="0" title="Click to see which signals moved this score" aria-label="'+escapeHtml(hasMarker?"Evidence scale "+activeScale10.toFixed(1)+" out of 10":"No signals scored")+'">'+
       '<span class="balance-mid"></span>'+markerHtml+
     '</div>'+
     '<div class="balance-axis"><span>−10 Contradicting</span><span>0 Mixed</span><span>+10 Supporting</span></div>'+
     '<p class="balance-summary">'+summaryLine+'</p>'+
     '<div class="balance-actions">'+
       '<button type="button" class="btn-evidence-jump" id="jumpToEvidenceBtn">Adjust evidence ('+escapeHtml(c.family_count||0)+')</button>'+
-      '<button type="button" class="btn-ghost-small" id="toggleAttributionBtn" aria-expanded="'+String(attributionExpanded)+'">Signal attribution</button>'+
+      '<button type="button" class="btn-ghost-small" id="toggleAttributionBtn" aria-expanded="'+String(attributionExpanded)+'">What moved score</button>'+
       (iw.manual>0?'<button type="button" class="btn-ghost-small" id="resetWeightsBtn">Reset</button>':"")+
       (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy JSON</button>':"")+
     '</div>'+
     hypothesesBarsHtml(c, activeScale10, assessed, iw)+
-    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>Inspect collected signals (+'+escapeHtml(pb.support_count||0)+' / −'+escapeHtml(pb.contradict_count||0)+(screenedModes.length?' · '+escapeHtml(screenedModes.length)+' active feeds screened':'')+')</summary>'+
+    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>View collected signals ('+escapeHtml(pb.support_count||0)+' supporting · '+escapeHtml(pb.contradict_count||0)+' opposing'+(screenedModes.length?' · '+escapeHtml(screenedModes.length)+' active feeds':'')+')</summary>'+
       (screenedModes.length?'<p class="muted" style="margin:6px 0 8px">Active feeds screened: '+escapeHtml(screenedModes.join(", "))+'</p>':'')+
       '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
       '<div><h4>Contradicting / alternative (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
@@ -555,23 +555,23 @@ function attributionBreakdownHtml(c){
       '</div>';
   }).join(""):'<p class="muted">No indicators currently carry non-zero directional weight (−2 to +2). Open the evidence list below to assign weights or inspect unrated alternative signals.</p>';
   return '<div class="attribution-drawer'+(attributionExpanded?' is-open':'')+'" id="attributionDrawer" '+(attributionExpanded?'':'hidden')+'>'+
-    '<div class="attr-head"><div><h4>Signal attribution &amp; weighting</h4>'+
-    '<p class="muted">'+escapeHtml(nonZero.length)+' active indicator families · '+escapeHtml(nonTradShare)+'% weight from non-traditional / alternative signals</p></div>'+
+    '<div class="attr-head"><div><h4>What moved this score</h4>'+
+    '<p class="muted">'+escapeHtml(nonZero.length)+' weighted groups · '+escapeHtml(nonTradShare)+'% from alternative sources</p></div>'+
     '<button type="button" class="btn-ghost-small" id="closeAttributionBtn">Hide</button></div>'+
     '<div class="attr-list">'+rowsHtml+'</div></div>';
 }
 function confidenceFalsificationHtml(c){
   const cf=c.confidence_and_falsification||{};
-  const tier=cf.confidence_tier||"Provisional — Unverified";
+  const tier=cf.confidence_tier||"Early signal (unverified)";
   const supArr=Array.isArray(cf.supporting_items)?cf.supporting_items:(Array.isArray(cf.supporting_summary)?cf.supporting_summary:[]);
   const ctrArr=Array.isArray(cf.contradicting_items)?cf.contradicting_items:(Array.isArray(cf.contradicting_summary)?cf.contradicting_summary:[]);
-  const sup=(supArr.length?supArr.join(" · "):(typeof cf.supporting_summary==="string"?cf.supporting_summary:""))||"None currently weighed toward H1.";
-  const ctr=(ctrArr.length?ctrArr.join(" · "):(typeof cf.contradicting_summary==="string"?cf.contradicting_summary:""))||"No active contradicting observations weighed.";
-  const falsify=cf.falsification_criteria||c.next_discriminators||"Specific falsification trigger pending explicit quantitative threshold.";
-  return '<section class="cf-card cf-compact" aria-label="Hypothesis confidence and falsification criteria">'+
-    '<div class="cf-head"><h3>Confidence &amp; falsification</h3>'+
+  const sup=(supArr.length?supArr.join(" · "):(typeof cf.supporting_summary==="string"?cf.supporting_summary:""))||"None supporting right now.";
+  const ctr=(ctrArr.length?ctrArr.join(" · "):(typeof cf.contradicting_summary==="string"?cf.contradicting_summary:""))||"None opposing right now.";
+  const falsify=cf.falsification_criteria||c.next_discriminators||"Sustained return to normal baseline.";
+  return '<section class="cf-card cf-compact" aria-label="Evidence basis and what would disprove this hypothesis">'+
+    '<div class="cf-head"><h3>Evidence basis</h3>'+
       '<span class="pill context">'+escapeHtml(tier)+'</span></div>'+
-    '<div class="cf-falsify"><strong>Falsification criteria:</strong> '+
+    '<div class="cf-falsify"><strong>Disproved if:</strong> '+
       '<span>'+escapeHtml(falsify)+'</span></div>'+
     '<details class="cf-drill"><summary>Supporting &amp; contradicting summary ('+escapeHtml(supArr.length)+' sup · '+escapeHtml(ctrArr.length)+' ctr)</summary>'+
       '<div class="cf-grid">'+
@@ -978,9 +978,9 @@ function listCases() {
     const pb=c.provisional_balance;
     const pbVal=(pb&&typeof pb.scale_10==="number")?pb.scale_10:(pb&&typeof pb.score==="number"?pb.score*10:null);
     const pbTxt=(pbVal!==null)?((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10 · "):"";
-    const originPrefix=c.origin==="user_custom"?"Saved · ":(c.origin==="dynamic_emergent"?"Auto · ":"");
-    const shortSt=c.balance?.direction!=="not_assessed"?caseLabel(c):(c.standing_state||"Unreviewed");
-    meta.textContent=originPrefix+pbTxt+shortSt+' · '+(c.family_count||0)+' families';
+    const originPrefix=c.origin==="user_custom"?"Saved · ":(c.origin==="dynamic_emergent"?"Live · ":"");
+    const shortSt=c.balance?.direction!=="not_assessed"?caseLabel(c):(c.standing_state&&c.standing_state!=="Unreviewed"?c.standing_state:"");
+    meta.textContent=[originPrefix+(pbVal!==null?((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10"):""),shortSt,(c.family_count||0)+' groups'].filter(Boolean).join(' · ');
     b.append(header,meta);b.addEventListener("click",()=>{rememberCase(c.id);showCase(c.id);});
     const analystIssues=(c.analyst_hypotheses||[]).filter(x=>analystLimit(x).length);
     if(analystIssues.length){
@@ -1689,7 +1689,7 @@ function renderPreNewsWorkbench(syn){
   const rdBtn=$("tabGlobalRadar");
   if(rdBtn){
     const cnt=(syn.summary?.emergent_hypotheses_count||0);
-    rdBtn.textContent="Emergent & GDELT checks ("+cnt+")";
+    rdBtn.textContent="Live signals & news checks ("+cnt+")";
   }
   const hasAny=(syn.emergent_hypotheses?.length||syn.narrative_checks?.length||syn.pre_news_divergences?.length||syn.osint_early_leads?.length||trendData?.global_series?.length||backtestData?.episodes?.length);
   if(!hasAny){host.hidden=true;return;}
@@ -1710,13 +1710,13 @@ function renderPreNewsWorkbench(syn){
     const activeScale=iw.rated>0?iw.scale10:pbScale;
     const pct=activeScale!==null?Math.max(3,Math.min(97,50+activeScale*4.6)):null;
     const dirCls=activeScale===null?"context":activeScale>=1.25?"supports":activeScale<=-1.25?"contradicts":"context";
-    const confTier=eh.confidence_tier||"Provisional — Unverified";
-    const supText=(Array.isArray(eh.supporting_signals)&&eh.supporting_signals.length?eh.supporting_signals.join("; "):eh.supporting_summary)||eh.trigger_source||"Multi-source non-traditional anomaly";
-    const ctrText=(Array.isArray(eh.contradicting_signals)&&eh.contradicting_signals.length?eh.contradicting_signals.join("; "):eh.contradicting_summary)||eh.hypothesis_alternative||"Competing routine / benign explanation active";
-    const falText=eh.falsification_criteria||"Sustained normalization across triggering indicators without corroborating escalation.";
+    const confTier=eh.confidence_tier||"Early signal (unverified)";
+    const supText=(Array.isArray(eh.supporting_signals)&&eh.supporting_signals.length?eh.supporting_signals.join("; "):eh.supporting_summary)||eh.trigger_source||"Multiple unusual signals";
+    const ctrText=(Array.isArray(eh.contradicting_signals)&&eh.contradicting_signals.length?eh.contradicting_signals.join("; "):eh.contradicting_summary)||eh.hypothesis_alternative||"Routine or technical cause remains possible";
+    const falText=eh.falsification_criteria||"Readings return to normal baseline.";
     return '<article class="emergent-card" data-emergent-id="'+escapeHtml(eh.id)+'"><header><h3>'+escapeHtml(eh.title)+'</h3>'+
       '<span class="pill '+escapeHtml(eh.tier==="active"?"supports":eh.tier==="high"?"contradicts":"context")+'">'+escapeHtml(eh.tier_label||"Watch")+'</span></header>'+
-      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Auto-generated")+' · '+escapeHtml(eh.coordinate_precision||"Unlocated")+' · <strong>Confidence:</strong> '+escapeHtml(confTier)+'</p>'+
+      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Live detection")+' · <strong>Basis:</strong> '+escapeHtml(confTier)+'</p>'+
       '<p class="emergent-pair"><strong>H1:</strong> '+escapeHtml(eh.hypothesis_primary)+'</p>'+
       '<p class="emergent-pair"><strong>H2 (Alternative):</strong> '+escapeHtml(eh.hypothesis_alternative)+'</p>'+
       '<div class="cf-inline"><p><strong>Supporting:</strong> '+escapeHtml(supText)+'</p><p><strong>Contradicting:</strong> '+escapeHtml(ctrText)+'</p><p><strong>Falsification criteria:</strong> '+escapeHtml(falText)+'</p></div>'+
@@ -1819,14 +1819,11 @@ async function start(){
       automated_source_snapshot_at:payload.automated_screen?.source_snapshot_at,
       discriminator_window_days:payload.discriminator_screen?.source_lookback_days}));
     const dynCount=rows.filter(c=>c.origin==="dynamic_emergent").length;
-    $("snapshotStatus").textContent=(payload.hypothesis_count||0)+" scenarios"+
-      (dynCount?" ("+dynCount+" auto-generated from live feeds)":"")+" · "+
-      (payload.reviewed_hypotheses||0)+" with explicit review · "+
-      (payload.generated_at||"Unknown build time")+" · Automated: "+
-      (payload.automated_screen?.status==="screened"?"screened "+payload.automated_screen.screened_at:"source snapshot unavailable")+
-      " · evidence updated "+(payload.generated_at||"unknown");
+    $("snapshotStatus").textContent=(payload.hypothesis_count||0)+" situations"+
+      (dynCount?" ("+dynCount+" live)":"")+" · Updated "+
+      String(payload.generated_at||"unknown").slice(0,16).replace("T"," ")+" UTC";
     const qs=new URLSearchParams(window.location.search);
-    const explicit=qs.get("id");
+    const explicit=qs.get("id")||qs.get("case");
     const wantView=qs.get("view");
     const wantQ=qs.get("q")||qs.get("country")||"";
     if(wantQ)radarFilterText=wantQ;

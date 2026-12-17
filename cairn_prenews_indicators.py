@@ -392,7 +392,7 @@ def adapt_gpsjam(data, checked, url, entry):
         row = entry(
             "gpsjam",
             f"corridor:{zid}:{day}",
-            f"GPSJam {meta['label']}: {pct:.1f}% bad aircraft ({s['jam_hexes']} active hexes)",
+            f"{meta['label']}: GPS interference — {pct:.1f}% of flights affected ({s['jam_hexes']} areas)",
             f"https://gpsjam.org/?lat={meta['lat']}&lon={meta['lon']}&z=4&date={day}",
             checked,
             event_at=stamp,
@@ -443,7 +443,7 @@ def adapt_gpsjam(data, checked, url, entry):
         row = entry(
             "gpsjam",
             f"dyn_res1:{r1}:{day}",
-            f"GPSJam Dynamic Cluster {area_lbl}: {pct:.1f}% bad aircraft ({jhex} active hexes)",
+            f"{area_lbl}: GPS interference — {pct:.1f}% of flights affected ({jhex} areas)",
             f"https://gpsjam.org/?lat={cell['lat']}&lon={cell['lon']}&z=5&date={day}",
             checked,
             event_at=stamp,

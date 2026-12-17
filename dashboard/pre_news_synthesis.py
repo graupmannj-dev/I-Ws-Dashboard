@@ -161,12 +161,22 @@ def _confidence_and_falsification(supporting, contradicting, hypothesis_alt="", 
     sup_n = len(supporting or [])
     ctr_n = len(contradicting or [])
     origins = {str(x.get("origin") or "").split("(")[0].strip().lower() for x in (supporting or []) if isinstance(x, dict)}
-    if sup_n >= 2 and len(origins) >= 2 and ctr_n == 0:
-        tier = "Elevated provisional (multi-stream)"
-    elif sup_n >= 2 and sup_n > ctr_n:
-        tier = "Moderate provisional (partial corroboration)"
+    orig_n = len([o for o in origins if o])
+    if sup_n == 0 and ctr_n == 0:
+        tier = "No live signals yet"
+    elif orig_n >= 3 and sup_n > ctr_n and ctr_n == 0:
+        tier = f"{orig_n} independent sources agree ({sup_n} supporting)"
+    elif orig_n >= 2 and sup_n > ctr_n:
+        tier = (
+            f"{orig_n} source types ({sup_n} supporting, {ctr_n} opposing)"
+            if ctr_n > 0 else f"{orig_n} independent sources ({sup_n} supporting)"
+        )
+    elif sup_n > 0 and ctr_n > 0:
+        tier = f"Mixed ({sup_n} supporting, {ctr_n} opposing)"
+    elif ctr_n > sup_n:
+        tier = f"Opposing context ({ctr_n} contradicting)"
     else:
-        tier = "Low provisional (single/contested stream)"
+        tier = f"Single source type ({sup_n} signal{'s' if sup_n != 1 else ''})"
 
     low = f"{hint_text} {' '.join(str(x.get('origin') or '') + ' ' + str(x.get('title') or '') for x in (supporting or []))}".lower()
     if any(k in low for k in ("gps", "gnss", "airspace", "notam", "flight")):
@@ -635,10 +645,28 @@ def build(
             alt_stmt = "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise."
             bluf_s1 = f"{primary_stmt}"
             bluf_s2 = f"Alternative causes remain plausible ({top_ctr.rstrip('.')}), including {alt_stmt[0].lower() + alt_stmt[1:]}" if top_ctr else f"Competing explanation: {alt_stmt}"
+            if is_conv:
+                plain_event = f"{area}: Multiple unusual indicators"
+                trigger_src = "Multiple unusual sources active"
+            elif is_series:
+                plain_event = f"{area}: Unusual infrastructure or port activity"
+                trigger_src = "Telemetry outside historical range"
+            elif prov == "gpsjam":
+                plain_event = f"{area}: Elevated GPS interference"
+                trigger_src = "Aircraft GPS interference"
+            elif prov in ("ooni", "ioda", "voidly_censorship"):
+                plain_event = f"{area}: Network disruption or blocking"
+                trigger_src = "Internet connectivity or censorship alert"
+            elif prov == "fx_stress":
+                plain_event = f"{area}: Unusual currency move"
+                trigger_src = "Official exchange-rate move"
+            else:
+                plain_event = f"{area}: Unusual multi-source activity"
+                trigger_src = "Elevated indicator activity"
             emergent_hypotheses.append({
                 "id": f"emergent:{country_norm or ev.get('id')}",
-                "title": f"{area} — {ev.get('tier_label') or 'Active'} Irregular Cluster",
-                "trigger_source": "Multi-stream alternative convergence" if is_conv else "Extreme matched-cohort telemetry" if is_series else "Elevated irregular signal",
+                "title": plain_event,
+                "trigger_source": trigger_src,
                 "tier": ev.get("severity"),
                 "tier_label": ev.get("tier_label"),
                 "lat": ev.get("lat"),
@@ -670,8 +698,8 @@ def build(
         g_alt = "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption."
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
-            "title": f"{nc['label']} — GDELT Narrative Surge ({nc.get('media_share_ratio')}×)",
-            "trigger_source": f"GDELT discovery surge ({nc.get('verdict', '').replace('_', ' ')})",
+            "title": f"{nc['label']}: News coverage spike ({nc.get('media_share_ratio')}× normal)",
+            "trigger_source": f"News coverage spike ({nc.get('verdict', '').replace('_', ' ')})",
             "tier": "high" if nc["verdict"] == "corroborated_by_alternative" else "watch",
             "tier_label": "Escalation" if nc["verdict"] == "corroborated_by_alternative" else "Watch",
             "lat": nc.get("lat"),

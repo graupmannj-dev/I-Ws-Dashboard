@@ -740,12 +740,12 @@
       btn.type = "button";
       btn.className = "cairn-nav-action";
       btn.setAttribute("data-cairn-open", "aors");
-      btn.textContent = sess?.user ? `My AORs (${sess.user.email?.split("@")[0] || "Account"})` : "Sign In & My AORs";
+      btn.textContent = sess?.user ? `My AORs (${sess.user.email?.split("@")[0] || "Account"})` : "Sign in / My AORs";
       briefDropdown.insertBefore(btn, briefDropdown.firstChild);
     } else if (briefDropdown) {
       const existing = briefDropdown.querySelector('[data-cairn-open="aors"]');
       if (existing) {
-        existing.textContent = sess?.user ? `My AORs (${sess.user.email?.split("@")[0] || "Account"})` : "Sign In & My AORs";
+        existing.textContent = sess?.user ? `My AORs (${sess.user.email?.split("@")[0] || "Account"})` : "Sign in / My AORs";
       }
     }
 
@@ -766,7 +766,7 @@
     const displayIdent = isAdminUser ? "admin" : sess?.user?.email;
     const userLabel = sess?.user?.email
       ? `<span class="cairn-acct-pill is-signed-in" title="Synced with Supabase">${esc(displayIdent)}</span>`
-      : `<button type="button" class="cairn-acct-pill" data-cairn-open="aors">Sign in to sync AORs</button>`;
+      : `<button type="button" class="cairn-acct-pill" data-cairn-open="aors">Sign in</button>`;
     const adminBtn = isAdminUser
       ? `<button type="button" class="cairn-admin-pill" data-cairn-open="leadtimes">Admin · Lead Times (${cloudLeadTimes.filter((x) => x.status === "strong_lead" || x.status === "confirmed_lead").length})</button>`
       : "";
@@ -798,8 +798,8 @@
         (authNotice ? `<p class="cairn-alert-hit calm" id="cairnAuthNotice">${esc(authNotice)}</p>` : "") +
         "</div>"
       : '<div class="cairn-card-box">' +
-        "<h3>Sign in or Create a Free CAIRN Account</h3>" +
-        '<p class="muted">Save custom AORs, topic watchlists, and ACH reviews so they follow you across browsers and future mobile apps (zero cookies used).</p>' +
+        "<h3>Sign in</h3>" +
+        '<p class="muted">Save custom AORs, watchlists, and evidence reviews across devices.</p>' +
         '<div class="cairn-subtabs" style="margin:10px 0">' +
         `<button type="button" class="cairn-subtab ${authMode === "signin" ? "is-active" : ""}" data-auth-mode="signin">Sign in</button>` +
         `<button type="button" class="cairn-subtab ${authMode === "signup" ? "is-active" : ""}" data-auth-mode="signup">Create account</button>` +
@@ -1145,11 +1145,11 @@
 
     const tabsHtml =
       '<div class="cairn-subtabs" role="tablist">' +
-      `<button type="button" class="cairn-subtab ${activeSubTab === "rollup" ? "is-active" : ""}" data-subtab="rollup">Sunday Roll-Up &amp; Email Signup</button>` +
-      `<button type="button" class="cairn-subtab ${activeSubTab === "aors" ? "is-active" : ""}" data-subtab="aors">Account &amp; Custom AORs</button>` +
-      `<button type="button" class="cairn-subtab ${activeSubTab === "profile" ? "is-active" : ""}" data-subtab="profile">Profile &amp; Shift Threshold Alerts</button>` +
-      (isAdminUser ? `<button type="button" class="cairn-subtab ${activeSubTab === "leadtimes" ? "is-active" : ""}" data-subtab="leadtimes">Lead-Time Tracker (Admin)</button>` : "") +
-      `<button type="button" class="cairn-subtab ${activeSubTab === "traffic" ? "is-active" : ""}" data-subtab="traffic">Cookie-Free Traffic Privacy</button>` +
+      `<button type="button" class="cairn-subtab ${activeSubTab === "rollup" ? "is-active" : ""}" data-subtab="rollup">Weekly Roll-Up</button>` +
+      `<button type="button" class="cairn-subtab ${activeSubTab === "aors" ? "is-active" : ""}" data-subtab="aors">Account &amp; AORs</button>` +
+      `<button type="button" class="cairn-subtab ${activeSubTab === "profile" ? "is-active" : ""}" data-subtab="profile">Alert Profile</button>` +
+      (isAdminUser ? `<button type="button" class="cairn-subtab ${activeSubTab === "leadtimes" ? "is-active" : ""}" data-subtab="leadtimes">Lead Times</button>` : "") +
+      `<button type="button" class="cairn-subtab ${activeSubTab === "traffic" ? "is-active" : ""}" data-subtab="traffic">Privacy</button>` +
       "</div>";
 
     let bodyHtml = "";
@@ -1158,34 +1158,54 @@
     } else if (activeSubTab === "aors") {
       bodyHtml = renderAorsTab(container);
     } else if (activeSubTab === "rollup") {
-      const bullets = (rollup?.biggest_developments || ["Weekly roll-up data will populate after build."])
-        .map((b) => `<li>${esc(b)}</li>`)
-        .join("");
+      const safeRelHref = (u, rel) => {
+        if (typeof rel === "string" && /^hypotheses\.html(\?|$)/.test(rel)) return rel;
+        try {
+          const p = new URL(u);
+          if (p.protocol === "https:") return p.href;
+        } catch {}
+        return "";
+      };
+      const items = Array.isArray(rollup?.biggest_development_items) ? rollup.biggest_development_items : [];
+      const bullets = items.length
+        ? items.map((it) => {
+          const href = safeRelHref(it.url, it.rel_url);
+          const linkHtml = it.link_text
+            ? (href ? `<a href="${esc(href)}">${esc(it.link_text)}</a>` : `<strong>${esc(it.link_text)}</strong>`)
+            : "";
+          return `<li>${esc(it.prefix || "")}${linkHtml}${esc(it.suffix || "")}</li>`;
+        }).join("")
+        : (rollup?.biggest_developments || ["Weekly roll-up data will populate after build."])
+          .map((b) => `<li>${esc(b)}</li>`)
+          .join("");
       const moversRows = (rollup?.hypothesis_movers || []).slice(0, 8).map((m) => {
-        const sc = typeof m.current_score === "number" ? (m.current_score > 0 ? "+" : "") + m.current_score.toFixed(2) : "—";
-        const dlt = typeof m.delta_score === "number" ? (m.delta_score > 0 ? "+" : "") + m.delta_score.toFixed(2) : "—";
-        return `<tr><td><strong>${esc(m.title)}</strong><br><small class="muted">${esc((m.regions || []).join(", "))}</small></td>` +
+        const scVal = typeof m.scale_10 === "number" ? m.scale_10 : (typeof m.current_score === "number" ? m.current_score * 10 : null);
+        const dlVal = typeof m.delta_scale_10 === "number" ? m.delta_scale_10 : (typeof m.delta_score === "number" ? m.delta_score * 10 : null);
+        const sc = scVal !== null ? (scVal > 0 ? "+" : "") + scVal.toFixed(1) : "—";
+        const dlt = dlVal !== null ? (dlVal > 0 ? "+" : "") + dlVal.toFixed(1) : "—";
+        const href = safeRelHref(m.url, m.rel_url) || `hypotheses.html?case=${encodeURIComponent(m.id || "")}`;
+        return `<tr><td><a href="${esc(href)}"><strong>${esc(m.title)}</strong></a><br><small class="muted">${esc((m.regions || []).join(", "))}</small></td>` +
           `<td>${esc(sc)}</td><td>${esc(dlt)}</td><td>${esc(m.confidence_tier || "")}</td></tr>`;
       }).join("");
       bodyHtml =
         '<div class="cairn-card-box">' +
-        `<h3>${esc(rollup?.period_label || "Sunday Evening Weekly Roll-Up")}</h3>` +
-        `<p class="muted">${esc(subCfg.sunday_rollup_label || "Generated automatically every Sunday evening (~6:00 PM EST / 23:00 UTC)")} · <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS feed</a></p>` +
+        `<h3>${esc(rollup?.period_label || "Sunday Weekly Roll-Up")}</h3>` +
+        `<p class="muted">${esc(subCfg.sunday_rollup_label || "Sundays ~6:00 PM EST (23:00 UTC)")} · <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS</a></p>` +
         `<ul class="cairn-bullet-list">${bullets}</ul>` +
         (moversRows
-          ? '<table class="cairn-rollup-table"><thead><tr><th>Hypothesis</th><th>Score</th><th>7d Δ</th><th>Confidence</th></tr></thead>' +
+          ? '<table class="cairn-rollup-table"><thead><tr><th>Situation</th><th>Support</th><th>7d Move</th><th>Evidence Basis</th></tr></thead>' +
             `<tbody>${moversRows}</tbody></table>`
           : "") +
         "</div>" +
         '<div class="cairn-card-box">' +
-        "<h4>Subscribe your email for the Sunday Evening Roll-Up</h4>" +
+        "<h4>Weekly digest &amp; email alerts</h4>" +
         '<form id="cairnSignupForm">' +
         '<div class="cairn-field-row">' +
-        `<input class="cairn-input" id="cairnSubEmail" type="email" required placeholder="analyst@example.org" value="${esc(profile.email)}" aria-label="Email address for Sunday Roll-Up and threshold alerts">` +
-        '<button type="submit" class="cairn-util-btn" id="cairnSaveSubBtn">Subscribe &amp; Save Profile</button>' +
+        `<input class="cairn-input" id="cairnSubEmail" type="email" required placeholder="you@example.org" value="${esc(profile.email)}" aria-label="Email address for weekly roll-up and threshold alerts">` +
+        '<button type="submit" class="cairn-util-btn" id="cairnSaveSubBtn">Save</button>' +
         "</div>" +
-        `<label class="cairn-field-row"><input type="checkbox" id="cairnOptRollup" ${profile.weekly_rollup ? "checked" : ""}> <span>Receive the Sunday evening Weekly Roll-Up digest</span></label>` +
-        `<label class="cairn-field-row"><input type="checkbox" id="cairnOptAlerts" ${profile.alerts_enabled ? "checked" : ""}> <span>Also email me when hypotheses in my Regions/AORs cross my shift threshold</span></label>` +
+        `<label class="cairn-field-row"><input type="checkbox" id="cairnOptRollup" ${profile.weekly_rollup ? "checked" : ""}> <span>Sunday evening Weekly Roll-Up email</span></label>` +
+        `<label class="cairn-field-row"><input type="checkbox" id="cairnOptAlerts" ${profile.alerts_enabled ? "checked" : ""}> <span>Threshold alerts for my Regions / AORs</span></label>` +
         "</form>" +
         (statusNotice ? `<p class="cairn-alert-hit" id="cairnSubStatus">${esc(statusNotice)}</p>` : "") +
         "</div>";

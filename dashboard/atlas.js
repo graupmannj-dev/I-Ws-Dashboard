@@ -646,7 +646,7 @@ function renderFriction(){
   }else{
     list.innerHTML=shown.map(c=>
       '<div class="friction-highlight"><strong>'+safe(c.title)+'</strong>'+
-      '<span class="sub">'+safe(c.executive_eligible?'EARLY INDICATOR · '+(c.publication_basis||"provisional"):'INVESTIGATORY')+'</span>'+
+      '<span class="sub">'+safe(c.executive_eligible?'Multi-source signal':'Early lead')+'</span>'+
       '<span class="sub"><b>Change:</b> '+safe(c.what_changed)+'</span>'+
       '<span class="sub"><b>So what:</b> '+safe(c.so_what)+'</span>'+
       '<span class="sub"><b>Next signpost:</b> '+safe(c.next_signpost)+'</span></div>').join("");
@@ -1558,8 +1558,8 @@ function renderFamiliesList(){
       const b=document.createElement("button");b.type="button";
       b.className="family-card family-"+safe(item.state);
       b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
-       '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"descriptive":item.state||"unreviewed")+'</span></div>'+
-       '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Aggregate measurement series":familyEvidenceRole(item))+'</strong> · '+
+       '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"Measurement":item.state||"pending")+'</span></div>'+
+       '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Measured series":familyEvidenceRole(item))+'</strong> · '+
        safe((item.source_families||[]).join(" · ")||"source")+
        (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>';
       b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
@@ -1713,10 +1713,9 @@ function renderWorkspaceList(){
     (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
       ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query)));
   const seriesCount=rows.filter(f=>f.kind==="descriptive_measurement_series").length;
-  $("familyWorkspaceCount").textContent=filtered.length+" visible of "+rows.length+
-    " entries · "+seriesCount+" descriptive measurement series · "+(rows.length-seriesCount)+
-    " candidate families"+(state.atlas?.dynamic_bins?.truncated?" · candidate publication cap reached":"")+
-    " · anomaly and corroboration are separate";
+  $("familyWorkspaceCount").textContent=filtered.length+" of "+rows.length+
+    " entries · "+seriesCount+" measured series · "+(rows.length-seriesCount)+
+    " signal groups"+(state.atlas?.dynamic_bins?.truncated?" · display capped":"");
   target.replaceChildren();
   const limit=state.familyWorkspaceLimit||100;
   for(const f of filtered.slice(0,limit)){
@@ -2273,7 +2272,7 @@ function updateKpis(){
   if($("globalSignalsTabCount"))$("globalSignalsTabCount").textContent=geCount?"("+geCount+")":"";
     const hasDynamic=Number(a.dynamic_bins?.candidate_count_total)>0;
   $("kpiWatch").parentElement.querySelector("small").textContent=
-    hasDynamic?"Evidence families":"Curated theaters";
+    hasDynamic?"Indicator groups":"Monitored regions";
   $("kpiWatch").textContent=hasDynamic?a.dynamic_bins.candidate_count_total:a.hotspots.length;
   $("kpiUpdates").textContent=a.hotspots.filter(x=>x.new_evidence||frictionIsReview(x.id)).length;
   $("kpiReports").textContent=a.reports.length;
@@ -2305,12 +2304,12 @@ function renderExecutiveBrief(){
     '<button type="button" class="exec-pill '+(ev.severity==="active"||ev.severity==="critical"?"active-tier":"")+'" data-exec-idx="'+i+'">'+
     '<i class="dot '+safe(ev.severity)+'"></i>'+safe(ev.title.split(":")[0].split(" - ")[0].slice(0,22))+'</button>'
   ).join("");
-  host.innerHTML='<div class="exec-brief-stats"><strong>Irregularity:</strong> '+
+  host.innerHTML='<div class="exec-brief-stats"><strong>Active:</strong> '+
     (criticalCount?'<span>'+criticalCount+' Critical</span> · ':'')+
-    '<span>'+activeCount+' Active</span> · <span>'+escCount+' Escalation</span>'+
-    (preCount?' · <span>'+preCount+' Pre-media</span>':'')+
+    '<span>'+activeCount+' Active</span> · <span>'+escCount+' Elevated</span>'+
+    (preCount?' · <span>'+preCount+' Early leads</span>':'')+
     (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT</span>':'')+
-    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Emergent checks →</a></div>';
+    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Live anomalies →</a></div>';
   host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const ev=topEvents[Number(btn.dataset.execIdx)];
@@ -2344,10 +2343,8 @@ function renderAggregateCoverage(data){
     label.textContent="No known aggregate series in this publication; coverage unknown";
     return;
   }
-  label.textContent="Aggregate comparisons: "+available+" available · "+
-    unavailable+" unavailable"+((current.truncated||missing.truncated)?" · display limited":"")+
-    " · Published "+String(data.generated_at||"time unknown")+
-    " · Not geographic coverage";
+  label.textContent="Baselines: "+available+" active · "+
+    unavailable+" pending"+((current.truncated||missing.truncated)?" · display limited":"");
 }
 async function init(){
   bindControls();
