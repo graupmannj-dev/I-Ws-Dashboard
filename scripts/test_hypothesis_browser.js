@@ -69,7 +69,7 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator(".evidence-card").first().innerText(),/historical_reference_not_live|Historical/i);
     // Test automatic ACH polarity & live interactive adjustment + sorting
     await page.locator(".evidence-item-tier2").first().locator('[data-rate-val="-2"]').click();
-    assert.match(await page.locator("#hypothesisDirectionHost").innerText(),/Working analyst balance/i);
+    assert.match(await page.locator("#hypothesisDirectionHost").innerText(),/Working score:\s*-?\d+\.\d+\s*\/\s*10/i);
     await page.locator("#evidenceSort").selectOption("newest");
     await page.locator("#caseSort").selectOption("newest");
     await page.locator("#caseSort").selectOption("criticality");
