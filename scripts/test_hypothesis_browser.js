@@ -19,13 +19,13 @@ const assert=require("node:assert/strict");
     await page.locator("a.hypothesis-link").click();
     await page.waitForURL("**/hypotheses.html");
     await page.waitForFunction(()=>document.querySelectorAll(".case-tile").length>0);
-    assert.match(await page.locator("#snapshotStatus").innerText(),/scenarios/);
+    assert.match(await page.locator("#snapshotStatus").innerText(),/situations/);
     const liveBefore=await page.locator(".case-detail .balance").innerText();
     assert.equal(await page.locator("#ordinalDemo").count(),0,"Synthetic classroom demo must not clutter operational Hypotheses page");
     assert.equal(await page.locator(".balance-marker").count(),0);
     const total=await page.locator(".case-tile").count();
     assert.ok(total>=1);
-    assert.match(await page.locator(".case-detail").innerText(),/Direction of reviewed evidence/i);
+    assert.match(await page.locator(".case-detail").innerText(),/Evidence balance/i);
     assert.match(await page.locator(".case-detail").innerText(),/No reviewed directional evidence/i);
     assert.match(await page.locator(".case-detail").innerText(),/Analysis of competing hypotheses/i);
     // Secondary trend & GDELT/OSINT panels start collapsed into concise 1-line drilldowns

@@ -43,7 +43,7 @@ const assert = require("node:assert/strict");
         barsBeforeAch,
         hypBars,
         hasCf: Boolean(cfCard),
-        hasFalsify: /Falsification criteria/i.test(cfText),
+        hasFalsify: /Disproved if:/i.test(cfText),
         caseSvg,
         btCards,
         winBtns,

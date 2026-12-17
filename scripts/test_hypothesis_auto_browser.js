@@ -121,7 +121,7 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator("#caseDetail").innerText(),/Rolling case-linked evidence history/);
     assert.match(await page.locator("#caseDetail").innerText(),/Dated historical source report/);
     assert.match(await page.locator("#caseDetail").innerText(),/NOT an analyst-approved direction/);
-    assert.match(await page.locator("#caseDetail").innerText(),/Awaiting analyst-reviewed direction/);
+    assert.match(await page.locator("#caseDetail").innerText(),/No signals scored yet|Auto-scored from collected signals/);
     assert.equal(await page.locator(".auto-review .auto-candidates a").first().getAttribute("href"),
       "https://example.org/source");
     await page.locator("#caseFilter").selectOption("discriminators");

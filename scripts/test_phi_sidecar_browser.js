@@ -106,8 +106,8 @@ async function inspectScenario(browser,kind){
         /Awaiting post-deployment Phi/:
         /Phi result stale or does not match|Awaiting post-deployment Phi/);
     }
-    assert.match(display,/Direction of reviewed evidence/);
-    assert.match(display,/Awaiting analyst-reviewed direction|supporting \/ .*contradicting/);
+    assert.match(display,/Evidence balance/);
+    assert.match(display,/Auto-scored from collected signals|No signals scored yet|supporting \/ .*contradicting/);
     assert.equal(modelCalls,1);
     assert.equal(alteredSource,false);
     assert.equal(errors.length,0,errors.join("; "));
