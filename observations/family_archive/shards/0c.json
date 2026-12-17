@@ -253,6 +253,53 @@
         }
       }
     },
+    "0c1637ac6bc96733584269a1442dd504ee6b98a27faf92f86e9d172f5d2e4f46": {
+      "information_root": "cbp_wait:cbp_wait:300401:2026-12-17:09:54:15",
+      "members": {
+        "beh:373ad00849a46dc4e8151b328cdf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T18:00:43+00:00",
+          "geography_key": "us-border-port:300401",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:373ad00849a46dc4e8151b328cdf",
+          "information_root": "cbp_wait:cbp_wait:300401:2026-12-17:09:54:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 am PST",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "09:54:15",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Pacific Highway"
+        }
+      }
+    },
     "0c18a5fd190611cb86f9b895fde4c5dba2717176c213395a7b776e9f87c0249c": {
       "information_root": "niord:c2bbab7f-c4f0-476e-9ee8-78f8102eec37:0:0:0",
       "members": {
@@ -2255,6 +2302,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-25T12%3A43%3A32&updatedTo=2026-11-27T12%3A43%3A32",
           "title": "London Accommodation Pathfinder · London Borough of Camden"
+        }
+      }
+    },
+    "0cd6f11f786b7fbb5079f55ae051bfe6fae765ba648bd7a6484bdb7ad1c7c72c": {
+      "information_root": "wiki_edits:wiki_edits:ru:20261217T17",
+      "members": {
+        "beh:7b5679f9356704a213e85c587db8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-17T17:57:11Z",
+          "first_observed_at": "2026-12-17T17:57:11+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:7b5679f9356704a213e85c587db8",
+          "information_root": "wiki_edits:wiki_edits:ru:20261217T17",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-17T17:57:11Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 486,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 4,
+                "title": "Private Landing"
+              },
+              {
+                "count": 3,
+                "title": "Партизанское движение в Эстонии во время Великой Отечественной войны"
+              },
+              {
+                "count": 3,
+                "title": "Список умерших в 609 году"
+              },
+              {
+                "count": 2,
+                "title": "Декабрь 2026 года"
+              },
+              {
+                "count": 2,
+                "title": "Лихачёв, Дмитрий Сергеевич"
+              },
+              {
+                "count": 2,
+                "title": "Список умерших в 568 году"
+              },
+              {
+                "count": 2,
+                "title": "Список умерших в 584 году"
+              },
+              {
+                "count": 2,
+                "title": "Список умерших в 589 году"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ru.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ru public article-edit activity (sampled)"
         }
       }
     },

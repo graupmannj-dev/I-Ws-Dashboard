@@ -1139,6 +1139,53 @@
         }
       }
     },
+    "b96f562cc7a9a002255c14104f7728e431e1ea553692ff31c97540f6fba65dc7": {
+      "information_root": "cbp_wait:cbp_wait:360401:2026-12-17:11:54:15",
+      "members": {
+        "beh:768d486ecad439ee752cc33d1dc4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T18:00:43+00:00",
+          "geography_key": "us-border-port:360401",
+          "geography_label": "International Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:768d486ecad439ee752cc33d1dc4",
+          "information_root": "cbp_wait:cbp_wait:360401:2026-12-17:11:54:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm CST",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "11:54:15",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — International Falls"
+        }
+      }
+    },
     "b975276d93b2bf88fc3f1e425a5e325b463d83d29ce7507e036dce5912b8a5aa": {
       "information_root": "official:f4371b22a8ed396fc736",
       "members": {
@@ -1450,6 +1497,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / World Trade Bridge"
+        }
+      }
+    },
+    "b9aeb2bfdf49c7454dd2eb527dcb87947afd32a165bb0653c6451518b165970e": {
+      "information_root": "gdacs:gdacs:WF1034475",
+      "members": {
+        "beh:d1a4d6e82198501cf808384e2cc3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-17T17:34:06Z",
+          "first_observed_at": "2026-12-17T18:00:43+00:00",
+          "geography_key": null,
+          "geography_label": "Australia",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:d1a4d6e82198501cf808384e2cc3",
+          "information_root": "gdacs:gdacs:WF1034475",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-17T17:34:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Australia",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034475/cap_1034475.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Australia"
         }
       }
     },
