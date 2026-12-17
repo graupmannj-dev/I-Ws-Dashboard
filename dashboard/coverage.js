@@ -4,9 +4,41 @@
 const $=id=>document.getElementById(id);
 const statuses=new Set(["current","current_partial"]);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const friendly={national_sample:"National bounded sample",regional:"Regional source",
-  global_bounded:"Worldwide eligible, bounded events",global_unlocated:"Global aggregate; locations unverified",
-  narrative_only:"Narrative context",market_selected:"Selected market contracts",unknown:"Source footprint unreviewed"};
+const friendly={national_sample:"National sample",regional:"Regional source",
+  global_bounded:"Worldwide bounded source",global_unlocated:"Global aggregate (no country pin)",
+  narrative_only:"News & advisory context",market_selected:"Prediction markets",unknown:"Source footprint unreviewed"};
+const MECHANISM_LABELS={
+  physical_seismic:"Earthquake monitoring",
+  environmental_catalog:"Natural disaster tracking",
+  network_measurement:"Internet outage tracking",
+  network_aggregate:"Global internet speed check",
+  official_weather:"Space weather alerts",
+  media:"Shipping & trade news",
+  official_notice:"Government advisories & safety notices",
+  market_quote:"Prediction markets",
+  weather_notice:"Weather warnings",
+  physical_station:"Port water-level gauges",
+  aviation_operations:"Airport & flight delays",
+  public_procurement:"Government contract notices",
+  transport_delay:"Border wait times",
+  attention_proxy:"Public attention (Wikipedia)",
+  physical_maritime_lagged:"Monthly port shipping counts",
+  physical_grid_load_lagged:"Regional power grid load",
+  physical_national_grid_snapshot:"National power grid load",
+  public_routing_measurement:"Internet traffic routing",
+  network_censorship_measurement:"Messaging & app blocking",
+  gnss_interference_telemetry:"GPS signal interference",
+  currency_reference_market:"Foreign currency moves",
+  information_controls:"Country internet blocking index",
+  airspace_restriction:"Restricted airspace crossings",
+  unclassified:"General data feed",
+};
+const VISIBILITY_LABELS={
+  sampled_observations_present:"Active with recent records",
+  bounded_sample_zero_not_global_all_clear:"Checked recently, zero matching items (does not mean all-clear)",
+  sample_count_unknown:"Checked recently, record count unavailable",
+  missing_or_stale_not_measured:"Stale or unavailable (not treated as zero)",
+};
 const visibleStatus=r=>statuses.has(r.publisher_health)?r.publisher_health:"stale_or_unavailable";
 let rows=[],countries=[];
 const expandedSources=new Map();
@@ -32,16 +64,16 @@ function render(){
     if(health==="missing"&&statuses.has(r.publisher_health))return false;
     if(health==="zero"&&r.visibility!=="bounded_sample_zero_not_global_all_clear")return false;
     return !needle||[
-       r.mode,r.issuer_origin,r.mechanism,r.coverage_description,r.coverage_class,
-       ...(r.declared_country_jurisdictions||[])].join(" ").toLowerCase().includes(needle);
+       r.mode,r.plain_name,r.what_it_is,r.issuer_origin,r.mechanism,MECHANISM_LABELS[r.mechanism],
+       r.coverage_description,r.coverage_class,...(r.declared_country_jurisdictions||[])].join(" ").toLowerCase().includes(needle);
   });
   $("coverageCount").textContent=hits.length+" / "+rows.length+" source mechanisms shown";
   const notice=$("coverageSelection");
   notice.hidden=selectedSource===null;
   if(selectedSource!==null){
-    const matches=rows.some(r=>r.mode===selectedSource);
-    $("coverageSelectionText").textContent=matches?
-      "Selected source: "+selectedSource.replace(/_/g," "):
+    const matchedRow=rows.find(r=>r.mode===selectedSource);
+    $("coverageSelectionText").textContent=matchedRow?
+      "Selected source: "+(matchedRow.plain_name||selectedSource.replace(/_/g," ")):
       "Selected source has no exact entry in this published coverage inventory.";
   }
   const host=$("sourceList");
@@ -56,16 +88,22 @@ function render(){
     const title=document.createElement("summary");
     const status=visibleStatus(r);
     const statusLabel=({current_partial:"Partial coverage",unavailable:"Unavailable",stale:"Stale",current:"Current",current_full:"Current"})[status]||status.replace(/_/g," ");
-    title.innerHTML='<span class="source-head"><strong>'+esc(r.mode.replace(/_/g," "))+
+    const displayName=r.plain_name||r.mode.replace(/_/g," ");
+    const mechanismLabel=MECHANISM_LABELS[r.mechanism]||r.mechanism.replace(/_/g," ");
+    const whatItIs=r.what_it_is||r.coverage_description||"External data source.";
+    const visibilityLabel=VISIBILITY_LABELS[r.visibility]||r.visibility.replace(/_/g," ");
+    title.innerHTML='<span class="source-head"><strong>'+esc(displayName)+
       '</strong><span class="pill '+esc(status)+'">'+esc(statusLabel)+'</span></span>'+
-      '<span class="source-sub">'+esc(r.mechanism)+' · '+esc(friendly[r.coverage_class]||"Coverage unreviewed")+'</span>';
+      '<span class="source-sub">'+esc(mechanismLabel)+' · '+esc(friendly[r.coverage_class]||"Coverage unreviewed")+'</span>';
     const body=document.createElement("div");body.className="source-body";
     const count=r.recent_source_records===null?"Unavailable / not measured":r.recent_source_records+" records in bounded latest sample";
-    body.innerHTML='<p>'+esc(r.coverage_description)+'</p>'+
+    const scopeLine=r.coverage_description&&r.coverage_description!==whatItIs?
+      '<p class="muted source-scope"><strong>Scope &amp; limits:</strong> '+esc(r.coverage_description)+'</p>':"";
+    body.innerHTML='<p class="source-what"><strong>What it is:</strong> '+esc(whatItIs)+'</p>'+scopeLine+
       '<dl><dt>Publisher origin</dt><dd>'+esc(r.issuer_origin||"Unverified")+'</dd>'+
       '<dt>Jurisdiction labels</dt><dd>'+esc((r.declared_country_jurisdictions||[]).join(", ")||"Not country located")+'</dd>'+
       '<dt>Current count</dt><dd>'+esc(count)+'</dd>'+
-      '<dt>Observation status</dt><dd>'+esc(r.visibility.replace(/_/g," "))+'</dd>'+
+      '<dt>Observation status</dt><dd>'+esc(visibilityLabel)+'</dd>'+
       '<dt>Source last checked</dt><dd>'+esc(r.source_checked_at||"Not checked")+'</dd>'+
       '<dt>Coverage completeness</dt><dd>Not established; declared source jurisdiction only</dd></dl>';
     const note=document.createElement("details");note.className="cairn-secondary-detail";

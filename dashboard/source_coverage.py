@@ -57,6 +57,47 @@ CATALOG={
  "phantom_airspace":("GB",[],"regional","Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide); transponder-dependent","airspace_restriction"),
 }
 
+# Plain-English title and single-sentence explanation shown on the Coverage & gaps page.
+PLAIN_DESCRIPTIONS={
+ "usgs":("Global Earthquake Feed","Worldwide magnitude 4.5+ earthquakes tracked over the past 24 hours by the U.S. Geological Survey."),
+ "eonet":("NASA Natural Events Tracker","NASA's public 7-day catalog of active wildfires, severe storms, volcanoes, and other natural events worldwide."),
+ "ioda":("Global Internet Outage Monitor","Country-level internet outage signals tracked by Georgia Tech's network project (shows connectivity drops, not who caused them)."),
+ "ripe":("Global Internet Latency Check","Public response-time pings from global volunteers to an internet root server (tracks global routing health, not single countries)."),
+ "swpc":("Solar & Space Weather Alerts","Solar storm and geomagnetic warnings from the U.S. Space Weather Prediction Center to check if radio or GPS glitches come from sun activity."),
+ "commercial":("Shipping & Trade News","Selected trade and logistics news articles covering shipping, aviation, and supply-chain disruptions."),
+ "official":("U.S. & U.K. Travel Advisories","Official government travel safety notices and security advisories published by the U.S. State Department and U.K. Foreign Office."),
+ "watchlist":("Prediction Market Contracts","Live odds from public prediction markets showing trader expectations on selected geopolitical and economic questions."),
+ "nga":("U.S. Broadcast Maritime Warnings","Long-range worldwide shipping hazard and safety warnings issued by the U.S. National Geospatial-Intelligence Agency."),
+ "amsa":("Australian Maritime Safety Warnings","Official Australian shipping warnings about navigation hazards and restricted sea areas around Australia and nearby waters."),
+ "live_airspace":("U.S. Temporary Flight Restrictions","Active U.S. flight restriction zones from the Federal Aviation Administration covering VIP travel, wildfires, exercises, or security."),
+ "live_maritime":("North Sea & Baltic Maritime Notices","Regional shipping hazards, naval exercise zones, and navigation warnings in Danish, North Sea, and Baltic waters."),
+ "nws":("U.S. Marine Weather Alerts (Florida)","Active coastal and marine severe-weather alerts from the U.S. National Weather Service in the sampled Florida region."),
+ "usace":("U.S. Inland Waterway Notices","Lock closures, channel limits, and river navigation notices from the U.S. Army Corps of Engineers across three sampled river districts."),
+ "coops":("U.S. Port Water-Level Stations","Live coastal water-level measurements from three U.S. port tide gauges (San Francisco, Key West, and Sewells Point, Virginia)."),
+ "faa_nas":("U.S. Airport & Airspace Delays","Live airport ground stops, delay programs, and airspace interruptions reported by the U.S. Federal Aviation Administration."),
+ "uk_tenders":("U.K. Government Contract Notices","Recent public procurement and government contracting announcements published through the U.K. Find a Tender service."),
+ "cbp_wait":("U.S. Border Crossing Wait Times","Estimated commercial truck and lane wait times at U.S. land border crossings with Canada and Mexico."),
+ "wiki_edits":("Global Wikipedia Wiki Edits","Counts how fast public Wikipedia articles are being edited across 14 languages (tracks public attention spikes, not physical location)."),
+ "bmkg_quake":("Indonesia Earthquake Feed","Recent magnitude 5.0+ earthquakes reported by Indonesia's geophysics agency (often overlaps with global U.S. earthquake records)."),
+ "bmkg_nowcast":("Indonesia Severe Weather Alerts","Short-term provincial severe-weather warnings published in English by Indonesia's meteorology agency."),
+ "inmet_br":("Brazil Official Weather Warnings","Severe-weather alerts published by Brazil's national meteorology institute to help distinguish weather outages from other disruptions."),
+ "imd_in":("India Official Weather Warnings","Severe-weather warnings issued by India's national weather service and shared through the World Meteorological Organization relay."),
+ "saws_za":("South Africa Official Weather Warnings","Severe-weather alerts issued by the South African Weather Service and shared via the World Meteorological Organization relay."),
+ "sg_mpa":("Singapore Port Vessel Arrivals","Monthly total ship arrivals by vessel type at the Port of Singapore (official port statistics published with a monthly lag)."),
+ "ons_br":("Brazil Regional Electricity Grid Load","Verified electricity demand across Brazil's four main power regions from the national grid operator (published with a 2-day verification lag)."),
+ "tw_power":("Taiwan National Electricity Load","Island-wide electricity usage snapshot updated every 10 minutes by Taiwan's power utility (tracks national demand, not local blackouts)."),
+ "ris_bgp":("International Internet Routing Updates","Live internet routing table changes for selected major telecom networks in China, India, South Korea, Vietnam, South Africa, and Argentina."),
+ "ooni":("App & Website Blocking Probes","Volunteer network tests measuring whether WhatsApp, Telegram, Signal, or news sites are blocked or throttled in specific countries."),
+ "gpsjam":("GPS & Flight Navigation Interference","Daily maps of areas where aircraft navigation systems report degraded GPS signals across 12 key maritime and border corridors."),
+ "fx_stress":("Emerging-Market Currency Moves","Daily U.S. dollar exchange-rate moves for 12 strategic currencies tracked against 20-day norms using European Central Bank reference rates."),
+ "gdacs":("UN Global Disaster Alerts","Global earthquake, cyclone, flood, and wildfire emergency alerts coordinated by the United Nations and European Union."),
+ "wiki_chokepoint_revs":("Wikipedia Attention on Strategic Chokepoints","How often English Wikipedia pages for 10 key shipping straits and border chokepoints are edited over 24 to 72 hours."),
+ "voidly_censorship":("Country Internet Censorship Index","Country-by-country internet blocking risk scores across 119+ countries (built from the same test network as the app blocking probes)."),
+ "phantom_airspace":("Restricted Airspace Crossings","Public aircraft transponder tracking showing planes entering or crossing restricted and special-use airspace zones."),
+ "gdelt":("Global News & Event Index","Worldwide news coverage and reported event index used for background context and comparison against alternative signals."),
+ "wikipedia":("Wikipedia Public Attention","Measures spikes in public Wikipedia pageviews and attention that need physical or official confirmation."),
+}
+
 def build(registry,generated_at=None):
     if not isinstance(registry,dict):registry={}
     statuses=registry.get("source_health") or {}
@@ -68,6 +109,10 @@ def build(registry,generated_at=None):
     for mode in all_modes:
         origin,countries,kind,description,mechanism=CATALOG.get(mode,
             (None,[],"unknown","Publisher footprint unreviewed","unclassified"))
+        plain_name,what_it_is=PLAIN_DESCRIPTIONS.get(
+            mode,
+            (mode.replace("_"," "),description if description!="Publisher footprint unreviewed" else "External data feed whose source details have not been documented yet."),
+        )
         record=statuses.get(mode,{})
         if not isinstance(record,dict):record={}
         status=record.get("status","not_measured")
@@ -83,7 +128,10 @@ def build(registry,generated_at=None):
         else:
             visibility="missing_or_stale_not_measured"
         rows.append({
-            "mode":mode,"issuer_origin":origin,
+            "mode":mode,
+            "plain_name":plain_name,
+            "what_it_is":what_it_is,
+            "issuer_origin":origin,
             "declared_country_jurisdictions":countries,
             "coverage_class":kind,
             "coverage_description":description,

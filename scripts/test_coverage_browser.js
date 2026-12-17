@@ -47,6 +47,7 @@ const assert=require("node:assert/strict");
   await page.locator("#coverageSearch").fill("sg_mpa");
   assert.equal(await page.locator(".source-card").count(),1);
   await page.locator(".source-card summary").first().click();
+  assert.match(await page.locator(".source-card").first().innerText(),/What it is:/i);
   assert.match(await page.locator(".source-card").first().innerText(),/Not established/i);
   await page.locator("#coverageSearch").fill("nonmatching-ux-fixture");
   assert.equal(await page.locator(".source-card").count(),0);
