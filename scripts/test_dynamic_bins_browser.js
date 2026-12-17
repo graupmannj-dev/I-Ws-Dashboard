@@ -67,6 +67,7 @@ const assert = require("node:assert/strict");
     await page.route("**/aiba-feed-data/**",route=>route.fulfill({status:503,body:"offline PR browser test"}));
     await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded",timeout:30000});
     await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===4,undefined,{timeout:15000});
+    await page.locator(".cairn-map-method summary").click();
     assert.match(await page.locator("#aggregateCoverageReceipt").innerText(),/Baselines: 1 active · 1 pending/);
     assert.match(await page.locator("#aggregateChangeSummary").innerText(),/No retained comparison history/);
     assert.equal(await page.locator("#aggregateCoverageReceipt a").getAttribute("href"),"coverage.html");

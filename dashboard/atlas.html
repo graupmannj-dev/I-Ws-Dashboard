@@ -182,14 +182,17 @@
         <canvas id="globe" role="img" aria-label="Rotatable globe with country outlines, colored watchspots and reporting locations. Use the watchlist for keyboard access."></canvas>
         <div id="mapTooltip" class="map-tooltip" hidden></div>
         <div class="map-overlay-note">Drag to rotate · Scroll to zoom · Double-click to center</div>
-        <details class="cairn-map-method"><summary>Map notes</summary><div class="geographic-note">Markers reflect approximate theater/country centroids, not exact incident GPS.</div></details>
+        <details class="cairn-map-method">
+          <summary>Map notes</summary>
+          <div class="geographic-note">Markers reflect approximate theater/country centroids, not exact incident GPS.</div>
+          <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
+            <span>Baselines: checking…</span>
+            <a href="coverage.html">Coverage →</a>
+            <small id="aggregateChangeSummary" style="flex-basis:100%">History: checking…</small>
+          </div>
+        </details>
       </div>
       <div id="selectedDetail" class="selected-detail" aria-live="polite" hidden></div>
-      <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
-        <span>Baselines: checking…</span>
-        <a href="coverage.html">Coverage →</a>
-        <small id="aggregateChangeSummary" style="flex-basis:100%">History: checking…</small>
-      </div>
     </main>
 
     <aside class="watch-panel" aria-label="CAIRN alternative indicator evidence, conventional context and warning evaluation">

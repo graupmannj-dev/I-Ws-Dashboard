@@ -191,8 +191,11 @@ function draw(rows,source,checkedAt){
     pill.textContent={good:"Recent check",partial:"Partial / sampled",stale:"Stale / unavailable",unknown:"Unknown"}[code];
     st.appendChild(pill);
     const detail=document.createElement("span");detail.className="source-sub";
-    detail.textContent=(r.provider_status||r.status||"No provider health")+
-      " · "+(r.missingness||"Coverage not fully characterized");
+    const statusMap={current:"Current",current_partial:"Partial sample",collected:"Collected",partial:"Partial sample",stale_or_unavailable:"Stale or unavailable",unavailable:"Unavailable"};
+    const missMap={partial_sampling_not_worldwide_exhaustive:"Sampled region or subset (not global)",provider_bounded_not_exhaustive:"Bounded provider feed",not_measured_not_zero:"Unavailable (not measured as zero)",none:"Nominal"};
+    const stNice=statusMap[r.provider_status||r.status]||String(r.provider_status||r.status||"Unknown").replace(/_/g," ");
+    const missNice=missMap[r.missingness]||String(r.missingness||"Coverage partial").replace(/_/g," ");
+    detail.textContent=stNice+" · "+missNice;
     details.appendChild(detail);
     const coverage=document.createElement("a");
     coverage.href="coverage.html?"+new URLSearchParams({source:mode}).toString();

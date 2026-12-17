@@ -977,7 +977,6 @@ function listCases() {
     const meta=document.createElement("small");
     const pb=c.provisional_balance;
     const pbVal=(pb&&typeof pb.scale_10==="number")?pb.scale_10:(pb&&typeof pb.score==="number"?pb.score*10:null);
-    const pbTxt=(pbVal!==null)?((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10 · "):"";
     const originPrefix=c.origin==="user_custom"?"Saved · ":(c.origin==="dynamic_emergent"?"Live · ":"");
     const shortSt=c.balance?.direction!=="not_assessed"?caseLabel(c):(c.standing_state&&c.standing_state!=="Unreviewed"?c.standing_state:"");
     meta.textContent=[originPrefix+(pbVal!==null?((pbVal>=0?"+":"")+pbVal.toFixed(1)+"/10"):""),shortSt,(c.family_count||0)+' groups'].filter(Boolean).join(' · ');
@@ -1202,7 +1201,7 @@ function achTable(c){
           (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
           '<span class="source-meta">'+escapeHtml(it.reason||"")+'</span></li>';
       }).join("")+'</ul>':"";
-    return '<tr><th scope="row"><button class="ach-family" type="button" data-ach-group="provisional" aria-expanded="false">Collected source signals (provisional) <span>+'+
+    return '<tr><th scope="row"><button class="ach-family" type="button" data-ach-group="provisional" aria-expanded="false">Collected signals <span>+'+
       escapeHtml(sup)+' supporting · −'+escapeHtml(ctr)+' contradicting · '+escapeHtml(pb.ambiguous_count||0)+' ambiguous</span></button></th>'+
       '<td><button type="button" class="ach-cell ach-provisional '+h1Cls+'" data-ach-group="provisional" title="Provisional H1 balance: +'+escapeHtml(sup)+' / −'+escapeHtml(ctr)+'">'+h1Mark+'</button></td>'+
       hypotheses.slice(1).map((h,j)=>'<td><button type="button" class="ach-cell ach-provisional '+(j===0?h2Cls:"")+'" data-ach-group="provisional" title="Provisional competing explanation screen">'+(j===0?h2Mark:"?")+'</button></td>').join("")+'</tr>'+
@@ -1289,7 +1288,7 @@ function reviewActivity(c){
   const receipt=r.status==="bounded_receipts_available";
   const screenClock=available?(a.screened_at||"Time not recorded"):"Not completed";
   return '<section class="review-activity" aria-label="Automated review activity">'+
-    '<div class="balance-title"><h3>Latest automated review activity</h3>'+
+    '<div class="balance-title"><h3>Latest scan summary</h3>'+
     pill(available?"Screen completed":"Screen unavailable","context")+'</div>'+
     '<p class="muted">Screen: '+escapeHtml(screenClock)+' · Source snapshot: '+
     escapeHtml(c.automated_source_snapshot_at||"Not recorded")+'</p>'+
@@ -1316,7 +1315,7 @@ function reviewedEvidenceAccounting(c){
   const context=valid(reviewed)&&valid(directional)&&directional<=reviewed?reviewed-directional:null;
   const card=(label,value)=>'<div><small>'+escapeHtml(label)+'</small><strong>'+escapeHtml(count(value))+'</strong></div>';
   return '<section class="review-activity reviewed-accounting" aria-label="Reviewed evidence accounting">'+
-    '<h3>Reviewed evidence accounting</h3>'+
+    '<h3>Review summary</h3>'+
     '<div class="review-activity-counts">'+
       card("Unreviewed families",pending)+
       card("Context-only reviews",context)+

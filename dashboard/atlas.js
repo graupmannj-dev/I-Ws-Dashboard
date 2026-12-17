@@ -599,9 +599,9 @@ function select(h,type="hotspot"){
     panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
       '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
       '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Cross-check emergent signals →</a></div>'+
+      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Check related signals →</a></div>'+
       '<details class="meta-drill"><summary>Metadata &amp; timestamps</summary>'+
-      '<p><b>Category:</b> '+safe(h.category||"Live signal")+' · <b>Provider:</b> '+safe(h.provider||"source")+'</p>'+
+      '<p><b>Category:</b> '+safe(humanTag(h.category||"Live signal"))+' · <b>Provider:</b> '+safe(humanTag(h.provider||"source"))+'</p>'+
       '<p><b>Observed:</b> '+safe(h.observed_at||"time not supplied")+' · <b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p></details>';
   }else{
     const source=safeUrl(h.url)?'<a href="'+safe(h.url)+'" target="_blank" rel="noopener noreferrer">Open original source →</a>':'Source link unavailable';
@@ -1560,7 +1560,7 @@ function renderFamiliesList(){
       b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
        '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"Measurement":item.state||"pending")+'</span></div>'+
        '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Measured series":familyEvidenceRole(item))+'</strong> · '+
-       safe((item.source_families||[]).join(" · ")||"source")+
+       safe((item.source_families||[]).map(humanTag).join(" · ")||"source")+
        (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>';
       b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
         descriptiveFamilyGaugeHtml(item.descriptive_metric)+descriptiveChangeHtml(item.descriptive_change)+familyFacetHtml(item.evidence_facets));
@@ -1578,6 +1578,48 @@ function renderFamiliesList(){
   status.addEventListener("change",()=>{visibleLimit=80;display();});
   search.addEventListener("input",()=>{visibleLimit=80;display();});
   display();
+}
+function humanTag(raw){
+  const key=String(raw||"").trim().toLowerCase().replace(/ /g,"_");
+  const labels={
+    gnss_interference:"Flight tracking",gpsjam:"GPSJam",
+    information_controls:"Internet blocking",ooni:"OONI",
+    internet_reachability:"Network outages",ioda:"IODA",
+    internet_routing:"Network routing",ris_bgp:"RIPE RIS",
+    censorship_index_ooni_derived:"Blocking index",voidly_censorship:"Voidly",
+    currency_stress:"Currency moves",fx_stress:"ECB rates",
+    airspace_restriction:"Airspace notice",live_airspace:"FAA airspace",phantom_airspace:"Airspace crossing",
+    maritime_restriction:"Maritime notice",live_maritime:"Danish NIORD",nga:"NGA notices",amsa:"AMSA notices",
+    protective_notice:"Travel advisory",official:"Official advisory",
+    commercial_media:"Trade press",commercial:"Trade press",
+    market_expectation:"Prediction market",watchlist:"Markets",
+    public_attention:"Public attention",wiki_chokepoint_revs:"Wikipedia edits",wiki_edits:"Wikipedia edits",
+    environmental_context:"Natural hazard",gdacs:"GDACS",usgs:"USGS",eonet:"NASA EONET",nws:"NWS marine",swpc:"Space weather",
+    port_throughput:"Port throughput",sg_mpa:"Singapore MPA",
+    grid_load:"Grid load",ons_br:"Brazil ONS",tw_power:"Taiwan Power",
+    waterway_restriction:"Waterways",usace:"USACE",
+    port_conditions:"Port gauges",coops:"NOAA",
+    border_transport_delay:"Border waits",cbp_wait:"CBP",
+    public_procurement:"Public tenders",uk_tenders:"UK tenders",
+    matched_cohort_sensor:"Baseline telemetry",
+    multi_source_activity:"Multiple indicators",
+  };
+  return labels[key]||String(raw||"Signal").replace(/_/g," ");
+}
+function eventSubtitle(ev){
+  const titleLow=String(ev?.title||"").toLowerCase();
+  const prov=String(ev?.provider||"").trim();
+  const cat=String(ev?.category||"").trim();
+  const provLow=prov.toLowerCase();
+  const hCat=humanTag(cat);
+  const hProv=humanTag(prov);
+  if(provLow==="gpsjam"||cat.toLowerCase().includes("gnss")){
+    return titleLow.includes("gps")?"Flight tracking":"Flight GPS interference";
+  }
+  const parts=[];
+  if(hCat&&!titleLow.includes(hCat.toLowerCase()))parts.push(hCat);
+  if(hProv&&hProv.toLowerCase()!==hCat.toLowerCase()&&!titleLow.includes(hProv.toLowerCase()))parts.push(hProv);
+  return parts.join(" · ")||hProv||hCat||"Live signal";
 }
 function selectFamily(f){
   const modal=$("familyWorkspace");
@@ -1939,7 +1981,7 @@ function renderGlobeEventsList(){
     evs.sort((a,b)=>(rank[a.severity]??4)-(rank[b.severity]??4)||(sortTimestamp(b.observed_at)??0)-(sortTimestamp(a.observed_at)??0));
   }
   $("watchCount").textContent="("+evs.length+")";
-  $("watchFoot").textContent="Global signals grouped by Critical, Active, Escalation, Watch, and Other signals · centroid precision labeled.";
+  $("watchFoot").textContent=evs.length+" plotted signal"+(evs.length===1?"":"s");
   const aor=activeAor();
   if(aor){
     const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,evs.length);
@@ -1958,7 +2000,7 @@ function renderGlobeEventsList(){
     b.setAttribute("aria-pressed",String(state.selected===ev.id&&state.selectionType==="globe_event"));
     b.innerHTML='<div class="watch-card-head"><strong>'+safe(ev.title)+'</strong>'+
       '<span class="severity-tag '+safe(ev.severity||"low")+'">'+safe(ev.tier_label||"Other signals")+'</span></div>'+
-      '<div class="watch-sub">'+safe(ev.category||"Live signal")+' · '+safe(ev.provider||"source")+'</div>';
+      '<div class="watch-sub">'+safe(eventSubtitle(ev))+'</div>';
     b.addEventListener("click",()=>{
       centerOnPosition(ev.lon,ev.lat);
       select(ev,"globe_event");
@@ -2065,7 +2107,7 @@ function attachCanvas(){
       tip.innerHTML=found.type==="hotspot"
         ?'<b>'+safe(obj.name)+'</b><span>'+safe(obj.state)+' · Approximate theater</span>'
         :found.type==="globe_event"
-          ?'<b>'+safe(obj.title)+'</b><span>'+safe(obj.tier_label||"Signal")+' · '+safe(obj.provider||"source")+'</span>'
+          ?'<b>'+safe(obj.title)+'</b><span>'+safe(obj.tier_label||"Signal")+' · '+safe(eventSubtitle(obj))+'</span>'
         :'<b>'+safe(obj.title)+'</b><span>'+safe(obj.observed_at||obj.date||obj.valid_from||"")+
           ' · '+(found.type==="region"?"Source-defined restriction area":found.type==="layer"?"Source observation":"Theater-associated report")+'</span>';
     }
