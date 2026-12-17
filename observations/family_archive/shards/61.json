@@ -364,6 +364,50 @@
         }
       }
     },
+    "6114c9f11221fa0b68f8efde2711126ede4a1097909d51f2bf222c43111c637b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:CRANBERRY MOA:91:traversed_between_samples:2026-12-17T03:25:32",
+      "members": {
+        "beh:b0b7f92bb946257b19a15e055183": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T10:03:34Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:cranberry moa:91",
+          "geography_label": "CRANBERRY MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b0b7f92bb946257b19a15e055183",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:CRANBERRY MOA:91:traversed_between_samples:2026-12-17T03:25:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T10:03:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CRANBERRY MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM211B",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM211B in CRANBERRY MOA (Special use airspace)"
+        }
+      }
+    },
     "6116be168285a004ea80787f39cd97c968f158441379d4f8d30c94d3aa1ca1cc": {
       "information_root": "niord:a4286c99-e633-461f-be1f-dbbd46ed6c2e:0:2:0",
       "members": {
@@ -1431,6 +1475,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "617f0657d232cb54e0b9150425e05170eb3bc201a8d7fea81e3f6188028bda62": {
+      "information_root": "gpsjam:gpsjam:corridor:red_sea_babelmandeb:2026-12-16",
+      "members": {
+        "beh:7c952e7bea09946825efbbf1ff50": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-16T23:59:00Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "corridor:red_sea_babelmandeb",
+          "geography_label": "Red Sea / Bab el-Mandeb corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:7c952e7bea09946825efbbf1ff50",
+          "information_root": "gpsjam:gpsjam:corridor:red_sea_babelmandeb:2026-12-16",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-16T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 32,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "red_sea_babelmandeb",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-16",
+            "total_aircraft": 210,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=13.5&lon=42.5&z=4&date=2026-12-16",
+          "title": "GPSJam Red Sea / Bab el-Mandeb corridor: 0.0% bad aircraft (0 active hexes)"
         }
       }
     },

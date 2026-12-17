@@ -215,6 +215,50 @@
         }
       }
     },
+    "d6148f231450384766629b967a164a91638d47b1d6fe88f51fd6c0a32991780f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-497B:1167:entered:2026-12-16T23:30:23",
+      "members": {
+        "beh:2ba7b904973ee8ae801b30f0fd7b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T10:03:34Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1167",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:2ba7b904973ee8ae801b30f0fd7b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-497B:1167:entered:2026-12-16T23:30:23",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T10:03:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM205F",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM205F in W-497B (Special use airspace)"
+        }
+      }
+    },
     "d6166469d56e843e67dadf9a39e9dec21685ada18f9a50d504d50c3dd43e013b": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-102L:666:exited:2026-12-10T21:59:36",
       "members": {
@@ -864,6 +908,53 @@
         }
       }
     },
+    "d6681745a56cf7497d576e47d319f9510052c83d5c1e8cc588048e8a883a59fb": {
+      "information_root": "cbp_wait:cbp_wait:260101:2026-12-17:01:55:57",
+      "members": {
+        "beh:ba5e13b9c1274e35415037fa5891": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "us-border-port:260101",
+          "geography_label": "Douglas (Raul Hector Castro)",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:ba5e13b9c1274e35415037fa5891",
+          "information_root": "cbp_wait:cbp_wait:260101:2026-12-17:01:55:57",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "01:55:57",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Douglas (Raul Hector Castro)"
+        }
+      }
+    },
     "d66e467ce4f08264f8d6148401cc7ea79184d762e75113ff51876d33ebb4585b": {
       "information_root": "ioda:ac2716c1854b77b71e0ddcf4",
       "members": {
@@ -1344,6 +1435,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Bridge of the Americas (BOTA)"
+        }
+      }
+    },
+    "d6c8571417c571e2537291d51db81d0fb30bb53a5ff58bc96834596ca0b1fd98": {
+      "information_root": "nws:7235cab0cebd9f292906f72f",
+      "members": {
+        "beh:40512123a109b587524d87dcd2ab": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-17T01:35:00Z",
+          "first_observed_at": "2026-12-17T01:35:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:40512123a109b587524d87dcd2ab",
+          "information_root": "nws:7235cab0cebd9f292906f72f",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-17T01:35:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce650bb9cd26d2a4bdfc0f274b2126161c7dae06.001.1",
+          "title": "Flood Warning - Seminole, FL"
         }
       }
     },

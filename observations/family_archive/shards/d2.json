@@ -430,6 +430,49 @@
         }
       }
     },
+    "d22f0c04e0411a0c2ef7c72ebb2335e02c80353d09535a65917d2418441b5c52": {
+      "information_root": "ooni:ooni:news_web:RU",
+      "members": {
+        "beh:108f68ee39aae128ac463b37f7e8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T10:03:34Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "country:RU",
+          "geography_label": "RU",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:108f68ee39aae128ac463b37f7e8",
+          "information_root": "ooni:ooni:news_web:RU",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-17T10:03:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 21394,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 1846,
+            "measurement_count": 92480,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "RU",
+            "test_name": "news_web",
+            "unit": "ratio",
+            "value": 0.2513
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=RU&test_name=news_web",
+          "title": "OONI RU news_web probe anomaly 25.1% (23240/92480)"
+        }
+      }
+    },
     "d2314460ec424c65eec11160a70fc3564a8b3eaad268cfc7f977a343038d4e29": {
       "information_root": "cbp_wait:cbp_wait:l24501:2026-12-13:17:54:45",
       "members": {
@@ -1735,6 +1778,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calais / Milltown"
+        }
+      }
+    },
+    "d2b70fd905f82ffd30cfe98c6ae9767f71a052fec1007450a3c78accb4399c92": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d4d3:119518-2026",
+      "members": {
+        "beh:2a86f6fc60d194b19cce2bdc2b4d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T08:59:08+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2a86f6fc60d194b19cce2bdc2b4d",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d4d3:119518-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-17T08:59:08Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T10%3A03%3A34&updatedTo=2026-12-17T10%3A03%3A34",
+          "title": "Back In Play Programme · The Office of the Police and Crime Commissioner for Clevelan"
         }
       }
     },

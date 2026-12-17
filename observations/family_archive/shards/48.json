@@ -1198,6 +1198,45 @@
         }
       }
     },
+    "4866ed28b7989484c854e8137af4831c14ed2c48b7671e8f2434f91368b502a3": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:690ff6e44167a65ca7c9678ddf8e",
+      "members": {
+        "beh:5e2d6b9b3d0dab64df38191ed66d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T08:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:5e2d6b9b3d0dab64df38191ed66d",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:690ff6e44167a65ca7c9678ddf8e",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-17T08:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJT20261217009_alert.xml",
+          "title": "Thunderstorm This Evening in Jawa Timur"
+        }
+      }
+    },
     "486f2f64a8f1b942fdab5c32c3ba4c2ec6462a9d7c4b08840ea94b56d8757a38": {
       "information_root": "ris_bgp:ris_bgp:AS7303:20261214T15",
       "members": {
@@ -2241,6 +2280,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — BOTA CARGO FACILITY / BRIDGE OF AMERICAS CARGO FACILITY"
+        }
+      }
+    },
+    "48ff03fdb9472befbe153fc9e54a5024c80bf4a275733d6b49600ea701e64618": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:W-105A:671:entered:2026-12-17T03:55:20",
+      "members": {
+        "beh:20ebb30d3b143cbc6ea0a5f665cd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T10:03:34Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:20ebb30d3b143cbc6ea0a5f665cd",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:W-105A:671:entered:2026-12-17T03:55:20",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T10:03:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0201a3",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-105A (Special use airspace)"
         }
       }
     }

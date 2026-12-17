@@ -449,6 +449,51 @@
         }
       }
     },
+    "5d34019d6b7b06cd4434df174446ed3b1f4b8c94c16683d0a507ee40aa394068": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-16",
+      "members": {
+        "beh:bb631ced278581db64a9115af321": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-16T23:59:00Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "h3res1:8111bffffffffff",
+          "geography_label": "Russia (54.1, 36.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:bb631ced278581db64a9115af321",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-16",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-16T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 11,
+            "bad_aircraft": 296,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "8111bffffffffff",
+            "jam_hexes": 11,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-16",
+            "total_aircraft": 768,
+            "unit": "percent",
+            "value": 38.54
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.13&lon=36.81&z=5&date=2026-12-16",
+          "title": "GPSJam Dynamic Cluster Russia (54.1, 36.8): 38.5% bad aircraft (11 active hexes)"
+        }
+      }
+    },
     "5d3720ef3828c680ca59d1af5071248b2426e2bfa85932c79a970c55e1db8784": {
       "information_root": "niord:1ef21c8b-efbc-4641-b906-2fa81c3ff90f:0:3:0",
       "members": {
@@ -1897,6 +1942,50 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country NG"
+        }
+      }
+    },
+    "5dc9695872b93bfc7ff701a8d08c0c9a65f6a2771b923bca882916279d42d58e": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:CONDOR 2 MOA:89:entered:2026-12-17T03:50:24",
+      "members": {
+        "beh:e300ea608750ce9ad2536358985f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T10:03:34Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:condor 2 moa:89",
+          "geography_label": "CONDOR 2 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e300ea608750ce9ad2536358985f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:CONDOR 2 MOA:89:entered:2026-12-17T03:50:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T10:03:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CONDOR 2 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM211B",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM211B in CONDOR 2 MOA (Special use airspace)"
         }
       }
     },

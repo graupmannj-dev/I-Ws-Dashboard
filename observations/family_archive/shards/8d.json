@@ -743,6 +743,51 @@
         }
       }
     },
+    "8d49d06eba7b18627c80df41adfa1d679c7893c57a8775ef5bc8b8e58b8ea331": {
+      "information_root": "gpsjam:gpsjam:corridor:taiwan_strait:2026-12-16",
+      "members": {
+        "beh:63a6c47b81f37fd6886d908ea043": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-16T23:59:00Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "corridor:taiwan_strait",
+          "geography_label": "Taiwan Strait / Bashi Channel corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:63a6c47b81f37fd6886d908ea043",
+          "information_root": "gpsjam:gpsjam:corridor:taiwan_strait:2026-12-16",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-16T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 252,
+            "bad_aircraft": 19,
+            "baseline_status": "not_calibrated",
+            "case_id": "taiwan",
+            "corridor_id": "taiwan_strait",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-16",
+            "total_aircraft": 36181,
+            "unit": "percent",
+            "value": 0.05
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-16",
+          "title": "GPSJam Taiwan Strait / Bashi Channel corridor: 0.1% bad aircraft (0 active hexes)"
+        }
+      }
+    },
     "8d532a131eba3052bbe8db073abab568318d5395f3f4117cd6b6aeeb39b3634a": {
       "information_root": "nws:e19ef29c46cd2c4c2536f474",
       "members": {
@@ -867,6 +912,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
+        }
+      }
+    },
+    "8d63031b8daaa59ce6b0a61c9af47fbfbbf68a48aa4c2692623ef3d68bc3c31f": {
+      "information_root": "cbp_wait:cbp_wait:250602:2026-12-17:01:55:57",
+      "members": {
+        "beh:74688a77237c95e02bc631b00143": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "us-border-port:250602",
+          "geography_label": "Otay Mesa",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:74688a77237c95e02bc631b00143",
+          "information_root": "cbp_wait:cbp_wait:250602:2026-12-17:01:55:57",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "01:55:57",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa / Commercial"
         }
       }
     },

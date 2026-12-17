@@ -178,6 +178,53 @@
         }
       }
     },
+    "d013ddeb303d77994475f4cd3d3befe06046bc782e51c3086cc754fe681069a1": {
+      "information_root": "cbp_wait:cbp_wait:300901:2026-12-17:01:55:57",
+      "members": {
+        "beh:d611a93bd3237f693f0d32d819c8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "us-border-port:300901",
+          "geography_label": "Sumas",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d611a93bd3237f693f0d32d819c8",
+          "information_root": "cbp_wait:cbp_wait:300901:2026-12-17:01:55:57",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "01:55:57",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sumas"
+        }
+      }
+    },
     "d017ed3828922c572cb9fd3d2a58f89a56eaa46a1f0b4db42fea6f41ba888689": {
       "information_root": "cbp_wait:cbp_wait:250608:2026-11-25:19:37:47",
       "members": {
@@ -1842,6 +1889,52 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b6bfb241ddb6b8b127fd82b4de428f3509ce6314.001.1",
           "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
+    "d0ff5d8bcd78f811497c18a3aa07cdb9ec49d070f9f9885e108dc7ec06c5c8a0": {
+      "information_root": "ris_bgp:ris_bgp:AS9333:20261217T07",
+      "members": {
+        "beh:35c05a77f0d9eb937e37e1d621ad": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "asn:9333",
+          "geography_label": "AS9333",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:35c05a77f0d9eb937e37e1d621ad",
+          "information_root": "ris_bgp:ris_bgp:AS9333:20261217T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-17T07:00:00Z",
+            "target_asn": "AS9333",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9333&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9333"
         }
       }
     },

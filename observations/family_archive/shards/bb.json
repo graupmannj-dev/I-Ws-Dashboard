@@ -226,6 +226,50 @@
         }
       }
     },
+    "bb1b170409ac5c9fc3ce1db9513e37fcc435becad1a1c4c11e4e864228017d6b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:entered:2026-12-16T18:20:28",
+      "members": {
+        "beh:3c2a064576c913c9bbe8a12a5fec": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T10:03:34Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-103:667",
+          "geography_label": "W-103",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:3c2a064576c913c9bbe8a12a5fec",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:W-103:667:entered:2026-12-16T18:20:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T10:03:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-103",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR983 in W-103 (Special use airspace)"
+        }
+      }
+    },
     "bb20d77e8923a385ee04b5a96b6262bff3257d6f521d19fbbb149105e037a708": {
       "information_root": "niord:7710cd2f-1cf0-4b1a-84bb-d29be0f06b30:4:0:0",
       "members": {
@@ -256,6 +300,81 @@
           "source_updated_at": "2026-11-27T13:21:53Z",
           "source_url": "https://niord.dma.dk/#/message/7710cd2f-1cf0-4b1a-84bb-d29be0f06b30",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "bb22532eeb9dd9b92bcfffe97ab0325e29e2ec91a5e20d179d6cf11053139da8": {
+      "information_root": "wiki_edits:wiki_edits:ko:20261217T10",
+      "members": {
+        "beh:cf3051a648b47e158c93ecedaece": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-17T10:00:36Z",
+          "first_observed_at": "2026-12-17T10:00:36+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:cf3051a648b47e158c93ecedaece",
+          "information_root": "wiki_edits:wiki_edits:ko:20261217T10",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-17T10:00:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 297,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 7,
+                "title": "최지우"
+              },
+              {
+                "count": 6,
+                "title": "뉴욕 타임스"
+              },
+              {
+                "count": 6,
+                "title": "케일리-딕슨 구성"
+              },
+              {
+                "count": 5,
+                "title": "이윤연"
+              },
+              {
+                "count": 4,
+                "title": "격렬비열도"
+              },
+              {
+                "count": 4,
+                "title": "김희은"
+              },
+              {
+                "count": 4,
+                "title": "세상의 모든 정보"
+              },
+              {
+                "count": 3,
+                "title": "기요카와촌"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 376
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ko public article-edit activity (sampled)"
         }
       }
     },
@@ -728,6 +847,48 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
+        }
+      }
+    },
+    "bb44883d1a5b8a75c95ecf8fa46591a9deffa35a034658514f44762cbafc55f7": {
+      "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Second_Thomas_Shoal:2026-12-17",
+      "members": {
+        "beh:50e5291f9ea4257363f2803aef1b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "wikipedia_chokepoint_edit_velocity_not_event_confirmation",
+          "collection_mode": "wiki_chokepoint_revs",
+          "direct_measurement": false,
+          "event_at": "2026-10-10T00:18:52Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "chokepoint:second_thomas_shoal",
+          "geography_label": "Second Thomas Shoal",
+          "geography_precision": "strategic_chokepoint_centroid",
+          "id": "beh:50e5291f9ea4257363f2803aef1b",
+          "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Second_Thomas_Shoal:2026-12-17",
+          "origin": "behavioral_registry",
+          "provider": "wiki_chokepoint_revs",
+          "published_at": "2026-10-10T00:18:52Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "wikipedia_chokepoint_revision_sample",
+          "source_family": "public_attention",
+          "source_kind": "encyclopedia_chokepoint_edit_velocity",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "country": "philippines",
+            "edits_24h": 0,
+            "edits_30d_sample": 0,
+            "edits_72h": 0,
+            "name": "wikipedia_article_edits_24h",
+            "unit": "revisions_24h",
+            "value": 0
+          },
+          "source_scope": "English Wikipedia revision velocity on 10 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Second_Thomas_Shoal",
+          "title": "Wiki edits (Second Thomas Shoal): 0 in 24h (0 in 72h)"
         }
       }
     },

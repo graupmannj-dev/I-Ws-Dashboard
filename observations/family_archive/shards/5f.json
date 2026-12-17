@@ -336,6 +336,49 @@
         }
       }
     },
+    "5f2a01decf1a466afb0def25c153611eeab2b66128882478efcc85d56cf5b461": {
+      "information_root": "fx_stress:fx_stress:BRL:2026-12-16",
+      "members": {
+        "beh:cc66383370e29993b883c71843a5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "official_fx_reference_move_not_crisis_prediction",
+          "collection_mode": "fx_stress",
+          "direct_measurement": true,
+          "event_at": "2026-12-16T00:00:00Z",
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "country:BR",
+          "geography_label": "BR",
+          "geography_precision": "national_currency_scope_not_incident",
+          "id": "beh:cc66383370e29993b883c71843a5",
+          "information_root": "fx_stress:fx_stress:BRL:2026-12-16",
+          "origin": "behavioral_registry",
+          "provider": "fx_stress",
+          "published_at": "2026-12-16T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ecb_daily_fx_reference_rate_series",
+          "source_family": "currency_stress",
+          "source_kind": "fx_daily_move",
+          "source_measurement": {
+            "baseline_status": "trailing_20d_robust_z",
+            "country_name": "Brazil",
+            "currency": "BRL",
+            "name": "fx_usd_daily_pct_move",
+            "period": "2026-12-16",
+            "robust_z": -1.3,
+            "spot_rate": 5.7535,
+            "unit": "percent",
+            "value": -0.502
+          },
+          "source_scope": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
+          "source_updated_at": null,
+          "source_url": "https://www.frankfurter.app/",
+          "title": "ECB FX USD/BRL -0.50% on 2026-12-16 (-1.30σ) — Brazil"
+        }
+      }
+    },
     "5f2b68adc0de4fc1206e5acc7692453fbc0eb70f275615293a361614b6bd9ddd": {
       "information_root": "official:0503ec064382f9f238ff",
       "members": {
@@ -457,6 +500,44 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Andrade"
+        }
+      }
+    },
+    "5f31c5b047c6864068e47b95c96c9f3df76d727ab1e18b23be346feb662b09ab": {
+      "information_root": "usgs:us7000u6iq",
+      "members": {
+        "beh:08060591d657d8060bb061a7c0a8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-16T11:51:36Z",
+          "first_observed_at": "2026-12-16T11:51:36+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:08060591d657d8060bb061a7c0a8",
+          "information_root": "usgs:us7000u6iq",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-16T12:07:56Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.9
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq",
+          "title": "M 4.9 - 27 km E of Marihatag, Philippines"
         }
       }
     },
@@ -1947,6 +2028,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calais / Ferry Point"
+        }
+      }
+    },
+    "5fca22efd6495c62ad673e9ba19d29cbd7dfbe371170f977dcefc61cdc4bb206": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-12-17:02:55:57",
+      "members": {
+        "beh:f67d871da83d0f82dddbb02561c6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T14:28:18+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f67d871da83d0f82dddbb02561c6",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-12-17:02:55:57",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "02:55:57",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
         }
       }
     },
