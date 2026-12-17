@@ -170,11 +170,33 @@ def measure_archive(archive,source_health,now):
         "No independent source observations are duplicated by polling.")
     }
 
+def _merge_shard_and_backfill_rows(shard_rows, backfill_rows):
+    """Let reconciled official backfill rows supersede earlier unrevised shard rows."""
+    backfill_tokens = {
+        (obs["series"], obs["key"])
+        for row in backfill_rows
+        for obs in (measurement(row),)
+        if obs is not None
+    }
+    if not backfill_tokens:
+        return list(shard_rows) + list(backfill_rows)
+    merged = []
+    for row in shard_rows:
+        obs = measurement(row)
+        if obs is not None and (obs["series"], obs["key"]) in backfill_tokens:
+            continue
+        merged.append(row)
+    merged.extend(backfill_rows)
+    return merged
+
+
 def full_metric_archive(state):
     """Read immutable source-root shards rather than lossy 5k public cache.
 
     Only the two calibrated *physical metrics* are admitted; archived
-    source records must never be replaced by today's latest readings.
+    source records must never be replaced by today's latest readings, though
+    authoritative retrospective backfill supersedes revised live-poll values
+    for matching canonical series-period tokens.
     """
     archive_root=Path(state)/"family_archive"
     manifest=load_json(archive_root/"manifest.json",{})
@@ -219,7 +241,7 @@ def full_metric_archive(state):
                 raise ValueError("Historical metric backfill record integrity failure")
             if row.get("collection_mode") not in ("ons_br","sg_mpa"):
                 raise ValueError("Unsupported metric source in historical backfill")
-        rows.extend(extra)
+        rows = _merge_shard_and_backfill_rows(rows, extra)
     return {"schema":ARCHIVE_SCHEMA,"records":rows,"public_snapshot_truncated":False}
 
 

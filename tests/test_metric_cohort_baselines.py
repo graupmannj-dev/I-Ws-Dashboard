@@ -176,5 +176,32 @@ class SnapshotHistoryTests(unittest.TestCase):
             self.assertFalse((state/"history").exists())
             self.assertFalse((state/"latest").exists())
 
+    def test_official_backfill_supersedes_revised_live_shard_value(self):
+        with tempfile.TemporaryDirectory() as d:
+            state = Path(d)
+            stamp = NOW - dt.timedelta(days=9)
+            live_poll = ons(stamp, 10300.871, area="N")
+            backfill_row = ons(stamp, 10306.81, area="N")
+            backfill_row["id"] = "hist:ons_br:N:" + stamp.replace(hour=23, minute=30).isoformat()
+            backfill_row["historical_backfill"] = True
+            shard = {"schema": "aiba.family-archive.v1", "roots": {
+                "ons_root": {"information_root": "ons_br:N",
+                             "members": {live_poll["id"]: live_poll}}}}
+            write_json(state/"family_archive"/"manifest.json",
+                       {"schema": "aiba.family-archive.v1", "bootstrapped": True})
+            write_json(state/"family_archive"/"shards"/"00.json", shard)
+            write_json(state/"metric_history"/"official_metric_backfill.json", {
+                "schema": "cairn.metric-historical-backfill.v1",
+                "records": [backfill_row],
+            })
+            write_json(state/"latest"/"behavioral_registry.json",
+                       {"source_health": {"ons_br": {"status": "current_partial"}}})
+            merged = full_metric_archive(state)
+            self.assertEqual(len(merged["records"]), 1)
+            self.assertEqual(merged["records"][0]["source_measurement"]["value"], 10306.81)
+            result = build(state, clock=lambda: NOW, write=False)
+            self.assertEqual(result["series_total"], 1)
+            self.assertEqual(result["series"][0]["current_measured_value"], 10306.81)
+
 
 if __name__=="__main__":unittest.main()

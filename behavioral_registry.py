@@ -92,7 +92,8 @@ DIRECT_BEHAVIOR = {"ioda": True, "nga": False, "amsa": False,
                    "voidly_censorship": True, "phantom_airspace": True,
                    **{mode:mode=="bmkg_quake" for mode in NATIONAL_MODES}}
 MAX_PER_MODE = 500
-MAX_INDEX = 15000
+# 45-day rolling identity index across 30+ active modes (~600-850 new IDs/day).
+MAX_INDEX = 75000
 MAX_SNAPSHOT = 2500
 
 
