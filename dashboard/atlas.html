@@ -37,22 +37,22 @@
       <details class="cairn-nav-group" data-nav-group="briefings">
         <summary>Briefings ▾</summary>
         <div class="cairn-dropdown">
-          <a href="rollup.html">Sunday Roll-Up</a>
-          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest Signup</button>
-          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Custom Alert Profile</button>
-          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+          <a href="rollup.html">Weekly Roll-Up</a>
+          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest</button>
+          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Alert Profile</button>
+          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
         </div>
       </details>
     </nav>
   </header>
 
   <div class="atlas-meta">
-    <div class="atlas-meta-heading"><strong>Atlas overview</strong><span>Current sourced monitoring snapshot</span></div>
+    <div class="atlas-meta-heading"><strong>Global Atlas</strong><span>Live indicator map</span></div>
     <div class="header-status" aria-label="Atlas snapshot summary">
-      <div><small>Curated theaters</small><strong id="kpiWatch">—</strong></div>
-      <div><small>Reviewed changes</small><strong id="kpiUpdates">—</strong></div>
-      <div><small>Sourced reports</small><strong id="kpiReports">—</strong></div>
-      <div><small>Snapshot</small><strong id="kpiAsOf">—</strong></div>
+      <div><small>Monitored topics</small><strong id="kpiWatch">—</strong></div>
+      <div><small>Updated</small><strong id="kpiUpdates">—</strong></div>
+      <div><small>Reports</small><strong id="kpiReports">—</strong></div>
+      <div><small>As of</small><strong id="kpiAsOf">—</strong></div>
     </div>
     <button id="openControls" class="mobile-toggle" type="button" aria-controls="sidebar" aria-expanded="false">Layers</button>
   </div>
@@ -155,11 +155,11 @@
       <div class="map-topline">
         <div class="legend">
           <span><i class="legend-dot critical"></i> Critical</span>
-          <span><i class="legend-dot active"></i> Active conflict</span>
-          <span><i class="legend-dot high"></i> Escalation</span>
+          <span><i class="legend-dot active"></i> Active</span>
+          <span><i class="legend-dot high"></i> Elevated</span>
           <span><i class="legend-dot watch"></i> Watch</span>
-          <span><i class="legend-dot low"></i> Other signals</span>
-          <span><i class="legend-dot report"></i> Sourced report</span>
+          <span><i class="legend-dot low"></i> Routine / other</span>
+          <span><i class="legend-dot report"></i> Report</span>
         </div>
         <div class="view-actions">
           <button type="button" id="discoveryToggle" class="discovery-toggle" aria-controls="discoveryDrawer" aria-expanded="false" aria-label="Show unlocated discovery leads">Unlocated leads <span id="discoveryCount">0</span> ▾</button>
@@ -182,14 +182,17 @@
         <canvas id="globe" role="img" aria-label="Rotatable globe with country outlines, colored watchspots and reporting locations. Use the watchlist for keyboard access."></canvas>
         <div id="mapTooltip" class="map-tooltip" hidden></div>
         <div class="map-overlay-note">Drag to rotate · Scroll to zoom · Double-click to center</div>
-        <details class="cairn-map-method"><summary>Map notes</summary><div class="geographic-note">Markers reflect approximate theater/country centroids, not exact incident GPS.</div></details>
+        <details class="cairn-map-method">
+          <summary>Map notes</summary>
+          <div class="geographic-note">Markers reflect approximate theater/country centroids, not exact incident GPS.</div>
+          <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
+            <span>Baselines: checking…</span>
+            <a href="coverage.html">Coverage →</a>
+            <small id="aggregateChangeSummary" style="flex-basis:100%">History: checking…</small>
+          </div>
+        </details>
       </div>
       <div id="selectedDetail" class="selected-detail" aria-live="polite" hidden></div>
-      <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
-        <span>Baselines: checking…</span>
-        <a href="coverage.html">Coverage →</a>
-        <small id="aggregateChangeSummary" style="flex-basis:100%">History: checking…</small>
-      </div>
     </main>
 
     <aside class="watch-panel" aria-label="CAIRN alternative indicator evidence, conventional context and warning evaluation">
@@ -210,12 +213,12 @@
           <details class="panel-more-tabs">
             <summary aria-label="More views and diagnostics">⋯</summary>
             <div class="panel-more-menu">
-              <button type="button" id="tabAll" aria-pressed="false">Standing theaters</button>
+              <button type="button" id="tabAll" aria-pressed="false">All regions</button>
               <button type="button" id="tabNew" aria-pressed="false">Changes</button>
-              <button type="button" id="tabQueue" aria-pressed="false">Queue <span id="queueTabCount"></span></button>
+              <button type="button" id="tabQueue" aria-pressed="false">Review queue <span id="queueTabCount"></span></button>
               <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>
-              <button type="button" id="tabBehavior" aria-pressed="false">Source signals <span id="behaviorTabCount"></span></button>
-              <button type="button" id="tabEvaluation" aria-pressed="false">Evaluation</button>
+              <button type="button" id="tabBehavior" aria-pressed="false">Raw signals <span id="behaviorTabCount"></span></button>
+              <button type="button" id="tabEvaluation" aria-pressed="false">Track record</button>
             </div>
           </details>
         </div>
@@ -223,7 +226,7 @@
       <div id="queueBanner" class="queue-banner" hidden><strong id="queueBannerCount">0 source reports awaiting review</strong><button id="openQueue" type="button">Inspect</button></div>
       <section class="friction-briefing" id="frictionBriefing" aria-label="Cross-source early-warning briefing">
         <div class="friction-head">
-          <strong>Cross-source I&W</strong>
+          <strong>Cross-source watch</strong>
           <button id="frictionExpand" type="button" class="friction-expand" aria-expanded="false">Expand</button>
         </div>
         <p class="friction-summary" id="frictionSummary">Checking coverage…</p>
@@ -271,23 +274,23 @@
   <dialog id="familyWorkspace" class="family-workspace" aria-labelledby="familyWorkspaceTitle" aria-describedby="familyWorkspaceCaveat">
     <div class="family-workspace-header">
       <div>
-        <p class="workspace-eyebrow">CAIRN · SOURCE-GROUNDED ANALYST REVIEW</p>
-        <h2 id="familyWorkspaceTitle">Indicator family analysis</h2>
-        <details class="cairn-secondary-detail"><summary>Assessment methodology</summary><p id="familyWorkspaceCaveat">Unusual observations can be shown without corroboration. Statistical abnormality, evidence support, and threat attribution are separate judgments.</p></details>
+        <p class="workspace-eyebrow">INDICATOR GROUPS</p>
+        <h2 id="familyWorkspaceTitle">Indicator group details</h2>
+        <details class="cairn-secondary-detail"><summary>Methodology</summary><p id="familyWorkspaceCaveat">Unusual readings are separated from how many independent sources back them up.</p></details>
       </div>
-      <button type="button" id="familyWorkspaceClose" class="family-workspace-close" aria-label="Close evidence family workspace">✕ Close</button>
+      <button type="button" id="familyWorkspaceClose" class="family-workspace-close" aria-label="Close indicator group workspace">✕ Close</button>
     </div>
     <div class="family-workspace-toolbar">
-      <label>Find a family
-        <input id="familyWorkspaceSearch" type="search" placeholder="Topic, source, publisher, or case" autocomplete="off">
+      <label>Find
+        <input id="familyWorkspaceSearch" type="search" placeholder="Country, topic, or source" autocomplete="off">
       </label>
       <label>Activity
         <select id="familyWorkspaceState">
-          <option value="all">All activity states</option>
-          <option value="emerging">Emerging</option>
+          <option value="all">All states</option>
+          <option value="emerging">Active</option>
           <option value="monitoring">Monitoring</option>
-          <option value="quiet">Quiet / historical</option>
-          <option value="unavailable">Comparison unavailable</option>
+          <option value="quiet">Quiet</option>
+          <option value="unavailable">No baseline</option>
         </select>
       </label>
       <label>Source class

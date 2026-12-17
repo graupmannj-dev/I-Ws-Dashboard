@@ -128,6 +128,10 @@ def build_weekly_rollup(
             " ".join(str(f.get("title") or "") + " " + str(f.get("source_mechanism") or "") for f in (case.get("families") or [])[:12]),
         ])
         pb = case.get("provisional_balance") or {}
+        scale_10 = pb.get("scale_10")
+        if not isinstance(scale_10, (int, float)) and isinstance(score, (int, float)):
+            scale_10 = round(float(score) * 10.0, 1)
+        delta_scale_10 = round(delta * 10.0, 1) if delta is not None else None
         movers.append({
             "id": cid,
             "title": case.get("title") or cid,
@@ -137,13 +141,16 @@ def build_weekly_rollup(
             "current_score": round(score, 3) if score is not None else None,
             "prior_score": round(float(prev), 3) if isinstance(prev, (int, float)) else None,
             "delta_score": delta,
+            "scale_10": round(float(scale_10), 1) if isinstance(scale_10, (int, float)) else None,
+            "delta_scale_10": delta_scale_10,
             "abs_delta": abs(delta) if delta is not None else 0.0,
             "score_basis": score_basis,
             "support_count": pb.get("support_count", 0),
             "contradict_count": pb.get("contradict_count", 0),
-            "confidence_tier": cf.get("confidence_tier") or "Provisional — Unverified",
+            "confidence_tier": cf.get("confidence_tier") or "Early signal (unverified)",
             "falsification_criteria": cf.get("falsification_criteria") or case.get("next_discriminators") or "",
             "url": f"https://graupmannj-dev.github.io/I-Ws-Dashboard/hypotheses.html?case={cid}",
+            "rel_url": f"hypotheses.html?case={cid}",
         })
 
     movers.sort(
@@ -164,17 +171,20 @@ def build_weekly_rollup(
             str(eh.get("trigger_source") or ""),
             str(eh.get("hypothesis_primary") or ""),
         ])
+        eid = eh.get("id") or ""
         emergent_highlights.append({
-            "id": eh.get("id") or "",
-            "title": eh.get("title") or "Emergent signal cluster",
+            "id": eid,
+            "title": eh.get("title") or "Developing regional activity",
             "tier": eh.get("tier") or "watch",
             "tier_label": eh.get("tier_label") or "Watch",
-            "trigger_source": eh.get("trigger_source") or "Multi-stream convergence",
+            "trigger_source": eh.get("trigger_source") or "Multiple unusual sources",
             "hypothesis_primary": eh.get("hypothesis_primary") or "",
-            "confidence_tier": eh.get("confidence_tier") or "Provisional",
+            "confidence_tier": eh.get("confidence_tier") or "Early signal (unverified)",
             "falsification_criteria": eh.get("falsification_criteria") or "",
             "regions": _infer_regions(txt),
             "topics": _infer_topics(txt),
+            "url": f"https://graupmannj-dev.github.io/I-Ws-Dashboard/hypotheses.html?case={eid}" if eid else "https://graupmannj-dev.github.io/I-Ws-Dashboard/hypotheses.html?view=radar",
+            "rel_url": f"hypotheses.html?case={eid}" if eid else "hypotheses.html?view=radar",
         })
 
     # 3. Critical & Active globe events
@@ -216,25 +226,74 @@ def build_weekly_rollup(
                 "seven_day_change": change,
             })
 
-    # 5. Unified executive summary bullets ("Biggest things that happened this week")
-    biggest: list[str] = []
-    for m in movers[:3]:
-        if m["delta_score"] is not None and abs(m["delta_score"]) >= 0.05:
-            direction = "toward H1" if m["delta_score"] > 0 else "toward H2/routine"
-            biggest.append(
-                f"{m['title']}: evidence balance shifted {m['delta_score']:+.2f} {direction} (now {m['current_score']:+.2f}, {m['confidence_tier']})."
-            )
-        elif m["current_score"] is not None:
-            biggest.append(
-                f"{m['title']}: working evidence score {m['current_score']:+.2f} ({m['support_count']} supporting vs {m['contradict_count']} contradicting; {m['confidence_tier']})."
-            )
-    for eh in emergent_highlights[:2]:
-        biggest.append(f"Emergent [{eh['tier_label']}]: {eh['title']} ({eh['trigger_source']}).")
-    for ev in top_events[:3]:
-        if len(biggest) < 7:
-            biggest.append(f"{ev['tier_label']} signal: {ev['title']} ({ev['provider'] or ev['category']}).")
-    if not biggest:
-        biggest.append("Routine baseline monitoring window; no elevated multi-source shifts exceeded alert thresholds.")
+    # 5. Unified executive summary bullets ("Where: What happened this week")
+    def _place_key(label: str) -> str:
+        head = str(label or "").split(":", 1)[0].split("—", 1)[0].split("-", 1)[0].strip().lower()
+        return head
+
+    biggest_items: list[dict[str, Any]] = []
+    seen_places: set[str] = set()
+    for m in movers[:4]:
+        cur10 = m.get("scale_10")
+        d10 = m.get("delta_scale_10")
+        if cur10 is None and m["current_score"] is None:
+            continue
+        title = m["title"].replace(" — ", ": ")
+        pk = _place_key(title)
+        if pk:
+            seen_places.add(pk)
+        if d10 is not None and abs(d10) >= 0.1:
+            suffix = f" {d10:+.1f} over the last 7 days (now {cur10:+.1f} / 10)"
+        else:
+            suffix = f": {cur10:+.1f} / 10 ({m['confidence_tier']})"
+        prefix = f"{title}: "
+        biggest_items.append({
+            "prefix": prefix,
+            "link_text": "Hypothesis Support Movement",
+            "url": m["url"],
+            "rel_url": m["rel_url"],
+            "suffix": suffix,
+            "text": f"{prefix}Hypothesis Support Movement{suffix}",
+        })
+    for eh in emergent_highlights[:4]:
+        if len(biggest_items) >= 6:
+            break
+        title = eh["title"].replace(" — ", ": ")
+        pk = _place_key(title)
+        if pk and pk in seen_places:
+            continue
+        if pk:
+            seen_places.add(pk)
+        suffix = f" ({eh['trigger_source']})" if eh.get("trigger_source") else ""
+        biggest_items.append({
+            "prefix": "",
+            "link_text": title,
+            "url": eh["url"],
+            "rel_url": eh["rel_url"],
+            "suffix": suffix,
+            "text": f"{title}{suffix}",
+        })
+    for ev in top_events[:4]:
+        if len(biggest_items) >= 7:
+            break
+        title = ev["title"].replace(" — ", ": ")
+        pk = _place_key(title)
+        if pk and pk in seen_places:
+            continue
+        if pk:
+            seen_places.add(pk)
+        biggest_items.append({
+            "prefix": "",
+            "link_text": title,
+            "url": "hypotheses.html?view=radar",
+            "rel_url": "hypotheses.html?view=radar",
+            "suffix": "",
+            "text": title,
+        })
+    if not biggest_items:
+        msg = "No unusual multi-source shifts exceeded alert thresholds this week."
+        biggest_items.append({"prefix": msg, "link_text": "", "url": "", "rel_url": "", "suffix": "", "text": msg})
+    biggest = [item["text"] for item in biggest_items]
 
     return {
         "schema": SCHEMA,
@@ -248,6 +307,7 @@ def build_weekly_rollup(
             "Not a verified conflict forecast or official intelligence warning."
         ),
         "biggest_developments": biggest,
+        "biggest_development_items": biggest_items,
         "hypothesis_movers": movers,
         "emergent_highlights": emergent_highlights,
         "top_events": top_events,
@@ -273,13 +333,15 @@ def render_email_text(rollup: dict[str, Any], recipient_profile: dict[str, Any] 
     reg_filter = set(prof.get("regions") or [])
     movers = rollup.get("hypothesis_movers") or []
     filtered = [m for m in movers if not reg_filter or set(m.get("regions") or []) & reg_filter] or movers
-    lines.append("HYPOTHESIS DIRECTION & MOVERS")
+    lines.append("HYPOTHESIS SUPPORT & 7-DAY MOVEMENT")
     for m in filtered[:8]:
-        score_str = f"{m['current_score']:+.2f}" if m.get("current_score") is not None else "unassessed"
-        delta_str = f" (Δ {m['delta_score']:+.2f})" if m.get("delta_score") is not None else ""
-        lines.append(f"- {m['title']}: score {score_str}{delta_str} | {m.get('confidence_tier', '')}")
+        sc10 = m.get("scale_10")
+        d10 = m.get("delta_scale_10")
+        score_str = f"{sc10:+.1f}/10" if isinstance(sc10, (int, float)) else (f"{m['current_score']:+.2f}" if m.get("current_score") is not None else "unassessed")
+        delta_str = f" (7d {d10:+.1f})" if isinstance(d10, (int, float)) else ""
+        lines.append(f"- {m['title']}: {score_str}{delta_str} | {m.get('confidence_tier', '')} ({m.get('url', '')})")
         if m.get("falsification_criteria"):
-            lines.append(f"  Falsifier: {m['falsification_criteria'][:160]}")
+            lines.append(f"  Disproved if: {m['falsification_criteria'][:160]}")
     lines.extend([
         "",
         "View live atlas & customize alerts: https://graupmannj-dev.github.io/I-Ws-Dashboard/rollup.html",
@@ -292,20 +354,35 @@ def render_email_html(rollup: dict[str, Any], recipient_profile: dict[str, Any] 
     """Render clean, email-client-safe HTML summary for the Sunday Weekly Roll-Up."""
     prof = recipient_profile or {}
     esc = html.escape
-    bullets = "".join(
-        f"<li style='margin-bottom:6px'>{esc(str(item))}</li>"
-        for item in (rollup.get("biggest_developments") or [])
-    )
+    b_items = rollup.get("biggest_development_items") or []
+    if b_items:
+        bullets = "".join(
+            f"<li style='margin-bottom:6px'>{esc(str(it.get('prefix') or ''))}"
+            + (
+                f"<a href='{esc(str(it['url']))}' style='color:#38bdf8'>{esc(str(it.get('link_text') or ''))}</a>"
+                if it.get("url") and it.get("link_text") else esc(str(it.get("link_text") or ""))
+            )
+            + f"{esc(str(it.get('suffix') or ''))}</li>"
+            for it in b_items
+        )
+    else:
+        bullets = "".join(
+            f"<li style='margin-bottom:6px'>{esc(str(item))}</li>"
+            for item in (rollup.get("biggest_developments") or [])
+        )
     reg_filter = set(prof.get("regions") or [])
     movers = rollup.get("hypothesis_movers") or []
     filtered = [m for m in movers if not reg_filter or set(m.get("regions") or []) & reg_filter] or movers
     rows = ""
     for m in filtered[:8]:
-        score_str = f"{m['current_score']:+.2f}" if m.get("current_score") is not None else "—"
-        delta_str = f"{m['delta_score']:+.2f}" if m.get("delta_score") is not None else "—"
+        sc10 = m.get("scale_10")
+        d10 = m.get("delta_scale_10")
+        score_str = f"{sc10:+.1f}" if isinstance(sc10, (int, float)) else (f"{m['current_score']:+.2f}" if m.get("current_score") is not None else "—")
+        delta_str = f"{d10:+.1f}" if isinstance(d10, (int, float)) else "—"
+        url = m.get("url") or "https://graupmannj-dev.github.io/I-Ws-Dashboard/hypotheses.html"
         rows += (
             "<tr>"
-            f"<td style='padding:8px;border-bottom:1px solid #1e293b'><strong>{esc(m['title'])}</strong><br>"
+            f"<td style='padding:8px;border-bottom:1px solid #1e293b'><a href='{esc(url)}' style='color:#7dd3fc;text-decoration:none'><strong>{esc(m['title'])}</strong></a><br>"
             f"<small style='color:#94a3b8'>{esc(', '.join(m.get('regions') or []))}</small></td>"
             f"<td style='padding:8px;border-bottom:1px solid #1e293b'>{esc(score_str)}</td>"
             f"<td style='padding:8px;border-bottom:1px solid #1e293b'>{esc(delta_str)}</td>"
@@ -316,16 +393,16 @@ def render_email_html(rollup: dict[str, Any], recipient_profile: dict[str, Any] 
         "<!doctype html><html><body style='font-family:system-ui,Segoe UI,sans-serif;background:#0b1120;color:#e2e8f0;padding:24px'>"
         "<div style='max-width:680px;margin:0 auto;background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:22px'>"
         f"<h1 style='margin:0 0 6px;font-size:20px;color:#38bdf8'>CAIRN Sunday Weekly Roll-Up</h1>"
-        f"<p style='margin:0 0 16px;color:#94a3b8;font-size:13px'>{esc(rollup.get('period_label', ''))} · Generated {esc(rollup.get('generated_at', ''))}</p>"
+        f"<p style='margin:0 0 16px;color:#94a3b8;font-size:13px'>{esc(rollup.get('period_label', ''))}</p>"
         f"<h2 style='font-size:15px;margin:16px 0 8px'>Biggest Developments This Week</h2><ul style='padding-left:20px;margin:0'>{bullets}</ul>"
-        "<h2 style='font-size:15px;margin:20px 0 8px'>Hypothesis Movers</h2>"
+        "<h2 style='font-size:15px;margin:20px 0 8px'>Monitored Situations</h2>"
         "<table style='width:100%;border-collapse:collapse;font-size:13px'>"
         "<thead><tr style='text-align:left;color:#94a3b8;border-bottom:1px solid #334155'>"
-        "<th style='padding:6px 8px'>Hypothesis</th><th style='padding:6px 8px'>Score</th>"
-        "<th style='padding:6px 8px'>7d Δ</th><th style='padding:6px 8px'>Confidence</th></tr></thead>"
+        "<th style='padding:6px 8px'>Situation</th><th style='padding:6px 8px'>Support</th>"
+        "<th style='padding:6px 8px'>7d Move</th><th style='padding:6px 8px'>Evidence Basis</th></tr></thead>"
         f"<tbody>{rows}</tbody></table>"
         "<p style='margin-top:20px;font-size:13px'><a href='https://graupmannj-dev.github.io/I-Ws-Dashboard/rollup.html' "
-        "style='color:#38bdf8'>Open interactive Roll-Up &amp; update your alert preferences</a></p>"
+        "style='color:#38bdf8'>Open Roll-Up &amp; alert settings</a></p>"
         f"<p style='margin-top:12px;font-size:11px;color:#64748b'>{esc(rollup.get('disclaimer', ''))}</p>"
         "</div></body></html>"
     )

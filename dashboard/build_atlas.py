@@ -925,10 +925,10 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 seen.add(cid)
                 events.append({
                     "id": cid,
-                    "title": f"{cname.title()}: Multi-stream active warning & infrastructure/operational signal",
+                    "title": f"{cname.title()}: Multiple unusual indicators active",
                     "lat": round(float(conv["lat"]), 3), "lon": round(float(conv["lon"]), 3),
                     "severity": "active", "tier_label": _TIER_LABELS["active"],
-                    "category": "Multi-source convergence (unreviewed)",
+                    "category": "Multi-source activity",
                     "provider": f"{off_row.get('provider') or 'official'} + {oth_row.get('provider') or oth_row.get('collection_mode')}",
                     "observed_at": conv["observed_at"],
                     "url": sanitize_url(oth_row.get("source_url") or off_row.get("source_url")),

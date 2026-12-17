@@ -35,10 +35,10 @@
       <details class="cairn-nav-group" data-nav-group="briefings">
         <summary>Briefings ▾</summary>
         <div class="cairn-dropdown">
-          <a href="rollup.html">Sunday Roll-Up</a>
-          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest Signup</button>
-          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Custom Alert Profile</button>
-          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+          <a href="rollup.html">Weekly Roll-Up</a>
+          <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest</button>
+          <button type="button" class="cairn-nav-action" data-cairn-open="profile">Alert Profile</button>
+          <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
         </div>
       </details>
     </nav>
@@ -51,22 +51,22 @@
     <div class="summary" id="snapshotStatus" aria-live="polite">Loading scenarios…</div>
   </div>
   <div class="hyp-mode-tabs" role="tablist" aria-label="Hypothesis workspace views">
-    <button type="button" role="tab" id="tabWorkbench" class="hyp-tab active" aria-selected="true" aria-controls="hypWorkbenchPane">Standing hypotheses</button>
-    <button type="button" role="tab" id="tabGlobalRadar" class="hyp-tab" aria-selected="false" aria-controls="preNewsWorkbench">Emergent &amp; GDELT checks</button>
+    <button type="button" role="tab" id="tabWorkbench" class="hyp-tab active" aria-selected="true" aria-controls="hypWorkbenchPane">Monitored situations</button>
+    <button type="button" role="tab" id="tabGlobalRadar" class="hyp-tab" aria-selected="false" aria-controls="preNewsWorkbench">Live signals &amp; news checks</button>
   </div>
   <div class="layout" id="hypWorkbenchPane">
     <aside class="case-list-pane" aria-label="Analytical hypotheses">
       <div class="case-toolbar">
         <label for="caseSearch">Search</label>
-        <input id="caseSearch" type="search" placeholder="Region, scenario, or signal" autocomplete="off">
+        <input id="caseSearch" type="search" placeholder="Country, region, or signal" autocomplete="off">
         <label for="caseFilter">Filter</label>
         <select id="caseFilter">
-          <option value="all">All hypotheses</option>
-          <option value="custom">My saved hypotheses</option>
-          <option value="dynamic">Auto-generated (live)</option>
+          <option value="all">All situations</option>
+          <option value="custom">My hypotheses</option>
+          <option value="dynamic">Auto-detected (live)</option>
           <option value="reviewed">Analyst-reviewed</option>
-          <option value="machine">With new auto-screened leads</option>
-          <option value="discriminators">With competing hypotheses</option>
+          <option value="machine">With new leads</option>
+          <option value="discriminators">Competing explanations</option>
           <option value="unassessed">Unreviewed</option>
         </select>
         <label for="caseSort">Order</label>

@@ -97,6 +97,10 @@ class TestWeeklyRollupAndNotifications(unittest.TestCase):
         html_out = render_email_html(rollup)
         rss = render_rss_feed(rollup)
         self.assertIn("Iran / Persian Gulf escalation", text)
+        self.assertIn("Hypothesis Support Movement", html_out)
+        self.assertIn("hypotheses.html?case=iran_gulf", html_out)
+        self.assertNotIn("working evidence score", text.lower())
+        self.assertNotIn("Emergent [", text)
         self.assertIn("CAIRN Sunday Weekly Roll-Up", html_out)
         self.assertIn('<rss version="2.0">', rss)
 

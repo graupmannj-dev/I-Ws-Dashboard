@@ -84,7 +84,7 @@ const assert=require("node:assert/strict");
     });
     await page.goto("http://127.0.0.1:8765/hypotheses.html",{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>document.querySelectorAll(".case-tile").length>0);
-    assert.match(await page.locator("#snapshotStatus").innerText(),/Automated: screened/);
+    assert.match(await page.locator("#snapshotStatus").innerText(),/\d+\s+situations/i);
     const activity=page.locator(".review-activity:not(.reviewed-accounting)");
     assert.equal(await activity.isVisible(),true);
     const accounting=page.locator(".reviewed-accounting");
@@ -121,7 +121,7 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator("#caseDetail").innerText(),/Rolling case-linked evidence history/);
     assert.match(await page.locator("#caseDetail").innerText(),/Dated historical source report/);
     assert.match(await page.locator("#caseDetail").innerText(),/NOT an analyst-approved direction/);
-    assert.match(await page.locator("#caseDetail").innerText(),/Awaiting analyst-reviewed direction/);
+    assert.match(await page.locator("#caseDetail").innerText(),/No signals scored yet|Auto-scored from collected signals/);
     assert.equal(await page.locator(".auto-review .auto-candidates a").first().getAttribute("href"),
       "https://example.org/source");
     await page.locator("#caseFilter").selectOption("discriminators");

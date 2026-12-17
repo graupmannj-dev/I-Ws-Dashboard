@@ -55,8 +55,9 @@ function render(){
     if(focused)card.classList.add("selected-source");
     const title=document.createElement("summary");
     const status=visibleStatus(r);
+    const statusLabel=({current_partial:"Partial coverage",unavailable:"Unavailable",stale:"Stale",current:"Current",current_full:"Current"})[status]||status.replace(/_/g," ");
     title.innerHTML='<span class="source-head"><strong>'+esc(r.mode.replace(/_/g," "))+
-      '</strong><span class="pill '+esc(status)+'">'+esc(status.replace(/_/g," "))+'</span></span>'+
+      '</strong><span class="pill '+esc(status)+'">'+esc(statusLabel)+'</span></span>'+
       '<span class="source-sub">'+esc(r.mechanism)+' · '+esc(friendly[r.coverage_class]||"Coverage unreviewed")+'</span>';
     const body=document.createElement("div");body.className="source-body";
     const count=r.recent_source_records===null?"Unavailable / not measured":r.recent_source_records+" records in bounded latest sample";

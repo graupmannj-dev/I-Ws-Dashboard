@@ -870,11 +870,22 @@ def attach_provisional_balance(
         }
         next_sig = clean(case.get("next_discriminators"), 240)
         alt_txt = clean((case.get("alternatives") or [""])[0], 200)
-        conf_tier = (
-            "Elevated provisional (multi-source support)" if sup_n >= 3 and sup_n > ctr_n else
-            "Moderate provisional (mixed/partial signals)" if sup_n >= 1 or ctr_n >= 1 else
-            "Low provisional (insufficient live signals)"
-        )
+        lineage_n = wb["independent_lineage_count"]
+        if sup_n == 0 and ctr_n == 0:
+            conf_tier = "No live signals yet"
+        elif lineage_n >= 3 and ctr_n == 0 and sup_n > ctr_n:
+            conf_tier = f"{lineage_n} independent sources agree ({sup_n} supporting)"
+        elif lineage_n >= 2 and sup_n > ctr_n:
+            conf_tier = (
+                f"{lineage_n} source types ({sup_n} supporting, {ctr_n} opposing)"
+                if ctr_n > 0 else f"{lineage_n} independent sources ({sup_n} supporting)"
+            )
+        elif sup_n > 0 and ctr_n > 0:
+            conf_tier = f"Mixed ({sup_n} supporting, {ctr_n} opposing)"
+        elif ctr_n > sup_n:
+            conf_tier = f"Opposing context ({ctr_n} contradicting)"
+        else:
+            conf_tier = f"Single source type ({sup_n} signal{'s' if sup_n != 1 else ''})"
         falsify_msg = (
             f"Absence of key escalation signposts ({next_sig}) across upcoming collection windows"
             if next_sig else
