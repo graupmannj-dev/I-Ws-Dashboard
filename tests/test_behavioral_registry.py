@@ -173,6 +173,26 @@ class BehavioralRegistryTests(unittest.TestCase):
         self.assertFalse(item["direct_observed_behavior"])
         self.assertIsNone(item["geography"]["key"])
 
+    def test_multi_source_45_day_index_exceeding_legacy_15k_cap_succeeds(self):
+        import behavioral_registry as br
+        with tempfile.TemporaryDirectory() as p:
+            state=Path(p)
+            recent=iso(NOW-dt.timedelta(days=5))
+            seen={
+                f"beh:{i:028x}":{
+                    "first_observed_at":recent,
+                    "last_observed_at":recent,
+                    "information_root":f"cbp_wait:{i}",
+                    "source_family":"border_transport_delay",
+                }
+                for i in range(16000)
+            }
+            write_json(state/"index"/"behavioral_seen.json",seen)
+            set_friction(state,[ioda()])
+            result=create(state,clock=lambda:NOW,run_id="above-legacy-15k")
+            self.assertEqual(result["record_count"],1)
+            self.assertGreater(br.MAX_INDEX,16000)
+
 
 if __name__=="__main__":
     unittest.main()
