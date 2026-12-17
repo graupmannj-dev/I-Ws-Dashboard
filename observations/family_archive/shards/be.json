@@ -1,5 +1,52 @@
 {
   "roots": {
+    "be050fe7b161449619999c7df6a4b4c78922ad54e9b38a202037c783fb150d2c": {
+      "information_root": "cbp_wait:cbp_wait:011502:2026-12-17:17:15:13",
+      "members": {
+        "beh:c1f5139e21b84a2894b62f3db59b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "us-border-port:011502",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c1f5139e21b84a2894b62f3db59b",
+          "information_root": "cbp_wait:cbp_wait:011502:2026-12-17:17:15:13",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "17:15:13",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Milltown"
+        }
+      }
+    },
     "be0da69e25e5f71889eb37ec8d94e3ee16d3b974c306fa802ac0bf961c420c41": {
       "information_root": "cbp_wait:cbp_wait:250401:2026-11-28:15:37:38",
       "members": {
@@ -242,6 +289,46 @@
           "source_updated_at": null,
           "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia id public article-edit activity (sampled)"
+        }
+      }
+    },
+    "be1b8c5f3408ee03c1aac08000f63f3a87007766687e9e41a033cef7cdcdd97d": {
+      "information_root": "coops:8638610:20261217T2206Z",
+      "members": {
+        "beh:e744fc5f3900a18f9c42f97eddcf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T22:06:00Z",
+          "first_observed_at": "2026-12-17T22:06:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e744fc5f3900a18f9c42f97eddcf",
+          "information_root": "coops:8638610:20261217T2206Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-17T22:06:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.217
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
         }
       }
     },

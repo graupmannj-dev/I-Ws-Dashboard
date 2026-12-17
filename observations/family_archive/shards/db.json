@@ -132,6 +132,53 @@
         }
       }
     },
+    "db080c123c90f625319cf095c50fc7dec1358ec13396f7568eb219b33f8facb5": {
+      "information_root": "cbp_wait:cbp_wait:260305:2026-12-17:14:15:14",
+      "members": {
+        "beh:3224db8f43997f2fd3180642f2e5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "us-border-port:260305",
+          "geography_label": "Naco",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3224db8f43997f2fd3180642f2e5",
+          "information_root": "cbp_wait:cbp_wait:260305:2026-12-17:14:15:14",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "14:15:14",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
     "db09e7b033ebd9c94d43b38962fcf96be25593e7829530fd86109353ad164141": {
       "information_root": "cbp_wait:cbp_wait:021201:2026-11-22:20:44:34",
       "members": {
@@ -209,6 +256,52 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country IL"
+        }
+      }
+    },
+    "db134305fe7a9f988c5db8fdccfedca983ece9d672e42a1f5d6d795d7116eeaf": {
+      "information_root": "ris_bgp:ris_bgp:AS1756:20261217T19",
+      "members": {
+        "beh:ed3882201cffb99fb12c5f8d3312": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "asn:1756",
+          "geography_label": "AS1756",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:ed3882201cffb99fb12c5f8d3312",
+          "information_root": "ris_bgp:ris_bgp:AS1756:20261217T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-17T19:00:00Z",
+            "target_asn": "AS1756",
+            "unit": "announcements",
+            "value": 19973,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS1756"
         }
       }
     },
@@ -1126,6 +1219,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-09T07%3A40%3A14&updatedTo=2026-12-11T07%3A40%3A14",
           "title": "PRJ_31300 - WCC Heat Network Software · Westminster City Council"
+        }
+      }
+    },
+    "db9aafbf7106c71b83fca1a669d95ea7927d383de9e5762831799e984e275819": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:GAP A LOW MOA:1209:traversed_between_samples:2026-12-17T18:39:41",
+      "members": {
+        "beh:b61175e0159c5c1879c9c8fac4cf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T22:14:12Z",
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:gap a low moa:1209",
+          "geography_label": "GAP A LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b61175e0159c5c1879c9c8fac4cf",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:GAP A LOW MOA:1209:traversed_between_samples:2026-12-17T18:39:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T22:14:12Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "GAP A LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in GAP A LOW MOA (Special use airspace)"
         }
       }
     },

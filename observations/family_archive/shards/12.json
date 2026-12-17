@@ -80,6 +80,50 @@
         }
       }
     },
+    "12175d6bd4e1999c905e052a138b27c204bdc0ff3d4bcc76a36e5567830c8b8b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:R-2501B:1401:traversed_between_samples:2026-12-17T20:10:28",
+      "members": {
+        "beh:be606dae23af177cbcf70c1e9e4e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T22:14:12Z",
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2501b:1401",
+          "geography_label": "R-2501B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:be606dae23af177cbcf70c1e9e4e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:R-2501B:1401:traversed_between_samples:2026-12-17T20:10:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T22:14:12Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2501B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in R-2501B (Special use airspace)"
+        }
+      }
+    },
     "121b3b673f159eebfcf8e8e4a755d15405f82432f35dce992b074ddcee3fb238": {
       "information_root": "cbp_wait:cbp_wait:090103:2026-12-05:02:52:28",
       "members": {
@@ -411,6 +455,45 @@
           "source_updated_at": null,
           "source_url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bgr.html",
           "title": "Bulgaria - Level 1: Exercise Normal Precautions"
+        }
+      }
+    },
+    "122d10748f86ce30b97f9e7505b85f0f52461b299561e3f3580d2989fd0afcdb": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:343255bc5202cbca2d025e1a30ce",
+      "members": {
+        "beh:af7127a863b452ed89cb9035bd6f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T21:15:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:af7127a863b452ed89cb9035bd6f",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:343255bc5202cbca2d025e1a30ce",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-17T21:15:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKU20261217004_alert.xml",
+          "title": "Thunderstorm This Morning in Kalimantan Utara"
         }
       }
     },

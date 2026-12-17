@@ -226,6 +226,81 @@
         }
       }
     },
+    "af1dec1607a2c1ec49d96c0c4599e999ac4ff7b083a897ae8a211ffc85011739": {
+      "information_root": "wiki_edits:wiki_edits:zh:20261217T22",
+      "members": {
+        "beh:21686c9bafc34f742fcdeba5174c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-17T22:13:58Z",
+          "first_observed_at": "2026-12-17T22:13:58+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:21686c9bafc34f742fcdeba5174c",
+          "information_root": "wiki_edits:wiki_edits:zh:20261217T22",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-17T22:13:58Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 374,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 17,
+                "title": "徐孝德"
+              },
+              {
+                "count": 14,
+                "title": "三山國王"
+              },
+              {
+                "count": 12,
+                "title": "王練"
+              },
+              {
+                "count": 10,
+                "title": "徐惠"
+              },
+              {
+                "count": 10,
+                "title": "臺灣最暢銷專輯列表"
+              },
+              {
+                "count": 9,
+                "title": "EP"
+              },
+              {
+                "count": 8,
+                "title": "圓山大飯店"
+              },
+              {
+                "count": 6,
+                "title": "新義安人物列表"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://zh.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia zh public article-edit activity (sampled)"
+        }
+      }
+    },
     "af1e94c165164e67e4ff05169a47a34d38d9ac21328ead1c11f196d6ab236f08": {
       "information_root": "cbp_wait:cbp_wait:230401:2026-11-28:11:39:14",
       "members": {
@@ -1937,6 +2012,52 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: RAM211B in W-102H (Special use airspace)"
+        }
+      }
+    },
+    "afe8c49f4f0973301e13f595292826b8389275be595aaa20d272b92c4b615dc4": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261217T19",
+      "members": {
+        "beh:18c4913ad2e68afbd8e501de2d70": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:18c4913ad2e68afbd8e501de2d70",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261217T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-17T19:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 7511,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
         }
       }
     },

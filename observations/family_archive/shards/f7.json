@@ -669,6 +669,53 @@
         }
       }
     },
+    "f74ffab62aedff2badad11b36158df4709a232c7bcf3557f53f0500cb7d1b226": {
+      "information_root": "cbp_wait:cbp_wait:250302:2026-12-17:14:15:13",
+      "members": {
+        "beh:1e298a307dfc8f27666603987cd3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "us-border-port:250302",
+          "geography_label": "Calexico",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:1e298a307dfc8f27666603987cd3",
+          "information_root": "cbp_wait:cbp_wait:250302:2026-12-17:14:15:13",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "14:15:13",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calexico / West"
+        }
+      }
+    },
     "f7554ec6de269d1bf84a709c9811c5f6d8299c87b700acb68d956e00964db29d": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb4c:115162-2026",
       "members": {
@@ -845,6 +892,52 @@
           "source_updated_at": null,
           "source_url": "https://maritime-executive.com/article/edt-offshore-orders-subsea-construction-vessel-from-zpmc",
           "title": "EDT Offshore Orders Subsea Construction Vessel From ZPMC"
+        }
+      }
+    },
+    "f769264bec1a8c1a742b534e0b5c521676fce63bfd22fa4dc20efaca113bc77e": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261217T19",
+      "members": {
+        "beh:44362a6fa0beba038e189dc6ccbd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:44362a6fa0beba038e189dc6ccbd",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261217T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-17T19:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 3456409,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
         }
       }
     },

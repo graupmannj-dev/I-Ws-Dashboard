@@ -908,6 +908,45 @@
         }
       }
     },
+    "6d4bc7e1dec364d27c1cdba5699a191d14fe835a28784c3713c8b13256b8caf3": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:3b9e44a97d82744b46a60e636bef",
+      "members": {
+        "beh:1494ee7ab3f487cdf7fbf3450f89": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T21:55:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1494ee7ab3f487cdf7fbf3450f89",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:3b9e44a97d82744b46a60e636bef",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-17T21:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CPT20261217001_alert.xml",
+          "title": "Thunderstorm This Morning in Papua Tengah"
+        }
+      }
+    },
     "6d4eca4362155098943314343a22396732b855a8ef1b042792452b4c9ca23bf3": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cdde:116343-2026",
       "members": {
@@ -1841,6 +1880,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa Port of Entry"
+        }
+      }
+    },
+    "6d807262372bba318ad806ffdffc7965c92e8045e25ac048e256a9b5b6d72fbe": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:LAKE PLACID NORTH MOA:166:traversed_between_samples:2026-12-17T18:00:28",
+      "members": {
+        "beh:863084d8138fba43e442e0501e09": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T22:14:12Z",
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:lake placid north moa:166",
+          "geography_label": "LAKE PLACID NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:863084d8138fba43e442e0501e09",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:LAKE PLACID NORTH MOA:166:traversed_between_samples:2026-12-17T18:00:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-17T22:14:12Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "LAKE PLACID NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ETA43",
+            "icao24": "010042",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: ETA43 in LAKE PLACID NORTH MOA (Special use airspace)"
         }
       }
     },

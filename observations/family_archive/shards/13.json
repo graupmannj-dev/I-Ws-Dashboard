@@ -1511,6 +1511,52 @@
         }
       }
     },
+    "139aade767976d8261dcf8ab627b1d3db1f46b63a7bc9a7a8ac05300dfb930c6": {
+      "information_root": "ris_bgp:ris_bgp:AS3263:20261217T19",
+      "members": {
+        "beh:eb6b64b1c2a9b6f88268a96f3132": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T22:16:36+00:00",
+          "geography_key": "asn:3263",
+          "geography_label": "AS3263",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:eb6b64b1c2a9b6f88268a96f3132",
+          "information_root": "ris_bgp:ris_bgp:AS3263:20261217T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-17T19:00:00Z",
+            "target_asn": "AS3263",
+            "unit": "announcements",
+            "value": 17,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3263"
+        }
+      }
+    },
     "139dadfcc15299bf3d34bf508d52ee72340d951eac5a3eeb228318ce8f1baa67": {
       "information_root": "wiki_edits:wiki_edits:es:20261124T13",
       "members": {
@@ -2395,6 +2441,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "13ecd3550f27640813917dfce9cd03d32000680dbb7cff930f2545d62630c02e": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:e1ac89ea47a8627b6f2f73aa437e",
+      "members": {
+        "beh:e59298e7033370d322afbb6029cf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T21:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e59298e7033370d322afbb6029cf",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:e1ac89ea47a8627b6f2f73aa437e",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-17T21:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CAH20261217009_alert.xml",
+          "title": "Thunderstorm Tonight in Aceh"
         }
       }
     },
