@@ -63,18 +63,30 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(() => document.querySelector('#caseDetail [data-trend-window="60"]')?.classList.contains("is-active"));
     assert.ok((await page.$$("#caseDetail svg.trend-svg")).length >= 1, "Expected SVG trend chart after 60d toggle");
 
-    // 2. Switch to Emergent & GDELT checks tab and verify global market/attention trends + backtest track record
+    // 2. Switch to Live signals & news checks tab and verify #hypWorkbenchPane actually hides (not overridden by display:grid)
+    assert.equal(await page.locator("#hypWorkbenchPane").isVisible(), true, "Expected Monitored situations pane visible initially");
     await page.click("#tabGlobalRadar");
     await page.waitForFunction(() => {
       const wb = document.getElementById("preNewsWorkbench");
       return wb && !wb.hidden && Boolean(wb.querySelector(".analytics-section"));
     });
+    assert.equal(await page.locator("#hypWorkbenchPane").isVisible(), false, "Expected Monitored situations pane hidden when Live signals tab is active");
+    assert.equal(await page.locator("#preNewsWorkbench").isVisible(), true, "Expected Live signals pane visible");
     const wbChecks = await page.evaluate(() => ({
       svgCount: document.querySelectorAll("#preNewsWorkbench svg.trend-svg").length,
       btCount: document.querySelectorAll("#preNewsWorkbench .bt-card").length,
     }));
     assert.ok(wbChecks.svgCount >= 1, `Expected SVG trend chart on workbench, got ${wbChecks.svgCount}`);
     assert.ok(wbChecks.btCount >= 1, `Expected historical backtest card on workbench, got ${wbChecks.btCount}`);
+    // Verify switching back to Monitored situations works on mobile viewport too
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.click("#tabWorkbench");
+    assert.equal(await page.locator("#hypWorkbenchPane").isVisible(), true, "Expected Monitored situations pane visible on mobile after switching back");
+    assert.equal(await page.locator("#preNewsWorkbench").isVisible(), false, "Expected Live signals pane hidden on mobile after switching back");
+    await page.click("#tabGlobalRadar");
+    assert.equal(await page.locator("#hypWorkbenchPane").isVisible(), false, "Expected Monitored situations pane hidden on mobile when Live signals tab clicked");
+    assert.equal(await page.locator("#preNewsWorkbench").isVisible(), true, "Expected Live signals pane visible on mobile");
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     // 3. Verify Atlas evidence family Signal Attribution & Trend SVG on a fresh page
     const atlasPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });

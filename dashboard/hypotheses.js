@@ -1350,7 +1350,7 @@ function caseScopedPreNewsSection(c){
   if(!claims.length&&!divs.length&&!osint.length){
     return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">0 matching alerts</span></summary>'+
       '<section class="case-scoped-radar"><header><h3>GDELT &amp; OSINT signals ('+escapeHtml(c.title||c.id)+')</h3>'+
-      '<button type="button" class="btn-ghost-small" data-open-radar="1">World radar →</button></header>'+
+      '<button type="button" class="btn-ghost-small" data-open-radar="1">Live signals &amp; news checks →</button></header>'+
       '<p class="muted">No matching surges or social clusters in this snapshot.</p></section></details>';
   }
   const listItems=[
@@ -1366,7 +1366,7 @@ function caseScopedPreNewsSection(c){
   ];
   return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">'+escapeHtml(listItems.length)+' matching signal(s)</span></summary>'+
     '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
-    '<button type="button" class="btn-ghost-small" data-open-radar="1">Open Global Pre-News Radar →</button></header>'+
+    '<button type="button" class="btn-ghost-small" data-open-radar="1">Live signals &amp; news checks →</button></header>'+
     '<ul class="provisional-list">'+listItems.join("")+'</ul></section></details>';
 }
 function refreshAchPanel(c){
@@ -1663,12 +1663,19 @@ function switchWorkspaceTab(tab){
   if(rdBtn){rdBtn.classList.toggle("active",activeTab==="radar");rdBtn.setAttribute("aria-selected",String(activeTab==="radar"));}
   if(wbPane)wbPane.hidden=activeTab!=="workbench";
   if(demo)demo.hidden=activeTab!=="workbench";
-  if(rdPane)rdPane.hidden=activeTab!=="radar"||(!preNewsData&&!trendData?.global_series?.length&&!backtestData?.episodes?.length);
+  if(rdPane)rdPane.hidden=activeTab!=="radar";
+  if(activeTab==="radar"&&rdPane&&!rdPane.innerHTML.trim())renderPreNewsWorkbench(preNewsData);
 }
 function renderPreNewsWorkbench(syn){
   preNewsData=syn||null;
   const host=$("preNewsWorkbench");
-  if(!host||!syn){if(host)host.hidden=true;return;}
+  if(!host)return;
+  if(!syn){
+    host.innerHTML='<div class="pre-news-head"><div><h2>Live signals &amp; news checks</h2></div></div>'+
+      '<p class="muted">No live signals or news checks available in this snapshot yet.</p>';
+    host.hidden=activeTab!=="radar";
+    return;
+  }
   const q=radarFilterText.trim().toLowerCase();
   const aor=window.CAIRN_PROFILE?.getActiveAor?.()||null;
   const matchQ=txt=>{
@@ -1691,7 +1698,12 @@ function renderPreNewsWorkbench(syn){
     rdBtn.textContent="Live signals & news checks ("+cnt+")";
   }
   const hasAny=(syn.emergent_hypotheses?.length||syn.narrative_checks?.length||syn.pre_news_divergences?.length||syn.osint_early_leads?.length||trendData?.global_series?.length||backtestData?.episodes?.length);
-  if(!hasAny){host.hidden=true;return;}
+  if(!hasAny){
+    host.innerHTML='<div class="pre-news-head"><div><h2>Live signals &amp; news checks</h2></div></div>'+
+      '<p class="muted">No live signals or news checks available in this snapshot yet.</p>';
+    host.hidden=activeTab!=="radar";
+    return;
+  }
   host.hidden=activeTab!=="radar";
   const renderList=(items,emptyMsg)=>items.length?'<ul class="provisional-list">'+items.map(it=>{
     const u=safeUrl(it.source_url);
@@ -1788,7 +1800,7 @@ function renderPreNewsWorkbench(syn){
     }).join("")+'</tbody></table></div>':'';
 
   const s=syn.summary||{};
-  host.innerHTML='<div class="pre-news-head"><div><h2>Emergent signals &amp; GDELT claim checks</h2></div>'+
+  host.innerHTML='<div class="pre-news-head"><div><h2>Live signals &amp; news checks</h2></div>'+
     '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
     '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter radar:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Country, corridor, GDELT or OSINT...">'+
     (radarFilterText?'<button type="button" class="btn-ghost-small" id="clearRadarFilterBtn">Clear</button>':"")+'</div>'+

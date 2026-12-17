@@ -587,7 +587,7 @@ function select(h,type="hotspot"){
       '<p><b>Next signpost:</b> '+safe(h.next)+'</p>'+
       (h.new_analyst_lead?'<p><b>Unreviewed OSINT lead:</b> '+safe(h.new_analyst_lead_summary)+'</p>':'')+
       frictionDetail+link+
-      '<a class="detail-hyp-link" href="hypotheses.html?id='+encodeURIComponent(h.id)+'">Open hypothesis workbench &amp; rate evidence →</a>'+
+      '<a class="detail-hyp-link" href="hypotheses.html?id='+encodeURIComponent(h.id)+'">Open in Hypotheses →</a>'+
       '<details class="meta-drill"><summary>Alternative explanation &amp; metadata</summary>'+
       '<p><b>Alternative:</b> '+safe(h.alternative)+'</p>'+
       '<p><b>Location precision:</b> '+safe(h.area)+' · '+safe(h.coordinate_precision)+'</p>'+
@@ -599,7 +599,7 @@ function select(h,type="hotspot"){
     panel.innerHTML='<div class="detail-top"><div><h3>'+safe(h.title)+'</h3><span class="severity-tag '+safe(h.severity||"low")+'">'+safe(h.tier_label||"Other signals")+'</span></div>'+
       '<button class="detail-close" aria-label="Close detail" type="button">×</button></div>'+
       '<p>'+safe(h.detail||"Unreviewed source observation.")+'</p>'+
-      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Check related signals →</a></div>'+
+      '<div class="detail-actions-row">'+source+' <a class="detail-hyp-link" href="'+radarHref+'">Live signals &amp; news checks →</a></div>'+
       '<details class="meta-drill"><summary>Metadata &amp; timestamps</summary>'+
       '<p><b>Category:</b> '+safe(humanTag(h.category||"Live signal"))+' · <b>Provider:</b> '+safe(humanTag(h.provider||"source"))+'</p>'+
       '<p><b>Observed:</b> '+safe(h.observed_at||"time not supplied")+' · <b>Geolocation:</b> '+safe(h.coordinate_precision||"Source-declared location")+'</p></details>';
@@ -1966,7 +1966,7 @@ function renderGlobeEventsList(){
   $("frictionBriefing").hidden=true;
   $("watchPanelTitle").firstChild.textContent="Live events ";
   $("watchDetailLink").href="behavior/";
-  $("watchDetailLink").textContent="Source status →";
+  $("watchDetailLink").textContent="Behavioral signals →";
   const evs=selectedGlobeEvents().slice();
   const rank={critical:0,active:1,high:2,watch:3,low:4};
   if(state.watchSort==="newest"||state.watchSort==="oldest"){
@@ -2351,7 +2351,7 @@ function renderExecutiveBrief(){
     '<span>'+activeCount+' Active</span> · <span>'+escCount+' Elevated</span>'+
     (preCount?' · <span>'+preCount+' Early leads</span>':'')+
     (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT</span>':'')+
-    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Live anomalies →</a></div>';
+    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Live signals &amp; news checks →</a></div>';
   host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const ev=topEvents[Number(btn.dataset.execIdx)];
