@@ -281,6 +281,50 @@
         }
       }
     },
+    "9b2d6dc2fa6793937e263816935c9f2e966bffef25314968c00ee1e61671ccb4": {
+      "information_root": "ripe:measurement:1001:20261217T15",
+      "members": {
+        "beh:88a3c3aa98b06823fa0be3257436": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "aggregate_ping_no_country_or_threat_attribution",
+          "collection_mode": "ripe",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T15:07:43+00:00",
+          "geography_key": "ripe-msm:1001",
+          "geography_label": "K-root public ping aggregate",
+          "geography_precision": "not_country_or_incident_location",
+          "id": "beh:88a3c3aa98b06823fa0be3257436",
+          "information_root": "ripe:measurement:1001:20261217T15",
+          "origin": "behavioral_registry",
+          "provider": "ripe",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "network_aggregate_monitoring",
+          "source_family": "internet_reachability",
+          "source_kind": "aggregate_public_network_ping",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "cohort_comparable_to_prior_snapshots": false,
+            "failed_or_invalid_rtt_count": 392,
+            "individual_probe_records_published": false,
+            "measurement_id": 1001,
+            "name": "sample_median_ping_rtt",
+            "sampled_probe_count": 13838,
+            "unit": "ms",
+            "valid_rtt_count": 13446,
+            "value": 19.795
+          },
+          "source_scope": "RIPE Atlas built-in K-root ping #1001, global public-probe aggregate; not country coverage",
+          "source_updated_at": null,
+          "source_url": "https://atlas.ripe.net/measurements/1001/",
+          "title": "RIPE Atlas K-root public probe aggregate (13446 usable measurements)"
+        }
+      }
+    },
     "9b3599d98561ba6a34a58fc372ea1d0626698cd0f1e9a90ee8e6c04a35c8d585": {
       "information_root": "cbp_wait:cbp_wait:250501:2026-12-02:18:31:20",
       "members": {
@@ -1720,6 +1764,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Los Indios"
+        }
+      }
+    },
+    "9be0e77016a34c266afb53ae5b8ad1bf768f05479d95c1e376bc87d821cd347c": {
+      "information_root": "cbp_wait:cbp_wait:380102:2026-12-17:09:58:28",
+      "members": {
+        "beh:db6e8432822d8a432a3490e8b280": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T15:07:43+00:00",
+          "geography_key": "us-border-port:380102",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:db6e8432822d8a432a3490e8b280",
+          "information_root": "cbp_wait:cbp_wait:380102:2026-12-17:09:58:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 5,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 am EST",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "09:58:28",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Gordie Howe International Bridge"
         }
       }
     },

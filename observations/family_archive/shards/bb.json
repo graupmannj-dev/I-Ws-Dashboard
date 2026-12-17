@@ -1005,6 +1005,53 @@
         }
       }
     },
+    "bb4b18a02a7f85459a068665e7786f3de8396a657aa790163b2b9a76d3cdeefd": {
+      "information_root": "cbp_wait:cbp_wait:010601:2026-12-17:09:58:28",
+      "members": {
+        "beh:16c23ab81118f8a4dbf422dad346": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T15:07:43+00:00",
+          "geography_key": "us-border-port:010601",
+          "geography_label": "Houlton",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:16c23ab81118f8a4dbf422dad346",
+          "information_root": "cbp_wait:cbp_wait:010601:2026-12-17:09:58:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 am EST",
+            "reported_local_date": "12/17/2026",
+            "reported_local_time": "09:58:28",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 3
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Houlton"
+        }
+      }
+    },
     "bb5bdd8bffc6be257dd6f1b826db00d5c269c281ca17bcd08a7d3d0aca49c5e6": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:CONDOR 1 MOA:88:exited:2026-12-12T13:10:00",
       "members": {
@@ -1359,6 +1406,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-02T15%3A01%3A47&updatedTo=2026-12-04T15%3A01%3A47",
           "title": "The Provision of Town Planning Legal Advice Services · Frimley Health NHS Foundation Trust"
+        }
+      }
+    },
+    "bb80202a346f563654fe273c01f857d752f766d3a15dec78d8135c3c12b59e83": {
+      "information_root": "ris_bgp:ris_bgp:AS1756:20261217T11",
+      "members": {
+        "beh:b0fcdded54061b69400bbda6cc7f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-17T15:07:43+00:00",
+          "geography_key": "asn:1756",
+          "geography_label": "AS1756",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b0fcdded54061b69400bbda6cc7f",
+          "information_root": "ris_bgp:ris_bgp:AS1756:20261217T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-17T11:00:00Z",
+            "target_asn": "AS1756",
+            "unit": "announcements",
+            "value": 4727,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS1756"
         }
       }
     },
