@@ -1760,7 +1760,7 @@
       "</div>" +
       '<div class="cairn-footer-links">' +
       '<button type="button" class="cairn-footer-link" id="cairnFooterPrivacyBtn" data-cairn-open="traffic">Traffic &amp; Privacy</button>' +
-      '<a href="rollup.html" class="cairn-footer-link">Sunday Roll-Up</a>' +
+      '<a href="rollup.html" class="cairn-footer-link">Weekly Roll-Up</a>' +
       '<a href="feed.xml" class="cairn-footer-link" target="_blank" rel="noopener noreferrer">RSS</a>' +
       "</div>";
     document.body.appendChild(footer);
