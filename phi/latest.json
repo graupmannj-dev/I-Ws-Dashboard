@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-17T18:16:17.743471Z",
-  "source_build_generated_at": "2026-12-17T18:04:40+00:00",
+  "generated_at": "2026-12-17T18:29:45.595348Z",
+  "source_build_generated_at": "2026-12-17T18:19:09+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -202,7 +202,7 @@
         }
       ],
       "input_sha256": "a3541bc1ef9ea507f884f59740cc80e5be4823b34b2abcd8602119f00feab620",
-      "model_generated_at": "2026-12-17T18:06:08.651247Z",
+      "model_generated_at": "2026-12-17T18:23:06.978654Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
@@ -339,269 +339,14 @@
       "cache_status": "reused_exact_input"
     },
     "afpak": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The FCDO's travel advisories against all travel within 10 miles of the Pakistan-Afghanistan border suggest a heightened security concern, possibly due to cross-border tensions or insurgent activities.",
-          "discriminator": "An independent verification step would be to check the current status of the Grand Trunk highway and the Kartarpur Corridor, as well as any recent incidents reported by neutral sources such as international news agencies or human rights organizations."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The advisories against travel within 5 miles of the Pakistan-India border, with exceptions for the Wagah border ceremony and the Kartarpur Corridor, indicate a focus on protecting citizens from potential cross-border insurgent actions or conflicts.",
-          "discriminator": "An independent verification step would be to monitor the frequency and nature of cross-border incidents reported by neutral sources, as well as any official statements from the Pakistani government regarding security measures along the border."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "transport_or_unclassified_error",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "beh:744cf7685033ec8cec9a2341fa6a",
-          "observation": "The GPSJam interference data suggests a high level of GNSS jamming activity along the Afghanistan-Pakistan border, which could be indicative of cross-border military actions or insurgent activities that disrupt navigation systems.",
-          "verification_step": "Cross-reference the GNSS interference data with reports of military engagements or insurgent activities in the region from neutral sources.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:c5448a57772a0ed078c057d9a374",
-          "observation": "The GPSJam interference data along the Afghanistan-Pakistan border corridor indicates a significant level of GNSS jamming, which could be related to cross-border security concerns.",
-          "verification_step": "Compare the GNSS interference data with independent reports of border security incidents or military engagements in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "observation": "The protective notice for Afghanistan suggests a high level of concern for travelers, which could be due to cross-border tensions or insurgent activities.",
-          "verification_step": "Review recent travel advisories and incident reports from neutral sources to assess the current security situation in Afghanistan.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
-          "observation": "The dossier on border mortar and drone strike accusations implies a history of cross-border military engagements, which could be a factor in the travel advisories.",
-          "verification_step": "Investigate the validity of the accusations and the frequency of such incidents through independent sources.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 2,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
-          "family_title": "Border mortar and drone strike accusations",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
-              "title": "Border mortar and drone strike accusations",
-              "provider": "CFR Global Conflict Tracker",
-              "first_observed_at": "2026-10-29"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:ad91751fcec87bbd7b0bea0d",
-          "family_title": "Emergency rule in Khyber Pakhtunkhwa",
-          "family_mechanism": "Institutional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
-              "title": "Emergency rule in Khyber Pakhtunkhwa",
-              "provider": "CFR Global Conflict Tracker",
-              "first_observed_at": "2026-10-11"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:744cf7685033ec8cec9a2341fa6a",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (71 active hexes)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-15",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (71 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-16T18:06:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:c5448a57772a0ed078c057d9a374",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (47 active hexes)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-16",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (47 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "family_title": "Afghanistan - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
-              "title": "Afghanistan - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:3ef0335aa391a59c3ad47c1f55f9",
-          "family_title": "Pakistan",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gov.uk/foreign-travel-advice/pakistan",
-              "title": "Pakistan",
-              "provider": "official",
-              "first_observed_at": "2026-11-18T20:34:35Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:f484cbeac74a33ff4c3f2c3b25ac",
-          "family_title": "Pakistan - Level 3: Reconsider Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
-              "title": "Pakistan - Level 3: Reconsider Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:ed99e8f69123dbc505b4",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (47 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-16",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (47 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:5812d991c6d9272e32e9",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (71 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-15",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (71 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-16T18:06:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:90a977e22f66a70e68b2",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 8.5% bad aircraft (64 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-14",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 8.5% bad aircraft (64 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-15T15:32:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:c3a2db238b4b05c623b3",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.7% bad aircraft (63 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-13",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.7% bad aircraft (63 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-14T19:40:35Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:de73100dfa604e6f2185",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.8% bad aircraft (52 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-12",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.8% bad aircraft (52 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-13T09:12:34Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:4e3264eab03b571b2a97",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 9.1% bad aircraft (59 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-11",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 9.1% bad aircraft (59 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-12T02:39:38Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:04e03336c51d0b1560d4",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-10",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.9% bad aircraft (60 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-11T07:43:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
       "input_sha256": "c16549850bafebaf5931c1fe0634815a3155da021156c60e6f9e201977bff3cc",
-      "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "fresh_inference"
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -755,7 +500,7 @@
       ],
       "input_sha256": "42dcb52b28c56712a82d32901af2ecaabbe492b2ebef3f4e64e8245a6f55b00e",
       "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "thailand_cambodia": {
       "status": "provisional_complete",
@@ -1297,7 +1042,7 @@
       ],
       "input_sha256": "ba632d24786f86e1784eac0dc52b4a4ddf5a0e9996d60e6bc0fe855df91427dd",
       "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -1649,7 +1394,7 @@
       ],
       "input_sha256": "91d0a1fb6fb55b4efc5b82b560d066c522b73231a0bf8c68b1d1bc440fb93a1f",
       "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -2061,344 +1806,17 @@
       ],
       "input_sha256": "b2d393e51082876e7898820de59501c6174a1f4fb60eec0073dcb8a4d79afec6",
       "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "korea": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The situation in South Korea is experiencing disruptions due to escalations in the Middle East, affecting air travel and causing flight cancellations and delays.",
-          "discriminator": "Monitor flight schedules and airspace closures in South Korea to see if there is a correlation with events in the Middle East."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The disruptions in South Korea's airspace may not be directly related to Middle Eastern conflicts but could be due to other factors such as testing or political coercion.",
-          "discriminator": "Investigate if there are any other plausible causes for the airspace disruptions, such as domestic political events or unrelated technical issues."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "transport_or_unclassified_error",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "beh:44d67104b06bbd49de5b0b001556",
-          "observation": "There is a reported 0.5% bad aircraft GPSJam in the Korean Peninsula / DMZ corridor, which could indicate GNSS interference potentially related to the Middle East conflict.",
-          "verification_step": "Check for GNSS interference reports in the Korean Peninsula / DMZ corridor and correlate with Middle Eastern conflict events.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:967cd1898d27c2ecc8d64807d881",
-          "observation": "There is a reported 0.1% bad aircraft GPSJam in the Korean Peninsula / DMZ corridor, which could indicate GNSS interference potentially related to the Middle East conflict.",
-          "verification_step": "Check for GNSS interference reports in the Korean Peninsula / DMZ corridor and correlate with Middle Eastern conflict events.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:06f9727b491cc1a7afe3",
-          "observation": "There is a case-linked history of GPSJam in the Korean Peninsula / DMZ corridor, which could indicate a pattern of GNSS interference potentially related to the Middle East conflict.",
-          "verification_step": "Review the case-linked history for patterns of GNSS interference and correlate with Middle Eastern conflict events.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:bcb41d61de2611a74026",
-          "observation": "There is a case-linked history of GPSJam in the Korean Peninsula / DMZ corridor, which could indicate a pattern of GNSS interference potentially related to the Middle East conflict.",
-          "verification_step": "Review the case-linked history for patterns of GNSS interference and correlate with Middle Eastern conflict events.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:c3a7a8464ef4f0c06ad1",
-          "observation": "There is a case-linked history of GPSJam in the Korean Peninsula / DMZ corridor, which could indicate a pattern of GNSS interference potentially related to the Middle East conflict.",
-          "verification_step": "Review the case-linked history for patterns of GNSS interference and correlate with Middle Eastern conflict events.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:099584c782d6318a83638d3767c7",
-          "observation": "South Korea is currently at Level 1: Exercise Normal Precautions, which may indicate a general awareness of potential disruptions but not necessarily a direct link to Middle Eastern conflicts.",
-          "verification_step": "Monitor South Korea's protective notices and assess if there are any specific mentions of Middle Eastern conflicts as a cause for the Level 1 precautions.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 2,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:1bffb3f7c49edb6fa702cf72",
-          "family_title": "Multiple weapons launches in one month",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/asia-pacific/north-korea-fires-unidentified-projectile-toward-sea-off-its-east-coast-seoul-2026-11-04/",
-              "title": "Multiple weapons launches in one month",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-04"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:776989f625c911f18072",
-          "family_title": "ECB FX USD/KRW +0.74% on 2026-12-16 (+1.98σ) — South Korea",
-          "family_mechanism": "currency_stress",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://www.frankfurter.app/",
-              "title": "ECB FX USD/KRW +0.74% on 2026-12-16 (+1.98σ) — South Korea",
-              "provider": "fx_stress",
-              "first_observed_at": "2026-12-17T14:28:18+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:e487721c68a85ab42b35",
-          "family_title": "UK-South Korea Permanent Magnet Recycling and Critical Minerals Opportunities Scoping Report for British Embassy Seoul · Foreign, Commonwealth and Development Office",
-          "family_mechanism": "public_procurement",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T10%3A03%3A34&updatedTo=2026-12-17T10%3A03%3A34",
-              "title": "UK-South Korea Permanent Magnet Recycling and Critical Minerals Opportunities Scoping Report for British Embassy Seoul · Foreign, Commonwealth and Development Office",
-              "provider": "uk_tenders",
-              "first_observed_at": "2026-12-17T04:06:15+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:44d67104b06bbd49de5b0b001556",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.5% bad aircraft (0 active hexes)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-15",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.5% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-16T18:06:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:967cd1898d27c2ecc8d64807d881",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.1% bad aircraft (0 active hexes)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-16",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.1% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:fadb770e3fb38d3f596911346a38",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
-          "family_mechanism": "internet_routing",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4766",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-17T18:00:43Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:052579e88488ff8f251db7cda0ff",
-          "family_title": "North Korea - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.prk.html",
-              "title": "North Korea - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:099584c782d6318a83638d3767c7",
-          "family_title": "South Korea - Level 1: Exercise Normal Precautions",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kor.html",
-              "title": "South Korea - Level 1: Exercise Normal Precautions",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:9dd7ac6a8944bf75ce9ac955b60f",
-          "family_title": "South Korea",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gov.uk/foreign-travel-advice/south-korea",
-              "title": "South Korea",
-              "provider": "official",
-              "first_observed_at": "2026-12-09T11:28:17Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:d8948957b508bb352a5b966ee035",
-          "family_title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Panmunjom",
-              "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f410465482cce65e1736",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4766",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-17T18:00:43Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f9d732d09a07e979b375",
-          "family_title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Panmunjom",
-              "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:c3a7a8464ef4f0c06ad1",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.1% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-16",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.1% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:7babee37c6e65c9b7a8d",
-          "family_title": "ECB FX USD/KRW +0.74% on 2026-12-16 (+1.98σ) — South Korea",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://www.frankfurter.app/",
-              "title": "ECB FX USD/KRW +0.74% on 2026-12-16 (+1.98σ) — South Korea",
-              "provider": "fx_stress",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:cff689322b9a913f6be7",
-          "family_title": "UK-South Korea Permanent Magnet Recycling and Critical Minerals Opportunities Scoping Report for British Embassy Seoul · Foreign, Commonwealth and Development Office",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T10%3A03%3A34&updatedTo=2026-12-17T10%3A03%3A34",
-              "title": "UK-South Korea Permanent Magnet Recycling and Critical Minerals Opportunities Scoping Report for British Embassy Seoul · Foreign, Commonwealth and Development Office",
-              "provider": "uk_tenders",
-              "first_observed_at": "2026-12-17T04:06:15Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:06f9727b491cc1a7afe3",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.5% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-15",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.5% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-16T18:06:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:b7d94feb9c985aef27c8",
-          "family_title": "IODA detected connectivity anomaly: country KP",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country KP",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-15T17:01:44Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:bcb41d61de2611a74026",
-          "family_title": "GPSJam Korean Peninsula / DMZ corridor: 0.5% bad aircraft (0 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-14",
-              "title": "GPSJam Korean Peninsula / DMZ corridor: 0.5% bad aircraft (0 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-15T15:32:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
       "input_sha256": "8937c3b6f835378cc85b82e0358e23b0c12b882e5859e3ea2163be8ff18b00cb",
-      "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "fresh_inference"
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "provisional_complete",
@@ -2539,8 +1957,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 3,
-    "new_provisional": 7,
-    "failed": 0
+    "reused": 7,
+    "new_provisional": 1,
+    "failed": 2
   }
 }
