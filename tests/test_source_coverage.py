@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from dashboard.source_coverage import SCHEMA, CATALOG, build
+from dashboard.source_coverage import SCHEMA, CATALOG, PLAIN_DESCRIPTIONS, build
 from dashboard.build_atlas import generate
 
 def registry():
@@ -40,6 +40,10 @@ class CoverageTests(unittest.TestCase):
                             for r in result["country_jurisdictions"]))
         self.assertTrue(all(not r["supports_absence_of_threat_inference"]
                             for r in result["sources"]))
+        for mode in CATALOG:
+            self.assertIn(mode, PLAIN_DESCRIPTIONS)
+            self.assertTrue(sources[mode]["plain_name"])
+            self.assertTrue(sources[mode]["what_it_is"])
 
     def test_missing_data_and_bounded_zero_never_become_negative_evidence(self):
         x={r["mode"]:r for r in build(registry())["sources"]}
