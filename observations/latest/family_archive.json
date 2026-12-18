@@ -2,7 +2,7 @@
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
   "automatic_topic_count_total": 463,
-  "automatic_topic_document_count_total": 1699,
+  "automatic_topic_document_count_total": 1700,
   "automatic_topic_index": {
     "assignment_explanations": {
       "001270c5342109a3f0cd8e43cdee": {
@@ -1695,6 +1695,20 @@
           "ooni",
           "probe"
         ],
+        "subject_geography_compatible": true
+      },
+      "2eea8128a4c71c5338492aa50487": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 1,
+        "method": "legacy_sparse_v1",
+        "raw_text_similarity": 1.0,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 1.0,
+        "shared_activity_roles": [],
+        "shared_named_subjects": [],
+        "shared_subject_terms": [],
         "subject_geography_compatible": true
       },
       "2f157b9fc355208bca6badd3e20e": {
@@ -9708,6 +9722,7 @@
       "2e14188fb7c167a2646c971ad6e1": "family:ba0c658b416ccf7adc8f",
       "2e1b42b2ee2d4c0de0e940b70973": "family:499b9429268df66b41fc",
       "2e8d042f3cc1cf965643849360ab": "family:393d346fab839b1bd015",
+      "2eea8128a4c71c5338492aa50487": "family:4a74151c52e2831471b2",
       "2f157b9fc355208bca6badd3e20e": "family:d68041ed47c614dc4621",
       "2f4c775c8559f25ddda6b80d9d6f": "family:1d7eab8010a53db9f79e",
       "308f7ba36c7b214a2b1e66b1c72f": "family:31417a4fac1df87ce0c4",
@@ -11433,8 +11448,8 @@
       },
       "family:4a74151c52e2831471b2": {
         "first_document_at": "2026-11-19T04:29:20+00:00",
-        "last_document_at": "2026-12-12T09:27:20+00:00",
-        "matched_document_count": 4,
+        "last_document_at": "2026-12-18T02:10:20+00:00",
+        "matched_document_count": 5,
         "seed": {
           "domain": "network",
           "geo": [
@@ -14258,17 +14273,45 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 1699,
+    "total_document_assignments": 1700,
     "total_stable_topics": 463
   },
-  "generated_at": "2026-12-17T23:32:35.869463+00:00",
+  "generated_at": "2026-12-18T02:10:29.188468+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 0,
+  "new_records_added": 1,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 15751,
+  "record_count_total": 15752,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "measurement_no_attribution",
+      "collection_mode": "ioda",
+      "direct_measurement": true,
+      "event_at": "2026-12-17T22:50:00Z",
+      "first_observed_at": "2026-12-18T02:10:20+00:00",
+      "geography_key": "country:AO",
+      "geography_label": "AO",
+      "geography_precision": "provider_reported_country",
+      "id": "beh:2f356550ca22fc0d047af2fb067b",
+      "information_root": "ioda:f979da7ca5a91e910e079d1f",
+      "origin": "behavioral_registry",
+      "provider": "ioda",
+      "published_at": null,
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "internet_reachability",
+      "source_kind": "outage_event",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "title": "IODA detected connectivity anomaly: country AO"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -199877,71 +199920,29 @@
       "source_updated_at": null,
       "source_url": "https://bwt.cbp.gov/api/waittimes",
       "title": "CBP estimated commercial border wait — Houlton"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
-      "collection_mode": "cbp_wait",
-      "direct_measurement": false,
-      "event_at": null,
-      "first_observed_at": "2026-12-09T05:57:21+00:00",
-      "geography_key": "us-border-port:300402",
-      "geography_label": "Blaine",
-      "geography_precision": "published_crossing_not_event_location",
-      "id": "beh:6a2c1227d07716fe5d6d19022e5e",
-      "information_root": "cbp_wait:cbp_wait:300402:2026-12-08:21:54:33",
-      "origin": "behavioral_registry",
-      "provider": "cbp_wait",
-      "published_at": null,
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "government_border_wait_estimate",
-      "source_family": "border_transport_delay",
-      "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
-      "source_measurement": {
-        "baseline_status": "not_calibrated",
-        "lane_status": "N/A",
-        "lanes_open": null,
-        "name": "published_commercial_standard_lane_wait",
-        "not_a_vehicle_throughput_measurement": true,
-        "port_status": "Open",
-        "reported_lane_clock": "",
-        "reported_local_date": "12/8/2026",
-        "reported_local_time": "21:54:33",
-        "source_declared_border": "Canadian Border",
-        "source_timezone_resolved": false,
-        "unit": "minutes",
-        "value": null
-      },
-      "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
-      "source_updated_at": null,
-      "source_url": "https://bwt.cbp.gov/api/waittimes",
-      "title": "CBP estimated commercial border wait — Blaine / Peace Arch"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 15751,
+  "root_count_total": 15752,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
       "age_hours": 0.0,
-      "checked_at": "2026-12-17T23:02:34Z",
+      "checked_at": "2026-12-18T02:10:20Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "amsa",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-17T23:02:34Z",
+      "snapshot_at": "2026-12-18T02:10:20Z",
       "source_scope": "AMSA NAVAREA X only",
       "status": "current",
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -199953,7 +199954,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -199965,7 +199966,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -199977,7 +199978,7 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 8.56,
+      "age_hours": 11.69,
       "checked_at": "2026-12-17T14:29:03Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -199989,7 +199990,7 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200001,7 +200002,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200013,7 +200014,7 @@
       "truncated_or_partial": true
     },
     "fx_stress": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200025,7 +200026,7 @@
       "truncated_or_partial": true
     },
     "gdacs": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200037,7 +200038,7 @@
       "truncated_or_partial": true
     },
     "gpsjam": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200049,7 +200050,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200061,7 +200062,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200074,36 +200075,36 @@
     },
     "ioda": {
       "age_hours": 0.0,
-      "checked_at": "2026-12-17T23:02:34Z",
+      "checked_at": "2026-12-18T02:10:20Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "ioda",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-17T23:02:34Z",
+      "snapshot_at": "2026-12-18T02:10:20Z",
       "source_scope": "IODA country events (first 100 of first page, 4-hour query)",
       "status": "current",
       "truncated_or_partial": false
     },
     "live_airspace": {
       "age_hours": 0.01,
-      "checked_at": "2026-12-17T23:02:07Z",
+      "checked_at": "2026-12-18T02:10:00Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
       "mode": "live_airspace",
       "provider_status": "partial",
-      "snapshot_at": "2026-12-17T23:02:07Z",
+      "snapshot_at": "2026-12-18T02:10:00Z",
       "source_scope": "FAA temporary flight restrictions: United States only",
       "status": "current_partial",
       "truncated_or_partial": true
     },
     "live_maritime": {
       "age_hours": 0.01,
-      "checked_at": "2026-12-17T23:02:07Z",
+      "checked_at": "2026-12-18T02:10:00Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "live_maritime",
       "provider_status": "snapshot",
-      "snapshot_at": "2026-12-17T23:02:07Z",
+      "snapshot_at": "2026-12-18T02:10:00Z",
       "source_scope": "Danish Maritime Authority Niord notices: regional Baltic/North Sea",
       "status": "current",
       "truncated_or_partial": false
@@ -200114,13 +200115,13 @@
       "missingness": "not_measured_not_zero",
       "mode": "nga",
       "provider_status": "unavailable",
-      "snapshot_at": "2026-12-17T23:02:34Z",
+      "snapshot_at": "2026-12-18T02:10:20Z",
       "source_scope": "NGA active broadcast warnings; provider availability varies",
       "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200132,7 +200133,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 0.91,
+      "age_hours": 4.04,
       "checked_at": "2026-12-17T22:08:06Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -200144,7 +200145,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200156,7 +200157,7 @@
       "truncated_or_partial": true
     },
     "ooni": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200168,7 +200169,7 @@
       "truncated_or_partial": true
     },
     "phantom_airspace": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200180,7 +200181,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -200192,7 +200193,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200204,7 +200205,7 @@
       "truncated_or_partial": true
     },
     "saws_za": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200216,7 +200217,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200228,7 +200229,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -200240,7 +200241,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200252,7 +200253,7 @@
       "truncated_or_partial": true
     },
     "uk_tenders": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200264,7 +200265,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200276,7 +200277,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -200288,7 +200289,7 @@
       "truncated_or_partial": false
     },
     "voidly_censorship": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200300,7 +200301,7 @@
       "truncated_or_partial": true
     },
     "watchlist": {
-      "age_hours": 0.91,
+      "age_hours": 4.04,
       "checked_at": "2026-12-17T22:08:07Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200312,7 +200313,7 @@
       "truncated_or_partial": true
     },
     "wiki_chokepoint_revs": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -200324,7 +200325,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 0.81,
+      "age_hours": 3.94,
       "checked_at": "2026-12-17T22:14:12Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
