@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-18T14:17:45.774870Z",
-  "source_build_generated_at": "2026-12-18T14:04:42+00:00",
+  "generated_at": "2026-12-18T19:27:20.203306Z",
+  "source_build_generated_at": "2026-12-18T19:13:35+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -165,7 +165,7 @@
       ],
       "input_sha256": "e88ac92ed01bf1683a9d5fa22c2801e14847197e27091806b0308def48635270",
       "model_generated_at": "2026-12-18T14:06:15.336916Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "afpak": {
       "status": "model_or_validation_failed",
@@ -328,8 +328,8 @@
         }
       ],
       "input_sha256": "42dcb52b28c56712a82d32901af2ecaabbe492b2ebef3f4e64e8245a6f55b00e",
-      "model_generated_at": "2026-12-17T18:06:08.651247Z",
-      "cache_status": "reused_exact_input"
+      "model_generated_at": "2026-12-18T19:14:38.017781Z",
+      "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
       "status": "provisional_complete",
@@ -443,8 +443,8 @@
         }
       ],
       "input_sha256": "65da750abc44c8699703bf531ac641c639013fadf92384a93705427902d5485a",
-      "model_generated_at": "2026-12-17T14:30:51.152957Z",
-      "cache_status": "reused_exact_input"
+      "model_generated_at": "2026-12-18T19:14:38.017781Z",
+      "cache_status": "fresh_inference"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -579,21 +579,6 @@
               "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.1% of flights affected (113 areas)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:89e25fecd896db79fa22cc94e02e",
-          "family_title": "IODA detected connectivity anomaly: country DE",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country DE",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-18T08:06:41Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -764,6 +749,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:50f8763548b8cb87abb748b3e702",
+          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
+              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:3aa417457b8df54a6e47",
           "family_title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -854,325 +854,19 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "190a39e15e36893b4b551b34d0111d333a37eb4071781284b7518c5fa8101da5",
-      "model_generated_at": "2026-12-18T13:08:24.757980Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "fa1c03dd4db901426334293ba37b158d5eaba49503374264d51aaaadade22361",
+      "model_generated_at": "2026-12-18T19:14:38.017781Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The interception of Iranian air strikes by Bahrain and Kuwait suggests a potential escalation in the ongoing armed conflict.",
-          "discriminator": "An observable independent verification step would be to monitor for an increase in the frequency and intensity of Iranian air strikes in the region following the reported interceptions."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The reported interceptions could be part of a deterrent reinforcement strategy or localized strikes without indicating a new theater-wide campaign.",
-          "discriminator": "An observable independent verification step would be to analyze the strategic objectives and patterns of Iranian air strikes to determine if they align with a broader campaign or are isolated incidents."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "invalid_evidence_key",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "family:f6a997229fdfe081cc7b",
-          "observation": "Bahrain and Kuwait confirmed on Wednesday morning that they had intercepted more Iranian air strikes.",
-          "verification_step": "Monitor subsequent Iranian air strikes for escalation or pattern consistency.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:214afd8c24cbfdc65630",
-          "observation": "RIPE RIS sampled BGP announcements: AS1756",
-          "verification_step": "Analyze BGP announcements for changes in routing that may indicate strategic shifts in Iranian air strike patterns.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:6c80fc24f13612a7623f",
-          "observation": "RIPE RIS sampled BGP announcements: AS3263",
-          "verification_step": "Investigate any correlation between BGP routing changes and Iranian air strike activities.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 2,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:c4b3a74180546386bff8a645",
-          "family_title": "Iranian proposal via Qatar",
-          "family_mechanism": "Diplomatic",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/middle-east/iran-sent-nuclear-proposal-us-via-qatar-senior-iranian-official-tells-reuters-2026-11-05/",
-              "title": "Iranian proposal via Qatar",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-05"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "family_title": "Warnings to partners and force reinforcement",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://apnews.com/article/c7df622f1e87de6035173be8fb8c4add",
-              "title": "Warnings to partners and force reinforcement",
-              "provider": "AP",
-              "first_observed_at": "2026-10-28"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:f6a997229fdfe081cc7b",
-          "family_title": "Bahrain · iran / attack",
-          "family_mechanism": "commercial_media, media_mention, source_observation",
-          "source_health": "stale_or_unavailable",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/middle-east/oman-iran-foreign-ministers-discuss-safeguarding-maritime-corridors-2026-11-17/",
-              "title": "Bahrain reports intercepting new Iranian drone attack directed at Sheikh Isa base",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-17T11:28:00+00:00"
-            },
-            {
-              "url": "https://www.arnnewscentre.ae/en/news/international/bahrain-kuwait-intercept-more-iranian-air-strikes/",
-              "title": "Bahrain reports additional Iranian aerial attacks and defensive interceptions on November 18",
-              "provider": "Bahrain Defence Force via ARN News Centre",
-              "first_observed_at": "2026-11-18T04:38:39+00:00"
-            },
-            {
-              "url": "https://www.reuters.com/world/middle-east/bahrain-warns-residents-potential-threat-iran-conflict-persists-2026-11-21/",
-              "title": "Bahrain reports Iranian attack caused fire at civilian industrial facility",
-              "provider": "Bahrain Ministry of Interior (reported by Reuters)",
-              "first_observed_at": "2026-11-21T22:40:03+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:29f8912531a49d78ad2d",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-18T13:02:28+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:14586f2de00b2c8a2c0b76a1ec7d",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 3.7% of flights affected (15 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-16",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 3.7% of flights affected (15 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:c7237ffb012ae314328021701a9b",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 8.8% of flights affected (79 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-17",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 8.8% of flights affected (79 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:f92860f1585375b87635a5d9cfb4",
-          "family_title": "IODA detected connectivity anomaly: country IL",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country IL",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-17T23:02:34Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:1ff29b6dade8b736bac0cdc2544a",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
-          "family_mechanism": "internet_routing",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3263",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:f1cc6f3d9ba969a8d72922ce44ce",
-          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
-          "family_mechanism": "internet_routing",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS1756",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "family_title": "U.S.–Iran Hormuz agreement by December 31",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-december-31",
-              "title": "U.S.–Iran Hormuz agreement by December 31",
-              "provider": "polymarket",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:48b076aabceb5bcc39a68615eb2e",
-          "family_title": "U.S. ground invasion of Iran by end-2026",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://manifold.markets/cash/will-the-us-invade-iran-before-the-zs06u6hptc",
-              "title": "U.S. ground invasion of Iran by end-2026",
-              "provider": "manifold",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "family_title": "U.S.–Iran Hormuz agreement by November 30",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30",
-              "title": "U.S.–Iran Hormuz agreement by November 30",
-              "provider": "polymarket",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:fb2f15d9335def051b64d99c8f39",
-          "family_title": "Iran - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
-              "title": "Iran - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:214afd8c24cbfdc65630",
-          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS1756",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:642142630ad92385a4d3",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:bb47b2fc15c9408b085a",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 8.8% of flights affected (79 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-17",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 8.8% of flights affected (79 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:6c80fc24f13612a7623f",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3263",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
       "input_sha256": "5a17dca1621a273aa1f5402f6fdaf719d7e3a10e7c9ca1b6efcef711ce5f0969",
-      "model_generated_at": "2026-12-18T14:06:15.336916Z",
-      "cache_status": "fresh_inference"
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -1599,7 +1293,7 @@
       ],
       "input_sha256": "9ca17679f4edfa93035c53a1a21d7e7f95c241a1d639900d601e7bfaf973ac46",
       "model_generated_at": "2026-12-18T14:06:15.336916Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "korea": {
       "status": "provisional_complete",
@@ -1857,7 +1551,7 @@
         }
       ],
       "input_sha256": "a1303f15677547d384bef253b3c0310e7f937650c702550ccff6afda3d5c4305",
-      "model_generated_at": "2026-12-18T14:06:15.336916Z",
+      "model_generated_at": "2026-12-18T19:14:38.017781Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -1993,14 +1687,14 @@
         }
       ],
       "input_sha256": "ebcb4d6bc5a86f9f752e56c940c7c560f18260ca5de528b5b157f9d4429ff113",
-      "model_generated_at": "2026-12-17T14:30:51.152957Z",
-      "cache_status": "reused_exact_input"
+      "model_generated_at": "2026-12-18T19:14:38.017781Z",
+      "cache_status": "fresh_inference"
     }
   },
   "summary": {
     "cases": 10,
-    "reused": 4,
-    "new_provisional": 4,
-    "failed": 2
+    "reused": 2,
+    "new_provisional": 5,
+    "failed": 3
   }
 }
