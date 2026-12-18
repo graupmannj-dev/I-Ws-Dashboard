@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-18T13:23:01.624231Z",
-  "source_build_generated_at": "2026-12-18T13:07:19+00:00",
+  "generated_at": "2026-12-18T14:17:45.774870Z",
+  "source_build_generated_at": "2026-12-18T14:04:42+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -17,14 +17,155 @@
       "cache_status": "unavailable"
     },
     "horn_ethiopia_sudan": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Spillover and possible interstate escalation",
+          "discriminator": "An observable independent verification step would be to monitor for any increase in cross-border incidents or military movements that could indicate an escalation of tensions between Ethiopia and Sudan."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Diplomatic retaliation and information campaigns in the context of existing internal conflicts rather than a decision for interstate war.",
+          "discriminator": "An observable independent verification step would be to analyze the diplomatic communications and public statements for evidence of retaliatory measures or information campaigns that are consistent with internal conflict dynamics rather than preparations for interstate war."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "dossier:839d260ba55ede052dcd377d",
+          "observation": "Reciprocal consular closures could be a sign of escalating tensions or a diplomatic response to an incident, which may support the hypothesis of interstate escalation or diplomatic retaliation, respectively. Independent verification would involve confirming the closure of consulates and assessing the context and timing",
+          "verification_step": "Confirm consulate closures and assess context and timing.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:07ef2400009e244b5b965566",
+          "observation": "Accusations about drone support could indicate a form of retaliation or an escalation of conflict. Independent verification would involve investigating the claims of drone support, determining the source of the accusations, and assessing whether there is any evidence of drone activity in the region.",
+          "verification_step": "Investigate claims of drone support and assess evidence of drone activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:a22671c28fd6f8e6ef811974b4f0",
+          "observation": "Public attention on Wiki edits related to Port Sudan could indicate an attempt to influence public perception or spread information campaigns. Independent verification would involve analyzing the content of the Wiki edits and assessing whether they are part of a coordinated effort to influence public opinion or spread",
+          "verification_step": "Analyze Wiki edits for coordinated information campaigns.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "observation": "Protective notices such as 'Ethiopia - Level 3: Reconsider Travel' and 'Sudan - Level 4: Do Not Travel' could be indicative of a response to an incident or a general increase in travel advisories. Independent verification would involve assessing the timing and context of these notices in relation to any incidents or di",
+          "verification_step": "Assess timing and context of travel advisories.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:126e71c214b5b73731b76651a60b",
+          "observation": "The absence of Wiki edits in a short time frame could suggest a lack of coordinated information campaigns or a temporary halt in such activities. Independent verification would involve monitoring for any sudden increase or decrease in Wiki edits related to Ethiopia and Sudan to assess the presence or absence of coordin",
+          "verification_step": "Monitor Wiki edits for sudden changes.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:839d260ba55ede052dcd377d",
+          "family_title": "Reciprocal consular closures",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/africa/ethiopia-expels-sudanese-diplomats-after-fresh-allegations-support-rsf-2026-11-04/",
+              "title": "Reciprocal consular closures",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-04"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:07ef2400009e244b5b965566",
+          "family_title": "Accusations about drone support",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/africa/ethiopia-expels-sudanese-diplomats-after-fresh-allegations-support-rsf-2026-11-04/",
+              "title": "Accusations about drone support",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-04"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:126e71c214b5b73731b76651a60b",
+          "family_title": "Sudan - Level 4: Do Not Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html",
+              "title": "Sudan - Level 4: Do Not Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:a22671c28fd6f8e6ef811974b4f0",
+          "family_title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
+              "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:dc65a7d9402cdf6c0d0a",
+          "family_title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
+              "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "e88ac92ed01bf1683a9d5fa22c2801e14847197e27091806b0308def48635270",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-18T14:06:15.336916Z",
+      "cache_status": "fresh_inference"
     },
     "afpak": {
       "status": "model_or_validation_failed",
@@ -715,39 +856,45 @@
       ],
       "input_sha256": "190a39e15e36893b4b551b34d0111d333a37eb4071781284b7518c5fa8101da5",
       "model_generated_at": "2026-12-18T13:08:24.757980Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "iran_gulf": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict.",
-          "discriminator": "An observable increase in military activity or conflict-related incidents in the region."
+          "meaning": "The interception of Iranian air strikes by Bahrain and Kuwait suggests a potential escalation in the ongoing armed conflict.",
+          "discriminator": "An observable independent verification step would be to monitor for an increase in the frequency and intensity of Iranian air strikes in the region following the reported interceptions."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Deterrent reinforcement or localized strikes may occur without a new theater-wide campaign.",
-          "discriminator": "Evidence of targeted military actions or reinforcement without a significant increase in regional conflict."
+          "meaning": "The reported interceptions could be part of a deterrent reinforcement strategy or localized strikes without indicating a new theater-wide campaign.",
+          "discriminator": "An observable independent verification step would be to analyze the strategic objectives and patterns of Iranian air strikes to determine if they align with a broader campaign or are isolated incidents."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "An increase in military activity or conflict-related incidents in the region would support the hypothesis of wider escalation in ongoing armed conflict.",
-          "verification_step": "Monitor and record any increase in military activity or conflict-related incidents in the region.",
+          "evidence_key": "family:f6a997229fdfe081cc7b",
+          "observation": "Bahrain and Kuwait confirmed on Wednesday morning that they had intercepted more Iranian air strikes.",
+          "verification_step": "Monitor subsequent Iranian air strikes for escalation or pattern consistency.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "Evidence of targeted military actions or reinforcement without a significant increase in regional conflict would support the hypothesis of deterrent reinforcement or localized strikes.",
-          "verification_step": "Monitor and record any targeted military actions or reinforcement without a significant increase in regional conflict.",
+          "evidence_key": "history:214afd8c24cbfdc65630",
+          "observation": "RIPE RIS sampled BGP announcements: AS1756",
+          "verification_step": "Analyze BGP announcements for changes in routing that may indicate strategic shifts in Iranian air strike patterns.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:6c80fc24f13612a7623f",
+          "observation": "RIPE RIS sampled BGP announcements: AS3263",
+          "verification_step": "Investigate any correlation between BGP routing changes and Iranian air strike activities.",
           "status": "unverified_source_title_lead"
         }
       ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -781,6 +928,33 @@
               "title": "Warnings to partners and force reinforcement",
               "provider": "AP",
               "first_observed_at": "2026-10-28"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:f6a997229fdfe081cc7b",
+          "family_title": "Bahrain · iran / attack",
+          "family_mechanism": "commercial_media, media_mention, source_observation",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/middle-east/oman-iran-foreign-ministers-discuss-safeguarding-maritime-corridors-2026-11-17/",
+              "title": "Bahrain reports intercepting new Iranian drone attack directed at Sheikh Isa base",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-17T11:28:00+00:00"
+            },
+            {
+              "url": "https://www.arnnewscentre.ae/en/news/international/bahrain-kuwait-intercept-more-iranian-air-strikes/",
+              "title": "Bahrain reports additional Iranian aerial attacks and defensive interceptions on November 18",
+              "provider": "Bahrain Defence Force via ARN News Centre",
+              "first_observed_at": "2026-11-18T04:38:39+00:00"
+            },
+            {
+              "url": "https://www.reuters.com/world/middle-east/bahrain-warns-residents-potential-threat-iran-conflict-persists-2026-11-21/",
+              "title": "Bahrain reports Iranian attack caused fire at civilian industrial facility",
+              "provider": "Bahrain Ministry of Interior (reported by Reuters)",
+              "first_observed_at": "2026-11-21T22:40:03+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -996,19 +1170,436 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "acf587525ae07cddc9d4e7f9e8a9533329966781fa382c79f07f2465237845e5",
-      "model_generated_at": "2026-12-18T13:08:24.757980Z",
+      "input_sha256": "5a17dca1621a273aa1f5402f6fdaf719d7e3a10e7c9ca1b6efcef711ce5f0969",
+      "model_generated_at": "2026-12-18T14:06:15.336916Z",
       "cache_status": "fresh_inference"
     },
     "taiwan": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Taiwan is preparing for a potential blockade, quarantine, or major armed attack by exercising normal precautions.",
+          "discriminator": "Observe if there are any sudden changes in Taiwan's normal activities or if there are any official announcements regarding the blockade, quarantine, or armed attack."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade.",
+          "discriminator": "Monitor for any signs of coercive activity such as unusual military movements, increased tensions with neighboring countries, or unusual diplomatic communications."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
+          "observation": "Taiwan is exercising normal precautions, which could be a response to a potential blockade, quarantine, or major armed attack. Sudden changes in normal activities or official announcements could indicate the initiation of such measures.",
+          "verification_step": "Monitor Taiwan's official communications and activities for sudden changes or announcements related to a blockade, quarantine, or armed attack.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:78d5020eeb43e1cf06c7",
+          "observation": "Taipower's electricity load is publicly reported. Changes in electricity load could indicate increased activity or preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor Taipower's electricity load for sudden increases or unusual patterns that could indicate preparation for a blockade, quarantine, or armed attack.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
+          "observation": "Coast guard incursions are increasing. This could be a sign of preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden increase in coast guard incursions or unusual activities in Taiwan's coastal areas.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:3216f31140c56805b60a",
+          "observation": "RIPE RIS sampled BGP announcements: AS4134. Changes in BGP announcements could indicate preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden changes in BGP announcements in Taiwan's network.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:cfd5d9903b4a281ffffa",
+          "observation": "RIPE RIS sampled BGP announcements: AS3717. Changes in BGP announcements could indicate preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden changes in BGP announcements in Taiwan's network.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:d0524209af1232ad029c",
+          "observation": "RIPE RIS sampled BGP announcements: AS3460. Changes in BGP announcements could indicate preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden changes in BGP announcements in Taiwan's network.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:d9c4d75b7362652cdbc4f0fc",
+          "family_title": "PLA aircraft sorties decrease",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://tsm.schar.gmu.edu/strait-snapshot-october-2026-update/",
+              "title": "PLA aircraft sorties decrease",
+              "provider": "Taiwan Security Monitor",
+              "first_observed_at": "2026-10-31"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
+          "family_title": "Coast guard incursions increase",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://tsm.schar.gmu.edu/strait-snapshot-october-2026-update/",
+              "title": "Coast guard incursions increase",
+              "provider": "Taiwan Security Monitor",
+              "first_observed_at": "2026-10-31"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:cb855e003c9c65c967a3",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.0% of flights affected (0 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-17",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.0% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-18T13:02:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:dd99c84c50631915bd2e",
+          "family_title": "Voidly Censorship Index: China (CN) score 55/100 (high; Web Access, Signal, Telegram, Tor, WhatsApp)",
+          "family_mechanism": "information_controls",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#CN",
+              "title": "Voidly Censorship Index: China (CN) score 55/100 (high; Web Access, Signal, Telegram, Tor, WhatsApp)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2026-12-18T13:02:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:e97c0b92f81aac27e406",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "grid_load",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-17T22:16:36+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:a13d40464d6dcdbaf7c3",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "grid_load",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-17T18:00:43+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:5c855ca9ce70c8df3fe4",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "grid_load",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-17T15:07:43+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:63a6c47b81f37fd6886d908ea043",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-16",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-17T14:28:18Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:49363032046d0c44149930dd972e",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3717",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3717",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f678ddb71f37414e2d3d0b473328",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3460",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3460",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:fd336c31a8735988ad6b0b4ba9d6",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f0610b1320a32783fd4d5722a410",
+          "family_title": "China–Taiwan military clash before 2027",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/china-x-taiwan-military-clash-before-2027",
+              "title": "China–Taiwan military clash before 2027",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f22f690916e9afa2a90d5c883bde",
+          "family_title": "Outlying Taiwan islands seized by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/cash/will-china-militarily-seize-any-of-6dad798706d5",
+              "title": "Outlying Taiwan islands seized by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:fb1dcbce2c117849f3f3672e633d",
+          "family_title": "Taiwan invasion by June 30, 2027",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
+              "title": "Taiwan invasion by June 30, 2027",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
+          "family_title": "Taiwan - Level 1: Exercise Normal Precautions",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.twn.html",
+              "title": "Taiwan - Level 1: Exercise Normal Precautions",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:6270f20d0c1d17e5589a0ae3a67b",
+          "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+              "title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:d7ab4ff7d9036d793e90ca85d489",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:3216f31140c56805b60a",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:d0524209af1232ad029c",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3460",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3460",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:ed556ebc735247a9e242",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:df1ecd89dff714b2c447",
+          "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+              "title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:cfd5d9903b4a281ffffa",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3717",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3717",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:3e81577def1a9003e57c",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.0% of flights affected (0 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-17",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.0% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-18T13:02:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:78d5020eeb43e1cf06c7",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-17T22:16:36Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "9ca17679f4edfa93035c53a1a21d7e7f95c241a1d639900d601e7bfaf973ac46",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-18T14:06:15.336916Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
@@ -1266,7 +1857,7 @@
         }
       ],
       "input_sha256": "a1303f15677547d384bef253b3c0310e7f937650c702550ccff6afda3d5c4305",
-      "model_generated_at": "2026-12-18T13:08:24.757980Z",
+      "model_generated_at": "2026-12-18T14:06:15.336916Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -1408,8 +1999,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 3,
-    "new_provisional": 3,
-    "failed": 4
+    "reused": 4,
+    "new_provisional": 4,
+    "failed": 2
   }
 }
