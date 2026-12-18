@@ -1593,6 +1593,50 @@
         }
       }
     },
+    "eaaaadf5bf1ddb93ba7d63cc92b206b9d96e75feeca49284c976074a0e74c67f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:STEELHEAD LOW SOUTH MOA:1527:entered:2026-12-18T04:30:22",
+      "members": {
+        "beh:8365a45f0cf53453731dd324af4c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T12:59:08Z",
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:steelhead low south moa:1527",
+          "geography_label": "STEELHEAD LOW SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:8365a45f0cf53453731dd324af4c",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:STEELHEAD LOW SOUTH MOA:1527:entered:2026-12-18T04:30:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-18T12:59:08Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "STEELHEAD LOW SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR984 in STEELHEAD LOW SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
     "eaad872d10f6ca5f0cb997e6a2f5b6ad234c2ac9c4e077c7b72ae0223c32ed20": {
       "information_root": "cbp_wait:cbp_wait:230503:2026-11-28:17:37:37",
       "members": {
@@ -1844,6 +1888,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa"
+        }
+      }
+    },
+    "ead50e4904a14d7188358e5ffe8327a943946716ad4e241d4574e0d941929138": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:3938a697ea8320ff9f0de9430e04",
+      "members": {
+        "beh:8a8c1d18dd5a7b2b8a66de4b8428": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T10:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8a8c1d18dd5a7b2b8a66de4b8428",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:3938a697ea8320ff9f0de9430e04",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-18T10:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJB20261218004_alert.xml",
+          "title": "Thunderstorm This Evening in Jawa Barat"
         }
       }
     },
@@ -2195,6 +2278,53 @@
           "source_updated_at": null,
           "source_url": "https://es.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia es public article-edit activity (sampled)"
+        }
+      }
+    },
+    "eaef2149ae9b5a8f87d55000083b32a61786e5ed4b8be399b0f662b133c88d93": {
+      "information_root": "cbp_wait:cbp_wait:535501:2026-12-18:06:54:36",
+      "members": {
+        "beh:5cf433c29c7b48434da752741142": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "us-border-port:535501",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5cf433c29c7b48434da752741142",
+          "information_root": "cbp_wait:cbp_wait:535501:2026-12-18:06:54:36",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/18/2026",
+            "reported_local_time": "06:54:36",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / B&M"
         }
       }
     },

@@ -995,6 +995,50 @@
         }
       }
     },
+    "0754722ff230a7f6e3936fe24d8d7d3ee48414b1d02863a530cd20b6226aa347": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:BIG BEAR MOA:791:traversed_between_samples:2026-12-18T11:30:23",
+      "members": {
+        "beh:e453c8c3bd7ad05fd59c5c61a081": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T12:59:08Z",
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:big bear moa:791",
+          "geography_label": "BIG BEAR MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e453c8c3bd7ad05fd59c5c61a081",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:BIG BEAR MOA:791:traversed_between_samples:2026-12-18T11:30:23",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-18T12:59:08Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "BIG BEAR MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM250L in BIG BEAR MOA (Special use airspace)"
+        }
+      }
+    },
     "0759841d70f3020133541e4c0d69dbd79357004bf949ffc1363420ef94930ae0": {
       "information_root": "cbp_wait:cbp_wait:380102:2026-12-17:17:15:13",
       "members": {
@@ -1221,6 +1265,52 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJH20261207005_alert.xml",
           "title": "Thunderstorm Tonight in Jawa Tengah"
+        }
+      }
+    },
+    "077e46c6c9374bdd9e95a14833906d774f6865313e2278d7e1b097cf1819a634": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261218T09",
+      "members": {
+        "beh:b6322588a951caf0a47a918bba29": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b6322588a951caf0a47a918bba29",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261218T09",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T09:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 8381,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
         }
       }
     },

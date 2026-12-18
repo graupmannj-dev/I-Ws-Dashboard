@@ -237,6 +237,44 @@
         }
       }
     },
+    "b51bb68678a4ae882a452b5e4a355c287e2c4b20dd8468523cca09ac6c5b0d1a": {
+      "information_root": "usgs:us7000u6xp",
+      "members": {
+        "beh:5bb2580afb0cacace71c0f05ef01": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T01:40:56Z",
+          "first_observed_at": "2026-12-18T01:40:56+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:5bb2580afb0cacace71c0f05ef01",
+          "information_root": "usgs:us7000u6xp",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-18T01:58:25Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6xp",
+          "title": "M 4.5 - 277 km SSW of Ambon, Indonesia"
+        }
+      }
+    },
     "b520da58f2be5bd8a825bc96b556588b908ef748780b93ffa95ce430eb176682": {
       "information_root": "cbp_wait:cbp_wait:250201:2026-11-21:11:22:45",
       "members": {
@@ -509,6 +547,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-09T07%3A40%3A14&updatedTo=2026-12-11T07%3A40%3A14",
           "title": "ISO14001 Certification Audit for Management System for Generators · GLOUCESTERSHIRE HOSPITALS SUBSIDIARY COMPANY LIMITED"
+        }
+      }
+    },
+    "b5359e026ab3e2361708b1573de799b66d86d2fcb5f951f3983cd0315aaa0fdf": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261218T09",
+      "members": {
+        "beh:1ee66e7be8c8141861cb20c6184b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:1ee66e7be8c8141861cb20c6184b",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261218T09",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T09:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 1081351,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
         }
       }
     },

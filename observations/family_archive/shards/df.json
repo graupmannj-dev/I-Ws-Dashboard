@@ -282,6 +282,51 @@
         }
       }
     },
+    "df24dbebe922c977b67ce380574d7ad22f635e53739d57131ff202452568d145": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-17",
+      "members": {
+        "beh:68087091eb2ff1d6286088955538": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-17T23:59:00Z",
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "h3res1:8111bffffffffff",
+          "geography_label": "Russia (54.1, 36.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:68087091eb2ff1d6286088955538",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-17",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-17T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 21,
+            "bad_aircraft": 340,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "8111bffffffffff",
+            "jam_hexes": 21,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-17",
+            "total_aircraft": 892,
+            "unit": "percent",
+            "value": 38.12
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.13&lon=36.81&z=5&date=2026-12-17",
+          "title": "Russia (54.1, 36.8): GPS interference — 38.1% of flights affected (21 areas)"
+        }
+      }
+    },
     "df26a66384a4903ed2bcb57b166c765e7fb74422558353d026cf0a8f845ccf05": {
       "information_root": "bmkg_quake:bmkg_quake:407cfd596a947dd750e24425a74e",
       "members": {
@@ -1403,6 +1448,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Blaine / Peace Arch"
+        }
+      }
+    },
+    "df82a770bd0b51d8eddb6007e9d516b2b36246a26567f34e4e412037e5778fd7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-104A:668:traversed_between_samples:2026-12-18T02:05:29",
+      "members": {
+        "beh:beeb608ead2023b2b3ccab34a66a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T12:59:08Z",
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104a:668",
+          "geography_label": "W-104A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:beeb608ead2023b2b3ccab34a66a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-104A:668:traversed_between_samples:2026-12-18T02:05:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-18T12:59:08Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM201N in W-104A (Special use airspace)"
         }
       }
     },

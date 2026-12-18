@@ -311,6 +311,53 @@
         }
       }
     },
+    "7a2690e4033e2cf7959b391a44898b8350081668f4bea8fab449c3f08aeef570": {
+      "information_root": "cbp_wait:cbp_wait:380301:2026-12-18:07:54:36",
+      "members": {
+        "beh:c76d0f8c6aa4013ab104ac79200b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "us-border-port:380301",
+          "geography_label": "Sault Ste. Marie",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c76d0f8c6aa4013ab104ac79200b",
+          "information_root": "cbp_wait:cbp_wait:380301:2026-12-18:07:54:36",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:00 am EST",
+            "reported_local_date": "12/18/2026",
+            "reported_local_time": "07:54:36",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
+        }
+      }
+    },
     "7a29d53e0862c0bf608b9414c20fc00fae6c7172d4af61000a1c8804c5f6f936": {
       "information_root": "cbp_wait:cbp_wait:340101:2026-12-01:20:52:01",
       "members": {
@@ -1627,6 +1674,52 @@
           "source_updated_at": null,
           "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia en public article-edit activity (sampled)"
+        }
+      }
+    },
+    "7aa75869ee96920596bbe783a9e7c87af71a503c35e9cf48df19dbde3134bb11": {
+      "information_root": "ris_bgp:ris_bgp:AS9333:20261218T09",
+      "members": {
+        "beh:438805485605cd75d5287603ee9c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T13:02:28+00:00",
+          "geography_key": "asn:9333",
+          "geography_label": "AS9333",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:438805485605cd75d5287603ee9c",
+          "information_root": "ris_bgp:ris_bgp:AS9333:20261218T09",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T09:00:00Z",
+            "target_asn": "AS9333",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9333&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9333"
         }
       }
     },
