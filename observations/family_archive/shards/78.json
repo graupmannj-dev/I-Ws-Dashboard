@@ -633,6 +633,52 @@
         }
       }
     },
+    "78493e32e8f298c97d1d84675fa734a484408f36ebe5ce16e8811ad9b9179388": {
+      "information_root": "ris_bgp:ris_bgp:AS2148:20261218T17",
+      "members": {
+        "beh:e4276f7bdab1b040f083809e6ca0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T19:53:36+00:00",
+          "geography_key": "asn:2148",
+          "geography_label": "AS2148",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e4276f7bdab1b040f083809e6ca0",
+          "information_root": "ris_bgp:ris_bgp:AS2148:20261218T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T17:00:00Z",
+            "target_asn": "AS2148",
+            "unit": "announcements",
+            "value": 44,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2148"
+        }
+      }
+    },
     "784b31d300da8fdb92183766ab3db61b3a61ec1fbf000cfa17b92d113795abf7": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:d6ed42a3029fd5cfe784ffa0d643",
       "members": {
@@ -1212,6 +1258,53 @@
           "source_updated_at": "2026-11-19T00:21:55Z",
           "source_url": "https://niord.dma.dk/#/message/bbdcd7f3-3353-4f9d-939d-cf5b7d0dba74",
           "title": "Denmark. Skagerrak. EK R 48 Tranum S. Firing exercises. Warning."
+        }
+      }
+    },
+    "789e8e10af9fdaf90d6a736ea72464dc8607260df99af91de8cb15e3c7498a02": {
+      "information_root": "cbp_wait:cbp_wait:250201:2026-12-18:11:49:54",
+      "members": {
+        "beh:630f42291eb6d7f5a9160f29fbe0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T19:53:36+00:00",
+          "geography_key": "us-border-port:250201",
+          "geography_label": "Andrade",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:630f42291eb6d7f5a9160f29fbe0",
+          "information_root": "cbp_wait:cbp_wait:250201:2026-12-18:11:49:54",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/18/2026",
+            "reported_local_time": "11:49:54",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Andrade"
         }
       }
     },

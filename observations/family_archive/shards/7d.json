@@ -1824,6 +1824,45 @@
         }
       }
     },
+    "7db9c8b336840a7ad48446da2b2d00dbad949062499c2e3338c15a21cdebff87": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:bfc4d6666ddb391f88a3df87abf1",
+      "members": {
+        "beh:6e3937d25cb5ad78e2df316eda77": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T19:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6e3937d25cb5ad78e2df316eda77",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:bfc4d6666ddb391f88a3df87abf1",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-18T19:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20261218003_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Tenggara"
+        }
+      }
+    },
     "7dbef285328d55953f7df46e8bb7a8b3be44c3abcf63cad61905514e8d5aae04": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:98ca97f2963deab0bfa21f1a245c",
       "members": {
@@ -2110,6 +2149,52 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "7df7a390564868d5cd78b6572fc540c659f3a7078581dee8738a4a4affb0d88c": {
+      "information_root": "ris_bgp:ris_bgp:AS9654:20261218T17",
+      "members": {
+        "beh:a07c33c3f9562baea508be71a145": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T19:53:36+00:00",
+          "geography_key": "asn:9654",
+          "geography_label": "AS9654",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:a07c33c3f9562baea508be71a145",
+          "information_root": "ris_bgp:ris_bgp:AS9654:20261218T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T17:00:00Z",
+            "target_asn": "AS9654",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9654&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9654"
         }
       }
     },

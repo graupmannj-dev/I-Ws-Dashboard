@@ -1,5 +1,49 @@
 {
   "roots": {
+    "0800f0fde28feccbccef316d6afa29e04bd43014731abbcda2ee718e2ecd48a9": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:SILVER NORTH MOA:1277:entered:2026-12-18T18:20:27",
+      "members": {
+        "beh:008862c1d282412686d05229ede4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T19:49:57Z",
+          "first_observed_at": "2026-12-18T19:53:36+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:silver north moa:1277",
+          "geography_label": "SILVER NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:008862c1d282412686d05229ede4",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:SILVER NORTH MOA:1277:entered:2026-12-18T18:20:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-18T19:49:57Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "SILVER NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM251L in SILVER NORTH MOA (Special use airspace)"
+        }
+      }
+    },
     "08043162508b4190471cc8333c160f890791a91045782f75918aaa703af2bc49": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c576:112481-2026",
       "members": {
@@ -447,6 +491,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Jackman"
+        }
+      }
+    },
+    "082ca2258f916046549458a09f713cd8bf430469b1025e426013b517d7c7c760": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-05ad30:120557-2026",
+      "members": {
+        "beh:1ef53fab95a692f4c97e5bcdaa92": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T16:15:54+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1ef53fab95a692f4c97e5bcdaa92",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-05ad30:120557-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-18T16:15:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-16T19%3A49%3A57&updatedTo=2026-12-18T19%3A49%3A57",
+          "title": "London Underground Rolling Stock Disposal · London Underground Limited"
         }
       }
     },
