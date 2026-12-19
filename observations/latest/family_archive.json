@@ -2,7 +2,7 @@
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
   "automatic_topic_count_total": 494,
-  "automatic_topic_document_count_total": 1792,
+  "automatic_topic_document_count_total": 1793,
   "automatic_topic_index": {
     "assignment_explanations": {
       "001270c5342109a3f0cd8e43cdee": {
@@ -102,6 +102,20 @@
           "sampled",
           "wikipedia"
         ],
+        "subject_geography_compatible": true
+      },
+      "030ce1e5e8e68fc0abfca85928c5": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 1,
+        "method": "legacy_sparse_v1",
+        "raw_text_similarity": 1.0,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 1.0,
+        "shared_activity_roles": [],
+        "shared_named_subjects": [],
+        "shared_subject_terms": [],
         "subject_geography_compatible": true
       },
       "03be582f9b07623c89cd5e4157cf": {
@@ -8636,6 +8650,7 @@
       "009cb96d5d2ffdb4ca16ac95202e": "family:5d40cb8bab0fb3c58d51",
       "02178649694161b75c1dc6d1a961": "family:b050f6daf0377d4cdb0e",
       "0265facd0ef6eabdd50cb3069364": "family:39223941378a258449fa",
+      "030ce1e5e8e68fc0abfca85928c5": "family:0fda8b379f23ffd48335",
       "03be582f9b07623c89cd5e4157cf": "family:a9878cb86545adc9dabf",
       "05046cd0b409a055cb5a3c805078": "family:91595364c31c6aa55026",
       "06738681b0dc9918f7b9218e2d76": "family:1a87eba8514115eb3d0f",
@@ -9355,8 +9370,8 @@
       },
       "family:0fda8b379f23ffd48335": {
         "first_document_at": "2026-11-11T21:19:46+00:00",
-        "last_document_at": "2026-12-19T02:00:18+00:00",
-        "matched_document_count": 11,
+        "last_document_at": "2026-12-19T21:39:39+00:00",
+        "matched_document_count": 12,
         "seed": {
           "domain": "network",
           "geo": [
@@ -13502,17 +13517,45 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 1792,
+    "total_document_assignments": 1793,
     "total_stable_topics": 494
   },
-  "generated_at": "2026-12-19T21:32:05.894681+00:00",
+  "generated_at": "2026-12-19T21:39:53.790125+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 161,
+  "new_records_added": 1,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 17182,
+  "record_count_total": 17183,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "measurement_no_attribution",
+      "collection_mode": "ioda",
+      "direct_measurement": true,
+      "event_at": "2026-12-19T20:10:00Z",
+      "first_observed_at": "2026-12-19T21:39:39+00:00",
+      "geography_key": "country:VE",
+      "geography_label": "VE",
+      "geography_precision": "provider_reported_country",
+      "id": "beh:2f24f5eb3dd58052ec19569d48fa",
+      "information_root": "ioda:3c7d998def2dcff6cc654109",
+      "origin": "behavioral_registry",
+      "provider": "ioda",
+      "published_at": null,
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "internet_reachability",
+      "source_kind": "outage_event",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "title": "IODA detected connectivity anomaly: country VE"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -201370,57 +201413,29 @@
       "source_updated_at": null,
       "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56665",
       "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "eonet",
-      "direct_measurement": false,
-      "event_at": "2026-12-11T00:00:00Z",
-      "first_observed_at": "2026-12-11T00:00:00+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:4be9e5a8dc5c80b7532e977773d1",
-      "information_root": "eonet:EONET_25268",
-      "origin": "behavioral_registry",
-      "provider": "eonet",
-      "published_at": "2026-12-11T00:00:00Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "environmental_hazard_reporting",
-      "source_family": "environmental_context",
-      "source_kind": "cataloged_natural_hazard_context",
-      "source_measurement": null,
-      "source_scope": "NASA EONET open catalog, category Sea and Lake Ice",
-      "source_updated_at": null,
-      "source_url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_25268",
-      "title": "Iceberg B52"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 17182,
+  "root_count_total": 17183,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 3.21,
-      "checked_at": "2026-12-19T18:19:18Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-19T21:39:39Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "amsa",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-19T18:19:18Z",
+      "snapshot_at": "2026-12-19T21:39:39Z",
       "source_scope": "AMSA NAVAREA X only",
       "status": "current",
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201432,7 +201447,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201444,7 +201459,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201456,7 +201471,7 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 8.14,
+      "age_hours": 8.28,
       "checked_at": "2026-12-19T13:23:11Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -201468,7 +201483,7 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201480,7 +201495,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201492,7 +201507,7 @@
       "truncated_or_partial": true
     },
     "fx_stress": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201504,7 +201519,7 @@
       "truncated_or_partial": true
     },
     "gdacs": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201516,7 +201531,7 @@
       "truncated_or_partial": true
     },
     "gpsjam": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201528,7 +201543,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201540,7 +201555,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201552,19 +201567,19 @@
       "truncated_or_partial": true
     },
     "ioda": {
-      "age_hours": 3.21,
-      "checked_at": "2026-12-19T18:19:18Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-19T21:39:39Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "ioda",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-19T18:19:18Z",
+      "snapshot_at": "2026-12-19T21:39:39Z",
       "source_scope": "IODA country events (first 100 of first page, 4-hour query)",
       "status": "current",
       "truncated_or_partial": false
     },
     "live_airspace": {
-      "age_hours": 2.6,
+      "age_hours": 2.73,
       "checked_at": "2026-12-19T18:55:46Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_airspace",
@@ -201575,7 +201590,7 @@
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 2.6,
+      "age_hours": 2.73,
       "checked_at": "2026-12-19T18:55:46Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_maritime",
@@ -201586,18 +201601,18 @@
       "truncated_or_partial": false
     },
     "nga": {
-      "age_hours": 3.21,
-      "checked_at": "2026-12-19T14:03:08Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-19T21:39:39Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
       "provider_status": "unavailable",
-      "snapshot_at": "2026-12-19T18:19:18Z",
+      "snapshot_at": "2026-12-19T21:39:39Z",
       "source_scope": "NGA active broadcast warnings; provider availability varies",
       "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201609,7 +201624,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 0.16,
+      "age_hours": 0.3,
       "checked_at": "2026-12-19T21:21:47Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -201621,7 +201636,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201633,7 +201648,7 @@
       "truncated_or_partial": true
     },
     "ooni": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201645,7 +201660,7 @@
       "truncated_or_partial": true
     },
     "phantom_airspace": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201657,7 +201672,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -201669,7 +201684,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 12.11,
+      "age_hours": 12.24,
       "checked_at": "2026-12-19T21:28:22Z",
       "missingness": "not_measured_not_zero",
       "mode": "ris_bgp",
@@ -201680,7 +201695,7 @@
       "truncated_or_partial": false
     },
     "saws_za": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201692,7 +201707,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201704,7 +201719,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -201716,7 +201731,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 4.35,
+      "age_hours": 4.48,
       "checked_at": "2026-12-19T21:28:22Z",
       "missingness": "not_measured_not_zero",
       "mode": "tw_power",
@@ -201727,7 +201742,7 @@
       "truncated_or_partial": false
     },
     "uk_tenders": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201739,7 +201754,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201751,7 +201766,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -201763,7 +201778,7 @@
       "truncated_or_partial": false
     },
     "voidly_censorship": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201775,7 +201790,7 @@
       "truncated_or_partial": true
     },
     "watchlist": {
-      "age_hours": 0.16,
+      "age_hours": 0.3,
       "checked_at": "2026-12-19T21:21:47Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201787,7 +201802,7 @@
       "truncated_or_partial": true
     },
     "wiki_chokepoint_revs": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -201799,7 +201814,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 0.05,
+      "age_hours": 0.19,
       "checked_at": "2026-12-19T21:28:22Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
