@@ -190,6 +190,45 @@
         }
       }
     },
+    "8c1553d7a7b6a5d4fd9e3086a4ee5255e2cad30c3910163b156a4ee35125a31f": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:ada0afa9b3ff31948842718c8004",
+      "members": {
+        "beh:c965266dd4f1efa50110f1af3cba": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-18T21:57:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c965266dd4f1efa50110f1af3cba",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:ada0afa9b3ff31948842718c8004",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-18T21:57:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKU20261218006_alert.xml",
+          "title": "Thunderstorm This Morning in Kalimantan Utara"
+        }
+      }
+    },
     "8c1a4352a27d6daa9fef3078f73b9a0cedfa8168d97b1803352f01373a10775c": {
       "information_root": "nws:bed67fbcb933340defda4e64",
       "members": {
@@ -1861,6 +1900,50 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0ea80698473c657729019e80f0f28ea0a7d9f62.004.1",
           "title": "Coastal Flood Statement - Mainland Monroe; Far South Miami-Dade County"
+        }
+      }
+    },
+    "8ca64abd6045b91ad392bd1d6926159219e4ba160a3d395c3744c1d763d6b4fe": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-18T22:40:27",
+      "members": {
+        "beh:3112ad6e0f5b8a06ec2dd8db3a1d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T00:39:54Z",
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:3112ad6e0f5b8a06ec2dd8db3a1d",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-18T22:40:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-19T00:39:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM218W",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM218W in W-506 (Special use airspace)"
         }
       }
     },

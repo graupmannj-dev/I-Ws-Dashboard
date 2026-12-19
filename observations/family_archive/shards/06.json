@@ -1357,6 +1357,52 @@
         }
       }
     },
+    "068d8736353ef4be9ba8aa94f3de7e8003afbb2a88285eeba3797740dbde4b92": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261218T21",
+      "members": {
+        "beh:e75dd0ef7a23e8e5e24e82594ef3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e75dd0ef7a23e8e5e24e82594ef3",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261218T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T21:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 9601,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
     "0690ff1ddd0ef1357901db2cff3ad31a4f9f973b64b8b806eada25cdb66b853d": {
       "information_root": "wiki_edits:wiki_edits:fa:20261217T10",
       "members": {
@@ -1429,6 +1475,53 @@
           "source_updated_at": null,
           "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
+    "069144c29392f446b95c62136177ded73957e9053e031ec3866fc3a73c268e4f": {
+      "information_root": "cbp_wait:cbp_wait:380201:2026-12-18:19:38:22",
+      "members": {
+        "beh:501c02852a2c7e8e03b0133e33df": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "us-border-port:380201",
+          "geography_label": "Port Huron",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:501c02852a2c7e8e03b0133e33df",
+          "information_root": "cbp_wait:cbp_wait:380201:2026-12-18:19:38:22",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:00 pm EST",
+            "reported_local_date": "12/18/2026",
+            "reported_local_time": "19:38:22",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Port Huron / Bluewater Bridge"
         }
       }
     },

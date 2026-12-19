@@ -66,6 +66,53 @@
         }
       }
     },
+    "160b3636607649ff94ea30e3a66e196c5fa1a826a2a4bc171d1e0ed1b614d346": {
+      "information_root": "cbp_wait:cbp_wait:260101:2026-12-18:16:38:22",
+      "members": {
+        "beh:4aea995a595d4a8b9a53f6fb5284": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "us-border-port:260101",
+          "geography_label": "Douglas (Raul Hector Castro)",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:4aea995a595d4a8b9a53f6fb5284",
+          "information_root": "cbp_wait:cbp_wait:260101:2026-12-18:16:38:22",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/18/2026",
+            "reported_local_time": "16:38:22",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Douglas (Raul Hector Castro)"
+        }
+      }
+    },
     "1614e30aa48a0c3dcf6bb6a20ac9118da289e31db2a586c61fd6243439086db4": {
       "information_root": "cbp_wait:cbp_wait:300403:2026-11-29:16:21:57",
       "members": {
@@ -1863,6 +1910,50 @@
         }
       }
     },
+    "16b6a926773ca45c2753d29b9a2eec629c9cd5674c25186e9f7172611a7932f6": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:(MY)D3002:1191:traversed_between_samples:2026-12-18T23:45:23",
+      "members": {
+        "beh:a2a9148c31f225d053436ff87af6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T00:39:54Z",
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:(my)d3002:1191",
+          "geography_label": "(MY)D3002",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a2a9148c31f225d053436ff87af6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:(MY)D3002:1191:traversed_between_samples:2026-12-18T23:45:23",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-19T00:39:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "(MY)D3002",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM204F",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM204F in (MY)D3002 (Special use airspace)"
+        }
+      }
+    },
     "16b9d1e7ce779b0c09bafcb3367f0f74209e053c81ee350b9e3b71ddcf59c6b3": {
       "information_root": "ons_br:ons_br:S:20261129T030000Z",
       "members": {
@@ -2583,6 +2674,45 @@
           "source_updated_at": null,
           "source_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
           "title": "Taipower nationwide publicly reported current electricity load"
+        }
+      }
+    },
+    "16f6e7aa51806903060930be7e4779e29b6a4fef9c8b5a7b5ec5718d1a0d16cb": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:7595e0839ab498342c5c0dd78269",
+      "members": {
+        "beh:487437de28aea742270c3121dc45": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:20:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:487437de28aea742270c3121dc45",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:7595e0839ab498342c5c0dd78269",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-19T00:20:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBB20261219001_alert.xml",
+          "title": "Thunderstorm This Morning in Kep. Bangka Belitung"
         }
       }
     },

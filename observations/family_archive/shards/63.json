@@ -113,6 +113,44 @@
         }
       }
     },
+    "630d407946e2653890a019afb58207ca426b4e0235bbff168a12783bfb6dfb64": {
+      "information_root": "usgs:us7000u775",
+      "members": {
+        "beh:5d1d82659ef255b4ad399f284b08": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T23:00:13Z",
+          "first_observed_at": "2026-12-18T23:00:13+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:5d1d82659ef255b4ad399f284b08",
+          "information_root": "usgs:us7000u775",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-18T23:32:12Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u775",
+          "title": "M 5.0 - central Mid-Atlantic Ridge"
+        }
+      }
+    },
     "631561c8377b6a38f845f564a9fc1b29dba840f7e5ba55b7c0d108a17c1a5511": {
       "information_root": "cbp_wait:cbp_wait:230502:2026-12-17:03:55:57",
       "members": {
@@ -619,6 +657,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-29T05%3A53%3A38&updatedTo=2026-12-01T05%3A53%3A38",
           "title": "CPT_26_35 - Constitutional and Public Law · National Audit Office"
+        }
+      }
+    },
+    "6356becb1df3cb7ba5df764b55a9644283e30d94defa03fd7fbb85daa14c34bc": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261218T21",
+      "members": {
+        "beh:6e811bc6d8acd3847cccf46f56f1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:6e811bc6d8acd3847cccf46f56f1",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261218T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-18T21:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 140063,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },

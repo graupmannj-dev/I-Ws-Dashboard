@@ -1,5 +1,52 @@
 {
   "roots": {
+    "2b048b01fe78aa2991270bc1393949343250f4db9db47f7cc9cc0a25723cc23f": {
+      "information_root": "cbp_wait:cbp_wait:090104:2026-12-18:19:38:22",
+      "members": {
+        "beh:49434848370f5843bb24f1da39fc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "us-border-port:090104",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:49434848370f5843bb24f1da39fc",
+          "information_root": "cbp_wait:cbp_wait:090104:2026-12-18:19:38:22",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:27 pm EST",
+            "reported_local_date": "12/18/2026",
+            "reported_local_time": "19:38:22",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 12
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
+        }
+      }
+    },
     "2b0c940c1d6e10fe853671cebb7ddbc929604f8ba4988f1559b067d39467e4ad": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:5c6dc7772e043141934c98894c57",
       "members": {
@@ -1719,6 +1766,57 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / Bridge II"
+        }
+      }
+    },
+    "2be2ff47254e4e9beb792cb2f91b243b7117534321d01ed0004678c076c1a18d": {
+      "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-19",
+      "members": {
+        "beh:5b52978bb24355525820643b8745": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T23:30:09Z",
+          "first_observed_at": "2026-12-19T00:43:13+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "China (CN)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:5b52978bb24355525820643b8745",
+          "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-19",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-18T23:30:09Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "Signal",
+              "Telegram",
+              "Tor",
+              "WhatsApp",
+              "Web Access"
+            ],
+            "level": "high",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 267708,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.5496,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 55.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CN",
+          "title": "Voidly Censorship Index: China (CN) score 55/100 (high; Signal, Telegram, Tor, WhatsApp, Web Access)"
         }
       }
     },
