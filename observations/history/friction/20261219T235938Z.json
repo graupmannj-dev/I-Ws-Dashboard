@@ -1,0 +1,72 @@
+{
+  "case_counts": {
+    "unlocated": {
+      "internet_reachability": 4,
+      "maritime_restriction": 7
+    }
+  },
+  "collected_at": "2026-12-19T23:59:38Z",
+  "coverage": "partial",
+  "health": {
+    "amsa": {
+      "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
+      "checked_at": "2026-12-19T23:59:38Z",
+      "error": null,
+      "records": 7,
+      "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
+      "status": "collected",
+      "truncated": false
+    },
+    "ioda": {
+      "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
+      "checked_at": "2026-12-19T23:59:38Z",
+      "error": null,
+      "records": 4,
+      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1797710378&until=1797724778&entityType=country&limit=100&page=0&extendWindowSeconds=0",
+      "status": "collected",
+      "truncated": false
+    },
+    "nga": {
+      "caveat": "Source still unavailable; retry cooldown. NOT zero events.",
+      "checked_at": "2026-12-19T21:39:39Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "last_skipped_at": "2026-12-19T23:59:38Z",
+      "records": null,
+      "retry_after": "2026-12-20T03:39:39Z",
+      "source_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
+      "status": "unavailable",
+      "truncated": null
+    }
+  },
+  "new_records": [
+    {
+      "case_id": null,
+      "collected_at": "2026-12-19T23:59:38Z",
+      "detection_method": "median",
+      "end_at": null,
+      "entity_code": "DE",
+      "entity_type": "country",
+      "event_at": "2026-12-19T21:26:00Z",
+      "family": "internet_reachability",
+      "first_seen_at": "2026-12-19T23:59:38Z",
+      "id": "ioda:d874afadebe3beb6de07f0c9",
+      "kind": "outage_event",
+      "location_precision": "Country/region/network context, not incident geolocation.",
+      "provider": "ioda",
+      "review_level": "measurement_context",
+      "root": "ioda:b2154a3657b2a1e233cf39c9",
+      "signal_types": [
+        "merit-nt"
+      ],
+      "source": "IODA / Georgia Tech",
+      "source_published_at": null,
+      "source_score": 766.7560321715816,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
+      "title": "IODA detected connectivity anomaly: country DE"
+    }
+  ],
+  "note": "Only successful sources appear in records. Missing sources remain unavailable.",
+  "record_count": 11,
+  "schema_version": 1
+}
