@@ -581,6 +581,45 @@
         }
       }
     },
+    "954bf8365d10f1951a63b4a2812e5057e514c39da1c515fcbc9a37211a0619b6": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:e103e2738d5b9c1cbdd08b8f89c9",
+      "members": {
+        "beh:60df4432b818a7aebb540fe21a80": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T21:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:60df4432b818a7aebb540fe21a80",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:e103e2738d5b9c1cbdd08b8f89c9",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-19T21:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBT20261219004_alert.xml",
+          "title": "Thunderstorm Tonight in Banten"
+        }
+      }
+    },
     "954efe941b39d317f22074ab9dae72906d8f6b93e85a53cea0061937d884f6e6": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-079525:120232-2026",
       "members": {
@@ -1504,6 +1543,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Norton"
+        }
+      }
+    },
+    "9592de7701fae36839686ea0e67cacfe59bfd9d8a18f20035be9f73b7790b1d4": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01025e:faa_special_use_airspace:A-220:1:exited:2026-12-19T17:45:29",
+      "members": {
+        "beh:367bf950b517036d233795a1e7a0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T21:28:22Z",
+          "first_observed_at": "2026-12-19T21:31:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:a-220:1",
+          "geography_label": "A-220",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:367bf950b517036d233795a1e7a0",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01025e:faa_special_use_airspace:A-220:1:exited:2026-12-19T17:45:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-19T21:28:22Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "A-220",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR982",
+            "icao24": "01025e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR982 in A-220 (Special use airspace)"
         }
       }
     },

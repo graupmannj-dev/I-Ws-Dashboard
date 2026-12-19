@@ -134,6 +134,45 @@
         }
       }
     },
+    "dc1250bc8f1dc3fbf757ccbbf143e8b65b125175d611fc6364285f6f7952933f": {
+      "information_root": "inmet_br:inmet_br:ecd54003f258a4397417bbf99e8c",
+      "members": {
+        "beh:0c0cd323ac569d8e6e43c430e546": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0c0cd323ac569d8e6e43c430e546",
+          "information_root": "inmet_br:inmet_br:ecd54003f258a4397417bbf99e8c",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-19T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56768",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "dc1cec1c642a46dc8fa8fde3144cf91469e435ef8f810f0e70ac0e88f42c53a4": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c1b6:110767-2026",
       "members": {
@@ -671,6 +710,53 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: MSR996 in CONDOR 1 MOA (Special use airspace)"
+        }
+      }
+    },
+    "dc506f0e4ae14f84f5fffbcf418619bf86d63544bf91a8b98f92afc5602fd43e": {
+      "information_root": "cbp_wait:cbp_wait:230201:2026-12-19:15:22:24",
+      "members": {
+        "beh:501699e2387471ed557c0184ab04": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T21:31:39+00:00",
+          "geography_key": "us-border-port:230201",
+          "geography_label": "Del Rio",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:501699e2387471ed557c0184ab04",
+          "information_root": "cbp_wait:cbp_wait:230201:2026-12-19:15:22:24",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 3:00 pm CST",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "15:22:24",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Del Rio"
         }
       }
     },

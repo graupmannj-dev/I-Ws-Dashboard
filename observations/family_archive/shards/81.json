@@ -544,6 +544,50 @@
         }
       }
     },
+    "8144de083d42e8f7ef5dd411eaaf372c2457adb7316804965b317472f5359655": {
+      "information_root": "ripe:measurement:1001:20261219T21",
+      "members": {
+        "beh:528a562b9436ab5011e52183d417": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "aggregate_ping_no_country_or_threat_attribution",
+          "collection_mode": "ripe",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T21:31:39+00:00",
+          "geography_key": "ripe-msm:1001",
+          "geography_label": "K-root public ping aggregate",
+          "geography_precision": "not_country_or_incident_location",
+          "id": "beh:528a562b9436ab5011e52183d417",
+          "information_root": "ripe:measurement:1001:20261219T21",
+          "origin": "behavioral_registry",
+          "provider": "ripe",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "network_aggregate_monitoring",
+          "source_family": "internet_reachability",
+          "source_kind": "aggregate_public_network_ping",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "cohort_comparable_to_prior_snapshots": false,
+            "failed_or_invalid_rtt_count": 389,
+            "individual_probe_records_published": false,
+            "measurement_id": 1001,
+            "name": "sample_median_ping_rtt",
+            "sampled_probe_count": 13873,
+            "unit": "ms",
+            "valid_rtt_count": 13484,
+            "value": 19.39
+          },
+          "source_scope": "RIPE Atlas built-in K-root ping #1001, global public-probe aggregate; not country coverage",
+          "source_updated_at": null,
+          "source_url": "https://atlas.ripe.net/measurements/1001/",
+          "title": "RIPE Atlas K-root public probe aggregate (13484 usable measurements)"
+        }
+      }
+    },
     "81487a90c51ee3c42f3733f8b6dc36cf08d244ea12c95169350b9ab1386f1f2c": {
       "information_root": "ris_bgp:ris_bgp:AS7552:20261128T13",
       "members": {
@@ -1755,6 +1799,94 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country NR"
+        }
+      }
+    },
+    "81c965f72943c4e26f18123f095afa667c82d2f804e79136f7e28fd8937fe993": {
+      "information_root": "cbp_wait:cbp_wait:020901:2026-12-19:16:22:24",
+      "members": {
+        "beh:19d6591a659e6fc096798a4862f0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T21:31:39+00:00",
+          "geography_key": "us-border-port:020901",
+          "geography_label": "Derby Line",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:19d6591a659e6fc096798a4862f0",
+          "information_root": "cbp_wait:cbp_wait:020901:2026-12-19:16:22:24",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 3:00 pm EST",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "16:22:24",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Derby Line / Derby Line I-91"
+        }
+      }
+    },
+    "81c9c14b8621ffd0470a8b0fa8f8a68a612321ee88e298b52d98d6035a473c0c": {
+      "information_root": "gdacs:gdacs:WF1034512",
+      "members": {
+        "beh:cedfa14a9fd7eae40a1323bfed8b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-19T21:14:14Z",
+          "first_observed_at": "2026-12-19T21:31:39+00:00",
+          "geography_key": null,
+          "geography_label": "South Sudan, Central African Republic",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:cedfa14a9fd7eae40a1323bfed8b",
+          "information_root": "gdacs:gdacs:WF1034512",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-19T21:14:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "South Sudan, Central African Republic",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034512/cap_1034512.xml",
+          "title": "GDACS Green WF: Green forest fire notification in South Sudan, Central African Republic"
         }
       }
     },
