@@ -1123,6 +1123,39 @@
         }
       }
     },
+    "d85e45c4174f02e4a623c753873623a4bdacb0b8f926bb5918d201d46ed8441a": {
+      "information_root": "nws:1f17164f8362ddb7804665a5",
+      "members": {
+        "beh:0c0efc8b124bf640c874079e17b1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-19T12:00:00Z",
+          "first_observed_at": "2026-12-19T05:48:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0c0efc8b124bf640c874079e17b1",
+          "information_root": "nws:1f17164f8362ddb7804665a5",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-19T05:48:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb2cf8c51aaba72844759941c92d966c4fb36a78.001.1",
+          "title": "Rip Current Statement - Coastal Nassau; Coastal Duval; Coastal Flagler; Northeast Coastal St. Johns; Southeast Coastal St. J"
+        }
+      }
+    },
     "d85e587fd6f53ef49febb8962f4900e5ccc5f04628f4e6c88aa7f626bd855541": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:88c6cdeaf1437120e716ecdf3295",
       "members": {
@@ -2599,6 +2632,53 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f32832bf7ffb34bfc0351cd34d738dbe89eaca78.003.1",
           "title": "Dense Fog Advisory - Coastal Gulf; Coastal Franklin; Coastal Wakulla"
+        }
+      }
+    },
+    "d8e68d9a1698cea4fe4bef49e83c34fbf7da20661374fbac890147b608651a55": {
+      "information_root": "cbp_wait:cbp_wait:230403:2026-12-19:11:02:25",
+      "members": {
+        "beh:5022be21b2ea12f2b2e6402fbaa3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T17:13:37+00:00",
+          "geography_key": "us-border-port:230403",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5022be21b2ea12f2b2e6402fbaa3",
+          "information_root": "cbp_wait:cbp_wait:230403:2026-12-19:11:02:25",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 4,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon CST",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "11:02:25",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 40
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
         }
       }
     },

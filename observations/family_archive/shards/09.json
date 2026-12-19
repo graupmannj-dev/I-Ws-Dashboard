@@ -363,6 +363,44 @@
         }
       }
     },
+    "091bf04dfab3668f3a6d12c33c1c54a6140bc02c7299259dda02a732ba82e527": {
+      "information_root": "usgs:us7000u7ac",
+      "members": {
+        "beh:ea23dc08972060b835747f1ec498": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T14:13:58Z",
+          "first_observed_at": "2026-12-19T14:13:58+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:ea23dc08972060b835747f1ec498",
+          "information_root": "usgs:us7000u7ac",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-19T15:03:17Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ac",
+          "title": "M 4.5 - 45 km S of Jurm, Afghanistan"
+        }
+      }
+    },
     "091efb528a246fd8783e4555d7f0a1792319a9bdbe4b3badbc8df5697c7e887c": {
       "information_root": "cbp_wait:cbp_wait:250608:2026-12-14:11:33:04",
       "members": {
@@ -1748,6 +1786,100 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Marcelino Serna / Tornillo"
+        }
+      }
+    },
+    "09e39ab1593f67db5ee326d572e26c545fdf0098e99cbd48d096a778b3f40a56": {
+      "information_root": "cbp_wait:cbp_wait:230902:2026-12-19:11:02:25",
+      "members": {
+        "beh:cb514b3180f68651973cfb31440a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T17:13:37+00:00",
+          "geography_key": "us-border-port:230902",
+          "geography_label": "Progreso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:cb514b3180f68651973cfb31440a",
+          "information_root": "cbp_wait:cbp_wait:230902:2026-12-19:11:02:25",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "11:02:25",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Progreso / Donna International Bridge"
+        }
+      }
+    },
+    "09e6416fd8a154f07ce23b30a39e7738780b97edbdde0e8abf40abc77144500d": {
+      "information_root": "cbp_wait:cbp_wait:250409:2026-12-19:09:02:25",
+      "members": {
+        "beh:16189ddcd29cb9144cb740a36044": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T17:13:37+00:00",
+          "geography_key": "us-border-port:250409",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:16189ddcd29cb9144cb740a36044",
+          "information_root": "cbp_wait:cbp_wait:250409:2026-12-19:09:02:25",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "09:02:25",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / Cross Border Express"
         }
       }
     },
