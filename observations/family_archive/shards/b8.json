@@ -930,6 +930,52 @@
         }
       }
     },
+    "b85984417f8ea5e1ff93a27de0c177e5dadab52e4fd7090ae1cf232f8165c10d": {
+      "information_root": "ris_bgp:ris_bgp:AS3263:20261219T03",
+      "members": {
+        "beh:7078d5fe5149b7f0d3aab88193df": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "asn:3263",
+          "geography_label": "AS3263",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:7078d5fe5149b7f0d3aab88193df",
+          "information_root": "ris_bgp:ris_bgp:AS3263:20261219T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-19T03:00:00Z",
+            "target_asn": "AS3263",
+            "unit": "announcements",
+            "value": 13,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3263"
+        }
+      }
+    },
     "b85be5c7748bd3e1b756a15944aa610ec8602328f83e5e4542d5838bf90cf0d6": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb8d:115289-2026",
       "members": {
@@ -1865,6 +1911,94 @@
           "source_updated_at": null,
           "source_url": "https://atlas.ripe.net/measurements/1001/",
           "title": "RIPE Atlas K-root public probe aggregate (13082 usable measurements)"
+        }
+      }
+    },
+    "b8b3ff2be038c07e375f323532d9b2bfd49921dce8bd2e16c6fce44c78db289a": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-12-19:02:25:28",
+      "members": {
+        "beh:46d6de4ceb37fa237ca2414578fc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:46d6de4ceb37fa237ca2414578fc",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-12-19:02:25:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "02:25:28",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
+        }
+      }
+    },
+    "b8b60838bed419022eff3c7e4ed81188f8b0b1af7d0b0b73bf03bd74b0365683": {
+      "information_root": "gdacs:gdacs:FL1104325",
+      "members": {
+        "beh:b5f39d3e584e92d5347422ca045c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-19T09:16:05Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": null,
+          "geography_label": "Ecuador, Indonesia",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:b5f39d3e584e92d5347422ca045c",
+          "information_root": "gdacs:gdacs:FL1104325",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-19T09:16:05Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Ecuador, Indonesia",
+            "event_type": "FL",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/FL/1104325/cap_1104325.xml",
+          "title": "GDACS Green FL: Green flood alert in Ecuador, Indonesia"
         }
       }
     },

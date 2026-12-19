@@ -1488,6 +1488,46 @@
         }
       }
     },
+    "4e7bd7657c587a1730ab997c06247b0c63c6348a60f21329ce0c68f48ca2f0bc": {
+      "information_root": "coops:8638610:20261219T0918Z",
+      "members": {
+        "beh:d7067197f72e0c73d9da99910632": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T09:18:00Z",
+          "first_observed_at": "2026-12-19T09:18:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:d7067197f72e0c73d9da99910632",
+          "information_root": "coops:8638610:20261219T0918Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-19T09:18:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.949
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "4e7e161d1e260ed038ee2da2e8c2a430575dd5ff696f87d8011643c1c86b5863": {
       "information_root": "cbp_wait:cbp_wait:260301:2026-11-26:09:00:03",
       "members": {
@@ -2795,6 +2835,53 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52d961600887e5254421454f4fb8c441a17d5342.001.1",
           "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
+    "4eecfb46a2b9fcf2caf96dee73ef6e8dec2fbf5c79406198e9a5bbf457f75ce3": {
+      "information_root": "cbp_wait:cbp_wait:535501:2026-12-19:03:25:27",
+      "members": {
+        "beh:d00b799e317203aae1c65799fca4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "us-border-port:535501",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d00b799e317203aae1c65799fca4",
+          "information_root": "cbp_wait:cbp_wait:535501:2026-12-19:03:25:27",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "03:25:27",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / B&M"
         }
       }
     },

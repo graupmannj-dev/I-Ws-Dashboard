@@ -1459,6 +1459,50 @@
         }
       }
     },
+    "3d96efc1e43251fd56d1c63f3258b75e95c4a5453823fcad27aba380d5c74e50": {
+      "information_root": "tw_power:tw_power:20261219T0920Z",
+      "members": {
+        "beh:8b4c700b866a42a3097d38b39f95": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_power_snapshot_not_outage_attribution",
+          "collection_mode": "tw_power",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "country:TW",
+          "geography_label": "Taiwan",
+          "geography_precision": "national_not_facility",
+          "id": "beh:8b4c700b866a42a3097d38b39f95",
+          "information_root": "tw_power:tw_power:20261219T0920Z",
+          "origin": "behavioral_registry",
+          "provider": "tw_power",
+          "published_at": "2026-12-19T09:20:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_national_power_snapshot",
+          "source_family": "grid_load",
+          "source_kind": "national_grid_load_aggregate_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "measurement_clock_distinct_from_release_not_verified": true,
+            "name": "nationwide_reported_current_load",
+            "not_grid_frequency_or_outage_attribution": true,
+            "observation_coverage": "single_national_snapshot_not_24h",
+            "reported_utilization_percent": 88.0,
+            "source_published_clock": "2026-12-19T09:20:00Z",
+            "source_value_10k_kilowatts": 2938.8,
+            "unit": "MW",
+            "value": 29388.0
+          },
+          "source_scope": "Taiwan Taipower public nationwide current load snapshot and publisher release clock, not power-station or local outage data",
+          "source_updated_at": null,
+          "source_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+          "title": "Taipower nationwide publicly reported current electricity load"
+        }
+      }
+    },
     "3d9f4a8080f523dc7b18bc91a3ea3690e4a2bf018df31cf738257a6b9eb575e4": {
       "information_root": "ris_bgp:ris_bgp:AS4134:20261205T05",
       "members": {
@@ -2001,6 +2045,45 @@
           "source_updated_at": null,
           "source_url": "https://atlas.ripe.net/measurements/1001/",
           "title": "RIPE Atlas K-root public probe aggregate (13076 usable measurements)"
+        }
+      }
+    },
+    "3ddec6a8ae1c10f3a0f0089a6dd0c8a145e07d897061694b9782e8ea22607b8e": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:60df62d09c15e155c855f77b2559",
+      "members": {
+        "beh:6487511de435f36c45a83060d6ab": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6487511de435f36c45a83060d6ab",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:60df62d09c15e155c855f77b2559",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-19T09:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20261219002_alert.xml",
+          "title": "Thunderstorm This Evening in Sulawesi Tenggara"
         }
       }
     },

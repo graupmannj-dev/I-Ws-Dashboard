@@ -2803,6 +2803,45 @@
         }
       }
     },
+    "ebf23396e7753e67cb46fcca21d41586c5370805eb2af3cdbc522967c10fbd9f": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:e4a22cc73040998cb1c336602016",
+      "members": {
+        "beh:82c89895b9a530c41346696b2747": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T08:25:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:82c89895b9a530c41346696b2747",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:e4a22cc73040998cb1c336602016",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-19T08:25:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSS20261219002_alert.xml",
+          "title": "Thunderstorm This Evening in Sumatera Selatan"
+        }
+      }
+    },
     "ebf822e67c7957c077d34d28df5b4a95906a3f5de99f9a13f7fad44625374b5a": {
       "information_root": "cbp_wait:cbp_wait:260101:2026-12-10:06:28:24",
       "members": {
@@ -2894,6 +2933,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Detroit / Gordie Howe International Bridge"
+        }
+      }
+    },
+    "ebfe47c5c4f9e932b595930f2c99a92d8b857de22e88aedd915133f267aac217": {
+      "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-18",
+      "members": {
+        "beh:b79c4d5a4f1e92aef59347852ac5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T23:59:00Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "corridor:south_china_sea",
+          "geography_label": "South China Sea / Spratly Shoals corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:b79c4d5a4f1e92aef59347852ac5",
+          "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-18",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-18T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 221,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "south_china_sea",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-18",
+            "total_aircraft": 6698,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=11.5&lon=115.0&z=4&date=2026-12-18",
+          "title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)"
         }
       }
     }

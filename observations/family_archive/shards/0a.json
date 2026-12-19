@@ -1,5 +1,49 @@
 {
   "roots": {
+    "0a00ca915531022419e3d2549d112b78cef37c830ce5100a3bcb9696af72ab58": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-497B:1167:exited:2026-12-19T04:54:47",
+      "members": {
+        "beh:01121110b1f3a57418ac03a5136e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T09:25:09Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1167",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:01121110b1f3a57418ac03a5136e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-497B:1167:exited:2026-12-19T04:54:47",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-19T09:25:09Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM205F",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM205F in W-497B (Special use airspace)"
+        }
+      }
+    },
     "0a03b345446776cf314d30bb36f50f7c67131a920858ecf19657d25f57c0b01b": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA HIGH MOA:113:inside_window_start:2026-12-13T22:58:44",
       "members": {
@@ -1365,6 +1409,46 @@
           "source_updated_at": null,
           "source_url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
           "title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)"
+        }
+      }
+    },
+    "0a5e7c0685592454d056f367c26d6e12ffc2d414fb98527e8aebe7585eceda95": {
+      "information_root": "bmkg_quake:bmkg_quake:8f1a1621a56546698a809c879785",
+      "members": {
+        "beh:4901d0ca4832d71a79a55977c0d0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_quake",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T06:03:03Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_earthquake_epicenter",
+          "id": "beh:4901d0ca4832d71a79a55977c0d0",
+          "information_root": "bmkg_quake:bmkg_quake:8f1a1621a56546698a809c879785",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_quake",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_seismic_reporting_may_represent_same_usgs_event",
+          "source_family": "environmental_context",
+          "source_kind": "national_seismic_measurement_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "depth_km": 15.0,
+            "name": "earthquake_magnitude",
+            "possible_same_physical_event_as_usgs": true,
+            "unit": "source_reported_magnitude",
+            "value": 5.9
+          },
+          "source_scope": "Indonesia BMKG 15 latest magnitude-5+ earthquakes; not global; same physical events may appear in USGS",
+          "source_updated_at": null,
+          "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+          "title": "BMKG earthquake M5.9 · 201 km BaratDaya SERAMBAGIANTIMUR-MALUKU"
         }
       }
     },

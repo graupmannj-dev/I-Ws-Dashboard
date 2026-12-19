@@ -889,6 +889,50 @@
         }
       }
     },
+    "4f6b2451c17b2d36b6b6b21ba0bac54d92407f546262fd3cea323de2fdf83131": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:R-5002E:524:traversed_between_samples:2026-12-19T03:00:27",
+      "members": {
+        "beh:9016c1b1b980a03f08eead76a292": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T09:25:09Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5002e:524",
+          "geography_label": "R-5002E",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:9016c1b1b980a03f08eead76a292",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:R-5002E:524:traversed_between_samples:2026-12-19T03:00:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-19T09:25:09Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5002E",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM219W in R-5002E (Special use airspace)"
+        }
+      }
+    },
     "4f6cbd210c7bbff3ac6e0bbb32b8f64a05aff2f0fe8143951f288e08b8c3c8d6": {
       "information_root": "ris_bgp:ris_bgp:AS4134:20261128T19",
       "members": {
@@ -2061,6 +2105,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "4fd066f5b6450de5d1a5964625369574e959bcc8854e966f855751996c6de74b": {
+      "information_root": "cbp_wait:cbp_wait:070101:2026-12-19:04:25:27",
+      "members": {
+        "beh:6823908d1e0fec5b3271bb930005": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "us-border-port:070101",
+          "geography_label": "Ogdensburg",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6823908d1e0fec5b3271bb930005",
+          "information_root": "cbp_wait:cbp_wait:070101:2026-12-19:04:25:27",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 am EST",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "04:25:27",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Ogdensburg"
         }
       }
     },

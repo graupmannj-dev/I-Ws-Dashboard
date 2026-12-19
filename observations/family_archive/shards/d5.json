@@ -129,6 +129,50 @@
         }
       }
     },
+    "d508723df0cf527c4b76bf2fd972a6f7dd342ee9e6190529405e620555c5da2b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:R-5002B:521:traversed_between_samples:2026-12-19T03:00:27",
+      "members": {
+        "beh:5d9587cc7a10ff3a8524065f3b9b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T09:25:09Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5002b:521",
+          "geography_label": "R-5002B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5d9587cc7a10ff3a8524065f3b9b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:R-5002B:521:traversed_between_samples:2026-12-19T03:00:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-19T09:25:09Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5002B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM219W in R-5002B (Special use airspace)"
+        }
+      }
+    },
     "d50ba4fba90589e950eb70fc497294516ae6d2d07d47fda8ec283f22d231a191": {
       "information_root": "cbp_wait:cbp_wait:230902:2026-12-18:13:49:54",
       "members": {
@@ -917,6 +961,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Blaine / Peace Arch"
+        }
+      }
+    },
+    "d544860cafd18259f1d61f32627ce8df91f133ee9aaed79c53f4f615cb9623f0": {
+      "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-18",
+      "members": {
+        "beh:054bc745a9e7642d3a0f9aa6bf87": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-18T23:59:00Z",
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "corridor:baltic_kaliningrad",
+          "geography_label": "Baltic / Kaliningrad / Suwalki corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:054bc745a9e7642d3a0f9aa6bf87",
+          "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-18",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-18T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 361,
+            "bad_aircraft": 1061,
+            "baseline_status": "not_calibrated",
+            "case_id": "russia_nato",
+            "corridor_id": "baltic_kaliningrad",
+            "jam_hexes": 108,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-18",
+            "total_aircraft": 11273,
+            "unit": "percent",
+            "value": 9.41
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-18",
+          "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.4% of flights affected (108 areas)"
         }
       }
     },
@@ -2444,6 +2533,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-23T19%3A25%3A03&updatedTo=2026-11-25T19%3A25%3A03",
           "title": "R4 Scada Upgrade at Berkeley · Nuclear Restoration Services Limited"
+        }
+      }
+    },
+    "d5ccd09ef43b327806d674a060dcc04e3f5eb492b57b8a269043693917983dc8": {
+      "information_root": "cbp_wait:cbp_wait:230501:2026-12-19:03:25:28",
+      "members": {
+        "beh:c97d42b8e755a5fa2f5460d38edb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-19T09:27:46+00:00",
+          "geography_key": "us-border-port:230501",
+          "geography_label": "Hidalgo/Pharr",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c97d42b8e755a5fa2f5460d38edb",
+          "information_root": "cbp_wait:cbp_wait:230501:2026-12-19:03:25:28",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/19/2026",
+            "reported_local_time": "03:25:28",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Hidalgo/Pharr / Hidalgo"
         }
       }
     },
