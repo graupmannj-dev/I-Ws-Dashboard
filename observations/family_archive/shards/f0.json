@@ -570,6 +570,53 @@
         }
       }
     },
+    "f04f40f70d0a0ee2b2e983cc11562bdf93cb04c962be9a42eb363ddff577a6f0": {
+      "information_root": "cbp_wait:cbp_wait:021201:2026-12-20:07:30:49",
+      "members": {
+        "beh:4a23638569947e1e3aa7497c5561": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "us-border-port:021201",
+          "geography_label": "Highgate Springs",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:4a23638569947e1e3aa7497c5561",
+          "information_root": "cbp_wait:cbp_wait:021201:2026-12-20:07:30:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 7:00 am EST",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "07:30:49",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Highgate Springs"
+        }
+      }
+    },
     "f04fe49d19264e5c4cb0e49a01a253566be28c4e1855507b7accc4eae00ab16a": {
       "information_root": "cbp_wait:cbp_wait:240202:2026-11-26:10:00:02",
       "members": {
@@ -771,6 +818,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa / Commercial"
+        }
+      }
+    },
+    "f063548e5183f5936284005713a8e488cbadf0bfcbd948eb4e9e42c0435d7141": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:81257ffffffffff:2026-12-19",
+      "members": {
+        "beh:6ff176047e8550fccdb58973470e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T23:59:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "h3res1:81257ffffffffff",
+          "geography_label": "Russia (51.8, 106.5)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:6ff176047e8550fccdb58973470e",
+          "information_root": "gpsjam:gpsjam:dyn_res1:81257ffffffffff:2026-12-19",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-19T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 13,
+            "bad_aircraft": 70,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "81257ffffffffff",
+            "jam_hexes": 13,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-19",
+            "total_aircraft": 227,
+            "unit": "percent",
+            "value": 30.84
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=51.84&lon=106.46&z=5&date=2026-12-19",
+          "title": "Russia (51.8, 106.5): GPS interference — 30.8% of flights affected (13 areas)"
         }
       }
     },

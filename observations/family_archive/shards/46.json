@@ -433,6 +433,53 @@
         }
       }
     },
+    "463b1513f18e8d2ab1a6b38e1cc3e8c03d655a7a7c25e3cf5ed069c0f34275fc": {
+      "information_root": "ons_br:ons_br:NE:20261219T030000Z",
+      "members": {
+        "beh:857a29030986616c1742647a837d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T03:00:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:857a29030986616c1742647a837d",
+          "information_root": "ons_br:ons_br:NE:20261219T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-18",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 18044.576
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
+        }
+      }
+    },
     "463c98f7fd94ad4a82c4104ec90f2c472c2cdc4f7984ab0e9a8337cf4779caec": {
       "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-09",
       "members": {
@@ -1262,6 +1309,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Andrade"
+        }
+      }
+    },
+    "468b8481492d7204d1cca05b6d505c657e3edcbaaee356a195ae8ca0de2b8750": {
+      "information_root": "wiki_edits:wiki_edits:ja:20261220T12",
+      "members": {
+        "beh:c32323922af0de401e546a4366c9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:35:53+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c32323922af0de401e546a4366c9",
+          "information_root": "wiki_edits:wiki_edits:ja:20261220T12",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 388,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 14,
+                "title": "M-1グランプリ2026"
+              },
+              {
+                "count": 6,
+                "title": "中国における携帯電話"
+              },
+              {
+                "count": 5,
+                "title": "スポンジ・ボブの登場キャラクター一覧"
+              },
+              {
+                "count": 4,
+                "title": "2026年の政治"
+              },
+              {
+                "count": 4,
+                "title": "実存主義"
+              },
+              {
+                "count": 4,
+                "title": "山口菅三"
+              },
+              {
+                "count": 4,
+                "title": "西原町"
+              },
+              {
+                "count": 4,
+                "title": "逆賊の幕臣"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
         }
       }
     },

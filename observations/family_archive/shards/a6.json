@@ -182,6 +182,51 @@
         }
       }
     },
+    "a611aea213887408a6cd9c316e892bccf4e9bec52e1c37ffd14b6bea2d9821f5": {
+      "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-19",
+      "members": {
+        "beh:1b84272ba43c247a4965a967cdeb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T23:59:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "corridor:caribbean_essequibo",
+          "geography_label": "Southern Caribbean / Essequibo corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:1b84272ba43c247a4965a967cdeb",
+          "information_root": "gpsjam:gpsjam:corridor:caribbean_essequibo:2026-12-19",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-19T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 699,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "caribbean_essequibo",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-19",
+            "total_aircraft": 7716,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=8.5&lon=-63.0&z=4&date=2026-12-19",
+          "title": "Southern Caribbean / Essequibo corridor: GPS interference — 0.0% of flights affected (0 areas)"
+        }
+      }
+    },
     "a612fd60b09f3ea43695688b79269a89a0c0d05a85f0cc9cdcc1ecc2cc78cc3f": {
       "information_root": "ioda:81dcb9cef308084c2942240f",
       "members": {
@@ -1000,6 +1045,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Luis / San Luis I"
+        }
+      }
+    },
+    "a65fee2977954a0a0760bf9b71231811ddc158242ce6fd302a68c92c29cff333": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-506:753:exited:2026-12-20T02:40:11",
+      "members": {
+        "beh:b9270664ef551c1c3a679e05b38a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b9270664ef551c1c3a679e05b38a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-506:753:exited:2026-12-20T02:40:11",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM201N in W-506 (Special use airspace)"
         }
       }
     },

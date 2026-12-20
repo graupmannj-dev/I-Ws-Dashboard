@@ -133,6 +133,51 @@
         }
       }
     },
+    "560e936ae5d99981eecf5a645945f4c1923278f4f8acccfa782fccbe82b9e1f8": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-19",
+      "members": {
+        "beh:d0bcf234c688d3eb700955f88e5b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T23:59:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "h3res1:8108fffffffffff",
+          "geography_label": "Finland (66.5, 23.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:d0bcf234c688d3eb700955f88e5b",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-19",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-19T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 33,
+            "bad_aircraft": 184,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "finland",
+            "h3_res1": "8108fffffffffff",
+            "jam_hexes": 33,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-19",
+            "total_aircraft": 747,
+            "unit": "percent",
+            "value": 24.63
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=66.47&lon=23.79&z=5&date=2026-12-19",
+          "title": "Finland (66.5, 23.8): GPS interference — 24.6% of flights affected (33 areas)"
+        }
+      }
+    },
     "560f14f3e3c20e4f07c2b430c0105e6fc4a62d6894a429c40bd7fc91ceb904bc": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb60:120291-2026",
       "members": {
@@ -670,6 +715,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Los Indios"
+        }
+      }
+    },
+    "5637c0c80cd8557108ba51c7f04ec7d7f33bdef7ec6998dd0ac59e7191819720": {
+      "information_root": "ons_br:ons_br:S:20261219T030000Z",
+      "members": {
+        "beh:ad23624e3cfa503d3618349e6f72": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T03:00:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "br-ons-loadarea:S",
+          "geography_label": "South",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:ad23624e3cfa503d3618349e6f72",
+          "information_root": "ons_br:ons_br:S:20261219T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-18",
+            "historical_verified_not_live": true,
+            "load_area_code": "S",
+            "load_area_name": "South",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 15702.37
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS South verified half-hourly system load"
         }
       }
     },

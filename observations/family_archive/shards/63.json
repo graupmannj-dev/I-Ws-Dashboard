@@ -1120,6 +1120,81 @@
         }
       }
     },
+    "6376ddee70d8c60d3243716a72ae74ad13c8da2a0a9508f7dac222ee68b479f7": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261220T12",
+      "members": {
+        "beh:8a11b3f5bd1c5c67916da22285f1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-20T12:35:28Z",
+          "first_observed_at": "2026-12-20T12:35:28+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8a11b3f5bd1c5c67916da22285f1",
+          "information_root": "wiki_edits:wiki_edits:fa:20261220T12",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-20T12:35:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 415,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 7,
+                "title": "به یاد تئو فایس"
+              },
+              {
+                "count": 6,
+                "title": "تئاترو رئال"
+              },
+              {
+                "count": 6,
+                "title": "جی‌تی‌ای ۶"
+              },
+              {
+                "count": 5,
+                "title": "آپاندیس"
+              },
+              {
+                "count": 4,
+                "title": "ادیت مریون"
+              },
+              {
+                "count": 4,
+                "title": "باغ صفائیه"
+              },
+              {
+                "count": 4,
+                "title": "جدال با مرگ"
+              },
+              {
+                "count": 4,
+                "title": "دان مکلین"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
     "63787daaef8a34728ccf07a9ef77d2bdfd37c32744d785a898d02cb5854944fc": {
       "information_root": "cbp_wait:cbp_wait:260403:2026-11-21:12:22:45",
       "members": {
@@ -1669,6 +1744,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Houlton"
+        }
+      }
+    },
+    "63b0efd19a9808e6f529e916add30abcf4adaac8eef7688404ec91df3cbf5780": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-506:753:entered:2026-12-20T03:40:26",
+      "members": {
+        "beh:f69c291f8862491c9ee22c8ddb16": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f69c291f8862491c9ee22c8ddb16",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-506:753:entered:2026-12-20T03:40:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-506 (Special use airspace)"
         }
       }
     },

@@ -1334,6 +1334,46 @@
         }
       }
     },
+    "028c86e12f4d383cec7c640ca91441d40528f9bee399bfc4585700244f5815cd": {
+      "information_root": "coops:8724580:20261220T1230Z",
+      "members": {
+        "beh:517592b5b46c7b16b89dfc75e9d8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:30:00Z",
+          "first_observed_at": "2026-12-20T12:30:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:517592b5b46c7b16b89dfc75e9d8",
+          "information_root": "coops:8724580:20261220T1230Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-20T12:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.36
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
     "028cb57a48bc86c34d806ee4300d337b7e558521e441c2c18043c22ef72ea412": {
       "information_root": "gdacs:gdacs:WF1034162",
       "members": {
@@ -2780,6 +2820,50 @@
           "source_updated_at": null,
           "source_url": "https://atlas.ripe.net/measurements/1001/",
           "title": "RIPE Atlas K-root public probe aggregate (13452 usable measurements)"
+        }
+      }
+    },
+    "02ff5742c997b10843720ed3116dc90f79ad9b6f019ebfe98a49c11d7ca777b6": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010058:faa_special_use_airspace:BEAVER MOA:786:traversed_between_samples:2026-12-19T22:20:24",
+      "members": {
+        "beh:2472cf8ac4db66a9d1a4912137ef": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:beaver moa:786",
+          "geography_label": "BEAVER MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:2472cf8ac4db66a9d1a4912137ef",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010058:faa_special_use_airspace:BEAVER MOA:786:traversed_between_samples:2026-12-19T22:20:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "BEAVER MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SUBNP",
+            "icao24": "010058",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: SUBNP in BEAVER MOA (Special use airspace)"
         }
       }
     }

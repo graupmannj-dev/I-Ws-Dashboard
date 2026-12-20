@@ -163,6 +163,45 @@
         }
       }
     },
+    "d8177d7706941db33037879d84d9a7b42f75f12dd1b98313989da84c877d5c4c": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:63829203f3dc3c8b302fcc5ba9cf",
+      "members": {
+        "beh:66f721358faac1f23f7082c4dbea": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T12:10:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:66f721358faac1f23f7082c4dbea",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:63829203f3dc3c8b302fcc5ba9cf",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-20T12:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBB20261220006_alert.xml",
+          "title": "Thunderstorm Tonight in Kep. Bangka Belitung"
+        }
+      }
+    },
     "d8194fbc739fe4d17f75cbc720c6e47d3444f66b3ac21aebcd88ef5559578c28": {
       "information_root": "cbp_wait:cbp_wait:230502:2026-12-09:13:47:49",
       "members": {
@@ -1352,6 +1391,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Champlain"
+        }
+      }
+    },
+    "d869d3e7bb1a03f14f1ce1a0e5711de87f4928e39739c367f74298019aed2991": {
+      "information_root": "ons_br:ons_br:SECO:20261219T030000Z",
+      "members": {
+        "beh:a3ba65665d756e488f9ff945cd40": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T03:00:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:a3ba65665d756e488f9ff945cd40",
+          "information_root": "ons_br:ons_br:SECO:20261219T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-18",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 49272.832
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
         }
       }
     },

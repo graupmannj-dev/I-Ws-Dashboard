@@ -424,6 +424,50 @@
         }
       }
     },
+    "0e1e96c5878d8a4b29e021a2499dd9f7596c4000cf84d79074bcf7819f666231": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:R-2501B:1401:traversed_between_samples:2026-12-19T21:30:26",
+      "members": {
+        "beh:dba6da1a2964eba0409ead27e695": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2501b:1401",
+          "geography_label": "R-2501B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:dba6da1a2964eba0409ead27e695",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:R-2501B:1401:traversed_between_samples:2026-12-19T21:30:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2501B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in R-2501B (Special use airspace)"
+        }
+      }
+    },
     "0e1f1eeb5e2caf5f88adb7576dd6e11dcbc0f2b7a9b28c109b616728dd52490c": {
       "information_root": "cbp_wait:cbp_wait:250609:2026-12-06:16:18:40",
       "members": {
@@ -2306,6 +2350,53 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country IL"
+        }
+      }
+    },
+    "0eb08f95ec67cc77886bf0472eb6f6801188aff8213ae4d49ea4e422fda2ea7a": {
+      "information_root": "cbp_wait:cbp_wait:260305:2026-12-20:04:30:49",
+      "members": {
+        "beh:7d1915aaa1a4f2d249565fbd3e98": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "us-border-port:260305",
+          "geography_label": "Naco",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:7d1915aaa1a4f2d249565fbd3e98",
+          "information_root": "cbp_wait:cbp_wait:260305:2026-12-20:04:30:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "04:30:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Naco"
         }
       }
     },

@@ -647,6 +647,53 @@
         }
       }
     },
+    "db3fb66c88b85a6df976e80c9cccb14e7b6fb6717d354abcace6f1655a2f3979": {
+      "information_root": "cbp_wait:cbp_wait:240801:2026-12-20:05:30:49",
+      "members": {
+        "beh:962d1ca7b1dae937ca091f7b0ff8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "us-border-port:240801",
+          "geography_label": "Santa Teresa",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:962d1ca7b1dae937ca091f7b0ff8",
+          "information_root": "cbp_wait:cbp_wait:240801:2026-12-20:05:30:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "05:30:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Santa Teresa / Santa Teresa Port of Entry"
+        }
+      }
+    },
     "db4b0054d9c52af41dbe841bb6d00747cbd2ce38cc3aacfa68f2e44e44c9a1a5": {
       "information_root": "niord:f875bf26-9d29-4383-997a-e4d7758e1dad:0:3:0",
       "members": {
@@ -2439,6 +2486,51 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-28T13%3A57%3A39&updatedTo=2026-11-30T13%3A57%3A39",
           "title": "Herts and Essex Fertility - IVF Spot Purchase · NHS West and North London Integrated Care Board"
+        }
+      }
+    },
+    "dbf027cb62e6d83ab7aa1f699a83f9f90163fb69e00a16cbd9607254c48bc2b6": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:81113ffffffffff:2026-12-19",
+      "members": {
+        "beh:f39351741bcfab0f129410be028f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T23:59:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "h3res1:81113ffffffffff",
+          "geography_label": "Russia (60.7, 31.3)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:f39351741bcfab0f129410be028f",
+          "information_root": "gpsjam:gpsjam:dyn_res1:81113ffffffffff:2026-12-19",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-19T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 26,
+            "bad_aircraft": 276,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "81113ffffffffff",
+            "jam_hexes": 26,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-19",
+            "total_aircraft": 790,
+            "unit": "percent",
+            "value": 34.94
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=60.71&lon=31.28&z=5&date=2026-12-19",
+          "title": "Russia (60.7, 31.3): GPS interference — 34.9% of flights affected (26 areas)"
         }
       }
     },

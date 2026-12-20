@@ -1378,6 +1378,50 @@
         }
       }
     },
+    "d9b4358e292261d33ed22a048a15a0f99927a2d198187f4b08ad2e05dd2098f0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-106A:673:traversed_between_samples:2026-12-20T03:20:26",
+      "members": {
+        "beh:0dce5a2ff78c8dd92f56f489ba09": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106a:673",
+          "geography_label": "W-106A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0dce5a2ff78c8dd92f56f489ba09",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-106A:673:traversed_between_samples:2026-12-20T03:20:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM219W in W-106A (Special use airspace)"
+        }
+      }
+    },
     "d9b8da3140f10c497d55778bbffd1cedd7fa90ca85e68c76da8f485bb04632f2": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:6af18e27f4b2115f329e106f79d7",
       "members": {
@@ -1838,6 +1882,51 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-25T01%3A47%3A15&updatedTo=2026-11-27T01%3A47%3A15",
           "title": "School Catering Services for Nunnery Wood High School, Worcs · NUNNERY WOOD HIGH SCHOOL"
+        }
+      }
+    },
+    "d9ebd9001dd10c458e3f4df67106668b3a689e11cf1a58e59589052b7ac3923c": {
+      "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-19",
+      "members": {
+        "beh:41299e5b4f0841ca7030bb061504": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-19T23:59:00Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "corridor:south_china_sea",
+          "geography_label": "South China Sea / Spratly Shoals corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:41299e5b4f0841ca7030bb061504",
+          "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-19",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-19T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 201,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "south_china_sea",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-19",
+            "total_aircraft": 6709,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=11.5&lon=115.0&z=4&date=2026-12-19",
+          "title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)"
         }
       }
     },

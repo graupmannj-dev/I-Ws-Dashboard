@@ -1425,6 +1425,50 @@
         }
       }
     },
+    "20a7b8199de424224d281bf5868b6ea7254637b5af55d8b000e5707eb3945088": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:011111:faa_special_use_airspace:ISABELLA MOA:1090:exited:2026-12-19T21:40:26",
+      "members": {
+        "beh:edb789955562ace220c085c51655": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T12:35:53Z",
+          "first_observed_at": "2026-12-20T12:39:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:isabella moa:1090",
+          "geography_label": "ISABELLA MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:edb789955562ace220c085c51655",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:011111:faa_special_use_airspace:ISABELLA MOA:1090:exited:2026-12-19T21:40:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T12:35:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "ISABELLA MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "N8245A",
+            "icao24": "011111",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: N8245A in ISABELLA MOA (Special use airspace)"
+        }
+      }
+    },
     "20acfcd2043c2dadeaf3577537808057d2bb835cc4400c957ba4f96795b24903": {
       "information_root": "cbp_wait:cbp_wait:230106:2026-11-26:11:00:02",
       "members": {
@@ -2344,6 +2388,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Del Rio"
+        }
+      }
+    },
+    "20ea702289610726b204a6fd76b7082b7eb50e08cbaa9838322fc166f289d85f": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261220T12",
+      "members": {
+        "beh:2edc2803b6806b6f02d1054734e7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-20T12:24:48Z",
+          "first_observed_at": "2026-12-20T12:24:48+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2edc2803b6806b6f02d1054734e7",
+          "information_root": "wiki_edits:wiki_edits:sw:20261220T12",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-20T12:24:48Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 80,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 4,
+                "title": "Irugwa"
+              },
+              {
+                "count": 3,
+                "title": "Ego Nwodim"
+              },
+              {
+                "count": 3,
+                "title": "Guang'an"
+              },
+              {
+                "count": 3,
+                "title": "Wilaya ya Chang'an"
+              },
+              {
+                "count": 2,
+                "title": "Betty White"
+              },
+              {
+                "count": 2,
+                "title": "Eneo la Mtaa la Barabara ya Zhongshan Mashariki, Shijiazhuang"
+              },
+              {
+                "count": 2,
+                "title": "Jianbei"
+              },
+              {
+                "count": 2,
+                "title": "Kemayoran"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 100
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
         }
       }
     },
