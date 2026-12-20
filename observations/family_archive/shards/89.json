@@ -2411,6 +2411,45 @@
         }
       }
     },
+    "89d624c5f9b6da894e33e756e413d18dad83276046fca645f5cb29cd9e001707": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:1cf52fa3dcabeffa9d3cf7851b36",
+      "members": {
+        "beh:b7974b6ee75ca58f00c14bc0b556": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T16:18:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b7974b6ee75ca58f00c14bc0b556",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:1cf52fa3dcabeffa9d3cf7851b36",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-20T16:18:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBL20261220004_alert.xml",
+          "title": "Thunderstorm Tonight in Bali"
+        }
+      }
+    },
     "89d6544347f6fb107f054bb14cd926a33edbc32ec51e4791128a1bca46dc4582": {
       "information_root": "commercial:337c392a2896d1cf7ad1",
       "members": {
@@ -2802,6 +2841,53 @@
           "source_updated_at": null,
           "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56613",
           "title": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
+    "89ff3c2acd9a5665128b74be022f0bcbc045180af7454c70819eb4f4623ceb1e": {
+      "information_root": "cbp_wait:cbp_wait:070401:2026-12-20:14:18:47",
+      "members": {
+        "beh:3a596de25b900e7ce62c6d86e0b4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T19:27:33+00:00",
+          "geography_key": "us-border-port:070401",
+          "geography_label": "Massena",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3a596de25b900e7ce62c6d86e0b4",
+          "information_root": "cbp_wait:cbp_wait:070401:2026-12-20:14:18:47",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 3:00 pm EST",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "14:18:47",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Massena"
         }
       }
     }

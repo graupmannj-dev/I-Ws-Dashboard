@@ -1503,6 +1503,50 @@
         }
       }
     },
+    "5d7fb0bac81fd81dee686b83b448f5c587dee3610dadb47c47865150b69b0f28": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-104B:669:entered:2026-12-20T19:12:43",
+      "members": {
+        "beh:d1fc057770f8a1646d339c96fc28": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T19:23:57Z",
+          "first_observed_at": "2026-12-20T19:27:33+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d1fc057770f8a1646d339c96fc28",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-104B:669:entered:2026-12-20T19:12:43",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T19:23:57Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-104B (Special use airspace)"
+        }
+      }
+    },
     "5d85981eb13140ae319db0311bbaa3796c0d4fa28b0ae603b17c138100f3acaf": {
       "information_root": "cbp_wait:cbp_wait:231002:2026-12-11:01:35:48",
       "members": {
@@ -2136,6 +2180,45 @@
           "source_updated_at": null,
           "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia ko public article-edit activity (sampled)"
+        }
+      }
+    },
+    "5db9a30f2af1322777f2b8b0b8346ef7c75899fd63e95ac38cd3cb908339113e": {
+      "information_root": "inmet_br:inmet_br:fd49c9ba9676f34d363f017d1b6d",
+      "members": {
+        "beh:3b0267310d19ac1fa1c6471ad4e9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3b0267310d19ac1fa1c6471ad4e9",
+          "information_root": "inmet_br:inmet_br:fd49c9ba9676f34d363f017d1b6d",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-20T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56777",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
         }
       }
     },

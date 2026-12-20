@@ -188,6 +188,45 @@
         }
       }
     },
+    "111a2abb4bdecb157e072e5fb5884cf464449e5e1791dddf535687a3df48ee17": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:6fe9c2244be20cf4257ab12887f3",
+      "members": {
+        "beh:b227ef3a536ec20e9ff1fc514a75": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T17:20:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b227ef3a536ec20e9ff1fc514a75",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:6fe9c2244be20cf4257ab12887f3",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-20T17:20:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSB20261220009_alert.xml",
+          "title": "Thunderstorm Tonight in Sumatera Barat"
+        }
+      }
+    },
     "111b11f4fe56da9940e9f8590eda108b6e1e292dca55c41e4f5a19526b5af9dc": {
       "information_root": "wiki_edits:wiki_edits:ru:20261125T08",
       "members": {
@@ -1966,6 +2005,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Sweetgrass"
+        }
+      }
+    },
+    "11daf233fe1f1053c1a79a21178f4e11271bb21af4b3201c4cf3ac166b1fe5d2": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:R-2501C:1402:exited:2026-12-20T15:25:27",
+      "members": {
+        "beh:2888db0faeb108fc107765f7852b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T19:23:57Z",
+          "first_observed_at": "2026-12-20T19:27:33+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2501c:1402",
+          "geography_label": "R-2501C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:2888db0faeb108fc107765f7852b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:R-2501C:1402:exited:2026-12-20T15:25:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T19:23:57Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2501C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM251L in R-2501C (Special use airspace)"
         }
       }
     },

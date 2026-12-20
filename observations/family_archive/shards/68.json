@@ -230,6 +230,49 @@
         }
       }
     },
+    "68158452a426a9d0a2204cc8b7f5b2f962783882a98e6e2be97a8089aec51bc9": {
+      "information_root": "ooni:ooni:telegram:EG",
+      "members": {
+        "beh:84f9273cc860d546d21af84cc85e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T19:23:57Z",
+          "first_observed_at": "2026-12-20T19:27:33+00:00",
+          "geography_key": "country:EG",
+          "geography_label": "EG",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:84f9273cc860d546d21af84cc85e",
+          "information_root": "ooni:ooni:telegram:EG",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-20T19:23:57Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 66,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 259,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "EG",
+            "test_name": "telegram",
+            "unit": "ratio",
+            "value": 0.2548
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=EG&test_name=telegram",
+          "title": "OONI EG telegram probe anomaly 25.5% (66/259)"
+        }
+      }
+    },
     "6815bc61852cd435174ec8e329bee38598132be01664cd5b232b6ab12a25adec": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00becc:faa_special_use_airspace:EUREKA LOW MOA:114:exited:2026-12-14T19:01:06",
       "members": {
@@ -1157,6 +1200,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Houlton"
+        }
+      }
+    },
+    "6852b806607d338f1e330210316b389847b45a4efb0f451269723da0b563498d": {
+      "information_root": "cbp_wait:cbp_wait:380002:2026-12-20:14:18:47",
+      "members": {
+        "beh:3c231b79c9dec85f163e2e9b95d9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T19:27:33+00:00",
+          "geography_key": "us-border-port:380002",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3c231b79c9dec85f163e2e9b95d9",
+          "information_root": "cbp_wait:cbp_wait:380002:2026-12-20:14:18:47",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 pm EST",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "14:18:47",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Windsor Tunnel"
         }
       }
     },

@@ -441,6 +441,45 @@
         }
       }
     },
+    "8720e886d9a22d38cd278d43a46a5363f8abb01cbaab0cf5d2f2978c097d02b5": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:05bc3df454122492de3ed5387c9f",
+      "members": {
+        "beh:b96bea9309d2a9630ba9d33ae807": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T17:22:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b96bea9309d2a9630ba9d33ae807",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:05bc3df454122492de3ed5387c9f",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-20T17:22:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJI20261220002_alert.xml",
+          "title": "Thunderstorm Tonight in Jambi"
+        }
+      }
+    },
     "87218825654f778283e7a18b5aec63254f41c3180c2725c60a22a5d4ad39c235": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cec1:116765-2026",
       "members": {
@@ -948,6 +987,50 @@
           "source_updated_at": null,
           "source_url": "https://gpsjam.org/?lat=40.8&lon=47.0&z=4&date=2026-12-08",
           "title": "GPSJam Caucasus / Caspian corridor: 4.3% bad aircraft (22 active hexes)"
+        }
+      }
+    },
+    "87677f46a3600b79f6a7fd9974da8badcc87a16c900986e097954ee62b4a8245": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:CRYPT NORTH MOA:93:exited:2026-12-20T12:50:26",
+      "members": {
+        "beh:d11b5800fab811e82043abc534a6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T19:23:57Z",
+          "first_observed_at": "2026-12-20T19:27:33+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:crypt north moa:93",
+          "geography_label": "CRYPT NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d11b5800fab811e82043abc534a6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:CRYPT NORTH MOA:93:exited:2026-12-20T12:50:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-20T19:23:57Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CRYPT NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM251L in CRYPT NORTH MOA (Special use airspace)"
         }
       }
     },
