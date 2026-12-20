@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-20T12:58:31.150592Z",
-  "source_build_generated_at": "2026-12-20T12:42:17+00:00",
+  "generated_at": "2026-12-20T13:47:05.898165Z",
+  "source_build_generated_at": "2026-12-20T13:35:29+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -12,7 +12,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "8707e7f236b1d0af99dacaa531323bffde6e15480825a00e13aa909135490fe6",
+      "input_sha256": "b9a18f83e5f4cfdacfa8085c4d0e00adefd149e8809573990a7befbf959dae64",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -171,7 +171,7 @@
       ],
       "input_sha256": "0e177fec0fb66871f5a1c773b1ec12fd9e00e277e846268a3a88419fcf0607fa",
       "model_generated_at": "2026-12-20T12:43:26.381545Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "afpak": {
       "status": "provisional_complete",
@@ -433,7 +433,7 @@
       ],
       "input_sha256": "57508c4ae3faf7699279e123affceb54d88e1ba362c96d18df62f4350b2c5ee1",
       "model_generated_at": "2026-12-20T12:43:26.381545Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -525,6 +525,27 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:28bb6025e5e43c9de56c",
+          "family_title": "CD · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-14T23:20:09+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:357ed7a9a33ff0c0d729191ab63f",
           "family_title": "Rwanda - Level 3: Reconsider Travel",
           "family_mechanism": "protective_notice",
@@ -585,8 +606,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "42dcb52b28c56712a82d32901af2ecaabbe492b2ebef3f4e64e8245a6f55b00e",
-      "model_generated_at": "2026-12-20T12:43:26.381545Z",
+      "input_sha256": "5b4bba767f57173c2dca05d5561e125e4ae3106f651f88667233822c36341143",
+      "model_generated_at": "2026-12-20T13:36:47.271826Z",
       "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
@@ -1137,327 +1158,18 @@
         }
       ],
       "input_sha256": "6ff004053c3fbf5ea24b3b9496cf08701fef4b05fd774af466620ca56c582254",
-      "model_generated_at": "2026-12-20T12:43:26.381545Z",
+      "model_generated_at": "2026-12-20T13:36:47.271826Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the Gulf region.",
-          "discriminator": "An observable independent verification step would be to monitor the frequency and intensity of military engagements in the region. An increase in such activities would support this hypothesis."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
-          "discriminator": "An observable independent verification step would be to analyze the patterns of military strikes and the responses from the involved parties. A lack of escalation and a focus on localized responses would support this hypothesis."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "invalid_evidence_key",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "This source suggests that there are warnings to partners and force reinforcement, which could indicate a preparation for wider escalation or localized strikes. Monitoring the actual military movements and engagements in the region would help distinguish between these hypotheses.",
-          "verification_step": "Monitor the frequency and intensity of military engagements in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:9709dfe4202af9cda93fc9efc5e9",
-          "observation": "The rise in insurance costs related to the Hormuz War suggests an increased perception of risk, which could be associated with either wider escalation or localized strikes. Analyzing the specific nature of the attacks and the insurance claims would help distinguish between these hypotheses.",
-          "verification_step": "Analyze the specific nature of the attacks and the insurance claims.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "The market expectation of a U.S.–Iran Hormuz agreement by December 31 suggests a potential de-escalation. Monitoring the actual progress towards this agreement would help distinguish between the hypotheses.",
-          "verification_step": "Monitor the progress towards the U.S.–Iran Hormuz agreement.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:c4b3a74180546386bff8a645",
-          "family_title": "Iranian proposal via Qatar",
-          "family_mechanism": "Diplomatic",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/middle-east/iran-sent-nuclear-proposal-us-via-qatar-senior-iranian-official-tells-reuters-2026-11-05/",
-              "title": "Iranian proposal via Qatar",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-05"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "family_title": "Warnings to partners and force reinforcement",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://apnews.com/article/c7df622f1e87de6035173be8fb8c4add",
-              "title": "Warnings to partners and force reinforcement",
-              "provider": "AP",
-              "first_observed_at": "2026-10-28"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:3b72098e62b712f493b2",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-20T12:39:01+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:79560cfdf5b925c34a73",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-19T00:43:13+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:9709dfe4202af9cda93fc9efc5e9",
-          "family_title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
-          "family_mechanism": "commercial_media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
-              "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
-              "provider": "commercial",
-              "first_observed_at": "2026-12-19T13:23:14Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:52affd16e18660cd8d61e267f016",
-          "family_title": "ECB FX USD/ILS -1.39% on 2026-12-18 (-2.25σ) — Israel",
-          "family_mechanism": "currency_stress",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://www.frankfurter.app/",
-              "title": "ECB FX USD/ILS -1.39% on 2026-12-18 (-2.25σ) — Israel",
-              "provider": "fx_stress",
-              "first_observed_at": "2026-12-18T19:53:36Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:5519c7f0e1bbf3a7a41eea6ced69",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-18",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:e1faec7d5a48d261fc914e020405",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "family_title": "U.S.–Iran Hormuz agreement by December 31",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-december-31",
-              "title": "U.S.–Iran Hormuz agreement by December 31",
-              "provider": "polymarket",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:48b076aabceb5bcc39a68615eb2e",
-          "family_title": "U.S. ground invasion of Iran by end-2026",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://manifold.markets/cash/will-the-us-invade-iran-before-the-zs06u6hptc",
-              "title": "U.S. ground invasion of Iran by end-2026",
-              "provider": "manifold",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "family_title": "U.S.–Iran Hormuz agreement by November 30",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30",
-              "title": "U.S.–Iran Hormuz agreement by November 30",
-              "provider": "polymarket",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:fb2f15d9335def051b64d99c8f39",
-          "family_title": "Iran - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
-              "title": "Iran - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f64fbef0bd44fd3041a0",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:642142630ad92385a4d3",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:5a81201e3e9b6e8304da",
-          "family_title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
-              "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
-              "provider": "commercial",
-              "first_observed_at": "2026-12-19T13:23:14Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:6c80fc24f13612a7623f",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3263",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:a0ed08b3e4e53f423c89",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-18",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:214afd8c24cbfdc65630",
-          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS1756",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "8589291de824197198404b8a87831935530f62e6308d4dc5c35190d06858543b",
-      "model_generated_at": "2026-12-20T12:43:26.381545Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "45a78da6c15024792794eb8502bdea010a0e5fe4366d8b6b7a18e53532710ac5",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -1621,21 +1333,6 @@
               "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
               "title": "Taipower nationwide publicly reported current electricity load",
               "provider": "tw_power",
-              "first_observed_at": "2026-12-19T00:43:13+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:969d7fa6d9addb3c7080",
-          "family_title": "Voidly Censorship Index: China (CN) score 55/100 (high; Signal, Telegram, Tor, WhatsApp, Web Access)",
-          "family_mechanism": "information_controls",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://voidly.ai/censorship-index#CN",
-              "title": "Voidly Censorship Index: China (CN) score 55/100 (high; Signal, Telegram, Tor, WhatsApp, Web Access)",
-              "provider": "voidly_censorship",
               "first_observed_at": "2026-12-19T00:43:13+00:00"
             }
           ],
@@ -1882,8 +1579,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "80b661b86f04cb1a7f1ef31983362b7bc61a250ca9f4a656d6c349d885f22786",
-      "model_generated_at": "2026-12-20T12:43:26.381545Z",
+      "input_sha256": "c2cef1c8627918ea1ed75634cbe5d237aa8ff89efc83aae88b24ec850f08af25",
+      "model_generated_at": "2026-12-20T13:36:47.271826Z",
       "cache_status": "fresh_inference"
     },
     "korea": {
@@ -1959,6 +1656,27 @@
               "title": "Multiple weapons launches in one month",
               "provider": "Reuters",
               "first_observed_at": "2026-11-04"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:e773422e68943318b913",
+          "family_title": "KP · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country KP",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-14T23:20:09+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country KP",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2114,8 +1832,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "389a8b7ec3938c26f7dd43d300e37377c11421fc10e8bd4f4ab3469f3a76fcb6",
-      "model_generated_at": "2026-12-20T12:43:26.381545Z",
+      "input_sha256": "c411746793a6275c34e1806dcba85430beb79c5284f70d1c6355cdcffb849a73",
+      "model_generated_at": "2026-12-20T13:36:47.271826Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
@@ -2257,8 +1975,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 2,
-    "new_provisional": 7,
-    "failed": 1
+    "reused": 4,
+    "new_provisional": 4,
+    "failed": 2
   }
 }
