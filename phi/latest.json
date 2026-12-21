@@ -1,20 +1,218 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-21T00:53:05.041037Z",
-  "source_build_generated_at": "2026-12-21T00:37:09+00:00",
+  "generated_at": "2026-12-21T05:57:07.409622Z",
+  "source_build_generated_at": "2026-12-21T05:47:32+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "Observation of increased nighttime curfews in Mekele, suggesting heightened security concerns possibly due to cross-border tensions."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "Direct observation of clashes between Ethiopian federal forces and Tigrayan forces near the Ethiopia-Eritrea border."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "observation": "Eritrea - Level 2: Exercise Increased Caution",
+          "verification_step": "Monitor Eritrean media and official statements for any mention of increased caution being related to Ethiopian federal forces.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "observation": "Ethiopia–Eritrea conflict onset by end-2026",
+          "verification_step": "Track any official announcements or diplomatic communications indicating the onset of conflict between Ethiopia and Eritrea.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "observation": "Direct border clashes alleged",
+          "verification_step": "Seek out satellite imagery or third-party reports confirming direct border clashes between Ethiopian federal forces and Eritrean forces.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "observation": "Chinese mediation contacts",
+          "verification_step": "Investigate any official Chinese diplomatic communications or statements regarding mediation efforts in the region.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "observation": "Mekele nighttime curfew",
+          "verification_step": "Confirm the curfew in Mekele through local news sources or official government announcements.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "observation": "Reported force movements toward Rama",
+          "verification_step": "Gather intelligence reports or eyewitness accounts detailing the movements of Ethiopian federal forces toward Rama.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "3e1cd3e5e3b0c7281cfd37c6527c3cf418e5b836dceb6e11c153aee772ed6e51",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:f3c000f5d4ff2dd71268",
+          "family_title": "ER · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-14T23:20:09+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "aa2c3c0202fb4e3e129ceb2477332deb982aca40991b3585d508313bda98e83f",
+      "model_generated_at": "2026-12-21T05:49:06.928621Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
@@ -165,7 +363,7 @@
       ],
       "input_sha256": "1ba616e3885f832ce5cde34b675780160a9be040ed0c8a40b2bf34a99d5a349f",
       "model_generated_at": "2026-12-21T00:38:26.643964Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "afpak": {
       "status": "provisional_complete",
@@ -412,7 +610,7 @@
       ],
       "input_sha256": "eea67850828b7465e04ab2b35c576e4565bbde245fe1539c9fbe45b82c1e434c",
       "model_generated_at": "2026-12-21T00:38:26.643964Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -504,6 +702,27 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:28bb6025e5e43c9de56c",
+          "family_title": "CD · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-14T23:20:09+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:357ed7a9a33ff0c0d729191ab63f",
           "family_title": "Rwanda - Level 3: Reconsider Travel",
           "family_mechanism": "protective_notice",
@@ -564,8 +783,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "42dcb52b28c56712a82d32901af2ecaabbe492b2ebef3f4e64e8245a6f55b00e",
-      "model_generated_at": "2026-12-21T00:38:26.643964Z",
+      "input_sha256": "5b4bba767f57173c2dca05d5561e125e4ae3106f651f88667233822c36341143",
+      "model_generated_at": "2026-12-21T05:49:06.928621Z",
       "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
@@ -810,6 +1029,21 @@
               "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.7% of flights affected (104 areas)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-20T12:39:01Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f8ddcdd39807e4b4fe31a00dbbb8",
+          "family_title": "IODA detected connectivity anomaly: country DE",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country DE",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T02:36:59Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1100,316 +1334,19 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "776dbb0aa182d0fc5280ab3281ab4a16fbba3e305df04fc6bb39ff537c92c3e9",
-      "model_generated_at": "2026-12-21T00:38:26.643964Z",
+      "input_sha256": "2233cb1ef00b9c9c44ad81d3961fc45c7ca9011bd71eff26c293b97858769978",
+      "model_generated_at": "2026-12-21T05:49:06.928621Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the region.",
-          "discriminator": "An observable increase in military engagements or hostile actions across multiple fronts in the region."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "Deterrent reinforcement or localized strikes may occur without a new theater-wide campaign.",
-          "discriminator": "Evidence of targeted military actions or reinforcement efforts that do not indicate a broader escalation."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "invalid_evidence_key",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "Conventional force reinforcement warnings to partners may indicate preparation for localized strikes or deterrent actions, not necessarily a wider escalation.",
-          "verification_step": "Monitor communications and military movements for indications of localized force reinforcement.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:5a81201e3e9b6e8304da",
-          "observation": "Rising insurance costs for Hormuz War may suggest increased risk perception, but not necessarily a wider conflict escalation.",
-          "verification_step": "Analyze insurance market trends and correlate with regional conflict developments.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:214afd8c24cbfdc65630",
-          "observation": "BGP announcements sampled from AS1756 may indicate changes in network traffic, but not necessarily related to conflict escalation.",
-          "verification_step": "Examine BGP announcements for unusual patterns that could suggest cyber activities linked to conflict.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:6c80fc24f13612a7623f",
-          "observation": "BGP announcements sampled from AS3263 may indicate changes in network traffic, but not necessarily related to conflict escalation.",
-          "verification_step": "Examine BGP announcements for unusual patterns that could suggest cyber activities linked to conflict.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "Market expectations for a U.S.–Iran Hormuz agreement by December 31 may indicate diplomatic efforts, not necessarily conflict escalation.",
-          "verification_step": "Monitor diplomatic communications and agreements for indications of de-escalation efforts.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "observation": "Market expectations for a U.S.–Iran Hormuz agreement by November 30 may indicate diplomatic efforts, not necessarily conflict escalation.",
-          "verification_step": "Monitor diplomatic communications and agreements for indications of de-escalation efforts.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:c4b3a74180546386bff8a645",
-          "family_title": "Iranian proposal via Qatar",
-          "family_mechanism": "Diplomatic",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/middle-east/iran-sent-nuclear-proposal-us-via-qatar-senior-iranian-official-tells-reuters-2026-11-05/",
-              "title": "Iranian proposal via Qatar",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-05"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "family_title": "Warnings to partners and force reinforcement",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://apnews.com/article/c7df622f1e87de6035173be8fb8c4add",
-              "title": "Warnings to partners and force reinforcement",
-              "provider": "AP",
-              "first_observed_at": "2026-10-28"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:40aee80f4c3578e396a4",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-21T00:33:01+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:3b72098e62b712f493b2",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-20T12:39:01+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:52affd16e18660cd8d61e267f016",
-          "family_title": "ECB FX USD/ILS -1.39% on 2026-12-18 (-2.25σ) — Israel",
-          "family_mechanism": "currency_stress",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://www.frankfurter.app/",
-              "title": "ECB FX USD/ILS -1.39% on 2026-12-18 (-2.25σ) — Israel",
-              "provider": "fx_stress",
-              "first_observed_at": "2026-12-18T19:53:36Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:e1faec7d5a48d261fc914e020405",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "family_title": "U.S.–Iran Hormuz agreement by December 31",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-december-31",
-              "title": "U.S.–Iran Hormuz agreement by December 31",
-              "provider": "polymarket",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:48b076aabceb5bcc39a68615eb2e",
-          "family_title": "U.S. ground invasion of Iran by end-2026",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://manifold.markets/cash/will-the-us-invade-iran-before-the-zs06u6hptc",
-              "title": "U.S. ground invasion of Iran by end-2026",
-              "provider": "manifold",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
-          "family_title": "U.S.–Iran Hormuz agreement by November 30",
-          "family_mechanism": "market_expectation",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30",
-              "title": "U.S.–Iran Hormuz agreement by November 30",
-              "provider": "polymarket",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:fb2f15d9335def051b64d99c8f39",
-          "family_title": "Iran - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
-              "title": "Iran - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:642142630ad92385a4d3",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-21T00:33:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f64fbef0bd44fd3041a0",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:5a81201e3e9b6e8304da",
-          "family_title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
-              "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
-              "provider": "commercial",
-              "first_observed_at": "2026-12-19T13:23:14Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:6c80fc24f13612a7623f",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3263",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:a0ed08b3e4e53f423c89",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-18",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:214afd8c24cbfdc65630",
-          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS1756",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "edb1dc0f8faa24aa07e52bbf9621572d1b13e0af0eb555658752443338e7402d",
-      "model_generated_at": "2026-12-21T00:38:26.643964Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "b6de61bde293573b918ca85273469fb4e2bb6a7ce640df4d0a4ec4e68b342c7f",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -1767,7 +1704,7 @@
       ],
       "input_sha256": "cf20d6771186d0e3286abdbb59a022c3bd27d0af9b0b1ef4b69c58a5a4759446",
       "model_generated_at": "2026-12-21T00:38:26.643964Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "korea": {
       "status": "model_or_validation_failed",
@@ -1775,7 +1712,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "942a100ac88a8825f5099b374bdfcca9613244cec607c5fe14fa875987c9599f",
+      "input_sha256": "916d1fccd4cd29b7fd2ef7745e28f1a03e1de79441dc8c027fa5347dccc559b8",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -1918,8 +1855,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 2,
-    "new_provisional": 6,
+    "reused": 5,
+    "new_provisional": 3,
     "failed": 2
   }
 }
