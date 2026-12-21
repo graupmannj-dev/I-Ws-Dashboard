@@ -1492,6 +1492,53 @@
         }
       }
     },
+    "f58fe118b3b62b1245e0b66aedf2febfb01a6be3a4391de941f6364c9456373a": {
+      "information_root": "cbp_wait:cbp_wait:260401:2026-12-21:03:47:03",
+      "members": {
+        "beh:db056553175b23024dee1310ea85": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T10:54:57+00:00",
+          "geography_key": "us-border-port:260401",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:db056553175b23024dee1310ea85",
+          "information_root": "cbp_wait:cbp_wait:260401:2026-12-21:03:47:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "03:47:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Deconcini"
+        }
+      }
+    },
     "f590cb5ef254466ff0f564a9ba57f2e40a96cadf650f4536868a83097294f1c5": {
       "information_root": "cbp_wait:cbp_wait:l24501:2026-12-06:00:47:16",
       "members": {
@@ -1583,6 +1630,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
+    "f598e6f26265063d42dba01711d5db98204f527e45e0272307cf9d469cf3184d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-107A:677:entered:2026-12-21T02:42:41",
+      "members": {
+        "beh:a1423e0d4a7514374f5f1d6621fa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T10:51:50Z",
+          "first_observed_at": "2026-12-21T10:54:57+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107a:677",
+          "geography_label": "W-107A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a1423e0d4a7514374f5f1d6621fa",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-107A:677:entered:2026-12-21T02:42:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T10:51:50Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-107A (Special use airspace)"
         }
       }
     },

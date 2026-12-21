@@ -967,6 +967,51 @@
         }
       }
     },
+    "145c205b42487ec6150d96e34b7a4ada476c6db979ee881abfe2c06479d8aa21": {
+      "information_root": "gpsjam:gpsjam:corridor:black_sea:2026-12-20",
+      "members": {
+        "beh:7b896d09695a58b9788c57e4a249": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T23:59:00Z",
+          "first_observed_at": "2026-12-21T10:54:57+00:00",
+          "geography_key": "corridor:black_sea",
+          "geography_label": "Black Sea / Crimea maritime corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:7b896d09695a58b9788c57e4a249",
+          "information_root": "gpsjam:gpsjam:corridor:black_sea:2026-12-20",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-20T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 200,
+            "bad_aircraft": 1312,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "black_sea",
+            "jam_hexes": 69,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-20",
+            "total_aircraft": 12719,
+            "unit": "percent",
+            "value": 10.32
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=44.5&lon=34.0&z=4&date=2026-12-20",
+          "title": "Black Sea / Crimea maritime corridor: GPS interference — 10.3% of flights affected (69 areas)"
+        }
+      }
+    },
     "145f5c935518427dd402c04f68b822c09402a1c28a27dfd3e0cc3c8746641758": {
       "information_root": "tw_power:tw_power:20261209T1940Z",
       "members": {
@@ -1741,6 +1786,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-01T02%3A38%3A10&updatedTo=2026-12-03T02%3A38%3A10",
           "title": "Cemetery and Allotments Maintenance Contract · Helsby Parish Council"
+        }
+      }
+    },
+    "14c3312fde3d8f6af467d025a60f5bd7a820a8ed3de076cefb3639c84821f28c": {
+      "information_root": "cbp_wait:cbp_wait:300401:2026-12-21:02:47:02",
+      "members": {
+        "beh:33749fba553daca5d8cf109ef178": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T10:54:57+00:00",
+          "geography_key": "us-border-port:300401",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:33749fba553daca5d8cf109ef178",
+          "information_root": "cbp_wait:cbp_wait:300401:2026-12-21:02:47:02",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 am PST",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "02:47:02",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Pacific Highway"
         }
       }
     },

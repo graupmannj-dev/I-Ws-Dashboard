@@ -800,6 +800,46 @@
         }
       }
     },
+    "37507cacf219b5abe3ceac853cf9d2445d34dbae6733a37ef0c3fa2f405d4c7f": {
+      "information_root": "coops:9414290:20261221T1042Z",
+      "members": {
+        "beh:f1157019e1c39e4031741772925d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T10:42:00Z",
+          "first_observed_at": "2026-12-21T10:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f1157019e1c39e4031741772925d",
+          "information_root": "coops:9414290:20261221T1042Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-21T10:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "9414290",
+            "unit": "meters_MLLW",
+            "value": 1.24
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290",
+          "title": "San Francisco, CA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "37544fdbea9f5865589d9106944dc79b8955a95eba561ff22823783a7f6dbb9b": {
       "information_root": "cbp_wait:cbp_wait:231002:2026-12-06:18:18:40",
       "members": {
@@ -1480,6 +1520,53 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country NE"
+        }
+      }
+    },
+    "37929579c5a86167ac0f1f68e016ee5ef0f4538f2456c5a9ebe1e78e41dd9bc2": {
+      "information_root": "cbp_wait:cbp_wait:240203:2026-12-21:03:47:03",
+      "members": {
+        "beh:995b2f7dc9badb35481d6612e9a5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T10:54:57+00:00",
+          "geography_key": "us-border-port:240203",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:995b2f7dc9badb35481d6612e9a5",
+          "information_root": "cbp_wait:cbp_wait:240203:2026-12-21:03:47:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "03:47:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Ysleta"
         }
       }
     },
