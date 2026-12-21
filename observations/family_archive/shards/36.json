@@ -629,6 +629,50 @@
         }
       }
     },
+    "363f8037ea12852f2f5f972817f447253a82cae89b9371548fc1ccff3f72d0f9": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:SALINAS 1 MOA:917:traversed_between_samples:2026-12-20T20:02:32",
+      "members": {
+        "beh:123f8d01d74bcfc45c99a6a75c43": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T00:29:37Z",
+          "first_observed_at": "2026-12-21T00:33:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:salinas 1 moa:917",
+          "geography_label": "SALINAS 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:123f8d01d74bcfc45c99a6a75c43",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:SALINAS 1 MOA:917:traversed_between_samples:2026-12-20T20:02:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T00:29:37Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "SALINAS 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "GCA709",
+            "icao24": "00a096",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: GCA709 in SALINAS 1 MOA (Special use airspace)"
+        }
+      }
+    },
     "364ac1729c987a97c04cf5adffc9dd6fb2fe58ee9de50b2c66775acd4fb84a10": {
       "information_root": "cbp_wait:cbp_wait:302301:2026-11-26:09:00:02",
       "members": {
@@ -1716,6 +1760,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-24T17%3A03%3A57&updatedTo=2026-11-26T17%3A03%3A57",
           "title": "Applicant Tracking System · King's Lynn and West Norfolk Borough Council"
+        }
+      }
+    },
+    "36a896209adb5fbb2565027b5d8d81a1d5d1efba677d579edf5e83f059a53e4e": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:ff7b7554618d59f8d0026899d8a2",
+      "members": {
+        "beh:b628eaeee505f6c68aa19159c755": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T22:43:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b628eaeee505f6c68aa19159c755",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:ff7b7554618d59f8d0026899d8a2",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-20T22:43:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJB20261220006_alert.xml",
+          "title": "Thunderstorm This Morning in Jawa Barat"
         }
       }
     },

@@ -33,6 +33,53 @@
         }
       }
     },
+    "f3114a343402501594970a30f92e884622e3c10357f6906e960d0c000deb6826": {
+      "information_root": "cbp_wait:cbp_wait:090103:2026-12-20:19:28:17",
+      "members": {
+        "beh:3434416fe0a55b304a61e4a8ddc1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T00:33:01+00:00",
+          "geography_key": "us-border-port:090103",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3434416fe0a55b304a61e4a8ddc1",
+          "information_root": "cbp_wait:cbp_wait:090103:2026-12-20:19:28:17",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "19:28:17",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Whirlpool Bridge"
+        }
+      }
+    },
     "f311639ecc6d366e079e9e5abb0003e32df201f6f5cc686fec1cbc31e092a875": {
       "information_root": "cbp_wait:cbp_wait:240203:2026-11-28:00:55:07",
       "members": {
@@ -745,6 +792,50 @@
           "source_updated_at": null,
           "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia id public article-edit activity (sampled)"
+        }
+      }
+    },
+    "f34686a7e442494975f63787d9ef198f17ae700652ea9dea165c1a58e583e64d": {
+      "information_root": "ripe:measurement:1001:20261221T00",
+      "members": {
+        "beh:1911ee18fde19ae240c6dcd3e436": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "aggregate_ping_no_country_or_threat_attribution",
+          "collection_mode": "ripe",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T00:33:01+00:00",
+          "geography_key": "ripe-msm:1001",
+          "geography_label": "K-root public ping aggregate",
+          "geography_precision": "not_country_or_incident_location",
+          "id": "beh:1911ee18fde19ae240c6dcd3e436",
+          "information_root": "ripe:measurement:1001:20261221T00",
+          "origin": "behavioral_registry",
+          "provider": "ripe",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "network_aggregate_monitoring",
+          "source_family": "internet_reachability",
+          "source_kind": "aggregate_public_network_ping",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "cohort_comparable_to_prior_snapshots": false,
+            "failed_or_invalid_rtt_count": 388,
+            "individual_probe_records_published": false,
+            "measurement_id": 1001,
+            "name": "sample_median_ping_rtt",
+            "sampled_probe_count": 13864,
+            "unit": "ms",
+            "valid_rtt_count": 13476,
+            "value": 19.144
+          },
+          "source_scope": "RIPE Atlas built-in K-root ping #1001, global public-probe aggregate; not country coverage",
+          "source_updated_at": null,
+          "source_url": "https://atlas.ripe.net/measurements/1001/",
+          "title": "RIPE Atlas K-root public probe aggregate (13476 usable measurements)"
         }
       }
     },

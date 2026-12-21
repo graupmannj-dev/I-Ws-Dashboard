@@ -324,6 +324,53 @@
         }
       }
     },
+    "e20fe4d338b2f5314305870e5b18b5881a420b6d5425b99a023b4da0cec00c99": {
+      "information_root": "ons_br:ons_br:SECO:20261220T030000Z",
+      "members": {
+        "beh:8e5370b8b36e0c8fd7485b8dc63f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-20T03:00:00Z",
+          "first_observed_at": "2026-12-21T00:33:01+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:8e5370b8b36e0c8fd7485b8dc63f",
+          "information_root": "ons_br:ons_br:SECO:20261220T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-19",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 46374.164
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
+        }
+      }
+    },
     "e214990561f45ead3e401fcf2b033e7f570c111aba0af6239e7003f29b095696": {
       "information_root": "faa:6/8354:0:0",
       "members": {
@@ -1108,6 +1155,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Roma"
+        }
+      }
+    },
+    "e25fe2e15e2e54eb9de979e906b986023a471625ff31d4ac757b73294b01d6ec": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:77169606c7b07c935ec5d142c2c3",
+      "members": {
+        "beh:30e8fa0f0b2ff0fcfb7228a952b4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-20T23:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:30e8fa0f0b2ff0fcfb7228a952b4",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:77169606c7b07c935ec5d142c2c3",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-20T23:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKG20261220009_alert.xml",
+          "title": "Thunderstorm This Morning in Kalimantan Tengah"
         }
       }
     },

@@ -1113,6 +1113,53 @@
         }
       }
     },
+    "5b5e9d80ac8b74eeb494195b52397ca9eb65d9a674753ab28141a69a2fa11c60": {
+      "information_root": "cbp_wait:cbp_wait:011501:2026-12-20:19:28:17",
+      "members": {
+        "beh:f0f4ba2e26e8c053974eb9037fd1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T00:33:01+00:00",
+          "geography_key": "us-border-port:011501",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f0f4ba2e26e8c053974eb9037fd1",
+          "information_root": "cbp_wait:cbp_wait:011501:2026-12-20:19:28:17",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/20/2026",
+            "reported_local_time": "19:28:17",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Ferry Point"
+        }
+      }
+    },
     "5b5ee51ff250a7e7ffc214d1cec60417b653e16f785e7624d8f4e94f312e2d30": {
       "information_root": "ris_bgp:ris_bgp:AS4766:20261209T17",
       "members": {
@@ -1156,6 +1203,44 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS4766"
+        }
+      }
+    },
+    "5b624e43e23d730137fd7a7f5bf7287c7865f1cd59c4fa1d440cd5a9b48c02a0": {
+      "information_root": "usgs:us7000u7ic",
+      "members": {
+        "beh:88e233b92a067f8e5ce899d67309": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T00:06:19Z",
+          "first_observed_at": "2026-12-21T00:06:19+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:88e233b92a067f8e5ce899d67309",
+          "information_root": "usgs:us7000u7ic",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-21T00:22:21Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.8
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ic",
+          "title": "M 4.8 - 149 km NW of Puerto Villamil, Ecuador"
         }
       }
     },
