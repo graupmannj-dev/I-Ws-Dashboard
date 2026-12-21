@@ -242,6 +242,46 @@
         }
       }
     },
+    "f7274609e2cab60f7d0f71908a5823ca0bb778c89934ded2f5f2df15826bd1ee": {
+      "information_root": "coops:8638610:20261221T2100Z",
+      "members": {
+        "beh:e6802c12f699b879aa20e563e345": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:00:00Z",
+          "first_observed_at": "2026-12-21T21:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e6802c12f699b879aa20e563e345",
+          "information_root": "coops:8638610:20261221T2100Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-21T21:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.499
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "f7290ffb1e94d893c088383c685a1390666f226593ec0a0768a17dd2ee2398e0": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d5ce:119950-2026",
       "members": {
@@ -509,6 +549,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Marcelino Serna / Tornillo"
+        }
+      }
+    },
+    "f73316d593a995c925267b3a1839bed00bbf5a67cfb08b2616823784b57a97b7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:R-5601H:1324:exited:2026-12-21T19:46:36",
+      "members": {
+        "beh:a86c276a8f9ad9cd2c89df33ee3e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5601h:1324",
+          "geography_label": "R-5601H",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a86c276a8f9ad9cd2c89df33ee3e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:R-5601H:1324:exited:2026-12-21T19:46:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5601H",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "XABAF",
+            "icao24": "00abaf",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: XABAF in R-5601H (Special use airspace)"
         }
       }
     },

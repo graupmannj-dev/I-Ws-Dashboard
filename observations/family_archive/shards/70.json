@@ -684,6 +684,50 @@
         }
       }
     },
+    "70336342b71a61b213431b860351f595112701e01fada4d6f3ad4b346d824c04": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:YANKEE 1 MOA:308:entered:2026-12-21T13:36:33",
+      "members": {
+        "beh:c29c5f54fdf2ea266014abc68d8d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:yankee 1 moa:308",
+          "geography_label": "YANKEE 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c29c5f54fdf2ea266014abc68d8d",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:YANKEE 1 MOA:308:entered:2026-12-21T13:36:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "YANKEE 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR988 in YANKEE 1 MOA (Special use airspace)"
+        }
+      }
+    },
     "703dfcc2e052b748516c3d8f62788b00be0b4e533a3f7c60ad9ddac3e3e2d22e": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c120:110503-2026",
       "members": {
@@ -1370,6 +1414,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-28T13%3A57%3A39&updatedTo=2026-11-30T13%3A57%3A39",
           "title": "Landscape Evidence Review and Spatial Strategy Support Study · Fareham Borough Council"
+        }
+      }
+    },
+    "70771b5fa5bc41bc34e7fefdb5b749b2bf9db53073f46d3c69c9d3333dffe800": {
+      "information_root": "wiki_edits:wiki_edits:fr:20261221T21",
+      "members": {
+        "beh:903126235a184190d20c234313aa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:09:29+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:903126235a184190d20c234313aa",
+          "information_root": "wiki_edits:wiki_edits:fr:20261221T21",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 387,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 9,
+                "title": "Maziyar Khatam"
+              },
+              {
+                "count": 8,
+                "title": "The Creeps (film, 2025)"
+              },
+              {
+                "count": 7,
+                "title": "Canton du Haut-Nebbio"
+              },
+              {
+                "count": 7,
+                "title": "Oscar de Prusse (1959)"
+              },
+              {
+                "count": 6,
+                "title": "Liste des armes de la Première Guerre mondiale"
+              },
+              {
+                "count": 5,
+                "title": "Canton de la Conca-d'Oro"
+              },
+              {
+                "count": 4,
+                "title": "L'Intervention (Victor Hugo)"
+              },
+              {
+                "count": 4,
+                "title": "Roger Vicot"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
         }
       }
     },

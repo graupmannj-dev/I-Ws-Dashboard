@@ -441,6 +441,53 @@
         }
       }
     },
+    "051448dd17e90d9da463f70c49a1bcf2e0c578844f396852844be09718457a75": {
+      "information_root": "cbp_wait:cbp_wait:240207:2026-12-21:14:05:56",
+      "members": {
+        "beh:05a481f2c470188bd0d0067952c6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "us-border-port:240207",
+          "geography_label": "Bridge of the Americas Port of Entry",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:05a481f2c470188bd0d0067952c6",
+          "information_root": "cbp_wait:cbp_wait:240207:2026-12-21:14:05:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "14:05:56",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Bridge of the Americas Port of Entry"
+        }
+      }
+    },
     "051cfede116e0fe251764d0d9eca671e0570bff60c32b70f87d0b1ddaa0b9d88": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c0ac:110286-2026",
       "members": {
@@ -1350,6 +1397,50 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: MSR981 in LOWVILLE MOA (Special use airspace)"
+        }
+      }
+    },
+    "056edc66def0631999cb599d63240cbf85dbca6d43397b5dc73b69aa60989de0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:W-106B:674:traversed_between_samples:2026-12-21T15:56:41",
+      "members": {
+        "beh:5ccc628382fef9fc8c2fba7d6e56": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5ccc628382fef9fc8c2fba7d6e56",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:W-106B:674:traversed_between_samples:2026-12-21T15:56:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM203J",
+            "icao24": "0200cb",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM203J in W-106B (Special use airspace)"
         }
       }
     },

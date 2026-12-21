@@ -1315,6 +1315,52 @@
         }
       }
     },
+    "de8d6f8fe1b2b6c03995e6b1cb450bfe998c63716e0fa70f0497644abb525c99": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261221T17",
+      "members": {
+        "beh:3cf45af9fba836f6d5441c37e405": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:3cf45af9fba836f6d5441c37e405",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261221T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-21T17:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 1356135,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "de958700a29dbb3503c1b63bb1533fe7e955e3a3be1ead4f86ec0d5fbf631c91": {
       "information_root": "gdacs:gdacs:WF1034471",
       "members": {
@@ -2145,6 +2191,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-29T05%3A53%3A38&updatedTo=2026-12-01T05%3A53%3A38",
           "title": "Eartham, Selhurst & Havant Holt NS Residue & Stump Mulching · Forestry Commission"
+        }
+      }
+    },
+    "dee215ab2eb099ed2f0a3005b9b86ecae59735f0a7f26d7bd87f853484c18f99": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-104A:668:entered:2026-12-21T14:16:32",
+      "members": {
+        "beh:9685781eca440ed39d2b0e500f8b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104a:668",
+          "geography_label": "W-104A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:9685781eca440ed39d2b0e500f8b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-104A:668:entered:2026-12-21T14:16:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-104A (Special use airspace)"
         }
       }
     },

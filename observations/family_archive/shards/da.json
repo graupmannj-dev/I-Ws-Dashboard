@@ -2135,6 +2135,52 @@
         }
       }
     },
+    "dab7f128d96446efdf5ec339cca49817b548725374282663721b0adab8c69b9f": {
+      "information_root": "ris_bgp:ris_bgp:AS3263:20261221T17",
+      "members": {
+        "beh:698ba1cb6383edbad21a3edeed8a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "asn:3263",
+          "geography_label": "AS3263",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:698ba1cb6383edbad21a3edeed8a",
+          "information_root": "ris_bgp:ris_bgp:AS3263:20261221T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-21T17:00:00Z",
+            "target_asn": "AS3263",
+            "unit": "announcements",
+            "value": 69,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3263"
+        }
+      }
+    },
     "dabac5a66e73675f5a1fe09c4eb33fdc44792afc8624d5061a2d49e9f88e17c1": {
       "information_root": "cbp_wait:cbp_wait:011502:2026-11-26:12:00:02",
       "members": {
@@ -2607,6 +2653,53 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace entered: RAM211B in R-5202A (Special use airspace)"
+        }
+      }
+    },
+    "daf0488cbcc63b2f94dddb09b4aa7550b12e1abca9418d176e8b59128a6cad50": {
+      "information_root": "cbp_wait:cbp_wait:300401:2026-12-21:13:05:56",
+      "members": {
+        "beh:5d559d9e2844b71ed03793c81cb6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "us-border-port:300401",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5d559d9e2844b71ed03793c81cb6",
+          "information_root": "cbp_wait:cbp_wait:300401:2026-12-21:13:05:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon PST",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "13:05:56",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Pacific Highway"
         }
       }
     },

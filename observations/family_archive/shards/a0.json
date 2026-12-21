@@ -341,6 +341,53 @@
         }
       }
     },
+    "a022938d1ad9281de683040a0bc07f9c06010f2dced12dc0e12c01d614f2b323": {
+      "information_root": "cbp_wait:cbp_wait:250301:2026-12-21:13:05:56",
+      "members": {
+        "beh:f7d42f56849fd4cefc7c14cc166d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "us-border-port:250301",
+          "geography_label": "Calexico",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f7d42f56849fd4cefc7c14cc166d",
+          "information_root": "cbp_wait:cbp_wait:250301:2026-12-21:13:05:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm PST",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "13:05:56",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 50
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calexico / East"
+        }
+      }
+    },
     "a0259b0856737339c35a9f8019d05b6387550f127ce4e0cbe766afc65408d6b2": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07bf78:113779-2026",
       "members": {
@@ -404,6 +451,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T23%3A56%3A51&updatedTo=2026-11-24T23%3A56%3A51",
           "title": "Long Arm Software Renewal · Police And Crime Commissioner For Durham"
+        }
+      }
+    },
+    "a02982b9691b2c6467cfaf4ee369b5c51643f86938c78a3293582b36c97de41c": {
+      "information_root": "wiki_edits:wiki_edits:zh:20261221T21",
+      "members": {
+        "beh:8d3f57e005e83f51139e743f12c7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-21T21:09:28Z",
+          "first_observed_at": "2026-12-21T21:09:28+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8d3f57e005e83f51139e743f12c7",
+          "information_root": "wiki_edits:wiki_edits:zh:20261221T21",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-21T21:09:28Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 438,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 20,
+                "title": "乐天利"
+              },
+              {
+                "count": 6,
+                "title": "嚴雅麗"
+              },
+              {
+                "count": 4,
+                "title": "福爾摩沙自閉大公社"
+              },
+              {
+                "count": 4,
+                "title": "米格尔·德·塞万提斯"
+              },
+              {
+                "count": 3,
+                "title": "平原镇 (新乡市)"
+              },
+              {
+                "count": 3,
+                "title": "德國在歐洲歌唱大賽之歷年表現"
+              },
+              {
+                "count": 3,
+                "title": "黄建新"
+              },
+              {
+                "count": 2,
+                "title": "2026年12月逝世人物列表"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://zh.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia zh public article-edit activity (sampled)"
         }
       }
     },
@@ -2284,6 +2406,52 @@
           "source_updated_at": null,
           "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034374/cap_1034374.xml",
           "title": "GDACS Green WF: Green forest fire notification in South Sudan"
+        }
+      }
+    },
+    "a0f63beb2cd0526703da2b550e07487cc6bdb6e917b2d92f9fbac885e77976c0": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261221T17",
+      "members": {
+        "beh:145807bd258602c349d8101b15ae": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:145807bd258602c349d8101b15ae",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261221T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-21T17:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 118717,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },

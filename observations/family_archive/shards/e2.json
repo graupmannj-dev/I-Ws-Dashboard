@@ -2026,6 +2026,50 @@
         }
       }
     },
+    "e2aeed3dc0b5f4e12a520125480e90ba1ec7280a81c46d04461930c9585579d7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-104C:670:entered:2026-12-21T14:11:42",
+      "members": {
+        "beh:e597975979f513c7b5cddc475e78": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104c:670",
+          "geography_label": "W-104C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e597975979f513c7b5cddc475e78",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-104C:670:entered:2026-12-21T14:11:42",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-104C (Special use airspace)"
+        }
+      }
+    },
     "e2af878203c60626e7d2f6d6733820259b5698428365ee0f7b9446cab28ab885": {
       "information_root": "wiki_edits:wiki_edits:ja:20261127T01",
       "members": {
@@ -3002,6 +3046,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Rio Grande City"
+        }
+      }
+    },
+    "e2fbb6fa89a0483e60d64741268c6da87ea3b2d2651a0de7a3ea17edf17e0c64": {
+      "information_root": "wiki_edits:wiki_edits:id:20261221T21",
+      "members": {
+        "beh:667b1b13b18903d1496ea549fca6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-21T21:09:19Z",
+          "first_observed_at": "2026-12-21T21:09:19+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:667b1b13b18903d1496ea549fca6",
+          "information_root": "wiki_edits:wiki_edits:id:20261221T21",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-21T21:09:19Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 43,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 19,
+                "title": "Michale Tan Yama"
+              },
+              {
+                "count": 3,
+                "title": "Jerat (film)"
+              },
+              {
+                "count": 2,
+                "title": "Jörmungandr"
+              },
+              {
+                "count": 2,
+                "title": "KH Samsul Ma'arif MA"
+              },
+              {
+                "count": 2,
+                "title": "Sinaga"
+              },
+              {
+                "count": 2,
+                "title": "Universitas Sultan Ageng Tirtayasa"
+              },
+              {
+                "count": 2,
+                "title": "Yasmin Napper"
+              },
+              {
+                "count": 1,
+                "title": "(419624) 2010 SO16"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 68
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
         }
       }
     },

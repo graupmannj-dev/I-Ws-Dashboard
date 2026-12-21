@@ -148,6 +148,50 @@
         }
       }
     },
+    "ce0aca82c226b95359ae5974b326ce049ba5ab74fc93aadbc13b85a36727b7c7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:MUNIZ 1 MOA:203:inside_window_start:2026-12-20T22:07:42",
+      "members": {
+        "beh:5ecae589505631b154edbd08e5e8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T21:09:29Z",
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:muniz 1 moa:203",
+          "geography_label": "MUNIZ 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5ecae589505631b154edbd08e5e8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:MUNIZ 1 MOA:203:inside_window_start:2026-12-20T22:07:42",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-21T21:09:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "MUNIZ 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "GCA709",
+            "icao24": "00a096",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "inside_window_start",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace inside_window_start: GCA709 in MUNIZ 1 MOA (Special use airspace)"
+        }
+      }
+    },
     "ce0aef6d54a232abbeda484774e3b7740ed2e2ab60ad5cc49b8c0fae462ab357": {
       "information_root": "inmet_br:inmet_br:61ceaddff85b65f4c9fd421bdee6",
       "members": {
@@ -442,6 +486,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-12T19%3A37%3A43&updatedTo=2026-12-14T19%3A37%3A43",
           "title": "Preliminary Market Engagement Large Animal Rescue Equipment · Regional Business Services Organisation Procurement and Logi"
+        }
+      }
+    },
+    "ce309806bc9e112c12c85413d799e42612b3c20b70a53047b519e6ea59166912": {
+      "information_root": "ris_bgp:ris_bgp:AS9333:20261221T17",
+      "members": {
+        "beh:885a91f80eae9d2570dd520d5baa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-21T21:13:08+00:00",
+          "geography_key": "asn:9333",
+          "geography_label": "AS9333",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:885a91f80eae9d2570dd520d5baa",
+          "information_root": "ris_bgp:ris_bgp:AS9333:20261221T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-21T17:00:00Z",
+            "target_asn": "AS9333",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9333&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9333"
         }
       }
     },
