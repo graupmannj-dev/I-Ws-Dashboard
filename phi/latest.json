@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-21T17:06:53.187568Z",
-  "source_build_generated_at": "2026-12-21T16:59:44+00:00",
+  "generated_at": "2026-12-21T20:42:29.467846Z",
+  "source_build_generated_at": "2026-12-21T20:30:24+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -12,7 +12,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "8707e7f236b1d0af99dacaa531323bffde6e15480825a00e13aa909135490fe6",
+      "input_sha256": "b11d0b1f8f54806a8d93e1a0fc75c67f9a6c50ed569d60ad751edc47ca08f3bb",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -260,6 +260,27 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:b5a9a71b3f21e78be30d",
+          "family_title": "AF · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:3e0c621eab230a61dade029229bf",
           "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 8.9% of flights affected (74 areas)",
           "family_mechanism": "gnss_interference",
@@ -315,6 +336,21 @@
               "title": "Pakistan - Level 3: Reconsider Travel",
               "provider": "official",
               "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country AF",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -423,59 +459,62 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:c3a2db238b4b05c623b3",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 7.7% bad aircraft (63 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-13",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 7.7% bad aircraft (63 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-14T19:40:35Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "4f1ecf04d5fc9ed99a7dd852445811f9c49b1844f084cd89a17d94ccc119224f",
-      "model_generated_at": "2026-12-21T10:58:40.256112Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "c5653a16b3d1654209b443290883c9bad3ed55a20a1edb70a5cfe45535e35eba",
+      "model_generated_at": "2026-12-21T20:31:41.685217Z",
+      "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The M23 conflict is becoming more localized within South Kivu, indicating a regionalization of the conflict.",
-          "discriminator": "Evidence of continued fighting in South Kivu suggests the conflict is becoming more localized."
+          "meaning": "The M23 conflict is becoming more localized within South Kivu, suggesting a regionalization of the conflict.",
+          "discriminator": "Observation of the conflict's geographic concentration in South Kivu."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The conflict is being sustained through indirect means, such as proxy warfare, without escalating to a conventional interstate war.",
-          "discriminator": "Evidence of a joint security coordination meeting implies diplomatic efforts to manage the conflict without overt conventional warfare."
+          "meaning": "The conflict is sustained through indirect means, such as proxy warfare, without escalating to a direct interstate war.",
+          "discriminator": "Evidence of diplomatic efforts like joint security coordination meetings and protective travel notices for Rwanda."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8dc76c13118f5334f24fabc0",
-          "observation": "Continued fighting in South Kivu suggests the conflict is becoming more localized, supporting the regionalization hypothesis.",
-          "verification_step": "Monitor and document any changes in the intensity and location of fighting in South Kivu.",
+          "observation": "Continued fighting in South Kivu suggests a regionalization of the M23 conflict, as the conflict appears to be concentrated in this region rather than spreading across multiple regions or countries.",
+          "verification_step": "Monitor the intensity and frequency of conflict-related incidents in South Kivu over time.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:1c0bddfa689ba438bdced1a7",
+          "observation": "Joint security coordination meetings indicate ongoing diplomatic efforts to manage the conflict, supporting the hypothesis of a continuing proxy conflict without transition to overt conventional interstate war.",
+          "verification_step": "Review meeting agendas and outcomes to assess the effectiveness of diplomatic efforts in managing the conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:af8d1dfd62b748acc2ee7a3b8d9d",
+          "observation": "The protective travel notice for Rwanda suggests a concern for safety in the region, which could be related to the ongoing conflict and its regionalization.",
+          "verification_step": "Examine the reasons behind the protective travel notice for Rwanda and its correlation with conflict-related events.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:b7d94feb9c985aef27c8",
-          "observation": "IODA detected connectivity anomaly: country CD suggests there may be indirect connections or proxy activities related to the conflict.",
-          "verification_step": "Investigate the nature of the connectivity anomaly and its potential links to the conflict.",
+          "observation": "The connectivity anomaly detected by IODA for Rwanda may indicate disruptions related to the conflict, supporting the hypothesis of a continuing proxy conflict.",
+          "verification_step": "Investigate the nature of the connectivity anomaly and its potential link to conflict activities.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:357ed7a9a33ff0c0d729191ab63f",
-          "observation": "Rwanda - Level 3: Reconsider Travel suggests there are concerns about traveling to Rwanda, possibly due to indirect involvement in the conflict.",
-          "verification_step": "Examine the reasons behind the travel advisory for Rwanda and its relation to the conflict.",
+          "observation": "The protective travel notice for Rwanda suggests a concern for safety in the region, which could be related to the ongoing conflict and its regionalization.",
+          "verification_step": "Examine the reasons behind the protective travel notice for Rwanda and its correlation with conflict-related events.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:44582437903e704935983830",
+          "observation": "U.S. sanctions against the Rwandan Ministry of Defense indicate international involvement in the conflict, which could be related to the hypothesis of a continuing proxy conflict.",
+          "verification_step": "Review the sanctions' objectives and their impact on the conflict dynamics.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -534,6 +573,33 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:28bb6025e5e43c9de56c",
+          "family_title": "CD · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-14T23:20:09+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:357ed7a9a33ff0c0d729191ab63f",
           "family_title": "Rwanda - Level 3: Reconsider Travel",
           "family_mechanism": "protective_notice",
@@ -573,30 +639,15 @@
               "url": "https://ioda.inetintel.cc.gatech.edu/",
               "title": "IODA detected connectivity anomaly: country CD",
               "provider": "ioda",
-              "first_observed_at": "2026-12-15T17:01:44Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:42858f4bc1930ffaa9ca",
-          "family_title": "Restricted airspace traversed_between_sa: RAM230 in W-105B (Special use airspace)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://phantom.labs.jamessawyer.co.uk/",
-              "title": "Restricted airspace traversed_between_sa: RAM230 in W-105B (Special use airspace)",
-              "provider": "phantom_airspace",
-              "first_observed_at": "2026-12-14T19:40:35Z"
+              "first_observed_at": "2026-12-21T19:24:28Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "42dcb52b28c56712a82d32901af2ecaabbe492b2ebef3f4e64e8245a6f55b00e",
-      "model_generated_at": "2026-12-21T10:58:40.256112Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "c22b15f96d42ca29749c3087a87c54f426156a41db42c91b8ca55d79cdaa2f09",
+      "model_generated_at": "2026-12-21T20:31:41.685217Z",
+      "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
       "status": "provisional_complete",
@@ -719,37 +770,55 @@
         {
           "hypothesis_index": 0,
           "meaning": "Major conventional or limited hybrid escalation",
-          "discriminator": "Independent verification step: Confirm the occurrence of the reported airspace incursions by cross-referencing with satellite imagery or radar tracking data from an unbiased third-party source."
+          "discriminator": "Evidence of increased military activity or provocations in the region."
         },
         {
           "hypothesis_index": 1,
           "meaning": "Defensive precautions may deter or prevent incidents; suspicious observations can be innocuous.",
-          "discriminator": "Independent verification step: Verify the presence of NATO jets in the area during the reported time of the incursions through independent radar tracking data or satellite imagery."
+          "discriminator": "Evidence of routine defensive exercises or protective measures in the region."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "dossier:e7078875412062856418d2fa",
-          "observation": "A Polish warning about potential sabotage or provocation could indicate a defensive posture rather than an escalation, suggesting that the observed incursions might be part of a larger strategy to test defenses or provoke a response, rather than an immediate conventional threat.",
-          "verification_step": "Cross-reference the timing and location of the Polish warning with the reported incursions to assess if there is a correlation that could indicate a provocation.",
+          "evidence_key": "dossier:087124e2a731652ec6bcfa21",
+          "observation": "Diplomatic communications indicating no imminent conventional threat.",
+          "verification_step": "Monitor subsequent diplomatic communications for consistency with the reported lack of threat.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:d8787ea55ac795e88cd132cf32d1",
+          "observation": "Estonia exercising normal precautions, possibly indicating defensive measures.",
+          "verification_step": "Assess the context and scale of Estonia's defensive measures to determine if they are consistent with routine exercises or indicative of a larger threat.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:9b9b732e9f1e4d9a1e51095d88aa",
+          "observation": "Poland exercising normal precautions, possibly indicating defensive measures.",
+          "verification_step": "Assess the context and scale of Poland's defensive measures to determine if they are consistent with routine exercises or indicative of a larger threat.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:a45b1bbdb996b537eb61b7e70e0b",
-          "observation": "Latvian defensive measures could be a response to perceived threats, which may not necessarily indicate an imminent conventional threat but rather a precautionary stance.",
-          "verification_step": "Analyze Latvian military communications and public statements for indications of perceived threats that prompted defensive measures.",
+          "observation": "Latvia exercising normal precautions, possibly indicating defensive measures.",
+          "verification_step": "Assess the context and scale of Latvia's defensive measures to determine if they are consistent with routine exercises or indicative of a larger threat.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:cb73ff1bcb0892283f406e02b8f6",
+          "observation": "Finland exercising normal precautions, possibly indicating defensive measures.",
+          "verification_step": "Assess the context and scale of Finland's defensive measures to determine if they are consistent with routine exercises or indicative of a larger threat.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:854bbfdc76931b4e4f61f9bbc752",
-          "observation": "Lithuania's normal precautions could be interpreted as defensive measures in response to a perceived threat, rather than evidence of an imminent conventional threat.",
-          "verification_step": "Investigate Lithuanian military communications and public statements for indications of perceived threats that prompted defensive measures.",
+          "observation": "Lithuania exercising normal precautions, possibly indicating defensive measures.",
+          "verification_step": "Assess the context and scale of Lithuania's defensive measures to determine if they are consistent with routine exercises or indicative of a larger threat.",
           "status": "unverified_source_title_lead"
         }
       ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 2,
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -783,33 +852,6 @@
               "title": "NATO finds no imminent conventional threat",
               "provider": "NATO",
               "first_observed_at": "2026-10-14"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:4c6bc7a3202dcc42daf7",
-          "family_title": "russia / attack / drone / three",
-          "family_mechanism": "commercial_media, media_mention",
-          "source_health": "stale_or_unavailable",
-          "sources": [
-            {
-              "url": "https://www.reuters.com/world/drone-attack-causes-fire-russias-baltic-sea-port-ust-luga-governor-says-2026-11-11/",
-              "title": "Russian governor reports Ust-Luga port fire and electricity disruption after drone attack",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-11T05:10:12+00:00"
-            },
-            {
-              "url": "https://www.theguardian.com/world/2026/nov/20/russian-missiles-drone-poland-attacks-ukraine",
-              "title": "Poland confirms three Russian missile/drone airspace incursions and NATO defensive response",
-              "provider": "The Guardian",
-              "first_observed_at": "2026-11-20T16:54:31+00:00"
-            },
-            {
-              "url": "https://www.reuters.com/world/middle-east/libyas-eastern-government-suspects-drone-attack-caused-explosion-russian-ship-2026-11-22/",
-              "title": "Eastern Libyan authorities report suspected drone attack on Russian ship",
-              "provider": "Reuters",
-              "first_observed_at": "2026-11-22T16:46:48+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -855,6 +897,21 @@
               "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.1% of flights affected (117 areas)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-21T10:54:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:190c62305a45ff320472293c6e8b",
+          "family_title": "IODA detected connectivity anomaly: country DE",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country DE",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1025,21 +1082,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:d08b0a8d5fe7db6e0c014623b546",
-          "family_title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
-              "title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-21T00:33:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "history:812cfc7b847b42339012",
           "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.1% of flights affected (117 areas)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1160,19 +1202,382 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "9223381334acd44cc4e573713a493d4ec29633c5e8e46c2937de23f54c47bd13",
-      "model_generated_at": "2026-12-21T17:01:19.825289Z",
+      "input_sha256": "ac607a3a8977afbff9e3f8e241955a7286ce08f151eccb85997656227615c80a",
+      "model_generated_at": "2026-12-21T20:31:41.685217Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
-      "status": "model_or_validation_failed",
-      "error_code": "invalid_evidence_key",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the region.",
+          "discriminator": "An observable independent verification step would be to monitor for an increase in military engagements or incidents in the region that are not limited to the Strait of Hormuz."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
+          "discriminator": "An observable independent verification step would be to track the frequency and scale of military actions in the region to see if they remain localized or if there is an expansion in scope."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
+          "observation": "Warnings to partners and force reinforcement could indicate a broader strategy beyond localized strikes, suggesting a wider escalation in armed conflict.",
+          "verification_step": "Monitor for increased military engagements or incidents in the region beyond the Strait of Hormuz.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "observation": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew, indicating ongoing hostilities in the Strait of Hormuz.",
+          "verification_step": "Track the frequency and scale of military actions in the region to see if they remain localized or if there is an expansion in scope.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:5a81201e3e9b6e8304da",
+          "observation": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg, suggesting an increase in the perceived risk of conflict in the region.",
+          "verification_step": "Monitor for increased military engagements or incidents in the region beyond the Strait of Hormuz.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:5e5131d5f375700d2591",
+          "observation": "Oil prices remain afloat following last week's resurgence and with continued reports of vessels being hit in the Strait of Hormuz - Newsquawk, indicating ongoing tensions in the region.",
+          "verification_step": "Track the frequency and scale of military actions in the region to see if they remain localized or if there is an expansion in scope.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:214afd8c24cbfdc65630",
+          "observation": "RIPE RIS sampled BGP announcements: AS1756, which may indicate disruptions in regional communications infrastructure.",
+          "verification_step": "Monitor for increased military engagements or incidents in the region beyond the Strait of Hormuz.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:6c80fc24f13612a7623f",
+          "observation": "RIPE RIS sampled BGP announcements: AS3263, which may indicate disruptions in regional communications infrastructure.",
+          "verification_step": "Monitor for increased military engagements or incidents in the region beyond the Strait of Hormuz.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "c97f5f5497a70ed2601f6524d5d54f8135cc59f1a0ab7d4a05a4402f2189103a",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:c4b3a74180546386bff8a645",
+          "family_title": "Iranian proposal via Qatar",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/middle-east/iran-sent-nuclear-proposal-us-via-qatar-senior-iranian-official-tells-reuters-2026-11-05/",
+              "title": "Iranian proposal via Qatar",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
+          "family_title": "Warnings to partners and force reinforcement",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://apnews.com/article/c7df622f1e87de6035173be8fb8c4add",
+              "title": "Warnings to partners and force reinforcement",
+              "provider": "AP",
+              "first_observed_at": "2026-10-28"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "family_title": "adnoc / attack / confirms / crew",
+          "family_mechanism": "commercial_media, source_observation",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://www.adnoc.ae/media-center/adnoc-operational-updates",
+              "title": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew",
+              "provider": "ADNOC",
+              "first_observed_at": "2026-11-18T10:32:02.090000+00:00"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSVJDU0ZXQlBweXJMRDlLT1lVY0NNT0VaamhlakYyaG0yaDQ0U0ZqMko5RlkwLWZpZkpQZDZzQkx6d2ZlUU5EdWJkWEViaUpxcDhnbmM4M0M0QmhaYjVEUFp4WEFkQ2VlNWNvcDhiQnhXbkFPVzhWTXh1dzQwang5RUlMRy1GTm1xdlBGWEtaRTdfQXR3dVVRcHNQeVhiUmp5MUtqLWlxS3pwcHA5eEF1MjFIS2s2TXpqVEg2MkZBU0x0TXRKNzBKNVZuTGpLWXh3RTlvV2JUd3pZbnRlOHRLeThFWFBBcmRjdjQtcGF3cVJYTWtqWTNjNi1hcWpnZTFuQzVVM0dLcjJtSGgt?oc=5",
+              "title": "[MARKET ANALYSIS] Oil prices remain afloat following last week's resurgence and with continued reports of vessels being hit in the Strait of Hormuz - Newsquawk",
+              "provider": "commercial",
+              "first_observed_at": "2026-12-21T16:57:19+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:40aee80f4c3578e396a4",
+          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-21T00:33:01+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:3b72098e62b712f493b2",
+          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-20T12:39:01+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:52affd16e18660cd8d61e267f016",
+          "family_title": "ECB FX USD/ILS -1.39% on 2026-12-18 (-2.25σ) — Israel",
+          "family_mechanism": "currency_stress",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://www.frankfurter.app/",
+              "title": "ECB FX USD/ILS -1.39% on 2026-12-18 (-2.25σ) — Israel",
+              "provider": "fx_stress",
+              "first_observed_at": "2026-12-18T19:53:36Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:201f4fece1f1e031a971fa092cfd",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 3.8% of flights affected (10 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-20",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 3.8% of flights affected (10 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-21T10:54:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:e1faec7d5a48d261fc914e020405",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-20T12:39:01Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
+          "family_title": "U.S.–Iran Hormuz agreement by December 31",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-december-31",
+              "title": "U.S.–Iran Hormuz agreement by December 31",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:48b076aabceb5bcc39a68615eb2e",
+          "family_title": "U.S. ground invasion of Iran by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/cash/will-the-us-invade-iran-before-the-zs06u6hptc",
+              "title": "U.S. ground invasion of Iran by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:51afcce9dec36d5b952e78e305fb",
+          "family_title": "U.S.–Iran Hormuz agreement by November 30",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/us-iran-hormuz-agreement-by-november-30",
+              "title": "U.S.–Iran Hormuz agreement by November 30",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:fb2f15d9335def051b64d99c8f39",
+          "family_title": "Iran - Level 4: Do Not Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
+              "title": "Iran - Level 4: Do Not Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:5e5131d5f375700d2591",
+          "family_title": "[MARKET ANALYSIS] Oil prices remain afloat following last week's resurgence and with continued reports of vessels being hit in the Strait of Hormuz - Newsquawk",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSVJDU0ZXQlBweXJMRDlLT1lVY0NNT0VaamhlakYyaG0yaDQ0U0ZqMko5RlkwLWZpZkpQZDZzQkx6d2ZlUU5EdWJkWEViaUpxcDhnbmM4M0M0QmhaYjVEUFp4WEFkQ2VlNWNvcDhiQnhXbkFPVzhWTXh1dzQwang5RUlMRy1GTm1xdlBGWEtaRTdfQXR3dVVRcHNQeVhiUmp5MUtqLWlxS3pwcHA5eEF1MjFIS2s2TXpqVEg2MkZBU0x0TXRKNzBKNVZuTGpLWXh3RTlvV2JUd3pZbnRlOHRLeThFWFBBcmRjdjQtcGF3cVJYTWtqWTNjNi1hcWpnZTFuQzVVM0dLcjJtSGgt?oc=5",
+              "title": "[MARKET ANALYSIS] Oil prices remain afloat following last week's resurgence and with continued reports of vessels being hit in the Strait of Hormuz - Newsquawk",
+              "provider": "commercial",
+              "first_observed_at": "2026-12-21T16:57:19Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:53264d7b6965ea63ed80",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 3.8% of flights affected (10 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-20",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 3.8% of flights affected (10 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-21T10:54:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:642142630ad92385a4d3",
+          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-21T00:33:01Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:f64fbef0bd44fd3041a0",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-20T12:39:01Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:5a81201e3e9b6e8304da",
+          "family_title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
+              "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks - Bloomberg",
+              "provider": "commercial",
+              "first_observed_at": "2026-12-19T13:23:14Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:6c80fc24f13612a7623f",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3263",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-19T09:27:46Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:a0ed08b3e4e53f423c89",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-18",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.0% of flights affected (11 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-19T09:27:46Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:214afd8c24cbfdc65630",
+          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS1756",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-19T09:27:46Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "b526967b599d4c7080e68b6f3bb84609b80ed80be1556f5b9a24d8910dc6ffd8",
+      "model_generated_at": "2026-12-21T20:31:41.685217Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -1552,27 +1957,45 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The border clash or major inter-Korean escalation hypothesis suggests that there was a significant military confrontation between North and South Korea, possibly involving armed conflict or aggressive actions near the border.",
-          "discriminator": "A sudden increase in military activity, such as troop movements or weapon deployments, observed through satellite imagery or verified by third-party sources, would support this hypothesis."
+          "meaning": "The situation involves a border clash or a significant escalation between North and South Korea.",
+          "discriminator": "A sudden increase in military activity or casualties reported in the region."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The testing and political coercion hypothesis posits that the observed events were part of a series of tests or demonstrations of military capability, possibly for political purposes, rather than an actual attack or escalation.",
-          "discriminator": "Evidence of communication between North and South Korean military officials discussing the purpose of the events as tests or demonstrations would support this hypothesis."
+          "meaning": "The situation is a test or a form of political coercion rather than an actual execution of an attack.",
+          "discriminator": "A lack of significant military engagement or casualties, coupled with diplomatic communications indicating a test."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "history:156fd463ae5ad2aaa7dc",
-          "observation": "The reported GPS interference in the DMZ corridor is extremely low, with 0.0% to 0.4% of flights affected. This suggests that there was no significant disruption to GPS signals that could be linked to a major military escalation or testing exercises in the area.",
-          "verification_step": "Monitor GPS signal disruptions in the DMZ corridor over a period of time to establish a pattern or lack thereof.",
+          "observation": "The reported GPS interference in the DMZ corridor is minimal, with 0.0% to 0.4% of flights affected. This suggests no significant disruption that could indicate a major escalation or attack execution.",
+          "verification_step": "Monitor real-time GPS interference data in the DMZ corridor to confirm the reported percentages.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:2f333388afac78911f8c56de4712",
-          "observation": "The protective notice issued by South Korea indicates that they are exercising normal precautions, which could imply that there is no immediate threat or escalation requiring heightened alert status.",
-          "verification_step": "Review the content and timing of protective notices issued by South Korea to assess the level of threat perceived and compare it with actual events.",
+          "observation": "The GPS interference reported is 0.0% of flights affected, indicating no significant disruption that could suggest a major escalation or attack execution.",
+          "verification_step": "Cross-reference GPS interference data with flight schedules and reports to confirm the absence of significant disruption.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:af0e21e3db95b2edb22acb79dfb8",
+          "observation": "The GPS interference reported is 0.1% of flights affected, indicating no significant disruption that could suggest a major escalation or attack execution.",
+          "verification_step": "Compare GPS interference data with flight schedules and reports to confirm the minimal impact.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:099584c782d6318a83638d3767c7",
+          "observation": "A protective notice level 1 issued by South Korea suggests normal precautions are being taken, which could indicate a situation that is not escalating significantly.",
+          "verification_step": "Review official statements and protective notices issued by South Korea for any indication of escalating tensions.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:052579e88488ff8f251db7cda0ff",
+          "observation": "A protective notice level 4 issued by North Korea suggests a high level of caution, which could indicate a situation that is not escalating significantly.",
+          "verification_step": "Review official statements and protective notices issued by North Korea for any indication of escalating tensions.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1596,6 +2019,33 @@
               "title": "Multiple weapons launches in one month",
               "provider": "Reuters",
               "first_observed_at": "2026-11-04"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:e773422e68943318b913",
+          "family_title": "KP · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country KP",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-14T23:20:09+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country KP",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country KP",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1676,6 +2126,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country KP",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country KP",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:2c657fa4742dd0383b66",
           "family_title": "Korean Peninsula / DMZ corridor: GPS interference — 0.1% of flights affected (0 areas)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1749,26 +2214,11 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:5d6d2d155bbdaa2b1e67",
-          "family_title": "Korean Peninsula / DMZ corridor: GPS interference — 0.1% of flights affected (0 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-17",
-              "title": "Korean Peninsula / DMZ corridor: GPS interference — 0.1% of flights affected (0 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "94bf92c0d21db2c4bde7599bb3be5998ccf85bd83c3f1804c8eb47f8aeb1ddbe",
-      "model_generated_at": "2026-12-21T10:58:40.256112Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "41f7f233458f49049f471da243d38c235a1fbd7255ce6b3e455f8d0903b83693",
+      "model_generated_at": "2026-12-21T20:31:41.685217Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "provisional_complete",
@@ -1909,8 +2359,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 7,
-    "new_provisional": 1,
-    "failed": 2
+    "reused": 4,
+    "new_provisional": 5,
+    "failed": 1
   }
 }
