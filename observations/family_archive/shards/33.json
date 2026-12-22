@@ -1405,6 +1405,81 @@
         }
       }
     },
+    "33744daa8d78092887b55bd929faac857f5589963916ff663ca6885829f7247f": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261222T02",
+      "members": {
+        "beh:a0562046c67a8cc86f48038cfa00": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-22T02:36:47Z",
+          "first_observed_at": "2026-12-22T02:36:47+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a0562046c67a8cc86f48038cfa00",
+          "information_root": "wiki_edits:wiki_edits:sw:20261222T02",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-22T02:36:47Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 95,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 2,
+                "title": "Habib Kambanga"
+              },
+              {
+                "count": 1,
+                "title": "Abdallah Juma Ally"
+              },
+              {
+                "count": 1,
+                "title": "Ada Estate"
+              },
+              {
+                "count": 1,
+                "title": "Adam Kingwande"
+              },
+              {
+                "count": 1,
+                "title": "Ahmed Hassan Diria"
+              },
+              {
+                "count": 1,
+                "title": "Al Franken"
+              },
+              {
+                "count": 1,
+                "title": "Amani W. A. Kabourou"
+              },
+              {
+                "count": 1,
+                "title": "Amir Abedi"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 96
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
+        }
+      }
+    },
     "3375443a880ad52c44c72be77dcffda9456dddee60204009803d53f751f52d2c": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c615:112749-2026",
       "members": {
@@ -2902,6 +2977,47 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKR20261218005_alert.xml",
           "title": "Thunderstorm This Evening in Kep. Riau"
+        }
+      }
+    },
+    "33f259201c2966283d5c51a009289ee7c9129163de2676ba98f6a0046b025eae": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-21",
+      "members": {
+        "beh:563e1605423598983fa0249beac4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T23:59:00Z",
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:563e1605423598983fa0249beac4",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-21",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-21T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-21",
+            "robust_z_vs_28d": -1.7,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 486
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-21: 486 bad-aircraft hexes"
         }
       }
     },

@@ -609,6 +609,39 @@
         }
       }
     },
+    "112f9fda8c7f655dfaf3ab1fa6ddedb2fbf71ff5e49da7b1bdd9d7e51af7f500": {
+      "information_root": "nws:f0d333837a69e0a0f6248949",
+      "members": {
+        "beh:1a04ef9c33ad7e13cbd186c23e42": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-22T01:10:00Z",
+          "first_observed_at": "2026-12-22T01:10:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1a04ef9c33ad7e13cbd186c23e42",
+          "information_root": "nws:f0d333837a69e0a0f6248949",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-22T01:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c16afdebc7a8bd0cc1d4c76d1f560ca5ee63f842.001.1",
+          "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
     "113285267f22f1730217ca6a7f2a2a980083bc93221b1a7c21849a65e5c531fe": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-06be2d:110478-2026",
       "members": {
@@ -956,6 +989,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
+        }
+      }
+    },
+    "114b7277c35f9866c20db38d92bd63819abee6049ef1376dadd87e2de8bc54ac": {
+      "information_root": "cbp_wait:cbp_wait:230502:2026-12-21:20:36:10",
+      "members": {
+        "beh:fd65a8f3880665597c2a6ca2daa4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "us-border-port:230502",
+          "geography_label": "Hidalgo/Pharr",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fd65a8f3880665597c2a6ca2daa4",
+          "information_root": "cbp_wait:cbp_wait:230502:2026-12-21:20:36:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 5,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 8:00 pm CST",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "20:36:10",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 30
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Hidalgo/Pharr / Pharr"
         }
       }
     },

@@ -164,6 +164,53 @@
         }
       }
     },
+    "d31c2ed0e7badcde1fcf4d21f33a915c70c8c264cfe544c441b09502300c917f": {
+      "information_root": "ons_br:ons_br:SECO:20261221T030000Z",
+      "members": {
+        "beh:da463e02ea26ce4d4ccdeee78a76": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T03:00:00Z",
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:da463e02ea26ce4d4ccdeee78a76",
+          "information_root": "ons_br:ons_br:SECO:20261221T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-20",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 48160.88
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
+        }
+      }
+    },
     "d31c353eb8b9ffa632b980a55c57a50f61354ce936e1709da223880738dd82ee": {
       "information_root": "wiki_edits:wiki_edits:pt:20261214T19",
       "members": {
@@ -990,6 +1037,52 @@
           "source_updated_at": null,
           "source_url": "https://www.gdacs.org/contentdata/resources/FL/1104324/cap_1104324.xml",
           "title": "GDACS Green FL: Green flood alert in Bolivia"
+        }
+      }
+    },
+    "d345ad9430c101c886726a735051a1248c0fc685e7ef8dcbc9de5779d9a12cf4": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261221T23",
+      "members": {
+        "beh:6050465f090d315340d317ddccb6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:6050465f090d315340d317ddccb6",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261221T23",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-21T23:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 8903,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
         }
       }
     },
@@ -2471,6 +2564,51 @@
           "source_updated_at": "2026-11-24T00:21:53Z",
           "source_url": "https://niord.dma.dk/#/message/6d24b482-144d-4132-a360-95b2c206d6cc",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "d3dce1145dd0f02443b5992a7ccbab438d81dfbd48dc0a195da2cd10595022a2": {
+      "information_root": "gpsjam:gpsjam:corridor:horn_ethiopia_sudan:2026-12-21",
+      "members": {
+        "beh:69a2d608c7abe4321e8e83ecac85": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T23:59:00Z",
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "corridor:horn_ethiopia_sudan",
+          "geography_label": "Horn of Africa / Sudan-Ethiopia corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:69a2d608c7abe4321e8e83ecac85",
+          "information_root": "gpsjam:gpsjam:corridor:horn_ethiopia_sudan:2026-12-21",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-21T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 79,
+            "bad_aircraft": 154,
+            "baseline_status": "not_calibrated",
+            "case_id": "horn_ethiopia_sudan",
+            "corridor_id": "horn_ethiopia_sudan",
+            "jam_hexes": 17,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-21",
+            "total_aircraft": 1263,
+            "unit": "percent",
+            "value": 12.19
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2026-12-21",
+          "title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 12.2% of flights affected (17 areas)"
         }
       }
     },

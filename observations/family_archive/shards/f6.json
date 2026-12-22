@@ -1735,6 +1735,39 @@
         }
       }
     },
+    "f69ee84cd57d42bc0b9f9e62e1b6058c6cc0354e5c6377231fb0a128689b3b2e": {
+      "information_root": "nws:8d9ff86f6f13aa6149692ba7",
+      "members": {
+        "beh:ae7a8540a8d87a4becd6a9c1e821": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-22T00:51:00Z",
+          "first_observed_at": "2026-12-22T00:51:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ae7a8540a8d87a4becd6a9c1e821",
+          "information_root": "nws:8d9ff86f6f13aa6149692ba7",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-22T00:51:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.50bba87cd2f7ced5442d11691c52a63583e53ef6.001.1",
+          "title": "Flood Warning - Seminole, FL"
+        }
+      }
+    },
     "f69fd5684490d6354f49dc17841a9df91451711dd133eafc77a0b5cbb25bc35b": {
       "information_root": "cbp_wait:cbp_wait:340101:2026-11-21:19:22:12",
       "members": {
@@ -2381,6 +2414,53 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS4134"
+        }
+      }
+    },
+    "f6e3cf186150c19b6aeeeffdafc2765d48d9d85befc1efd8415aeb32908e89d6": {
+      "information_root": "cbp_wait:cbp_wait:380002:2026-12-21:21:36:10",
+      "members": {
+        "beh:45eaef20476be0af24a410c0267f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "us-border-port:380002",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:45eaef20476be0af24a410c0267f",
+          "information_root": "cbp_wait:cbp_wait:380002:2026-12-21:21:36:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "21:36:10",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Windsor Tunnel"
         }
       }
     },

@@ -395,6 +395,51 @@
         }
       }
     },
+    "222ee3e9f29fff7b1f3200caab2fbdcb7d560adc26c15250adfbeb45affd8284": {
+      "information_root": "gpsjam:gpsjam:corridor:taiwan_strait:2026-12-21",
+      "members": {
+        "beh:1550dc3f904e650103a9654f6cd7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-21T23:59:00Z",
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "corridor:taiwan_strait",
+          "geography_label": "Taiwan Strait / Bashi Channel corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:1550dc3f904e650103a9654f6cd7",
+          "information_root": "gpsjam:gpsjam:corridor:taiwan_strait:2026-12-21",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-21T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 246,
+            "bad_aircraft": 37,
+            "baseline_status": "not_calibrated",
+            "case_id": "taiwan",
+            "corridor_id": "taiwan_strait",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-21",
+            "total_aircraft": 36715,
+            "unit": "percent",
+            "value": 0.1
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-21",
+          "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)"
+        }
+      }
+    },
     "222fce899df0a3f13627c1cb4ecd0cf8df96563ed6dfd79ac782ff94fdef1059": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:91c820bf93d8dfc74055771de261",
       "members": {
@@ -729,6 +774,53 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace entered: RAM203J in W-105B (Special use airspace)"
+        }
+      }
+    },
+    "2253449488928b4054d77456cfcf2cf69967e6a1f05f7207491c5ee3eab4ce92": {
+      "information_root": "cbp_wait:cbp_wait:011501:2026-12-21:21:36:10",
+      "members": {
+        "beh:493d204b65927e9beb68603f5012": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T02:48:04+00:00",
+          "geography_key": "us-border-port:011501",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:493d204b65927e9beb68603f5012",
+          "information_root": "cbp_wait:cbp_wait:011501:2026-12-21:21:36:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/21/2026",
+            "reported_local_time": "21:36:10",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Ferry Point"
         }
       }
     },
