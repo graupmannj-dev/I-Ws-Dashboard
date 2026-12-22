@@ -592,6 +592,44 @@
         }
       }
     },
+    "cf5b209007cd974e567bcb65ba0b0d466a672797950c2494545459d4abb0fda4": {
+      "information_root": "usgs:us7000u7w9",
+      "members": {
+        "beh:2bb35aab60897ad82809f86bedb8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T15:00:29Z",
+          "first_observed_at": "2026-12-22T15:00:29+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:2bb35aab60897ad82809f86bedb8",
+          "information_root": "usgs:us7000u7w9",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-22T15:53:56Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7w9",
+          "title": "M 4.5 - 46 km SW of Kandrian, Papua New Guinea"
+        }
+      }
+    },
     "cf6bd5aec1f3d1cbabedc4a0e36432fe47f9d4bb7ccf9179b90baa9a3a8bc8bb": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-06cbf3:121214-2026",
       "members": {
@@ -1095,6 +1133,45 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CNB20261212001_alert.xml",
           "title": "Thunderstorm This Morning in Nusa Tenggara Barat"
+        }
+      }
+    },
+    "cf8d8faa9eb86c0be69c042d821f501454edfdcb4dc6efbe409301b8542be11e": {
+      "information_root": "inmet_br:inmet_br:68b51eef049ef80181de4c6123d0",
+      "members": {
+        "beh:cec335fbb20a71547fabea09aaed": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:cec335fbb20a71547fabea09aaed",
+          "information_root": "inmet_br:inmet_br:68b51eef049ef80181de4c6123d0",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-22T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56797",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
         }
       }
     },
@@ -1966,6 +2043,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Progreso / Progreso International Bridge"
+        }
+      }
+    },
+    "cff3e71cbf1fa0506771369309d1748d0db1687fd445d3a221944bbc337ed1a6": {
+      "information_root": "cbp_wait:cbp_wait:010401:2026-12-22:14:23:48",
+      "members": {
+        "beh:cb601a12f633400c3715818d71e7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "us-border-port:010401",
+          "geography_label": "Jackman",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:cb601a12f633400c3715818d71e7",
+          "information_root": "cbp_wait:cbp_wait:010401:2026-12-22:14:23:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 pm EST",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "14:23:48",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Jackman"
         }
       }
     },

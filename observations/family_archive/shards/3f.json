@@ -284,6 +284,53 @@
         }
       }
     },
+    "3f30a9ae81a3b282e7d3e2ea06fd63def44225311511de55a97a7c51d37baaed": {
+      "information_root": "cbp_wait:cbp_wait:380102:2026-12-22:14:23:10",
+      "members": {
+        "beh:e7bfc892a4449422cac536099bb3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "us-border-port:380102",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e7bfc892a4449422cac536099bb3",
+          "information_root": "cbp_wait:cbp_wait:380102:2026-12-22:14:23:10",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 4,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 pm EST",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "14:23:10",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Gordie Howe International Bridge"
+        }
+      }
+    },
     "3f31c0ed94ad4f24c6b1a97a6563a8d2f941c27e0a15c5adda8693e8724c3e30": {
       "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Kinmen:2026-12-16",
       "members": {
@@ -2661,6 +2708,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-16T12%3A59%3A08&updatedTo=2026-12-18T12%3A59%3A08",
           "title": "Housing Reactive Repair - Cleaning · Aberdeenshire Council"
+        }
+      }
+    },
+    "3ff684392c6027cf83702e7e306d40b7e36b3cb2bf86644d9e7dc3de5dbb8b74": {
+      "information_root": "inmet_br:inmet_br:0b4e82a74da3ec04a277314defb2",
+      "members": {
+        "beh:723798454a958540fdfd7389af3f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T09:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:723798454a958540fdfd7389af3f",
+          "information_root": "inmet_br:inmet_br:0b4e82a74da3ec04a277314defb2",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-22T09:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56809",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
         }
       }
     },

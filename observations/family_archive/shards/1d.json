@@ -33,6 +33,49 @@
         }
       }
     },
+    "1d08c442138b523d295ea2c03b849ccf8f91bb6288960697a0b4ec4d3ab75273": {
+      "information_root": "fx_stress:fx_stress:IDR:2026-12-22",
+      "members": {
+        "beh:517ac0460744137af353733b12cf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "official_fx_reference_move_not_crisis_prediction",
+          "collection_mode": "fx_stress",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T00:00:00Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "country:ID",
+          "geography_label": "ID",
+          "geography_precision": "national_currency_scope_not_incident",
+          "id": "beh:517ac0460744137af353733b12cf",
+          "information_root": "fx_stress:fx_stress:IDR:2026-12-22",
+          "origin": "behavioral_registry",
+          "provider": "fx_stress",
+          "published_at": "2026-12-22T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ecb_daily_fx_reference_rate_series",
+          "source_family": "currency_stress",
+          "source_kind": "fx_daily_move",
+          "source_measurement": {
+            "baseline_status": "trailing_20d_robust_z",
+            "country_name": "Indonesia",
+            "currency": "IDR",
+            "name": "fx_usd_daily_pct_move",
+            "period": "2026-12-22",
+            "robust_z": 1.46,
+            "spot_rate": 18430.0,
+            "unit": "percent",
+            "value": 0.272
+          },
+          "source_scope": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
+          "source_updated_at": null,
+          "source_url": "https://www.frankfurter.app/",
+          "title": "ECB FX USD/IDR +0.27% on 2026-12-22 (+1.46σ) — Indonesia"
+        }
+      }
+    },
     "1d0932e4b04cf8f94293d39ebd11b057d93d4634894c2770654d39a93b47a4c2": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-06c159:117139-2026",
       "members": {
@@ -2046,6 +2089,50 @@
           "source_updated_at": null,
           "source_url": "https://data.gov.sg/datasets/d_8f264219109e61fffa87ac64dd5a9a65/view",
           "title": "Singapore MPA 2026-08 Miscellaneous vessel arrivals (>75 GT)"
+        }
+      }
+    },
+    "1dc9e865a7ef69b3f84fe14f47b6f8906c5234fa6b7d63c0623067b8b1f9e15a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:CRYPT NORTH MOA:93:entered:2026-12-22T12:26:39",
+      "members": {
+        "beh:528253a780325f6a919d11e51917": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:crypt north moa:93",
+          "geography_label": "CRYPT NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:528253a780325f6a919d11e51917",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:CRYPT NORTH MOA:93:entered:2026-12-22T12:26:39",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CRYPT NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM251L in CRYPT NORTH MOA (Special use airspace)"
         }
       }
     },

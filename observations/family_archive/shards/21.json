@@ -1335,6 +1335,44 @@
         }
       }
     },
+    "2194bea5210851ffba361230ba3c1acbf0ba65b87abcf7834a06cb4da7b0a912": {
+      "information_root": "usgs:us7000u7vj",
+      "members": {
+        "beh:08f1fc3fd0057a7bf4b0b379ce34": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T11:33:18Z",
+          "first_observed_at": "2026-12-22T11:33:18+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:08f1fc3fd0057a7bf4b0b379ce34",
+          "information_root": "usgs:us7000u7vj",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-22T12:37:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7vj",
+          "title": "M 4.5 - 203 km ESE of Ust’-Kamchatsk Staryy, Russia"
+        }
+      }
+    },
     "21a287fb162067b332d71892ca3266b24e2dc934a0e935472cdf301d09e95cb2": {
       "information_root": "ioda:3122e760759b8696fead5fd7",
       "members": {
@@ -2300,6 +2338,50 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS4134"
+        }
+      }
+    },
+    "21d38f522c023bf65fa78958697c8d8a85dece0acb9815ff6c58651c141f5f99": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0100a2:faa_prohibited_areas:P-67:11:traversed_between_samples:2026-12-22T13:56:37",
+      "members": {
+        "beh:0dc56fa3a5140b25f697e85fe9dc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_prohibited_areas:p-67:11",
+          "geography_label": "P-67",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0dc56fa3a5140b25f697e85fe9dc",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0100a2:faa_prohibited_areas:P-67:11:traversed_between_samples:2026-12-22T13:56:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "P-67",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR5091",
+            "icao24": "0100a2",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Prohibited area",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR5091 in P-67 (Prohibited area)"
         }
       }
     },

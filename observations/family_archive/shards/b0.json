@@ -1634,6 +1634,49 @@
         }
       }
     },
+    "b075daabe32175ce93c359d1a9528e42aaba877b68a0c7422859b3530033baf6": {
+      "information_root": "fx_stress:fx_stress:INR:2026-12-22",
+      "members": {
+        "beh:dbdf73dacba8d138835012f8933a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "official_fx_reference_move_not_crisis_prediction",
+          "collection_mode": "fx_stress",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T00:00:00Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "country:IN",
+          "geography_label": "IN",
+          "geography_precision": "national_currency_scope_not_incident",
+          "id": "beh:dbdf73dacba8d138835012f8933a",
+          "information_root": "fx_stress:fx_stress:INR:2026-12-22",
+          "origin": "behavioral_registry",
+          "provider": "fx_stress",
+          "published_at": "2026-12-22T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ecb_daily_fx_reference_rate_series",
+          "source_family": "currency_stress",
+          "source_kind": "fx_daily_move",
+          "source_measurement": {
+            "baseline_status": "trailing_20d_robust_z",
+            "country_name": "India",
+            "currency": "INR",
+            "name": "fx_usd_daily_pct_move",
+            "period": "2026-12-22",
+            "robust_z": 1.43,
+            "spot_rate": 92.8,
+            "unit": "percent",
+            "value": 0.455
+          },
+          "source_scope": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
+          "source_updated_at": null,
+          "source_url": "https://www.frankfurter.app/",
+          "title": "ECB FX USD/INR +0.45% on 2026-12-22 (+1.43σ) — India"
+        }
+      }
+    },
     "b08278ff73c236a9147b14eee1777341369e5bb6e5eda973c6c99eec8c5d9a99": {
       "information_root": "gpsjam:gpsjam:dyn_res1:811e7ffffffffff:2026-12-18",
       "members": {
@@ -2955,6 +2998,50 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uej0",
           "title": "M 4.7 - 26 km WSW of Tiquisate, Guatemala"
+        }
+      }
+    },
+    "b0fceaaba44a0fd4db0a2501181ca42126ad21afe41b4dd29689977c31c3ff80": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:A-561:12:exited:2026-12-22T14:16:39",
+      "members": {
+        "beh:435f9b558ca0a0ce8614c6c1a24a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:a-561:12",
+          "geography_label": "A-561",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:435f9b558ca0a0ce8614c6c1a24a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:A-561:12:exited:2026-12-22T14:16:39",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "A-561",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "XABAF",
+            "icao24": "00abaf",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: XABAF in A-561 (Special use airspace)"
         }
       }
     },

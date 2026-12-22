@@ -2412,6 +2412,53 @@
         }
       }
     },
+    "7ef5a63d81a88f16384aed4f4a9d4217de02a069c29cb802ec920c56ed0d72ef": {
+      "information_root": "cbp_wait:cbp_wait:250409:2026-12-22:11:28:49",
+      "members": {
+        "beh:e1f8f706b6e6c308d170ea515379": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "us-border-port:250409",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e1f8f706b6e6c308d170ea515379",
+          "information_root": "cbp_wait:cbp_wait:250409:2026-12-22:11:28:49",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "11:28:49",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / Cross Border Express"
+        }
+      }
+    },
     "7ef7561ba46abfced625dd830b5fd6ffa32d7e11ca7bd92a8908a54ff6b7e925": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:8c048914ead4ff7f67c87ce917e1",
       "members": {
@@ -2448,6 +2495,50 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJK20261126001_alert.xml",
           "title": "Thunderstorm This Morning in Jakarta"
+        }
+      }
+    },
+    "7efba30885f9810a0be2f68bc15ed39a54cd85235eeff7cf628d31a36c1a1138": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:SALINAS 1 MOA:932:traversed_between_samples:2026-12-22T18:18:19",
+      "members": {
+        "beh:e07fd798a601a5081f680aaf019f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:salinas 1 moa:932",
+          "geography_label": "SALINAS 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e07fd798a601a5081f680aaf019f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:SALINAS 1 MOA:932:traversed_between_samples:2026-12-22T18:18:19",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "SALINAS 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "GCA752",
+            "icao24": "00a096",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: GCA752 in SALINAS 1 MOA (Special use airspace)"
         }
       }
     },

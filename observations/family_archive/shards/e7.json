@@ -1407,6 +1407,46 @@
         }
       }
     },
+    "e77e3df65203e4682c05de0e26940f7d71f949b847109d2231bf4daa76cef467": {
+      "information_root": "coops:8724580:20261222T1918Z",
+      "members": {
+        "beh:086ef48710477460997c89a1f127": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:18:00Z",
+          "first_observed_at": "2026-12-22T19:18:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:086ef48710477460997c89a1f127",
+          "information_root": "coops:8724580:20261222T1918Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-22T19:18:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.263
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
     "e77f0dd3a1f8e433d33f456117a961248108d903376faed4123a9a8e64182ce1": {
       "information_root": "cbp_wait:cbp_wait:090103:2026-12-01:21:52:01",
       "members": {
@@ -1919,6 +1959,52 @@
           "source_updated_at": "2026-11-26T00:21:54Z",
           "source_url": "https://niord.dma.dk/#/message/55d139e4-9567-4a4d-8e26-ee093a4954b1",
           "title": "Denmark. The North Sea. EK R 33 Vejers. Firing exercises. Warning."
+        }
+      }
+    },
+    "e7a4f9bb42bea6759bac4acc877980afbfd4cf5a44e21c1a7fa1b885c0a4440c": {
+      "information_root": "ris_bgp:ris_bgp:AS7303:20261222T15",
+      "members": {
+        "beh:e8b7125d7e66f52c87dca7674dd1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "asn:7303",
+          "geography_label": "AS7303",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e8b7125d7e66f52c87dca7674dd1",
+          "information_root": "ris_bgp:ris_bgp:AS7303:20261222T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "AR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-22T15:00:00Z",
+            "target_asn": "AS7303",
+            "unit": "announcements",
+            "value": 23465,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7303"
         }
       }
     },

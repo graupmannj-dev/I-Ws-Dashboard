@@ -1355,6 +1355,45 @@
         }
       }
     },
+    "fc59f1e166b74f664b4ddf25f2948c8a03d3ef26a6fb786c38e48e00560e6bf4": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:1b96b3e725574648620019d1b189",
+      "members": {
+        "beh:e6243d6172aff8d0e147cddbfb5d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T17:20:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e6243d6172aff8d0e147cddbfb5d",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:1b96b3e725574648620019d1b189",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-22T17:20:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20261222006_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Tenggara"
+        }
+      }
+    },
     "fc60c10d49c23a6d1011ca0f98c769273f58c5e77f58874de7171330838ec219": {
       "information_root": "inmet_br:inmet_br:9081588bd7a799ed8b0be28e9345",
       "members": {
@@ -2694,6 +2733,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Los Indios"
+        }
+      }
+    },
+    "fcb5a55e3176cb12fb61e90f91a08f1f01e73c229750df338581ce7c1d379dc8": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:WESTOVER 1 MOA:302:exited:2026-12-22T14:31:31",
+      "members": {
+        "beh:e7b1b10bd3f6b5e79453d76970f1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:westover 1 moa:302",
+          "geography_label": "WESTOVER 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e7b1b10bd3f6b5e79453d76970f1",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00abaf:faa_special_use_airspace:WESTOVER 1 MOA:302:exited:2026-12-22T14:31:31",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "WESTOVER 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "XABAF",
+            "icao24": "00abaf",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: XABAF in WESTOVER 1 MOA (Special use airspace)"
         }
       }
     },

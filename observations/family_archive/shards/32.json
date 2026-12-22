@@ -660,6 +660,53 @@
         }
       }
     },
+    "323c41019f22721ae57e1f152f54240a7f8bfb44e3a36b2dcf34125e328ee202": {
+      "information_root": "cbp_wait:cbp_wait:260401:2026-12-22:12:28:05",
+      "members": {
+        "beh:94f08d43c2d972da6b3fe93fbf59": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "us-border-port:260401",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:94f08d43c2d972da6b3fe93fbf59",
+          "information_root": "cbp_wait:cbp_wait:260401:2026-12-22:12:28:05",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "12:28:05",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Deconcini"
+        }
+      }
+    },
     "323e8e9e00209f2babc51f83fb310c62fe347403a97d04c830b54985cb151630": {
       "information_root": "cbp_wait:cbp_wait:300401:2026-12-09:13:19:34",
       "members": {
@@ -1044,6 +1091,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Brownsville / Gateway"
+        }
+      }
+    },
+    "3251a6cb2ee980c578a080d775ec60984ed87274a5ce118eb493d5878da8ef5c": {
+      "information_root": "ris_bgp:ris_bgp:AS3717:20261222T15",
+      "members": {
+        "beh:037696ff231750e4ec4c64ebcf51": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "asn:3717",
+          "geography_label": "AS3717",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:037696ff231750e4ec4c64ebcf51",
+          "information_root": "ris_bgp:ris_bgp:AS3717:20261222T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-22T15:00:00Z",
+            "target_asn": "AS3717",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3717"
         }
       }
     },
@@ -1765,6 +1858,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-23T19%3A25%3A03&updatedTo=2026-11-25T19%3A25%3A03",
           "title": "Residential Assessment Placement for 391064 · Darlington Borough Council"
+        }
+      }
+    },
+    "32801587a88ed7c675070f371cd32213b2a51666237404131de2afbd1c31ad8e": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:MUNIZ 1 MOA:203:traversed_between_samples:2026-12-22T15:57:24",
+      "members": {
+        "beh:0a91b309b497984382bfed60b65f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:muniz 1 moa:203",
+          "geography_label": "MUNIZ 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0a91b309b497984382bfed60b65f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:00a096:faa_special_use_airspace:MUNIZ 1 MOA:203:traversed_between_samples:2026-12-22T15:57:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "MUNIZ 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "GCA752",
+            "icao24": "00a096",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: GCA752 in MUNIZ 1 MOA (Special use airspace)"
         }
       }
     },
@@ -2813,6 +2950,39 @@
         }
       }
     },
+    "32d3cfcfe90f9bc8e5a9a408554ab658c3bd532f84fcded17e63b4cdb2733262": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d973:121674-2026",
+      "members": {
+        "beh:e3866a9577f313097519d0aa0c7e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T17:42:53+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e3866a9577f313097519d0aa0c7e",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d973:121674-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-22T17:42:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-20T19%3A27%3A40&updatedTo=2026-12-22T19%3A27%3A40",
+          "title": "Navigatr Enhancing Talent Pathways 2026-28 · Leeds City Council"
+        }
+      }
+    },
     "32d81d4719285cd1fb82bbb4e5f8a0a8c3317700a66013867ad3803c7eed26a0": {
       "information_root": "sg_mpa:sg_mpa:2026-06:miscellaneous",
       "members": {
@@ -3323,6 +3493,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Rainbow Bridge"
+        }
+      }
+    },
+    "32f681d3e66dab121fcdde28f67a9fff890ea00a4902aa9b90514b6a6de3d4ad": {
+      "information_root": "cbp_wait:cbp_wait:535501:2026-12-22:13:25:40",
+      "members": {
+        "beh:1d6badc751cd8779fa65e022adc3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "us-border-port:535501",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:1d6badc751cd8779fa65e022adc3",
+          "information_root": "cbp_wait:cbp_wait:535501:2026-12-22:13:25:40",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "13:25:40",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / B&M"
         }
       }
     },

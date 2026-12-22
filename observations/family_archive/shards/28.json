@@ -1,5 +1,51 @@
 {
   "roots": {
+    "280133cc548a7379b7ec3c99850c616047ee4722df7c77b477f3614d7e1457d0": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261222T15",
+      "members": {
+        "beh:eccbc86a043ddded096de170b014": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:eccbc86a043ddded096de170b014",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261222T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-22T15:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 9928,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
     "2802efe2b3aaca4657e14d7755283ada37420ade3cac9271da40e4692abecf11": {
       "information_root": "ons_br:ons_br:SECO:20261130T030000Z",
       "members": {
@@ -2082,6 +2128,50 @@
         }
       }
     },
+    "28812f64e34ec88018f656b8de9a2d6bdfe0fd05247803b832ddb26541c226f0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:R-2501B:1401:traversed_between_samples:2026-12-22T15:01:38",
+      "members": {
+        "beh:eaff931c4986a37cc7720634e75f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T19:27:40Z",
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2501b:1401",
+          "geography_label": "R-2501B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:eaff931c4986a37cc7720634e75f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:R-2501B:1401:traversed_between_samples:2026-12-22T15:01:38",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T19:27:40Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2501B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM251L in R-2501B (Special use airspace)"
+        }
+      }
+    },
     "288209f6cb5e6308047a486ad7fbda6860aba333a993d96c29fb1195d20c1e06": {
       "information_root": "cbp_wait:cbp_wait:260402:2026-12-19:14:22:24",
       "members": {
@@ -3799,6 +3889,53 @@
           "source_updated_at": null,
           "source_url": "https://atlas.ripe.net/measurements/1001/",
           "title": "RIPE Atlas K-root public probe aggregate (13146 usable measurements)"
+        }
+      }
+    },
+    "28ed7c7fe38534de66d63bab5422964d416e3810caa7165874fbacb6c84ae2ad": {
+      "information_root": "cbp_wait:cbp_wait:380201:2026-12-22:14:24:50",
+      "members": {
+        "beh:5ce151c63b159da48198e97cfb6d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T19:31:08+00:00",
+          "geography_key": "us-border-port:380201",
+          "geography_label": "Port Huron",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5ce151c63b159da48198e97cfb6d",
+          "information_root": "cbp_wait:cbp_wait:380201:2026-12-22:14:24:50",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 pm EST",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "14:24:50",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Port Huron / Bluewater Bridge"
         }
       }
     },
