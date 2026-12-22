@@ -1,20 +1,224 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-22T10:51:00.486818Z",
-  "source_build_generated_at": "2026-12-22T10:34:55+00:00",
+  "generated_at": "2026-12-22T14:16:16.790089Z",
+  "source_build_generated_at": "2026-12-22T14:09:25+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "Observation of increased nighttime curfews in Mekele, suggesting heightened security concerns possibly due to cross-border tensions."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "Direct observation of clashes between Ethiopian federal forces and Tigrayan forces near the Ethiopia-Eritrea border."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "observation": "Eritrea - Level 2: Exercise Increased Caution",
+          "verification_step": "Monitor Eritrean media and official statements for any mention of increased caution being related to Ethiopian federal forces.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "observation": "Ethiopia–Eritrea conflict onset by end-2026",
+          "verification_step": "Track any official announcements or diplomatic communications indicating the onset of conflict between Ethiopia and Eritrea.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "observation": "Direct border clashes alleged",
+          "verification_step": "Seek out satellite imagery or third-party reports confirming direct border clashes between Ethiopian federal forces and Eritrean forces.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "observation": "Chinese mediation contacts",
+          "verification_step": "Investigate any official Chinese diplomatic communications or statements regarding mediation efforts in the region.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "observation": "Mekele nighttime curfew",
+          "verification_step": "Confirm the curfew in Mekele through local news sources or official government announcements.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "observation": "Reported force movements toward Rama",
+          "verification_step": "Gather intelligence reports or eyewitness accounts detailing the movements of Ethiopian federal forces toward Rama.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:f3c000f5d4ff2dd71268",
+          "family_title": "ER · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-15T17:01:44+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T08:46:15Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "570531a2bb209eea3cc15021f0bf99a97fbe5a9b077e78bfb41eafbb78f4824b",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-22T14:10:41.149803Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
@@ -490,7 +694,7 @@
       ],
       "input_sha256": "3350a9bb81d046856221ddd899279cbb80c0651866640046a7e9d5b4af0017a6",
       "model_generated_at": "2026-12-22T10:36:09.763564Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -674,122 +878,17 @@
       ],
       "input_sha256": "8edd1a1c2acb6d4e31d5b37eaf1ed9e467073744e8a9e99a64f901bb8f2bee4e",
       "model_generated_at": "2026-12-22T10:36:09.763564Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "thailand_cambodia": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The conflict between Thailand and Cambodia has escalated due to a breakdown in the ceasefire agreement, leading to renewed fighting along their border.",
-          "discriminator": "An observable independent verification step would be to monitor and confirm reports of active military engagements or skirmishes along the Thailand-Cambodia border."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The apparent conflict is a result of internal political maneuvers within each country, with negotiations continuing under the guise of a ceasefire that remains technically in place.",
-          "discriminator": "An observable independent verification step would be to analyze internal political communications and statements from both Thailand and Cambodia to discern if there is a disconnect between public posturing and actual ceasefire compliance."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "invalid_evidence_key",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "dossier:6af632f2ae7e6a37b61da7da",
-          "observation": "Bilateral military implementation talks indicate ongoing diplomatic efforts to resolve the conflict, suggesting that the ceasefire is still considered valid by both parties.",
-          "verification_step": "Monitor the outcomes and progress of these diplomatic talks to see if they lead to a de-escalation of hostilities.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:41ecd9ec387fd2cff47f92d72bec",
-          "observation": "Cambodia has issued a protective notice advising caution, which may imply a heightened sense of vulnerability or anticipation of conflict.",
-          "verification_step": "Assess whether there has been an increase in military readiness or defensive measures in Cambodia following this notice.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
-          "observation": "Thailand has issued a protective notice advising normal precautions, which could indicate a readiness to defend itself while maintaining a semblance of normalcy.",
-          "verification_step": "Investigate if Thailand has increased its military presence or activities along the border in response to this notice.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
-          "observation": "Disputes over temple and maritime claims persist, which could be a contributing factor to the tension between Thailand and Cambodia.",
-          "verification_step": "Examine if there have been recent incidents or escalations related to these territorial disputes.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:6af632f2ae7e6a37b61da7da",
-          "family_title": "Bilateral military implementation talks",
-          "family_mechanism": "Diplomatic",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-thailand-cambodia-disputes-ongoing-one-year-after",
-              "title": "Bilateral military implementation talks",
-              "provider": "CSIS",
-              "first_observed_at": "2026-10-28"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
-          "family_title": "Continuing disputes over temple and maritime claims",
-          "family_mechanism": "Diplomatic",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-thailand-cambodia-disputes-ongoing-one-year-after",
-              "title": "Continuing disputes over temple and maritime claims",
-              "provider": "CSIS",
-              "first_observed_at": "2026-10-29"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:41ecd9ec387fd2cff47f92d72bec",
-          "family_title": "Cambodia - Level 2: Exercise Increased Caution",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.khm.html",
-              "title": "Cambodia - Level 2: Exercise Increased Caution",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
-          "family_title": "Thailand - Level 1: Exercise Normal Precautions",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tha.html",
-              "title": "Thailand - Level 1: Exercise Normal Precautions",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "65da750abc44c8699703bf531ac641c639013fadf92384a93705427902d5485a",
-      "model_generated_at": "2026-12-21T22:14:49.425255Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "2fa76e2fc33fba05688e433fbf0c226dad62501d1a45e0f04939d3471b102186",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -1231,7 +1330,7 @@
       ],
       "input_sha256": "4e8a559f5e594c5740091d010ffc2b60ca0237f2ab59bf4c0b964162e7b93be6",
       "model_generated_at": "2026-12-22T10:36:09.763564Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -1604,17 +1703,395 @@
       ],
       "input_sha256": "1d42f28d9d1728b1c0a05c7151e3100f7ebac6c6c46756dee5d1278f924674fe",
       "model_generated_at": "2026-12-22T10:36:09.763564Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "taiwan": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "The first hypothesis suggests that Taiwan is facing a blockade, quarantine, or a major armed attack. This implies a significant threat to Taiwan's sovereignty and security, potentially involving military action or severe restrictions on movement and trade.",
+          "discriminator": "An observable independent verification step would be to monitor international shipping routes and air traffic for unusual patterns or disruptions that could indicate a blockade or quarantine."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "The second hypothesis posits that Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade. This implies ongoing pressure or interference from another entity, possibly through economic, political, or cyber means, without an overt military blockade.",
+          "discriminator": "An observable independent verification step would be to analyze economic data for sudden changes in trade patterns, unusual financial transactions, or cyber activity that could indicate coercive tactics."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
+          "observation": "Taiwan - Level 1: Exercise Normal Precautions indicates Taiwan is taking normal precautions, which could be interpreted as a response to a perceived threat, but does not confirm the nature of the threat itself.",
+          "verification_step": "Monitor Taiwan's official communications and defense posture for any changes that could indicate a response to a blockade or quarantine.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:d0524209af1232ad029c",
+          "observation": "RIPE RIS sampled BGP announcements: AS3460 may provide insights into Taiwan's network infrastructure and any unusual routing changes that could be related to a blockade or coercive activity.",
+          "verification_step": "Analyze BGP announcements for Taiwan to detect any anomalies that could suggest a blockade or coercive activity.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 2,
+      "format_retry_succeeded": true,
+      "source_references": [
+        {
+          "evidence_key": "dossier:d9c4d75b7362652cdbc4f0fc",
+          "family_title": "PLA aircraft sorties decrease",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://tsm.schar.gmu.edu/strait-snapshot-october-2026-update/",
+              "title": "PLA aircraft sorties decrease",
+              "provider": "Taiwan Security Monitor",
+              "first_observed_at": "2026-10-31"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
+          "family_title": "Coast guard incursions increase",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://tsm.schar.gmu.edu/strait-snapshot-october-2026-update/",
+              "title": "Coast guard incursions increase",
+              "provider": "Taiwan Security Monitor",
+              "first_observed_at": "2026-10-31"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:1d15fb091108fb491a41",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "grid_load",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-22T10:31:32+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:cf79bd2c22d92e0e3040",
+          "family_title": "Voidly Censorship Index: China (CN) score 54/100 (high; Web Access, Signal, Telegram, Tor, WhatsApp)",
+          "family_mechanism": "information_controls",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#CN",
+              "title": "Voidly Censorship Index: China (CN) score 54/100 (high; Web Access, Signal, Telegram, Tor, WhatsApp)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2026-12-22T02:48:04+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:1550dc3f904e650103a9654f6cd7",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-21",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:b0ed5fa4999999e102a02073f964",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-20",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-21T10:54:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:51db59d69ffc532f7ecf02d36808",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3717",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3717",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:83ac8e0c36515d77e31b0a0453f6",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:92868c7f57a40b88b01d2e2e63a7",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3460",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3460",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f0610b1320a32783fd4d5722a410",
+          "family_title": "China–Taiwan military clash before 2027",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/china-x-taiwan-military-clash-before-2027",
+              "title": "China–Taiwan military clash before 2027",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f22f690916e9afa2a90d5c883bde",
+          "family_title": "Outlying Taiwan islands seized by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/cash/will-china-militarily-seize-any-of-6dad798706d5",
+              "title": "Outlying Taiwan islands seized by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:fb1dcbce2c117849f3f3672e633d",
+          "family_title": "Taiwan invasion by June 30, 2027",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
+              "title": "Taiwan invasion by June 30, 2027",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
+          "family_title": "Taiwan - Level 1: Exercise Normal Precautions",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.twn.html",
+              "title": "Taiwan - Level 1: Exercise Normal Precautions",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:755ea99b5b733356c5d0700a5428",
+          "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (1 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+              "title": "Wiki edits (Taiwan Strait): 0 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:fdf693256de8e79477a4aaecfcd3",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:78d5020eeb43e1cf06c7",
+          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+              "title": "Taipower nationwide publicly reported current electricity load",
+              "provider": "tw_power",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:d0524209af1232ad029c",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3460",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3460",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:3216f31140c56805b60a",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:cfd5d9903b4a281ffffa",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3717",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3717",
+              "provider": "ris_bgp",
+              "first_observed_at": "2026-12-22T10:31:32Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:ed556ebc735247a9e242",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:df1ecd89dff714b2c447",
+          "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (1 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+              "title": "Wiki edits (Taiwan Strait): 0 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:25095a3a1b85be8da761",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-21",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:dae1269ed97f6124ee0a",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-20",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-21T10:54:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "b27426dd5d1704fa44dc782a6bd62159e451325832cf67b275c63c160ec4745a",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-22T14:10:41.149803Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
@@ -1912,7 +2389,7 @@
       ],
       "input_sha256": "7365bfc03acc0248c718ca095eb82692cf174ec8479fe47447393c80fe4dbec7",
       "model_generated_at": "2026-12-22T10:36:09.763564Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "provisional_complete",
@@ -2053,8 +2530,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 3,
-    "new_provisional": 5,
-    "failed": 2
+    "reused": 7,
+    "new_provisional": 2,
+    "failed": 1
   }
 }
