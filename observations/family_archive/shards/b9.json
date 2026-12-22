@@ -149,6 +149,52 @@
         }
       }
     },
+    "b91ef4b8231be03f1ba6ad66038cf0acbfad8b38800edd15708dc58b9d86ba55": {
+      "information_root": "ris_bgp:ris_bgp:AS2148:20261222T07",
+      "members": {
+        "beh:335b593b1dff64014f74b3cbfdb0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T10:31:32+00:00",
+          "geography_key": "asn:2148",
+          "geography_label": "AS2148",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:335b593b1dff64014f74b3cbfdb0",
+          "information_root": "ris_bgp:ris_bgp:AS2148:20261222T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-22T07:00:00Z",
+            "target_asn": "AS2148",
+            "unit": "announcements",
+            "value": 1,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2148"
+        }
+      }
+    },
     "b91f67b2a3a798d553ff30fc2c363d4081378e568a20f829f49692c01e949359": {
       "information_root": "nws:a743648d7cf023161b604e8c",
       "members": {
@@ -226,6 +272,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa / Commercial"
+        }
+      }
+    },
+    "b921963c6e47aded5c5d873945f39b6633e7d3a55fb0bd0508869dd12618fd71": {
+      "information_root": "wiki_edits:wiki_edits:id:20261222T10",
+      "members": {
+        "beh:ae834486c0f4aeb9dfd924c0cfa0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-22T10:27:37Z",
+          "first_observed_at": "2026-12-22T10:27:37+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ae834486c0f4aeb9dfd924c0cfa0",
+          "information_root": "wiki_edits:wiki_edits:id:20261222T10",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-22T10:27:37Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 279,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 21,
+                "title": "The Cat in the Hat (film 2026)"
+              },
+              {
+                "count": 15,
+                "title": "August Mellaz"
+              },
+              {
+                "count": 15,
+                "title": "Pance Pondaag"
+              },
+              {
+                "count": 8,
+                "title": "Daftar keuskupan di Australia"
+              },
+              {
+                "count": 8,
+                "title": "Mochammad Afifuddin"
+              },
+              {
+                "count": 6,
+                "title": "Safaruddin"
+              },
+              {
+                "count": 4,
+                "title": "Bambang Hendarso Danuri"
+              },
+              {
+                "count": 4,
+                "title": "Suyudi Ario Seto"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 412
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
         }
       }
     },

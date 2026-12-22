@@ -1580,6 +1580,50 @@
         }
       }
     },
+    "ee7ff9a6fe85661c63f80b67b9f8281efaf1705f1fa97f277f5852a5bddc1738": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:DEVILS LAKE EAST MOA:839:traversed_between_samples:2026-12-22T03:01:41",
+      "members": {
+        "beh:4592ba49b33d1d5b72207cbe616b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T10:28:39Z",
+          "first_observed_at": "2026-12-22T10:31:32+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:devils lake east moa:839",
+          "geography_label": "DEVILS LAKE EAST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4592ba49b33d1d5b72207cbe616b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:DEVILS LAKE EAST MOA:839:traversed_between_samples:2026-12-22T03:01:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T10:28:39Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "DEVILS LAKE EAST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in DEVILS LAKE EAST MOA (Special use airspace)"
+        }
+      }
+    },
     "ee8c8bdb0f9f537ba7da014e66c553542504608a45a33cd2934f4fe5cf443584": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:678284dc93e69b2fa979175303ee",
       "members": {
@@ -2004,6 +2048,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-25T12%3A43%3A32&updatedTo=2026-11-27T12%3A43%3A32",
           "title": "ENQ1390 - Roe Farm Community Centre Works · Derby City Council"
+        }
+      }
+    },
+    "eed5cb0e8a19c0f2424b028547a00adcb2630c7d80d8b43c8ba37b5dad6800e8": {
+      "information_root": "cbp_wait:cbp_wait:250608:2026-12-22:02:27:34",
+      "members": {
+        "beh:b95ecdb26e977576fdb7aadff9bd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T10:31:32+00:00",
+          "geography_key": "us-border-port:250608",
+          "geography_label": "Otay Mesa Port of Entry",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b95ecdb26e977576fdb7aadff9bd",
+          "information_root": "cbp_wait:cbp_wait:250608:2026-12-22:02:27:34",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "02:27:34",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa Port of Entry"
         }
       }
     },

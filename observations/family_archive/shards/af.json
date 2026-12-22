@@ -1,5 +1,44 @@
 {
   "roots": {
+    "af02233a387c6353a90da9be1c43d8b93d1ac025be81f59f8012a747307a081e": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:1e1d1338acb7ae591ab288dba4b0",
+      "members": {
+        "beh:0a8e1c60a4b5fcfc60c541732547": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T08:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0a8e1c60a4b5fcfc60c541732547",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:1e1d1338acb7ae591ab288dba4b0",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-22T08:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CML20261222002_alert.xml",
+          "title": "Thunderstorm This Evening in Maluku"
+        }
+      }
+    },
     "af09e93b5aa51156576806370c7e990e848adf6f21f87a43a8948739a48056ce": {
       "information_root": "cbp_wait:cbp_wait:360401:2026-11-22:05:34:18",
       "members": {
@@ -689,6 +728,53 @@
           "source_updated_at": "2026-12-02T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/cbd04009-73d4-4a88-a394-88013a31f16a",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "af501d91ac925243f5d5dbaa2314c7a20acfb5c024e4ae39a31478d1943efc01": {
+      "information_root": "cbp_wait:cbp_wait:250609:2026-12-22:02:27:34",
+      "members": {
+        "beh:d9889598cd68e8bca55817187bc5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T10:31:32+00:00",
+          "geography_key": "us-border-port:250609",
+          "geography_label": "Otay Mesa",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d9889598cd68e8bca55817187bc5",
+          "information_root": "cbp_wait:cbp_wait:250609:2026-12-22:02:27:34",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/22/2026",
+            "reported_local_time": "02:27:34",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa"
         }
       }
     },

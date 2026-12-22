@@ -2007,6 +2007,50 @@
         }
       }
     },
+    "0c976a11df6d3511b18b2bf4c02dba40e277687f0f04cb4c7a3bb954dd8b405a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-107A:677:exited:2026-12-22T03:06:41",
+      "members": {
+        "beh:0cad0bcb935092523af3915328ce": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-22T10:28:39Z",
+          "first_observed_at": "2026-12-22T10:31:32+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107a:677",
+          "geography_label": "W-107A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0cad0bcb935092523af3915328ce",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-107A:677:exited:2026-12-22T03:06:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-22T10:28:39Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM219W in W-107A (Special use airspace)"
+        }
+      }
+    },
     "0c997a1eb10a902b2767929b00ae8aa15c7d0f0fb144c91964f9a0a3ff89d2f1": {
       "information_root": "cbp_wait:cbp_wait:011503:2026-11-25:03:45:23",
       "members": {
@@ -2114,6 +2158,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-12T19%3A37%3A43&updatedTo=2026-12-14T19%3A37%3A43",
           "title": "50-52 Austin Close, BA11 5AZ - Refurbishment of the retaining wall & steps · ASTER GROUP LIMITED"
+        }
+      }
+    },
+    "0ca068e6f2583fe52810d122e4294830705b1db08a30e3eaa1cadbf12c64c30c": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261222T07",
+      "members": {
+        "beh:83ac8e0c36515d77e31b0a0453f6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-22T10:31:32+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:83ac8e0c36515d77e31b0a0453f6",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261222T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-22T07:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 51878,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },
