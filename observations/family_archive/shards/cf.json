@@ -410,6 +410,50 @@
         }
       }
     },
+    "cf38de3c3dbd2b317160432356463c9cd62c30c5597aafcaf00405628b516f1a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-104B:669:entered:2026-12-22T22:53:22",
+      "members": {
+        "beh:3a58dbf26da4e7c380b7e8d2ed45": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T01:28:14Z",
+          "first_observed_at": "2026-12-23T01:32:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:3a58dbf26da4e7c380b7e8d2ed45",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-104B:669:entered:2026-12-22T22:53:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-23T01:28:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM200N",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM200N in W-104B (Special use airspace)"
+        }
+      }
+    },
     "cf4a8e64f90a1130c90f87967daad233b52a297b07447d088aaa9f948477d29f": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020121:faa_special_use_airspace:W-106B:674:exited:2026-12-15T02:20:31",
       "members": {
@@ -1680,6 +1724,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-05T13%3A48%3A13&updatedTo=2026-12-07T13%3A48%3A13",
           "title": "Mental Health Assessors - Deprivation of Liberty Safeguards (DoLS) · Cheshire East Council"
+        }
+      }
+    },
+    "cfbe1818a52272f4e658f20e536deb42f632981f73de960033ea4a1b7345dc00": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:67890d48ded0374f6df7e7937e71",
+      "members": {
+        "beh:babd26cf374c3bc19298cda1c13c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:babd26cf374c3bc19298cda1c13c",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:67890d48ded0374f6df7e7937e71",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-23T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CNB20261223001_alert.xml",
+          "title": "Thunderstorm This Morning in Nusa Tenggara Barat"
         }
       }
     },

@@ -1289,6 +1289,50 @@
         }
       }
     },
+    "9457bddc075c90d4a214101bb7ef31c4c81cd0088042bf82c39d6f881353f452": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0100a2:faa_special_use_airspace:W-506:753:entered:2026-12-22T20:33:32",
+      "members": {
+        "beh:f75d964b404a63f000e3c992817f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T01:28:14Z",
+          "first_observed_at": "2026-12-23T01:32:01+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f75d964b404a63f000e3c992817f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0100a2:faa_special_use_airspace:W-506:753:entered:2026-12-22T20:33:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-23T01:28:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR5092",
+            "icao24": "0100a2",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR5092 in W-506 (Special use airspace)"
+        }
+      }
+    },
     "945b27cdeedaeecc22b08fb661ae8b4d009f7f570f7ee0e23349c2b3061fe7ab": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-106B:674:traversed_between_samples:2026-12-12T19:30:29",
       "members": {
@@ -2870,6 +2914,46 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Columbus"
+        }
+      }
+    },
+    "94ccab31fe6de10e83ed8269ce94e15c40bbbbfaa009f61e02cffaba3ce6d335": {
+      "information_root": "coops:8638610:20261223T0118Z",
+      "members": {
+        "beh:a219be7475c34809142d77934566": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T01:18:00Z",
+          "first_observed_at": "2026-12-23T01:18:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a219be7475c34809142d77934566",
+          "information_root": "coops:8638610:20261223T0118Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-23T01:18:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.795
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
         }
       }
     },
