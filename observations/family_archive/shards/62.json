@@ -1174,6 +1174,53 @@
         }
       }
     },
+    "627397d4db65ee792cadcd5a36b45d2d1bee7a5bd25298c7431786d5f605b0c1": {
+      "information_root": "cbp_wait:cbp_wait:250608:2026-12-23:02:15:36",
+      "members": {
+        "beh:66c9598cde52e37ff7bd9f768df1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T10:28:03+00:00",
+          "geography_key": "us-border-port:250608",
+          "geography_label": "Otay Mesa Port of Entry",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:66c9598cde52e37ff7bd9f768df1",
+          "information_root": "cbp_wait:cbp_wait:250608:2026-12-23:02:15:36",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/23/2026",
+            "reported_local_time": "02:15:36",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa Port of Entry"
+        }
+      }
+    },
     "6278d4a4c4965c03175e52fcdeb84711fc37b6387b4c7aa71912bf49ddf54952": {
       "information_root": "ripe:measurement:1001:20261207T13",
       "members": {
@@ -2913,6 +2960,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Fort Hancock / Fort Hancock"
+        }
+      }
+    },
+    "62f2a04dad6410b32cd903829805c57efce458aebf578f38c8af5ab2ea5985d8": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-105A:671:entered:2026-12-23T02:23:33",
+      "members": {
+        "beh:83cf43c23c9ca6ad3d0a67b22ad8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T10:24:48Z",
+          "first_observed_at": "2026-12-23T10:28:03+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:83cf43c23c9ca6ad3d0a67b22ad8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-105A:671:entered:2026-12-23T02:23:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-23T10:24:48Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM201N in W-105A (Special use airspace)"
         }
       }
     },

@@ -47,6 +47,45 @@
         }
       }
     },
+    "1f05063a401a541edda3d0a36b3a8a349b7f2720fc988901e465bf9b9007f1cc": {
+      "information_root": "inmet_br:inmet_br:3e2c8a39b69893f2aec5b419b4f7",
+      "members": {
+        "beh:c8f56f628ed9958f0bfcd9530122": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T10:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c8f56f628ed9958f0bfcd9530122",
+          "information_root": "inmet_br:inmet_br:3e2c8a39b69893f2aec5b419b4f7",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-23T10:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56802",
+          "title": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "1f1155c9b7668c05de5c310f6ae1d69a524f4db11dd90e3ddb2d24be0d700eea": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07b5d8:110843-2026",
       "members": {
@@ -1768,6 +1807,53 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBL20261209007_alert.xml",
           "title": "Thunderstorm Tonight in Bali"
+        }
+      }
+    },
+    "1f9b8511f870a00aa6cf2e94139adf99ad9002a77d94e7409747f799df465947": {
+      "information_root": "cbp_wait:cbp_wait:300401:2026-12-23:02:15:35",
+      "members": {
+        "beh:9f5665db1c7dd9a71fc22d66948f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T10:28:03+00:00",
+          "geography_key": "us-border-port:300401",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:9f5665db1c7dd9a71fc22d66948f",
+          "information_root": "cbp_wait:cbp_wait:300401:2026-12-23:02:15:35",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:00 am PST",
+            "reported_local_date": "12/23/2026",
+            "reported_local_time": "02:15:35",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Pacific Highway"
         }
       }
     },
