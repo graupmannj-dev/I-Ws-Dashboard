@@ -2655,6 +2655,45 @@
         }
       }
     },
+    "48d9d0a9cdce2d2195cf1c755599bb65fdd9ea9b6ad2d587adfb91ac813ea67f": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:c0d7362a828f091ffac90a038428",
+      "members": {
+        "beh:0f7ad238be14bc2e70cdeb6ddac1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T17:35:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0f7ad238be14bc2e70cdeb6ddac1",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:c0d7362a828f091ffac90a038428",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-23T17:35:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKT20261223010_alert.xml",
+          "title": "Thunderstorm Tonight in Kalimantan Timur"
+        }
+      }
+    },
     "48d9dbb6abb11859e3df9a418d96452d8abdc5de7554c4e901baae1ee13ff629": {
       "information_root": "cbp_wait:cbp_wait:230103:2026-11-30:23:46:47",
       "members": {
@@ -2779,6 +2818,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calais / International Avenue"
+        }
+      }
+    },
+    "48e1a59f86a40409a2f581e967d096211c708aa1248162af9e5557bc6f980569": {
+      "information_root": "cbp_wait:cbp_wait:230403:2026-12-23:13:02:59",
+      "members": {
+        "beh:55cf2e6e3f73a3ab95f3802cf988": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T19:11:22+00:00",
+          "geography_key": "us-border-port:230403",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:55cf2e6e3f73a3ab95f3802cf988",
+          "information_root": "cbp_wait:cbp_wait:230403:2026-12-23:13:02:59",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am CST",
+            "reported_local_date": "12/23/2026",
+            "reported_local_time": "13:02:59",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 15
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
         }
       }
     },

@@ -653,6 +653,39 @@
         }
       }
     },
+    "0a20f62734f65dd8ccc2dfaca3c2237d5bef02196cb277421ce2a374223f4348": {
+      "information_root": "nws:0c01d5f9cc57ef3bd6ea193c",
+      "members": {
+        "beh:318a2bb09aa2f5c1331ca25b9bff": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-23T16:27:00Z",
+          "first_observed_at": "2026-12-23T16:27:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:318a2bb09aa2f5c1331ca25b9bff",
+          "information_root": "nws:0c01d5f9cc57ef3bd6ea193c",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-23T16:27:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b3ce100699e363a1716ffc03c7f4f83217c5795c.001.1",
+          "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
     "0a23dd27ca1413fda6033eb164e0c7f15ea287cd18c2f01e3947e9cf655bd41e": {
       "information_root": "cbp_wait:cbp_wait:302301:2026-12-17:14:15:13",
       "members": {
@@ -805,6 +838,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T15%3A04%3A05&updatedTo=2026-12-17T15%3A04%3A05",
           "title": "Brancaster Staithe Slipway Repairs, Reinstatement and Improvement Works · Brancaster Parish Council"
+        }
+      }
+    },
+    "0a2e126f4eb4bbbea24f2a05e44d8cc2fc898e099dcda6b28b143eeadcb59bb6": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261223T15",
+      "members": {
+        "beh:93d01b72ae1f46e048d92aad443a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T19:11:22+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:93d01b72ae1f46e048d92aad443a",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261223T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-23T15:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 69317,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },

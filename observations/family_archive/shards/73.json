@@ -575,6 +575,81 @@
         }
       }
     },
+    "7330fc5838ce0b829063cd87c5a448a28e1e153c65371109002832768ad8e21d": {
+      "information_root": "wiki_edits:wiki_edits:ja:20261223T19",
+      "members": {
+        "beh:e54ff309412040e80fc5d5b0733b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-23T19:06:49Z",
+          "first_observed_at": "2026-12-23T19:06:49+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e54ff309412040e80fc5d5b0733b",
+          "information_root": "wiki_edits:wiki_edits:ja:20261223T19",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-23T19:06:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 452,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "アイリス・マリオン・ヤング"
+              },
+              {
+                "count": 6,
+                "title": "篠田有香"
+              },
+              {
+                "count": 4,
+                "title": "サッカースペイン代表"
+              },
+              {
+                "count": 4,
+                "title": "ツングース祖語"
+              },
+              {
+                "count": 4,
+                "title": "川添美優"
+              },
+              {
+                "count": 3,
+                "title": "JPX日経中小型株指数"
+              },
+              {
+                "count": 3,
+                "title": "リア・グリーンフィールド"
+              },
+              {
+                "count": 3,
+                "title": "活魚車"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
+        }
+      }
+    },
     "733bea5bd26652f1de6e5a4efa7d9fda6b27a4d3a4bce470e4cd2b0d2f849d2a": {
       "information_root": "cbp_wait:cbp_wait:070101:2026-12-23:05:15:36",
       "members": {
@@ -619,6 +694,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Ogdensburg"
+        }
+      }
+    },
+    "733e1fa43bc9d83c27151cc7c087ff62b7259945092573e5511255588dcbde7b": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20261223T15",
+      "members": {
+        "beh:7b5378abeb977a5c2abcd507e47f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T19:11:22+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:7b5378abeb977a5c2abcd507e47f",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20261223T15",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-23T15:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 780128,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
         }
       }
     },
@@ -944,6 +1065,39 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country NU"
+        }
+      }
+    },
+    "73667f40c6944f7f734da73f56b7e26930c29e4f3a615a8b5ae3edf81e3bf352": {
+      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07da88:122163-2026",
+      "members": {
+        "beh:97436011b00dbcea58206f1c4ae6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "uk_tenders",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T17:15:19+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:97436011b00dbcea58206f1c4ae6",
+          "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07da88:122163-2026",
+          "origin": "behavioral_registry",
+          "provider": "uk_tenders",
+          "published_at": "2026-12-23T17:15:19Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "official_public_procurement_release",
+          "source_family": "public_procurement",
+          "source_kind": "public_tender_release_not_evidence_of_urgent_need",
+          "source_measurement": null,
+          "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
+          "source_updated_at": null,
+          "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-21T19%3A07%3A29&updatedTo=2026-12-23T19%3A07%3A29",
+          "title": "Provision of Cross-Sectional Cardiac Imaging Services · Manchester University NHS Foundation Trust"
         }
       }
     },
@@ -2089,6 +2243,39 @@
         }
       }
     },
+    "73d8975b8db3998a360c890fb8aa211cdbbaa380d5fb7f42fc297ca1f96e5581": {
+      "information_root": "nws:1656c0ad2981f00c097c2e5b",
+      "members": {
+        "beh:0100bc370dabbcf2500c8c7344b0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-23T15:53:00Z",
+          "first_observed_at": "2026-12-23T15:53:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0100bc370dabbcf2500c8c7344b0",
+          "information_root": "nws:1656c0ad2981f00c097c2e5b",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-23T15:53:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.afec529b68e3e66383d3c4f2a93fce98e1e8bb2d.001.1",
+          "title": "High Surf Advisory - Mobile Coastal; Baldwin Coastal; Escambia Coastal; Santa Rosa Coastal; Okaloosa Coastal"
+        }
+      }
+    },
     "73da8162a7812984b31974359e8647446706a4792a68aaa2a7e1e4f6ffd989b3": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:0ef3e3e3ad2409696c21b669f22a",
       "members": {
@@ -2376,6 +2563,53 @@
           "source_updated_at": "2026-11-16T09:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/0d46c069-0c0b-4cd6-80cb-4e07aeaab638",
           "title": "Denmark. Skagerrak. EK R 48 Tranum S. Firing exercises. Warning."
+        }
+      }
+    },
+    "73f8b5aabc07aa50374a0e42202d1fbb4c65ab32f04ab83789e9883a96684601": {
+      "information_root": "cbp_wait:cbp_wait:240204:2026-12-23:12:02:59",
+      "members": {
+        "beh:a3bc0aff2b9babdba2d8dd5ad24c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T19:11:22+00:00",
+          "geography_key": "us-border-port:240204",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a3bc0aff2b9babdba2d8dd5ad24c",
+          "information_root": "cbp_wait:cbp_wait:240204:2026-12-23:12:02:59",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/23/2026",
+            "reported_local_time": "12:02:59",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Stanton DCL"
         }
       }
     },

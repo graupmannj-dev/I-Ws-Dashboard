@@ -226,6 +226,50 @@
         }
       }
     },
+    "db0c1fb63ffd52e2592a6d40fd1b91e05c5e370d03b1aaa94bbea31d9844f60c": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:STEELHEAD LOW NORTH MOA:1526:exited:2026-12-23T17:49:24",
+      "members": {
+        "beh:c59de4150c054a8afb2dd905d659": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T19:07:29Z",
+          "first_observed_at": "2026-12-23T19:11:22+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:steelhead low north moa:1526",
+          "geography_label": "STEELHEAD LOW NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c59de4150c054a8afb2dd905d659",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:STEELHEAD LOW NORTH MOA:1526:exited:2026-12-23T17:49:24",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-23T19:07:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "STEELHEAD LOW NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR948",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR948 in STEELHEAD LOW NORTH MOA (Special use airspace)"
+        }
+      }
+    },
     "db0ec8b0ed718146e593374edec1842f3cc06b4b0f2520b22203a262ec561709": {
       "information_root": "cbp_wait:cbp_wait:535503:2026-12-18:18:38:22",
       "members": {
@@ -2106,6 +2150,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Nogales / Morley Gate"
+        }
+      }
+    },
+    "dbb6bab2bfee1be3744527656ccfc52b4a179fd4087993426aee346338963b25": {
+      "information_root": "nws:50f5ec6a4886dedc3c9db2f1",
+      "members": {
+        "beh:2baf69926da984ed63ccb26af45f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-23T16:05:00Z",
+          "first_observed_at": "2026-12-23T16:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2baf69926da984ed63ccb26af45f",
+          "information_root": "nws:50f5ec6a4886dedc3c9db2f1",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-23T16:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2244d1b25546dba100cfb60b8d3461f9e2f47eb2.001.1",
+          "title": "Flood Warning - Alachua, FL; Columbia, FL"
         }
       }
     },
