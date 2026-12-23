@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-23T13:59:34.424326Z",
-  "source_build_generated_at": "2026-12-23T13:55:25+00:00",
+  "generated_at": "2026-12-23T15:17:00.375706Z",
+  "source_build_generated_at": "2026-12-23T15:01:18+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -132,7 +132,7 @@
           "evidence_key": "family:f3c000f5d4ff2dd71268",
           "family_title": "ER · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -216,8 +216,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "5e3f8af94ab472041199b948f122dab69f67f2c5da3f943bb06995a8317ff655",
-      "model_generated_at": "2026-12-23T13:56:37.731061Z",
+      "input_sha256": "c7a6b9a538a5900dd789da11e3ade7ea0037b446c3933449a4134a5f5e19c877",
+      "model_generated_at": "2026-12-23T15:02:25.264815Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
@@ -378,308 +378,14 @@
       "cache_status": "reused_exact_input"
     },
     "afpak": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The first hypothesis suggests that there is an ongoing expansion of a conflict that already exists across a border, implying a continuation or escalation of hostilities in a region that is already experiencing war.",
-          "discriminator": "An observable independent verification step would be to monitor the increase in cross-border incidents over time, such as border skirmishes, cross-border attacks, or the movement of armed groups."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The second hypothesis posits that there are cross-border actions driven by counterinsurgency efforts that have not yet escalated into a full-scale conventional interstate war, indicating a more contained and targeted approach to conflict.",
-          "discriminator": "An observable independent verification step would be to track the frequency and intensity of cross-border military engagements, looking for patterns that suggest counterinsurgency operations rather than a broader conventional conflict."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "transport_or_unclassified_error",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "observation": "The title 'Afghanistan - Level 4: Do Not Travel' suggests a high level of danger in the region, which could be indicative of an ongoing conflict situation that supports the first hypothesis of an existing cross-border war expansion.",
-          "verification_step": "Review travel advisories and reports from international organizations to assess the current level of conflict and its impact on civilian populations.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
-          "observation": "The title 'Border mortar and drone strike accusations' implies that there have been specific incidents of cross-border attacks, which could support either hypothesis depending on the context and frequency of such events.",
-          "verification_step": "Investigate the claims of border mortar and drone strikes by cross-referencing with independent sources and satellite imagery to confirm the occurrence and origin of these attacks.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:07cc5ec652b86d44e4f9",
-          "observation": "The title 'Afghanistan-Pakistan border corridor: GPS interference — 7.0% of flights affected (53 areas)' indicates a significant level of GPS interference, which could be related to military activities and supports the idea of ongoing conflict.",
-          "verification_step": "Analyze flight data and GPS interference reports to determine if there is a correlation between the reported GPS interference and known conflict zones.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:3ba1a63954e999843431",
-          "observation": "The title 'Afghanistan-Pakistan border corridor: GPS interference — 9.7% of flights affected (73 areas)' shows an even higher level of GPS interference, which may suggest an escalation or expansion of conflict activities.",
-          "verification_step": "Examine the increase in GPS interference over time and compare it with the intensity and frequency of cross-border incidents to assess if there is a correlation.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:56164dfff5c13a8d317a",
-          "observation": "The title 'Afghanistan-Pakistan border corridor: GPS interference — 8.9% of flights affected (74 areas)' provides additional data on GPS interference, which could be indicative of ongoing military operations or counterinsurgency efforts.",
-          "verification_step": "Correlate GPS interference data with known military operations or counterinsurgency activities to determine if there is a connection.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:6fb4ea89ac3b7872640d",
-          "observation": "The title 'Afghanistan-Pakistan border corridor: GPS interference — 6.3% of flights affected (45 areas)' offers further evidence of GPS interference, which may be related to either hypothesis depending on the context.",
-          "verification_step": "Compare the GPS interference data with the reported cross-border incidents to evaluate if there is a pattern that supports either hypothesis.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
-          "family_title": "Border mortar and drone strike accusations",
-          "family_mechanism": "Conventional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
-              "title": "Border mortar and drone strike accusations",
-              "provider": "CFR Global Conflict Tracker",
-              "first_observed_at": "2026-10-29"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:ad91751fcec87bbd7b0bea0d",
-          "family_title": "Emergency rule in Khyber Pakhtunkhwa",
-          "family_mechanism": "Institutional",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
-              "title": "Emergency rule in Khyber Pakhtunkhwa",
-              "provider": "CFR Global Conflict Tracker",
-              "first_observed_at": "2026-10-11"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:b5a9a71b3f21e78be30d",
-          "family_title": "AF · connectivity / anomaly",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-21T19:24:28+00:00"
-            },
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-21T19:24:28+00:00"
-            },
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-22T01:50:34+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:938a8387b5e8f79e3352b70c07a3",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 6.7% of flights affected (47 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-22",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 6.7% of flights affected (47 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-23T10:28:03Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:e60b912a7ff3f4ed86f9611471d4",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.5% of flights affected (57 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-21",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.5% of flights affected (57 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-22T02:48:04Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
-          "family_title": "Afghanistan - Level 4: Do Not Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
-              "title": "Afghanistan - Level 4: Do Not Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:f484cbeac74a33ff4c3f2c3b25ac",
-          "family_title": "Pakistan - Level 3: Reconsider Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
-              "title": "Pakistan - Level 3: Reconsider Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:a9c33bad58177e808c10",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 6.7% of flights affected (47 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-22",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 6.7% of flights affected (47 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-23T10:28:03Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:b7d94feb9c985aef27c8",
-          "family_title": "IODA detected connectivity anomaly: country AF",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-22T08:46:15Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f316d041452194e6f102",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.5% of flights affected (57 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-21",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.5% of flights affected (57 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-22T02:48:04Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:07cc5ec652b86d44e4f9",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.0% of flights affected (53 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-20",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.0% of flights affected (53 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-21T10:54:57Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:56164dfff5c13a8d317a",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 8.9% of flights affected (74 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-19",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 8.9% of flights affected (74 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:3ba1a63954e999843431",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 9.7% of flights affected (73 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-18",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 9.7% of flights affected (73 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-19T09:27:46Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:6fb4ea89ac3b7872640d",
-          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 6.3% of flights affected (45 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-17",
-              "title": "Afghanistan-Pakistan border corridor: GPS interference — 6.3% of flights affected (45 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-18T13:02:28Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:ed99e8f69123dbc505b4",
-          "family_title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (47 active hexes)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-16",
-              "title": "GPSJam Afghanistan-Pakistan border corridor: 6.4% bad aircraft (47 active hexes)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-17T14:28:18Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "aaca41a7ab3f28b0983f1203466ce1b0f5eb4b1d05c55ec588cdd10dafa39528",
-      "model_generated_at": "2026-12-23T10:32:31.769311Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "8701e4637db1aa2ed94db54a3bf70cdae95562b3f488e2bd48437ca374dbf2d8",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -792,7 +498,7 @@
           "evidence_key": "family:28bb6025e5e43c9de56c",
           "family_title": "CD · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -861,9 +567,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "f9bad7cccec121b7ac4786ed943f844c48a74b3a32268c969114aeae310c3237",
-      "model_generated_at": "2026-12-23T06:08:01.313662Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "15a567a41da07a06fc30c8fc41e0dc098d545d979b9fc8eb6a5e12b19d03c70d",
+      "model_generated_at": "2026-12-23T15:02:25.264815Z",
+      "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
       "status": "model_or_validation_failed",
@@ -1008,21 +714,6 @@
               "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.2% of flights affected (104 areas)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-23T10:28:03Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:6a06ac7edbc4249bdcabe9e9d974",
-          "family_title": "IODA detected connectivity anomaly: country DE",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country DE",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-23T08:42:12Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1193,6 +884,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:2edd54252247c3cbe2a0b4a7f25d",
+          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
+              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-23T01:32:01Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:4ac4fd3c3fb6c5f613cb",
           "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.2% of flights affected (104 areas)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1313,9 +1019,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "db24f974e2695475e45e48a01fde435e6faee36946e3174e860c188500abd6ba",
-      "model_generated_at": "2026-12-23T10:32:31.769311Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "93659ee4bc43dbb60ba28d0b580f4689af9e232c9b5e8a0b402caf547aea1c86",
+      "model_generated_at": "2026-12-23T15:02:25.264815Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -1405,6 +1111,21 @@
               "title": "Warnings to partners and force reinforcement",
               "provider": "AP",
               "first_observed_at": "2026-10-28"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:d2d4519f027cb03bbf14",
+          "family_title": "UN reports progress with Iran on Strait of Hormuz shipping mechanism - Gulf News",
+          "family_mechanism": "commercial_media",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcXVRdFVQNnlrdVpEajROQlQxbUpJRG5zaHNucm5wdUoxanhBRFIzbFFDd0dNLV9RSHByNXVFYmF0bHVpRGJiNklGS1V6OU1qeE5yeGRHTC1YV29mUEFBSGw5S0VZbHA0OE0xUDMxWWFEQjVEX0RaOFg3ZVFDbnZNSFpJZWxIamhVM0ZUTzBVdFhvYVdTR2ZpRjNxUzdDaDBELXNnbllEZ3pCNWd1dXFuODBB0gHEAUFVX3lxTE5ZeF9XRWZ3Si13ZGZXRHRZZGhLTUNqdnk3TkljakVFOGVrWTRTQlpvYXB0aXh6VWRzVVZBNVQ1TGNDLUVGRDBiZjQ0S1loYVdYUi1faVZEOUFHVWtDaE51YjhBeUhSNWp5bGRfY3hjZzhDS1p4b0hNTVJEaDktandpVG9DQ1BMZjFmRlFzUVZjcXpJaE92WUdma3oyWXEzU1BISWZtVU1nSVNSWGVUcDZTSnR1V2YzSW1FNG1MLXNHUjRCZ1k?oc=5",
+              "title": "UN reports progress with Iran on Strait of Hormuz shipping mechanism - Gulf News",
+              "provider": "commercial",
+              "first_observed_at": "2026-12-23T14:58:39+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1515,6 +1236,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "history:7231d521aaea4f25f1c8",
+          "family_title": "UN reports progress with Iran on Strait of Hormuz shipping mechanism - Gulf News",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcXVRdFVQNnlrdVpEajROQlQxbUpJRG5zaHNucm5wdUoxanhBRFIzbFFDd0dNLV9RSHByNXVFYmF0bHVpRGJiNklGS1V6OU1qeE5yeGRHTC1YV29mUEFBSGw5S0VZbHA0OE0xUDMxWWFEQjVEX0RaOFg3ZVFDbnZNSFpJZWxIamhVM0ZUTzBVdFhvYVdTR2ZpRjNxUzdDaDBELXNnbllEZ3pCNWd1dXFuODBB0gHEAUFVX3lxTE5ZeF9XRWZ3Si13ZGZXRHRZZGhLTUNqdnk3TkljakVFOGVrWTRTQlpvYXB0aXh6VWRzVVZBNVQ1TGNDLUVGRDBiZjQ0S1loYVdYUi1faVZEOUFHVWtDaE51YjhBeUhSNWp5bGRfY3hjZzhDS1p4b0hNTVJEaDktandpVG9DQ1BMZjFmRlFzUVZjcXpJaE92WUdma3oyWXEzU1BISWZtVU1nSVNSWGVUcDZTSnR1V2YzSW1FNG1MLXNHUjRCZ1k?oc=5",
+              "title": "UN reports progress with Iran on Strait of Hormuz shipping mechanism - Gulf News",
+              "provider": "commercial",
+              "first_observed_at": "2026-12-23T14:58:39Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:ca1a9bc55f6846408b7c",
           "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 7.1% of flights affected (52 areas)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1618,26 +1354,11 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f64fbef0bd44fd3041a0",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-19",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 6.2% of flights affected (38 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-20T12:39:01Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "5d3d0445e938adcb5c3885a96b1da8ca6bb2781f855961d6b17a4741da4a786a",
-      "model_generated_at": "2026-12-23T10:32:31.769311Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "4c5f4c95ed821e6813f58e894b6328beb8f4bd6c0c7c4c3c8090c5bba7a06bdd",
+      "model_generated_at": "2026-12-23T15:02:25.264815Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
@@ -1649,46 +1370,46 @@
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The second hypothesis posits that Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade. This implies ongoing pressure or interference that could affect Taiwan's autonomy or security, but without the immediate threat of a blockade or armed conflict.",
-          "discriminator": "An observable independent verification step would be to analyze communications and diplomatic exchanges between Taiwan and other nations for evidence of coercive activities, such as economic pressure, political interference, or cyber-attacks."
+          "meaning": "The second hypothesis posits that Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade. This implies ongoing pressure or interference from another party, but without the full-scale measures of a blockade or quarantine.",
+          "discriminator": "An observable independent verification step would be to analyze communications and diplomatic exchanges between Taiwan and other nations for evidence of coercive activity, such as threats or demands, without the presence of a blockade or quarantine."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
-          "observation": "Taiwan - Level 1: Exercise Normal Precautions indicates that Taiwan is taking normal precautions, which could be interpreted as a response to a perceived threat or as a routine measure for security. This does not directly confirm or refute either hypothesis but provides context for Taiwan's current security posture.",
-          "verification_step": "Monitor Taiwan's security announcements and official statements for any mention of a blockade, quarantine, or major armed attack.",
+          "observation": "Taiwan - Level 1: Exercise Normal Precautions indicates that Taiwan is taking normal precautions, which could be interpreted as a response to a perceived threat but does not confirm the nature of the threat itself.",
+          "verification_step": "Monitor Taiwan's official communications for any mention of a blockade, quarantine, or armed attack.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:78d5020eeb43e1cf06c7",
-          "observation": "Taipower nationwide publicly reported current electricity load suggests that there is no significant disruption in Taiwan's power supply, which could be indicative of normal operations rather than a blockade or major armed attack.",
-          "verification_step": "Compare Taiwan's electricity load with historical data to identify any unusual patterns that could suggest a blockade or major armed attack.",
+          "observation": "Taipower nationwide publicly reported current electricity load suggests that there is no significant disruption in Taiwan's power supply, which could be indicative of the absence of a blockade or major armed attack.",
+          "verification_step": "Compare Taiwan's electricity load with historical data to identify any anomalies that could suggest a blockade or armed conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
-          "observation": "Coast guard incursions increase indicates that there may be an increase in maritime activity around Taiwan, which could be related to a blockade or coercive activity. However, without further context, it is not possible to determine the nature of these incursions.",
-          "verification_step": "Investigate the nature and frequency of coast guard incursions around Taiwan to determine if they are related to a blockade, quarantine, or coercive activity.",
+          "observation": "Coast guard incursions increase indicates that there may be increased military activity or surveillance around Taiwan's coast, which could be related to either hypothesis.",
+          "verification_step": "Gather intelligence on the nature and frequency of coast guard incursions to determine if they are related to a blockade, quarantine, or coercive activity.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:3216f31140c56805b60a",
-          "observation": "RIPE RIS sampled BGP announcements: AS4134 provides technical data on Taiwan's participation in the Border Gateway Protocol (BGP), which is used for routing data across the internet. This information does not directly relate to the hypotheses but could be used to monitor for disruptions in internet traffic that might i",
-          "verification_step": "Analyze BGP announcements for Taiwan to identify any disruptions or unusual patterns that could suggest a blockade or major armed attack.",
+          "observation": "RIPE RIS sampled BGP announcements: AS4134 provides technical data that may not directly relate to the hypotheses but could be used to monitor network disruptions that could accompany a blockade or armed conflict.",
+          "verification_step": "Analyze BGP announcement data for unusual patterns that could indicate network disruptions due to a blockade or armed conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:cfd5d9903b4a281ffffa",
-          "observation": "RIPE RIS sampled BGP announcements: AS3717 provides additional technical data on Taiwan's participation in the Border Gateway Protocol (BGP). Similar to the previous entry, this information does not directly relate to the hypotheses but could be used to monitor for disruptions in internet traffic that might indicate a",
-          "verification_step": "Analyze BGP announcements for Taiwan to identify any disruptions or unusual patterns that could suggest a blockade or major armed attack.",
+          "observation": "RIPE RIS sampled BGP announcements: AS3717 provides additional technical data that could be used to monitor network disruptions, similar to the previous evidence.",
+          "verification_step": "Analyze BGP announcement data for unusual patterns that could indicate network disruptions due to a blockade or armed conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:d0524209af1232ad029c",
-          "observation": "RIPE RIS sampled BGP announcements: AS3460 provides further technical data on Taiwan's participation in the Border Gateway Protocol (BGP). As with the previous entries, this information does not directly relate to the hypotheses but could be used to monitor for disruptions in internet traffic that might indicate a bloc",
-          "verification_step": "Analyze BGP announcements for Taiwan to identify any disruptions or unusual patterns that could suggest a blockade or major armed attack.",
+          "observation": "RIPE RIS sampled BGP announcements: AS3460 provides further technical data that could be used to monitor network disruptions, similar to the previous evidence.",
+          "verification_step": "Analyze BGP announcement data for unusual patterns that could indicate network disruptions due to a blockade or armed conflict.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1787,21 +1508,6 @@
               "title": "Taipower nationwide publicly reported current electricity load",
               "provider": "tw_power",
               "first_observed_at": "2026-12-22T19:31:08+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:1d15fb091108fb491a41",
-          "family_title": "Taipower nationwide publicly reported current electricity load",
-          "family_mechanism": "grid_load",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
-              "title": "Taipower nationwide publicly reported current electricity load",
-              "provider": "tw_power",
-              "first_observed_at": "2026-12-22T10:31:32+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1957,6 +1663,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:d02a3384dbdf5fcde1a9e243db18",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2026-12-23T01:32:01Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:cfd5d9903b4a281ffffa",
           "family_title": "RIPE RIS sampled BGP announcements: AS3717",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -2062,9 +1783,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "70262a0f21d7579c332259d8fefd56379c4b5db037ad6d07a635ca9234ab47bd",
-      "model_generated_at": "2026-12-23T10:32:31.769311Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "58d703224f4f4b569eb2f39df8790f44adb225751b59680e78a00ba8e58f5271",
+      "model_generated_at": "2026-12-23T15:02:25.264815Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
@@ -2135,7 +1856,7 @@
           "evidence_key": "family:e773422e68943318b913",
           "family_title": "KP · connectivity / anomaly",
           "family_mechanism": "internet_reachability",
-          "source_health": "current",
+          "source_health": "stale_or_unavailable",
           "sources": [
             {
               "url": "https://ioda.inetintel.cc.gatech.edu/",
@@ -2339,9 +2060,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "119608b6e681077af30d1e0dfe58f81985b286cb9d86bbda3df8d1816f7d441f",
-      "model_generated_at": "2026-12-23T10:32:31.769311Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "ec91e9c3d834bf0cd6ac9f4fd505e7952d136fd68cad8891a2f0f4de00c4ee68",
+      "model_generated_at": "2026-12-23T15:02:25.264815Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "provisional_complete",
@@ -2482,8 +2203,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 8,
-    "new_provisional": 1,
-    "failed": 1
+    "reused": 2,
+    "new_provisional": 6,
+    "failed": 2
   }
 }
