@@ -821,6 +821,53 @@
         }
       }
     },
+    "d96aa008aed56fecf6d80b7fcc846615f8ec3b769af25936ece9e1806ac8aa11": {
+      "information_root": "cbp_wait:cbp_wait:230902:2026-12-23:19:29:42",
+      "members": {
+        "beh:64e79d236a19b3654772e3d8bf23": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "us-border-port:230902",
+          "geography_label": "Progreso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:64e79d236a19b3654772e3d8bf23",
+          "information_root": "cbp_wait:cbp_wait:230902:2026-12-23:19:29:42",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/23/2026",
+            "reported_local_time": "19:29:42",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Progreso / Donna International Bridge"
+        }
+      }
+    },
     "d96b75e3783c88471b7d7134b7be5ceaa355c33355c92159ff0fba2e9ca1f77c": {
       "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-21",
       "members": {
@@ -1513,6 +1560,51 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "d9a6d494505ba4bfbbcfba93ffe8cff267b20e379bf4a1851667e5a0ca8e6ae6": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-23",
+      "members": {
+        "beh:c8ef8caf627ea97d700b3048db76": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T23:59:00Z",
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "h3res1:8111bffffffffff",
+          "geography_label": "Russia (54.1, 36.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:c8ef8caf627ea97d700b3048db76",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-23",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-23T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 15,
+            "bad_aircraft": 218,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "8111bffffffffff",
+            "jam_hexes": 15,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-23",
+            "total_aircraft": 642,
+            "unit": "percent",
+            "value": 33.96
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.13&lon=36.81&z=5&date=2026-12-23",
+          "title": "Russia (54.1, 36.8): GPS interference — 34.0% of flights affected (15 areas)"
         }
       }
     },

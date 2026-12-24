@@ -2083,6 +2083,53 @@
         }
       }
     },
+    "65a9382ea66fe1924b2fb2e54f576b02260a72a6737e648ec1fd75e6905cff10": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-12-23:18:29:42",
+      "members": {
+        "beh:7c6ee78980c5f126460d1352ef00": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:7c6ee78980c5f126460d1352ef00",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-12-23:18:29:42",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 pm MST",
+            "reported_local_date": "12/23/2026",
+            "reported_local_time": "18:29:42",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
+        }
+      }
+    },
     "65acae7ea5862dae8228c3670a7efca17e5c7a94155767f570ac07ebbe0ec91e": {
       "information_root": "inmet_br:inmet_br:05976e26be629e38e5af0eae0438",
       "members": {
@@ -3064,6 +3111,48 @@
           "source_updated_at": null,
           "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia en public article-edit activity (sampled)"
+        }
+      }
+    },
+    "65f4dd802f3ef7356d5f46b43294e6346d2ec8a24c0b6866d4740977eb9dbcf8": {
+      "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Port_Sudan:2026-12-24",
+      "members": {
+        "beh:b88412092989543674bcc86ccd13": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "wikipedia_chokepoint_edit_velocity_not_event_confirmation",
+          "collection_mode": "wiki_chokepoint_revs",
+          "direct_measurement": false,
+          "event_at": "2026-12-09T18:47:34Z",
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "chokepoint:port_sudan",
+          "geography_label": "Port Sudan",
+          "geography_precision": "strategic_chokepoint_centroid",
+          "id": "beh:b88412092989543674bcc86ccd13",
+          "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Port_Sudan:2026-12-24",
+          "origin": "behavioral_registry",
+          "provider": "wiki_chokepoint_revs",
+          "published_at": "2026-12-09T18:47:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "wikipedia_chokepoint_revision_sample",
+          "source_family": "public_attention",
+          "source_kind": "encyclopedia_chokepoint_edit_velocity",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "country": "sudan",
+            "edits_24h": 0,
+            "edits_30d_sample": 2,
+            "edits_72h": 0,
+            "name": "wikipedia_article_edits_24h",
+            "unit": "revisions_24h",
+            "value": 0
+          },
+          "source_scope": "English Wikipedia revision velocity on 10 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Port_Sudan",
+          "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)"
         }
       }
     },

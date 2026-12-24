@@ -2414,6 +2414,45 @@
         }
       }
     },
+    "67cacf8fd614ac6412a123972600e8d1ea8085088c10924f6a58fcdde024461d": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:99eb6d90bf66ce2f396dd9fe77de",
+      "members": {
+        "beh:e04e2de3cfcb653d48e87fadaf3b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-23T22:10:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e04e2de3cfcb653d48e87fadaf3b",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:99eb6d90bf66ce2f396dd9fe77de",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-23T22:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CPS20261223003_alert.xml",
+          "title": "Thunderstorm This Morning in Papua Selatan"
+        }
+      }
+    },
     "67cbd3b3954f7e4281717d64e017cf2605c49c2e4b433d2ec27ec2d5d86b309f": {
       "information_root": "niord:05cdfd20-a529-469b-914c-26648c437214:0:2:0",
       "members": {
@@ -3143,6 +3182,52 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CAH20261129004_alert.xml",
           "title": "Thunderstorm This Afternoon in Aceh"
+        }
+      }
+    },
+    "67fa65d31b60a16e44a868be15cf80b0c5a6d923fe8eca52e8ea4464ea8f74ce": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261223T21",
+      "members": {
+        "beh:1ff970c198af99351576678db10e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:1ff970c198af99351576678db10e",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261223T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-23T21:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 40200,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
         }
       }
     },

@@ -2073,6 +2073,53 @@
         }
       }
     },
+    "e8a0a6f9dcbcd912e8816a4f87f1fdd8d98089ea144b1e857cc88c126544a2fa": {
+      "information_root": "ons_br:ons_br:N:20261223T030000Z",
+      "members": {
+        "beh:4b0fd0f2e88bf6ae7016495fbb1f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T03:00:00Z",
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "br-ons-loadarea:N",
+          "geography_label": "North",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:4b0fd0f2e88bf6ae7016495fbb1f",
+          "information_root": "ons_br:ons_br:N:20261223T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-22",
+            "historical_verified_not_live": true,
+            "load_area_code": "N",
+            "load_area_name": "North",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 10126.913
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS North verified half-hourly system load"
+        }
+      }
+    },
     "e8a3eac6679ca0b343073cdd9375019a314edb139e02d8a978157dd93a02955c": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cccc:115835-2026",
       "members": {
@@ -2968,6 +3015,51 @@
           "source_updated_at": null,
           "source_url": "https://tfr.faa.gov/6_4971.html",
           "title": "FAA TFR 6/4971 · ANCHORAGE, AK, Wednesday, December 23, 2026 UTC"
+        }
+      }
+    },
+    "e8e7fdf58ce37a944b9f6c0be1a2cd48258f5694381eb2c3b51aba97df02a503": {
+      "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-23",
+      "members": {
+        "beh:06285045aed02d7a5f651d742807": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-23T23:59:00Z",
+          "first_observed_at": "2026-12-24T01:37:31+00:00",
+          "geography_key": "corridor:hormuz_persian_gulf",
+          "geography_label": "Strait of Hormuz / Persian Gulf corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:06285045aed02d7a5f651d742807",
+          "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-23",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-23T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 364,
+            "bad_aircraft": 1799,
+            "baseline_status": "not_calibrated",
+            "case_id": "iran_gulf",
+            "corridor_id": "hormuz_persian_gulf",
+            "jam_hexes": 26,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-23",
+            "total_aircraft": 43506,
+            "unit": "percent",
+            "value": 4.14
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-23",
+          "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 4.1% of flights affected (26 areas)"
         }
       }
     },
