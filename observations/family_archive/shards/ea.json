@@ -452,6 +452,39 @@
         }
       }
     },
+    "ea24ddf780939e7b44b85ae13af799498042097cea55e93e8cd7518ff2470dde": {
+      "information_root": "nws:d9197454b31dfa61646aff39",
+      "members": {
+        "beh:f9509002dacca20de74c393d1d79": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-24T02:56:00Z",
+          "first_observed_at": "2026-12-24T02:56:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f9509002dacca20de74c393d1d79",
+          "information_root": "nws:d9197454b31dfa61646aff39",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-24T02:56:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.14888a357f9c66a4ecd9ef998d83d84f5f9556e7.001.1",
+          "title": "Flood Warning - Seminole, FL"
+        }
+      }
+    },
     "ea29dd03c9c5566d11eaefd37b68a3c1ba6862b8d4044c7623f5cdb8672fbaea": {
       "information_root": "gpsjam:gpsjam:corridor:korean_peninsula:2026-12-11",
       "members": {
@@ -2576,6 +2609,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-25T12%3A43%3A32&updatedTo=2026-11-27T12%3A43%3A32",
           "title": "QW Subject expert services for National Qualifications in Wales · Qualifications Wales"
+        }
+      }
+    },
+    "eadbc1c64c7321b3a5b14d3889cbd37f95ddcec0d04d4fda18fd4957ef9e3b25": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261224T07",
+      "members": {
+        "beh:5eff48e49608b69623db88b0ced8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-24T10:43:30+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:5eff48e49608b69623db88b0ced8",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261224T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-24T07:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 47884,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },

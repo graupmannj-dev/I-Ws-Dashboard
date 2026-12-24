@@ -425,6 +425,50 @@
         }
       }
     },
+    "20225b99cb17b3e958353ab382fe301404721884934aa2fb63a3d3dc11618bd2": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-506:753:exited:2026-12-24T02:29:11",
+      "members": {
+        "beh:b5bc1bb3eec86c6662b4865b2771": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T10:39:43Z",
+          "first_observed_at": "2026-12-24T10:43:30+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b5bc1bb3eec86c6662b4865b2771",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-506:753:exited:2026-12-24T02:29:11",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-24T10:39:43Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM201N in W-506 (Special use airspace)"
+        }
+      }
+    },
     "2026db75bbb0ac1a34f365182fa755a67a0274a78c28ae3bdb8257f594d9c21d": {
       "information_root": "cbp_wait:cbp_wait:230502:2026-12-04:08:59:26",
       "members": {
@@ -1268,6 +1312,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso"
+        }
+      }
+    },
+    "208eecb852d295766a9aadfe7819335cf0e1e0e7f138177787ad3cb9ededec8c": {
+      "information_root": "swpc:K05W:2280:20261224T052806Z",
+      "members": {
+        "beh:4aaee3aa6306369c97812608c086": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "swpc",
+          "direct_measurement": false,
+          "event_at": "2026-12-24T05:28:06Z",
+          "first_observed_at": "2026-12-24T05:28:06+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:4aaee3aa6306369c97812608c086",
+          "information_root": "swpc:K05W:2280:20261224T052806Z",
+          "origin": "behavioral_registry",
+          "provider": "swpc",
+          "published_at": "2026-12-24T05:28:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "issued_space_weather_bulletin",
+          "source_measurement": null,
+          "source_scope": "NOAA SWPC issued recent solar/geomagnetic warnings; explanatory context only",
+          "source_updated_at": null,
+          "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+          "title": "EXTENDED WARNING: Geomagnetic K-index of 5 expected"
         }
       }
     },
