@@ -5,11 +5,11 @@
       "alternative": "Existing M23 fighting and peace-process volatility can generate repeated alarming headlines without a distinct new escalation.",
       "anomaly_baselines": {
         "internet_reachability": {
-          "current": 1,
+          "current": 4,
           "median": 0.0,
-          "robust_z": 1.0,
+          "robust_z": 4.0,
           "samples": 12,
-          "status": "within_observed_range",
+          "status": "unusual_count",
           "threshold": 4.0
         },
         "maritime_restriction": {
@@ -21,23 +21,23 @@
           "threshold": 4.0
         }
       },
-      "baseline_context": "No statistically characterized source anomaly.",
+      "baseline_context": "internet_reachability: current 4, 14-day matched-hour median 0.0, 12 valid samples, screening threshold 4.0, robust z 4.0.",
       "confidence": "Review priority, not confidence in escalation. No source-independence or causal attribution is assumed.",
-      "counter_evidence": "No demonstrated departure, timed overlap, or reviewed exceptional single indicator.",
+      "counter_evidence": "Count deviations alone provide no causal attribution.",
       "coverage_gaps": [
         "nga"
       ],
-      "current_source_records": 1,
-      "executive_eligible": false,
+      "current_source_records": 4,
+      "executive_eligible": true,
       "id": "drc_rwanda",
-      "materiality_rationale": "Source novelty alone does not warrant executive prominence.",
+      "materiality_rationale": "Observed count exceeds an explicit short-window screening threshold.",
       "new_families": [
         "internet_reachability"
       ],
-      "new_sources": 3,
+      "new_sources": 7,
       "next_signpost": "Confirm new direct-state engagements, cross-border deployments, or verified displacement and border-trade disruption beyond recent rates.",
-      "publication_basis": "investigatory_only",
-      "so_what": "Novel observation retained; deviation and scenario consequence not yet established.",
+      "publication_basis": "matched_hour_anomaly",
+      "so_what": "Abnormal network disruptions may impede local communications and independent reporting; they do not imply state involvement. Case: Is DRC–Rwanda / Kivu fighting expanding to direct interstate action beyond the existing M23 conflict?",
       "source_evidence": [
         {
           "assessment": "measurement_context",
@@ -71,6 +71,50 @@
           "root": "ioda:f168c8266c7c97cd76103d9a",
           "title": "IODA detected connectivity anomaly: country CD",
           "url": "https://ioda.inetintel.cc.gatech.edu/"
+        },
+        {
+          "assessment": "measurement_context",
+          "event_at": "2026-12-24T16:00:00Z",
+          "family": "internet_reachability",
+          "first_seen_at": "2026-12-24T21:28:31Z",
+          "id": "ioda:10b0d2ecabc6712262fabf9a",
+          "kind": "outage_event",
+          "root": "ioda:f60190fbac0fcf56a6ba4693",
+          "title": "IODA detected connectivity anomaly: country CD",
+          "url": "https://ioda.inetintel.cc.gatech.edu/"
+        },
+        {
+          "assessment": "measurement_context",
+          "event_at": "2026-12-24T18:45:00Z",
+          "family": "internet_reachability",
+          "first_seen_at": "2026-12-24T21:28:31Z",
+          "id": "ioda:51c2a64b289eb31191b26ac5",
+          "kind": "outage_event",
+          "root": "ioda:25a0726e0ce19b48e633aef1",
+          "title": "IODA detected connectivity anomaly: country CD",
+          "url": "https://ioda.inetintel.cc.gatech.edu/"
+        },
+        {
+          "assessment": "measurement_context",
+          "event_at": "2026-12-24T19:35:00Z",
+          "family": "internet_reachability",
+          "first_seen_at": "2026-12-24T21:28:31Z",
+          "id": "ioda:113f8eabf27bc8f9acc995c1",
+          "kind": "outage_event",
+          "root": "ioda:c31027f048db6ee8d9cd8cdf",
+          "title": "IODA detected connectivity anomaly: country CD",
+          "url": "https://ioda.inetintel.cc.gatech.edu/"
+        },
+        {
+          "assessment": "measurement_context",
+          "event_at": "2026-12-24T20:20:00Z",
+          "family": "internet_reachability",
+          "first_seen_at": "2026-12-24T21:28:31Z",
+          "id": "ioda:422125e5e61eb2a62a344448",
+          "kind": "outage_event",
+          "root": "ioda:3e46e6529536a3c446447c20",
+          "title": "IODA detected connectivity anomaly: country CD",
+          "url": "https://ioda.inetintel.cc.gatech.edu/"
         }
       ],
       "standing_state": "Active conflict",
@@ -83,7 +127,7 @@
         "A national network disruption is not evidence of interstate military preparation.",
         "Concurrent restrictions and outages can share a public, routine, or accidental cause."
       ],
-      "what_changed": "3 new public network-reachability detections. Source-specific materiality and baseline still require analyst verification."
+      "what_changed": "7 new public network-reachability detections. Source-specific materiality and baseline still require analyst verification."
     },
     {
       "alternative": "Localized recurrent strikes and counterinsurgency measures may persist without a larger conventional war.",
@@ -521,15 +565,17 @@
   "coverage_gaps": [
     "nga"
   ],
-  "executive_case_ids": [],
-  "executive_review_count": 0,
-  "executive_summary": "0 early indicators qualify for executive assessment; 1 other investigatory leads remain. No automated change to standing threat categories.",
+  "executive_case_ids": [
+    "drc_rwanda"
+  ],
+  "executive_review_count": 1,
+  "executive_summary": "1 early indicators qualify for executive assessment; 0 other investigatory leads remain. No automated change to standing threat categories.",
   "fresh_snapshot": true,
-  "generated_at": "2026-12-24T16:24:35Z",
+  "generated_at": "2026-12-24T21:28:33Z",
   "health": {
     "amsa": {
       "age_hours": 0.0,
-      "checked_at": "2026-12-24T16:24:30Z",
+      "checked_at": "2026-12-24T21:28:31Z",
       "collector_status": "collected",
       "coverage": "complete",
       "error": null,
@@ -538,15 +584,15 @@
     },
     "ioda": {
       "age_hours": 0.0,
-      "checked_at": "2026-12-24T16:24:30Z",
+      "checked_at": "2026-12-24T21:28:31Z",
       "collector_status": "collected",
       "coverage": "complete",
       "error": null,
-      "observed_records": 66,
+      "observed_records": 69,
       "status": "fresh"
     },
     "nga": {
-      "age_hours": 0.0,
+      "age_hours": 5.07,
       "checked_at": "2026-12-24T16:24:30Z",
       "collector_status": "unavailable",
       "coverage": "unknown",
@@ -555,7 +601,7 @@
       "status": "unavailable"
     }
   },
-  "latest_source_snapshot": "2026-12-24T16:24:30Z",
+  "latest_source_snapshot": "2026-12-24T21:28:31Z",
   "limits": [
     "Data feeds are partial, not a global exhaustive sensor network.",
     "Collection timestamp does not establish source event or publication time.",
@@ -575,54 +621,6 @@
   "shadow_mode": true,
   "uncalibrated_review_count": 1,
   "unlocated_leads": [
-    {
-      "event_at": "2026-12-23T04:37:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country PR",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-23T05:31:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country PR",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-23T06:01:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country DE",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-23T06:21:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country PR",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-23T06:53:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country PR",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-23T07:15:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country PR",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-23T07:31:00Z",
-      "family": "internet_reachability",
-      "title": "IODA detected connectivity anomaly: country DE",
-      "url": "https://ioda.inetintel.cc.gatech.edu/"
-    },
-    {
-      "event_at": "2026-12-22T04:13:00Z",
-      "family": "maritime_restriction",
-      "title": "NAVAREA X 143/26 official warning",
-      "url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/"
-    },
     {
       "event_at": "2026-12-23T11:47:00Z",
       "family": "internet_reachability",
@@ -706,6 +704,30 @@
       "family": "maritime_restriction",
       "title": "NAVAREA X 145/26 official warning",
       "url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/"
+    },
+    {
+      "event_at": "2026-12-24T16:55:00Z",
+      "family": "internet_reachability",
+      "title": "IODA detected connectivity anomaly: country PR",
+      "url": "https://ioda.inetintel.cc.gatech.edu/"
+    },
+    {
+      "event_at": "2026-12-24T17:33:00Z",
+      "family": "internet_reachability",
+      "title": "IODA detected connectivity anomaly: country DE",
+      "url": "https://ioda.inetintel.cc.gatech.edu/"
+    },
+    {
+      "event_at": "2026-12-24T20:28:00Z",
+      "family": "internet_reachability",
+      "title": "IODA detected connectivity anomaly: country PR",
+      "url": "https://ioda.inetintel.cc.gatech.edu/"
+    },
+    {
+      "event_at": "2026-12-24T20:35:00Z",
+      "family": "internet_reachability",
+      "title": "IODA detected connectivity anomaly: country DE",
+      "url": "https://ioda.inetintel.cc.gatech.edu/"
     }
   ],
   "validation": {
