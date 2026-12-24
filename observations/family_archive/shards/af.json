@@ -83,6 +83,50 @@
         }
       }
     },
+    "af09a788e7e1b5d13f2e90ec833e5dc0ca2c1618463122e32d753399cf35a62b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-102H:665:entered:2026-12-24T18:19:28",
+      "members": {
+        "beh:8a683dfa39c652a8a38b91e8c4cd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T18:55:19Z",
+          "first_observed_at": "2026-12-24T18:58:15+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-102h:665",
+          "geography_label": "W-102H",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:8a683dfa39c652a8a38b91e8c4cd",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-102H:665:entered:2026-12-24T18:19:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-24T18:55:19Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-102H",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR982",
+            "icao24": "0101db",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR982 in W-102H (Special use airspace)"
+        }
+      }
+    },
     "af09e93b5aa51156576806370c7e990e848adf6f21f87a43a8948739a48056ce": {
       "information_root": "cbp_wait:cbp_wait:360401:2026-11-22:05:34:18",
       "members": {
@@ -2941,6 +2985,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-19T10%3A51%3A50&updatedTo=2026-12-21T10%3A51%3A50",
           "title": "ITT - Digital and AI Skills Training - UID 321 · Historic England"
+        }
+      }
+    },
+    "afdfe6fb3f30316a95049c6cbf6b7ce8231a751ee4342e91ea5253eef1e7192b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:f1a8ab8a2042ec5add1249e6186a",
+      "members": {
+        "beh:0ec1ce629a1d3ab7a482d298e1a9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-24T18:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0ec1ce629a1d3ab7a482d298e1a9",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:f1a8ab8a2042ec5add1249e6186a",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-24T18:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20261224008_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Tenggara"
         }
       }
     },

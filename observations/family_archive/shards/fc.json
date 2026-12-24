@@ -390,6 +390,45 @@
         }
       }
     },
+    "fc1a375abbe7895b2ed4db452b2a177282e09e204bdb1873c0c8baf9545b8dd2": {
+      "information_root": "inmet_br:inmet_br:18b478779eda71b82c5d434af8da",
+      "members": {
+        "beh:8271db0201df4154bf765b1b2d49": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-24T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8271db0201df4154bf765b1b2d49",
+          "information_root": "inmet_br:inmet_br:18b478779eda71b82c5d434af8da",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-24T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56832",
+          "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "fc1a942e38df1b838bdc750532276a173fc9ecab7abd9165a92e98cb73de92db": {
       "information_root": "wiki_edits:wiki_edits:fr:20261130T13",
       "members": {
@@ -1891,6 +1930,81 @@
           "source_updated_at": null,
           "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia id public article-edit activity (sampled)"
+        }
+      }
+    },
+    "fc7b0f35f154ddf7186e4c607e47d4a3c14b3eb6288188bb145ec550b1fe1663": {
+      "information_root": "wiki_edits:wiki_edits:pt:20261224T18",
+      "members": {
+        "beh:ffe50684d98fa3b3a26494961151": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-24T18:55:14Z",
+          "first_observed_at": "2026-12-24T18:55:14+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ffe50684d98fa3b3a26494961151",
+          "information_root": "wiki_edits:wiki_edits:pt:20261224T18",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-24T18:55:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 431,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 12,
+                "title": "Lista de personagens da série Mario"
+              },
+              {
+                "count": 7,
+                "title": "Lorenzo y la Nota Falsa"
+              },
+              {
+                "count": 6,
+                "title": "Streamers de Ouro"
+              },
+              {
+                "count": 5,
+                "title": "Temporada da IndyCar Series de 2027"
+              },
+              {
+                "count": 4,
+                "title": "Filippo Sassetti"
+              },
+              {
+                "count": 4,
+                "title": "Gabriel de Magalhães"
+              },
+              {
+                "count": 4,
+                "title": "Sylvio de Magalhães Padilha"
+              },
+              {
+                "count": 3,
+                "title": "Casco de submarino"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://pt.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia pt public article-edit activity (sampled)"
         }
       }
     },
