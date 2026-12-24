@@ -1,8 +1,8 @@
 {
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
-  "automatic_topic_count_total": 547,
-  "automatic_topic_document_count_total": 2263,
+  "automatic_topic_count_total": 548,
+  "automatic_topic_document_count_total": 2265,
   "automatic_topic_index": {
     "assignment_explanations": {
       "0016bfd250665a2cad2dd524e0bd": {
@@ -1259,6 +1259,27 @@
           "gps",
           "interference",
           "sea"
+        ],
+        "subject_geography_compatible": true
+      },
+      "22f1131714038e4c0ae146fbbf04": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 0.4418,
+        "method": "aiba.hybrid-local-title-embedding.v1",
+        "raw_text_similarity": 0.1956,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 0.2843,
+        "shared_activity_roles": [
+          "agreement"
+        ],
+        "shared_named_subjects": [
+          "agreement"
+        ],
+        "shared_subject_terms": [
+          "agreement",
+          "two"
         ],
         "subject_geography_compatible": true
       },
@@ -7670,6 +7691,15 @@
         "shared_activity_roles": [],
         "shared_subject_terms": []
       },
+      "c9c7505fd0389a1371936c263631": {
+        "independent_corroboration_proven": false,
+        "method": "new_analytical_theme",
+        "review_status": "unreviewed_automatic_topic_seed",
+        "same_incident_proven": false,
+        "score": null,
+        "shared_activity_roles": [],
+        "shared_subject_terms": []
+      },
       "ca07f6027847f7cda8b64f4ddb54": {
         "independent_corroboration_proven": false,
         "latent_semantic_similarity": 1,
@@ -9702,6 +9732,7 @@
       "220996d652cfb595f8fba973085e": "family:03edddc85c1af80b3de3",
       "22406c0bc5bcd08da53d3267c434": "family:a68d914d5c72f6a22df4",
       "22b2971150a40bab494b23c63eaa": "family:c173c849ad55d2c93ae5",
+      "22f1131714038e4c0ae146fbbf04": "family:7dbbe113afa6fbba2748",
       "235fd8db6bc9d1e1259a703ab97e": "family:28bb6025e5e43c9de56c",
       "25005a690fc38c775588c0fb14d3": "family:a9710ac29fba2f86a610",
       "252308524fa02c686f1e420807e6": "family:1d7eab8010a53db9f79e",
@@ -10107,6 +10138,7 @@
       "c88e1a436df7c2a41b1aa184ea34": "family:9713cb39e6debc594663",
       "c8ee9eb0b1fd6910b655dd13b869": "family:3352b2c04b9cc3c5c606",
       "c93c7346768a6c8b2a7b3603ad12": "family:cfd9f3b234c8e3293a0d",
+      "c9c7505fd0389a1371936c263631": "family:324ed757809130efaa28",
       "ca07f6027847f7cda8b64f4ddb54": "family:f092200f7155d39a87e9",
       "cacf075d598593d8c5448a947010": "family:fbd6840661447f10a65a",
       "cb20941f33885979b4bdcde54282": "family:9e81df563b3fcfb2b42c",
@@ -11226,6 +11258,28 @@
         },
         "source": "automatic_similarity_v1"
       },
+      "family:324ed757809130efaa28": {
+        "first_document_at": "2026-12-24T14:55:45+00:00",
+        "last_document_at": "2026-12-24T14:55:45+00:00",
+        "matched_document_count": 1,
+        "seed": {
+          "domain": "maritime",
+          "geo": [],
+          "key": "c9c7505fd0389a1371936c263631",
+          "publisher": "commercial",
+          "source_family": "commercial_media",
+          "terms": {
+            "agencies": 1,
+            "executive": 1,
+            "inc": 1,
+            "maritime": 1,
+            "moran": 1,
+            "shipping": 1
+          },
+          "title": "Moran Shipping Agencies, Inc. - The Maritime Executive"
+        },
+        "source": "hybrid_local_topic_embedding_v2"
+      },
       "family:3352b2c04b9cc3c5c606": {
         "first_document_at": "2026-11-18T08:28:52+00:00",
         "last_document_at": "2026-12-22T08:46:15+00:00",
@@ -12306,6 +12360,31 @@
             "interference": 1
           },
           "title": "India (23.4, 92.3): GPS interference — 26.8% of flights affected (8 areas)"
+        },
+        "source": "hybrid_local_topic_embedding_v2"
+      },
+      "family:7dbbe113afa6fbba2748": {
+        "first_document_at": "2026-12-15T03:49:25+00:00",
+        "last_document_at": "2026-12-24T14:55:45+00:00",
+        "matched_document_count": 2,
+        "seed": {
+          "domain": "generic",
+          "geo": [],
+          "key": "9b4ae0ec285cbb63fc32bab823dc",
+          "publisher": "commercial",
+          "source_family": "commercial_media",
+          "terms": {
+            "ask": 1,
+            "black": 1,
+            "deal": 1,
+            "grain": 1,
+            "insurers": 1,
+            "next": 1,
+            "quotes": 1,
+            "sea": 1,
+            "two": 1
+          },
+          "title": "Op-Ed: Before the Next Black Sea Grain Deal, Ask Insurers for Two Quotes"
         },
         "source": "hybrid_local_topic_embedding_v2"
       },
@@ -14486,17 +14565,73 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 2263,
-    "total_stable_topics": 547
+    "total_document_assignments": 2265,
+    "total_stable_topics": 548
   },
-  "generated_at": "2026-12-24T13:56:40.122835+00:00",
+  "generated_at": "2026-12-24T14:55:46.460658+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 3,
+  "new_records_added": 2,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 20824,
+  "record_count_total": 20826,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "news_mention_not_action",
+      "collection_mode": "commercial",
+      "direct_measurement": false,
+      "event_at": null,
+      "first_observed_at": "2026-12-24T14:55:45+00:00",
+      "geography_key": null,
+      "geography_label": null,
+      "geography_precision": "no_source_verified_geography",
+      "id": "beh:55f96915dc152784fe5780b5c779",
+      "information_root": "commercial:7fc45768789817564b78",
+      "origin": "behavioral_registry",
+      "provider": "commercial",
+      "published_at": "2020-01-17T18:52:39Z",
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "commercial_media",
+      "source_kind": "trade_press_commercial_behavior_lead",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE84M2U0cXhuMDFjWjJzbHJTdmlsTEs2WXkxdEtsY3FDVWFocXV3U1kzXzJVUFZVUlFxbjI0NXNHQS1mNmprNnBiaXItUVVBQ2dTWWVqVlRxcC1HeE1wTmhKaU5mQ2xhUi11RnliM1k2M0JVNWlJZUVR?oc=5",
+      "title": "Moran Shipping Agencies, Inc. - The Maritime Executive"
+    },
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "news_mention_not_action",
+      "collection_mode": "commercial",
+      "direct_measurement": false,
+      "event_at": null,
+      "first_observed_at": "2026-12-24T14:55:45+00:00",
+      "geography_key": null,
+      "geography_label": null,
+      "geography_precision": "no_source_verified_geography",
+      "id": "beh:2984772efbb0fe585e1f11a6df63",
+      "information_root": "commercial:f36b48382e8bbae36c63",
+      "origin": "behavioral_registry",
+      "provider": "commercial",
+      "published_at": "2026-12-23T14:01:00Z",
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "commercial_media",
+      "source_kind": "trade_press_commercial_behavior_lead",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://maritime-executive.com/article/shearwater-enters-conditional-deal-to-divest-two-cold-stacked-vessels",
+      "title": "Shearwater Enters Conditional Deal to Divest Two Cold-Stacked Vessels"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -202636,85 +202771,28 @@
       "source_updated_at": null,
       "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSL20261218006_alert.xml",
       "title": "Thunderstorm Tonight in Sulawesi Selatan"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "uk_tenders",
-      "direct_measurement": false,
-      "event_at": null,
-      "first_observed_at": "2026-12-18T11:29:08+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:0ca6c505aa6253cecf4863cab169",
-      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d663:120226-2026",
-      "origin": "behavioral_registry",
-      "provider": "uk_tenders",
-      "published_at": "2026-12-18T11:29:08Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "official_public_procurement_release",
-      "source_family": "public_procurement",
-      "source_kind": "public_tender_release_not_evidence_of_urgent_need",
-      "source_measurement": null,
-      "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
-      "source_updated_at": null,
-      "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-16T12%3A59%3A08&updatedTo=2026-12-18T12%3A59%3A08",
-      "title": "Skills for Growth Open Light Touch Framework · Devon County Council"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "environmental_context_not_threat_attribution",
-      "collection_mode": "uk_tenders",
-      "direct_measurement": false,
-      "event_at": null,
-      "first_observed_at": "2026-12-18T11:27:26+00:00",
-      "geography_key": null,
-      "geography_label": null,
-      "geography_precision": "no_source_verified_geography",
-      "id": "beh:42902c7eec70690bae3387b2f895",
-      "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-05f1f8:120225-2026",
-      "origin": "behavioral_registry",
-      "provider": "uk_tenders",
-      "published_at": "2026-12-18T11:27:26Z",
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": "official_public_procurement_release",
-      "source_family": "public_procurement",
-      "source_kind": "public_tender_release_not_evidence_of_urgent_need",
-      "source_measurement": null,
-      "source_scope": "UK Find a Tender OCDS releases; latest bounded update-window sample, not all UK tenders",
-      "source_updated_at": null,
-      "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-16T12%3A59%3A08&updatedTo=2026-12-18T12%3A59%3A08",
-      "title": "Sound Level Monitoring equipment · Defence Equipment and Support"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 20824,
+  "root_count_total": 20826,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 5.2,
+      "age_hours": 6.19,
       "checked_at": "2026-12-24T08:44:33Z",
-      "first_provider_baseline": false,
-      "missingness": "provider_bounded_not_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "amsa",
       "provider_status": "collected",
       "snapshot_at": "2026-12-24T08:44:33Z",
       "source_scope": "AMSA NAVAREA X only",
-      "status": "current",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202726,7 +202804,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202738,7 +202816,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202750,19 +202828,19 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 22.97,
-      "checked_at": "2026-12-23T14:58:38Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-24T14:55:43Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "commercial",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-23T14:58:38Z",
+      "snapshot_at": "2026-12-24T14:55:43Z",
       "source_scope": "selected maritime/air-cargo/war-risk press and syndication",
       "status": "current",
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202774,7 +202852,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202786,7 +202864,7 @@
       "truncated_or_partial": true
     },
     "fx_stress": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202798,7 +202876,7 @@
       "truncated_or_partial": true
     },
     "gdacs": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202810,7 +202888,7 @@
       "truncated_or_partial": true
     },
     "gpsjam": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202822,7 +202900,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202834,7 +202912,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202846,19 +202924,18 @@
       "truncated_or_partial": true
     },
     "ioda": {
-      "age_hours": 5.2,
+      "age_hours": 6.19,
       "checked_at": "2026-12-24T08:44:33Z",
-      "first_provider_baseline": false,
-      "missingness": "partial_sampling_not_worldwide_exhaustive",
+      "missingness": "not_measured_not_zero",
       "mode": "ioda",
       "provider_status": "partial",
       "snapshot_at": "2026-12-24T08:44:33Z",
       "source_scope": "IODA country events (first 100 of first page, 4-hour query)",
-      "status": "current_partial",
+      "status": "stale_or_unavailable",
       "truncated_or_partial": true
     },
     "live_airspace": {
-      "age_hours": 6.11,
+      "age_hours": 7.09,
       "checked_at": "2026-12-24T07:50:15Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_airspace",
@@ -202869,7 +202946,7 @@
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 6.11,
+      "age_hours": 7.09,
       "checked_at": "2026-12-24T07:50:15Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_maritime",
@@ -202880,7 +202957,7 @@
       "truncated_or_partial": false
     },
     "nga": {
-      "age_hours": 5.2,
+      "age_hours": 6.19,
       "checked_at": "2026-12-24T08:44:33Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
@@ -202891,7 +202968,7 @@
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202903,7 +202980,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 0.0,
+      "age_hours": 0.99,
       "checked_at": "2026-12-24T13:56:36Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -202915,7 +202992,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202927,7 +203004,7 @@
       "truncated_or_partial": true
     },
     "ooni": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202939,7 +203016,7 @@
       "truncated_or_partial": true
     },
     "phantom_airspace": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202951,7 +203028,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 12.38,
+      "age_hours": 13.36,
       "checked_at": "2026-12-24T10:39:43Z",
       "missingness": "not_measured_not_zero",
       "mode": "ripe",
@@ -202962,7 +203039,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202974,7 +203051,7 @@
       "truncated_or_partial": true
     },
     "saws_za": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202986,7 +203063,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -202998,7 +203075,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -203010,7 +203087,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -203022,7 +203099,7 @@
       "truncated_or_partial": true
     },
     "uk_tenders": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -203034,7 +203111,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -203046,7 +203123,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -203058,7 +203135,7 @@
       "truncated_or_partial": false
     },
     "voidly_censorship": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -203070,7 +203147,7 @@
       "truncated_or_partial": true
     },
     "watchlist": {
-      "age_hours": 0.0,
+      "age_hours": 0.99,
       "checked_at": "2026-12-24T13:56:37Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -203082,7 +203159,7 @@
       "truncated_or_partial": true
     },
     "wiki_chokepoint_revs": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -203094,7 +203171,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 3.28,
+      "age_hours": 4.27,
       "checked_at": "2026-12-24T10:39:43Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
