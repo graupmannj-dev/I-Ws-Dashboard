@@ -1366,6 +1366,53 @@
         }
       }
     },
+    "17653ea9fcb518e3be3c0ee4d2314a5ddfdecfaaf00f03ebeb8913913378cbc7": {
+      "information_root": "cbp_wait:cbp_wait:070101:2026-12-24:20:17:33",
+      "members": {
+        "beh:dcd23839e1a3924aa82f3bd5bc73": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "us-border-port:070101",
+          "geography_label": "Ogdensburg",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:dcd23839e1a3924aa82f3bd5bc73",
+          "information_root": "cbp_wait:cbp_wait:070101:2026-12-24:20:17:33",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 pm EST",
+            "reported_local_date": "12/24/2026",
+            "reported_local_time": "20:17:33",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Ogdensburg"
+        }
+      }
+    },
     "176933b092e998432c4c785ccc0fe624e67bbc2d1ba5c8aed4f1b374265d8f24": {
       "information_root": "cbp_wait:cbp_wait:230103:2026-12-07:22:20:16",
       "members": {
@@ -2934,6 +2981,51 @@
           "source_updated_at": null,
           "source_url": "https://gpsjam.org/?lat=40.8&lon=47.0&z=4&date=2026-12-11",
           "title": "GPSJam Caucasus / Caspian corridor: 3.8% bad aircraft (21 active hexes)"
+        }
+      }
+    },
+    "17d6d5eb2554705b8a3cc81119bd2d47aa04200f801380e8f640314231588b5e": {
+      "information_root": "gpsjam:gpsjam:corridor:red_sea_babelmandeb:2026-12-24",
+      "members": {
+        "beh:fd8dc15031b7c38fd6cf21fa8275": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T23:59:00Z",
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "corridor:red_sea_babelmandeb",
+          "geography_label": "Red Sea / Bab el-Mandeb corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:fd8dc15031b7c38fd6cf21fa8275",
+          "information_root": "gpsjam:gpsjam:corridor:red_sea_babelmandeb:2026-12-24",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-24T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 29,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "red_sea_babelmandeb",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-24",
+            "total_aircraft": 292,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=13.5&lon=42.5&z=4&date=2026-12-24",
+          "title": "Red Sea / Bab el-Mandeb corridor: GPS interference — 0.0% of flights affected (0 areas)"
         }
       }
     },

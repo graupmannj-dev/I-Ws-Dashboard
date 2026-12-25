@@ -1661,6 +1661,50 @@
         }
       }
     },
+    "4d7e5f7e8df8f3368271ed1bc0678b2a4d48c44ff8284f6e547a1c4b6bbbc285": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:POWDER RIVER 3 LOW MOA:1253:traversed_between_samples:2026-12-24T19:19:26",
+      "members": {
+        "beh:7b5a02c99cd67989f85c6a37ba3f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T01:26:16Z",
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:powder river 3 low moa:1253",
+          "geography_label": "POWDER RIVER 3 LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:7b5a02c99cd67989f85c6a37ba3f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:POWDER RIVER 3 LOW MOA:1253:traversed_between_samples:2026-12-24T19:19:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T01:26:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "POWDER RIVER 3 LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in POWDER RIVER 3 LOW MOA (Special use airspace)"
+        }
+      }
+    },
     "4d7e688af2907c402b7c5b855c5e9b769e1ba11c4404ad5026877cdfcb1c8bbc": {
       "information_root": "cbp_wait:cbp_wait:250501:2026-11-22:03:34:18",
       "members": {
@@ -1752,6 +1796,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Eagle Pass / Bridge I"
+        }
+      }
+    },
+    "4d879f08766d3da6a7fbac24d9d2960128a4140abab313cd23a5b5e00fe6d70e": {
+      "information_root": "nws:e9128991e61dd00fdeae0dc9",
+      "members": {
+        "beh:b6149ccb64324facb6e61723e22b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T01:12:00Z",
+          "first_observed_at": "2026-12-25T01:12:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b6149ccb64324facb6e61723e22b",
+          "information_root": "nws:e9128991e61dd00fdeae0dc9",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-25T01:12:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.11a06e550bfd7f4221d59ceb279b91073baddba2.001.1",
+          "title": "Flood Warning - Okaloosa, FL; Santa Rosa, FL"
         }
       }
     },
@@ -2373,6 +2450,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-19T21%3A09%3A29&updatedTo=2026-12-21T21%3A09%3A29",
           "title": "West Park CE Primary School - Fire Alarm Upgrade (2026) · West Sussex County Council"
+        }
+      }
+    },
+    "4dacaeb4cba744ff0abdd89ec7d3ace8c85b0bb5e1bf6bfd05fa4665bff6c7d8": {
+      "information_root": "cbp_wait:cbp_wait:250301:2026-12-24:17:17:33",
+      "members": {
+        "beh:e787d7811107ae4c3649a75f66f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "us-border-port:250301",
+          "geography_label": "Calexico",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:e787d7811107ae4c3649a75f66f5",
+          "information_root": "cbp_wait:cbp_wait:250301:2026-12-24:17:17:33",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/24/2026",
+            "reported_local_time": "17:17:33",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calexico / East"
         }
       }
     },

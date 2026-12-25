@@ -375,6 +375,52 @@
         }
       }
     },
+    "ae2369f4f558400280fd79aa57e897bb091a7efbd695b411856141f08c17fd9b": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261224T21",
+      "members": {
+        "beh:b7fab8b7332e298e9547348e1673": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b7fab8b7332e298e9547348e1673",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261224T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-24T21:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 6532,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
     "ae24f4ee77bd61f0c44b5a07c30e10a6c039539fd76f9e7fa10c75125124e001": {
       "information_root": "cbp_wait:cbp_wait:300402:2026-11-28:23:35:53",
       "members": {
@@ -2949,6 +2995,44 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Champlain"
+        }
+      }
+    },
+    "aee85b4b0570cec51c7c5cd4a176f195add0958c4551abf841eeffa9cba2cba0": {
+      "information_root": "usgs:us7000u8bu",
+      "members": {
+        "beh:7da4f797c3e845382120adff4c05": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T15:25:17Z",
+          "first_observed_at": "2026-12-24T15:25:17+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:7da4f797c3e845382120adff4c05",
+          "information_root": "usgs:us7000u8bu",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-24T20:08:25Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8bu",
+          "title": "M 4.5 - western Indian-Antarctic Ridge"
         }
       }
     },

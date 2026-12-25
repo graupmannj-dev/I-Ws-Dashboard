@@ -1943,6 +1943,53 @@
         }
       }
     },
+    "229e62de3bd92686c236bea48d5394cb9d612ba64d5fc7e6db6dc4bceeeabda5": {
+      "information_root": "ons_br:ons_br:NE:20261224T030000Z",
+      "members": {
+        "beh:d969ac2e7c0353778aadd621deb3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T03:00:00Z",
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:d969ac2e7c0353778aadd621deb3",
+          "information_root": "ons_br:ons_br:NE:20261224T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-23",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 18316.639
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
+        }
+      }
+    },
     "229e73da9f0292bcc7996114fbac2182f96f2ea86fd0c5c6d6c5de57491c595a": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:c46128a7b5a04278d919f3dd3991",
       "members": {
@@ -2012,6 +2059,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-06T18%3A45%3A40&updatedTo=2026-12-08T18%3A45%3A40",
           "title": "Hepatology Outreach Service GNCH · The Newcastle Upon Tyne Hospitals NHS Foundation Trust"
+        }
+      }
+    },
+    "22a286368cd194919f7768e8733476ba72027c7390e2842138de1f154332f4bd": {
+      "information_root": "ris_bgp:ris_bgp:AS7303:20261224T21",
+      "members": {
+        "beh:8bf04700d6d74b3247f2decc2f2a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "asn:7303",
+          "geography_label": "AS7303",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:8bf04700d6d74b3247f2decc2f2a",
+          "information_root": "ris_bgp:ris_bgp:AS7303:20261224T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "AR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-24T21:00:00Z",
+            "target_asn": "AS7303",
+            "unit": "announcements",
+            "value": 18530,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7303"
         }
       }
     },

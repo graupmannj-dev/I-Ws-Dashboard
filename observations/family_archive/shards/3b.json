@@ -639,6 +639,53 @@
         }
       }
     },
+    "3b2b5c4560181e68fd222d56bebe8b234df07cbcdf8dbaa5c692bc276a9d3057": {
+      "information_root": "cbp_wait:cbp_wait:240401:2026-12-24:18:17:33",
+      "members": {
+        "beh:2f255f967119ceb70c5bc40ae192": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "us-border-port:240401",
+          "geography_label": "Marcelino Serna",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:2f255f967119ceb70c5bc40ae192",
+          "information_root": "cbp_wait:cbp_wait:240401:2026-12-24:18:17:33",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/24/2026",
+            "reported_local_time": "18:17:33",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Marcelino Serna / Tornillo"
+        }
+      }
+    },
     "3b2c9c52f2379492d503d61a3a4ee1e5d7ce616d9ac28b402217de16f46cefa6": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb48:115150-2026",
       "members": {
@@ -2717,6 +2764,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
+    "3bc1a8ee1620e30fa5216a32beb3d9b0ea7145723624d720bf2bdb05740cc720": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-24",
+      "members": {
+        "beh:61bf0c405320771a613f264c8bb8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T23:59:00Z",
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "h3res1:8108fffffffffff",
+          "geography_label": "Finland (66.5, 23.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:61bf0c405320771a613f264c8bb8",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-24",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-24T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 14,
+            "bad_aircraft": 55,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "finland",
+            "h3_res1": "8108fffffffffff",
+            "jam_hexes": 14,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-24",
+            "total_aircraft": 204,
+            "unit": "percent",
+            "value": 26.96
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=66.47&lon=23.79&z=5&date=2026-12-24",
+          "title": "Finland (66.5, 23.8): GPS interference — 27.0% of flights affected (14 areas)"
         }
       }
     },

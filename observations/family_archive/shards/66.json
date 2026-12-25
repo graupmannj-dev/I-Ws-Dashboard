@@ -1929,6 +1929,52 @@
         }
       }
     },
+    "6690c27d89c0506f42d16a228a69b402f0b6da1ac74a55c8cf0e9ae182c1036c": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261224T21",
+      "members": {
+        "beh:d0d270ce8be16e25d2295f281ecc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:d0d270ce8be16e25d2295f281ecc",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261224T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-24T21:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 332623,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "669456ef77df04a0d6e5567bfedd357945ecc659f86b8d56166f59b226c0a8a4": {
       "information_root": "cbp_wait:cbp_wait:240204:2026-12-19:14:22:24",
       "members": {
@@ -3264,6 +3310,51 @@
           "source_updated_at": null,
           "source_url": "https://gpsjam.org/?lat=8.5&lon=-63.0&z=4&date=2026-12-20",
           "title": "Southern Caribbean / Essequibo corridor: GPS interference — 0.0% of flights affected (0 areas)"
+        }
+      }
+    },
+    "66df3a67705182536ea3d8374d04d8b230134003567b270be2f11bda160d9e4c": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8164bffffffffff:2026-12-24",
+      "members": {
+        "beh:68e41d3ef0001e95838a18704f2d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-24T23:59:00Z",
+          "first_observed_at": "2026-12-25T01:29:16+00:00",
+          "geography_key": "h3res1:8164bffffffffff",
+          "geography_label": "Thailand (17.8, 98.4)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:68e41d3ef0001e95838a18704f2d",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8164bffffffffff:2026-12-24",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-24T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 14,
+            "bad_aircraft": 207,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "thailand",
+            "h3_res1": "8164bffffffffff",
+            "jam_hexes": 14,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-24",
+            "total_aircraft": 902,
+            "unit": "percent",
+            "value": 22.95
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=17.82&lon=98.4&z=5&date=2026-12-24",
+          "title": "Thailand (17.8, 98.4): GPS interference — 22.9% of flights affected (14 areas)"
         }
       }
     },
