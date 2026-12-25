@@ -1999,6 +1999,53 @@
         }
       }
     },
+    "01944426148c1b15c557582e193079020d834decfd5554f929e1cecd30ec1c38": {
+      "information_root": "cbp_wait:cbp_wait:250301:2026-12-25:10:44:59",
+      "members": {
+        "beh:bb5cbbaa78ac99c64102db19f62b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T18:52:46+00:00",
+          "geography_key": "us-border-port:250301",
+          "geography_label": "Calexico",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:bb5cbbaa78ac99c64102db19f62b",
+          "information_root": "cbp_wait:cbp_wait:250301:2026-12-25:10:44:59",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "10:44:59",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calexico / East"
+        }
+      }
+    },
     "019574401e921103f54bc520d6e053c30a81aacc9fee37f674c33627c08f4761": {
       "information_root": "niord:fd585098-74b9-49ea-a826-82951a0a3ad3:3:0:1",
       "members": {
@@ -2902,6 +2949,50 @@
           "source_updated_at": "2026-11-12T00:21:51Z",
           "source_url": "https://niord.dma.dk/#/message/02f3c722-952b-445c-8ba9-38509d54b5b2",
           "title": "Denmark. Kattegat. EK R 18 Jaegerspris. Firing exercises. Warning."
+        }
+      }
+    },
+    "01dc52254a8d19fc2195ecf3762d1dbfdd2f358acd83108e4061cfaa02ac9b4f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:VOLK SOUTH MOA:1284:traversed_between_samples:2026-12-25T11:56:32",
+      "members": {
+        "beh:5f48814d6b62d6e73b0d0ac9db64": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T18:49:36Z",
+          "first_observed_at": "2026-12-25T18:52:46+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:volk south moa:1284",
+          "geography_label": "VOLK SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5f48814d6b62d6e73b0d0ac9db64",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:VOLK SOUTH MOA:1284:traversed_between_samples:2026-12-25T11:56:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T18:49:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "VOLK SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM251L in VOLK SOUTH MOA (Special use airspace)"
         }
       }
     },

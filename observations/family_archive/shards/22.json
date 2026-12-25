@@ -967,6 +967,50 @@
         }
       }
     },
+    "22622ec2efa4907412bfc32c1414aaaad2530af123bbd04efc360715a7ecd2b3": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:O'NEILL MOA:208:entered:2026-12-25T12:46:36",
+      "members": {
+        "beh:bea62a1f91dceab9a53c5596ba57": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T18:49:36Z",
+          "first_observed_at": "2026-12-25T18:52:46+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:o'neill moa:208",
+          "geography_label": "O'NEILL MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:bea62a1f91dceab9a53c5596ba57",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:O'NEILL MOA:208:entered:2026-12-25T12:46:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T18:49:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "O'NEILL MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM251L in O'NEILL MOA (Special use airspace)"
+        }
+      }
+    },
     "226622bebd4fa548a9e78c5a0b2609e2dd242ad97b8a1c5970a947e0a520ddd8": {
       "information_root": "cbp_wait:cbp_wait:535502:2026-12-02:20:31:20",
       "members": {
@@ -2550,6 +2594,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-02T22%3A36%3A12&updatedTo=2026-12-04T22%3A36%3A12",
           "title": "33 KV Cable Test Set · UK Atomic Energy Authority"
+        }
+      }
+    },
+    "22c3eaa2d02778a70967e88c36366e87961fb40df51a8df20f0ce1890b9fd30a": {
+      "information_root": "cbp_wait:cbp_wait:250401:2026-12-25:10:44:59",
+      "members": {
+        "beh:a8c8b27ff83c7b51cca1c2d910e9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T18:52:46+00:00",
+          "geography_key": "us-border-port:250401",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a8c8b27ff83c7b51cca1c2d910e9",
+          "information_root": "cbp_wait:cbp_wait:250401:2026-12-25:10:44:59",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "10:44:59",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro"
         }
       }
     },

@@ -205,6 +205,53 @@
         }
       }
     },
+    "1c11a72e8d62ee6f4695d94a77498a3415034eeda8a84d6f44657063eb4c2c7c": {
+      "information_root": "cbp_wait:cbp_wait:302301:2026-12-25:10:44:59",
+      "members": {
+        "beh:c170d0772aaaacc0b650b7f851b0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T18:52:46+00:00",
+          "geography_key": "us-border-port:302301",
+          "geography_label": "Lynden",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c170d0772aaaacc0b650b7f851b0",
+          "information_root": "cbp_wait:cbp_wait:302301:2026-12-25:10:44:59",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 10:00 am PST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "10:44:59",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Lynden"
+        }
+      }
+    },
     "1c12a18bb7bb03ff8e1595b809879efe015ed4d3814f1c153e4ea3f59feec115": {
       "information_root": "cbp_wait:cbp_wait:240301:2026-11-28:01:55:07",
       "members": {
@@ -1454,6 +1501,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Jackman"
+        }
+      }
+    },
+    "1c718a68c3af072313603cb31dd6953c16cc2f4c092b1d02b3942cca6cda9158": {
+      "information_root": "wiki_edits:wiki_edits:ko:20261225T18",
+      "members": {
+        "beh:fea0b3218b5c2522c66a86fecf58": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T18:49:34Z",
+          "first_observed_at": "2026-12-25T18:49:34+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:fea0b3218b5c2522c66a86fecf58",
+          "information_root": "wiki_edits:wiki_edits:ko:20261225T18",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-25T18:49:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 278,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 19,
+                "title": "시레문 칸"
+              },
+              {
+                "count": 18,
+                "title": "구본승"
+              },
+              {
+                "count": 15,
+                "title": "프리드리히 뒤렌마트"
+              },
+              {
+                "count": 12,
+                "title": "SBS 모닝와이드"
+              },
+              {
+                "count": 10,
+                "title": "델라웨어 미술관"
+              },
+              {
+                "count": 8,
+                "title": "토마스 두쿠르스"
+              },
+              {
+                "count": 7,
+                "title": "로드아일랜드 디자인 학교 미술관"
+              },
+              {
+                "count": 6,
+                "title": "SBS 뉴스 (1500)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 464
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ko.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ko public article-edit activity (sampled)"
         }
       }
     },

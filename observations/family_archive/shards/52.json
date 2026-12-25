@@ -863,6 +863,81 @@
         }
       }
     },
+    "523be7d6c67638a978793e5f61fa6d8f4f4c6f487ae6c7e31ffd1b01a96405d1": {
+      "information_root": "wiki_edits:wiki_edits:en:20261225T18",
+      "members": {
+        "beh:d63cd0ba40fa6588495c6a77127f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T18:49:35Z",
+          "first_observed_at": "2026-12-25T18:49:35+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:d63cd0ba40fa6588495c6a77127f",
+          "information_root": "wiki_edits:wiki_edits:en:20261225T18",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-25T18:49:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 424,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 5,
+                "title": "Blastocystosis"
+              },
+              {
+                "count": 4,
+                "title": "George G. Napier"
+              },
+              {
+                "count": 4,
+                "title": "Walt Williams (American football, born 1919)"
+              },
+              {
+                "count": 3,
+                "title": "Doncaster Sheffield Airport"
+              },
+              {
+                "count": 3,
+                "title": "Edward D. Maryon"
+              },
+              {
+                "count": 3,
+                "title": "Empress Wang (Gaozong)"
+              },
+              {
+                "count": 3,
+                "title": "Hubble European Space Agency Information Centre"
+              },
+              {
+                "count": 3,
+                "title": "Ken Berry (baseball)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia en public article-edit activity (sampled)"
+        }
+      }
+    },
     "523d16f4a1f748ad880de94f075397845530ba9b7a4bfc00612c41e7702c3e68": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:371669f62b6004223c448ab4f39a",
       "members": {
@@ -1674,6 +1749,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Progreso / Donna International Bridge"
+        }
+      }
+    },
+    "52768ec7990b68c1cd9d34958a3191e782e3d01e7897e317846a274999430aad": {
+      "information_root": "cbp_wait:cbp_wait:070801:2026-12-25:13:44:59",
+      "members": {
+        "beh:fe78df226d2036be8899b8aa5e6a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T18:52:46+00:00",
+          "geography_key": "us-border-port:070801",
+          "geography_label": "Alexandria Bay",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fe78df226d2036be8899b8aa5e6a",
+          "information_root": "cbp_wait:cbp_wait:070801:2026-12-25:13:44:59",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm EST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "13:44:59",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Alexandria Bay / Thousand Islands Bridge"
         }
       }
     },
