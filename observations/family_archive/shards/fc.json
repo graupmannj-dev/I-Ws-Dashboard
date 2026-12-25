@@ -318,6 +318,39 @@
         }
       }
     },
+    "fc0c32a7c37b45f6d8aaaeab2336697382468d46ccea12706813c4b2adba2d70": {
+      "information_root": "nws:7292b052ed9c8b6c0abb3850",
+      "members": {
+        "beh:e9d5cda9e16f98b4e19dca420ca7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T07:00:00Z",
+          "first_observed_at": "2026-12-25T07:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e9d5cda9e16f98b4e19dca420ca7",
+          "information_root": "nws:7292b052ed9c8b6c0abb3850",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-25T07:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5a46794fb688228945fe8ff55c4128f5ddc8c324.005.2",
+          "title": "Cold Weather Advisory - South Walton; Coastal Bay"
+        }
+      }
+    },
     "fc17ff3a1e8fd0f24e4d5fb8173b7ba34c6f434ec81ad3b76a9d4fdf655f1414": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:77afeda60e546be82ebbf915dc9d",
       "members": {
@@ -1546,6 +1579,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-06T18%3A45%3A40&updatedTo=2026-12-08T18%3A45%3A40",
           "title": "MFF165-04 Packages 8 · Peak District National Park Authority"
+        }
+      }
+    },
+    "fc628c0ddb685998aedea2fef3fa2777f8b836946063285f3ccae41bc38452ef": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-105A:671:exited:2026-12-25T07:01:36",
+      "members": {
+        "beh:44b85d6fb6df43e23c118c5294c8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T10:47:06Z",
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:44b85d6fb6df43e23c118c5294c8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-105A:671:exited:2026-12-25T07:01:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T10:47:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM219W in W-105A (Special use airspace)"
         }
       }
     },

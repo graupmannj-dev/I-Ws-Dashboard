@@ -1401,6 +1401,46 @@
         }
       }
     },
+    "6a7602e84e268524ce42f81a9e1ead3006d7651909f08cb5129b3de07dec5df6": {
+      "information_root": "coops:8638610:20261225T1036Z",
+      "members": {
+        "beh:32c8d4126d6ccc0fa53768a72b3c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T10:36:00Z",
+          "first_observed_at": "2026-12-25T10:36:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:32c8d4126d6ccc0fa53768a72b3c",
+          "information_root": "coops:8638610:20261225T1036Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-25T10:36:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.401
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "6a77add98151cd68f79ed5184ae3fa38ecb84f0360dc26dd919a60b48789b30e": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07dabc:122243-2026",
       "members": {
@@ -2565,6 +2605,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa"
+        }
+      }
+    },
+    "6ac0d9ceaf790a3ac0b459b7a387153d5c19701d1288fc78bcb17e466397988a": {
+      "information_root": "ris_bgp:ris_bgp:AS2148:20261225T07",
+      "members": {
+        "beh:c13ecebce35f6481e7186f3450a7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "asn:2148",
+          "geography_label": "AS2148",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:c13ecebce35f6481e7186f3450a7",
+          "information_root": "ris_bgp:ris_bgp:AS2148:20261225T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-25T07:00:00Z",
+            "target_asn": "AS2148",
+            "unit": "announcements",
+            "value": 14,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2148"
         }
       }
     },

@@ -896,6 +896,50 @@
         }
       }
     },
+    "e53eafed434b98b583965da368c973f7a76d78fb55cdbad5d36054c44f0eb8e4": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:R-5203:554:traversed_between_samples:2026-12-25T10:46:35",
+      "members": {
+        "beh:76616ecb5b30729649681203b02f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T10:47:06Z",
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5203:554",
+          "geography_label": "R-5203",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:76616ecb5b30729649681203b02f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:R-5203:554:traversed_between_samples:2026-12-25T10:46:35",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T10:47:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5203",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM250L in R-5203 (Special use airspace)"
+        }
+      }
+    },
     "e53ef80fee0a940fe4d1975e981d6483ffe3dd496fa8898d59939bd26a0ff9a8": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ca90:114832-2026",
       "members": {
@@ -1372,6 +1416,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Luis / San Luis II"
+        }
+      }
+    },
+    "e56eb8e557c2ff00c91d1cc5bda6371bbd88ae0150f53f007e7978a154d96b5d": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261225T10",
+      "members": {
+        "beh:6e270a687cddd6f2d6fe5afee915": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T10:47:06Z",
+          "first_observed_at": "2026-12-25T10:47:06+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6e270a687cddd6f2d6fe5afee915",
+          "information_root": "wiki_edits:wiki_edits:fa:20261225T10",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-25T10:47:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 444,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 5,
+                "title": "دودمان بارکزی"
+              },
+              {
+                "count": 4,
+                "title": "بارکزی (طایفه)"
+              },
+              {
+                "count": 4,
+                "title": "بیداخوید"
+              },
+              {
+                "count": 4,
+                "title": "دیلید گرتیفیکیشن (مجله)"
+              },
+              {
+                "count": 3,
+                "title": "باشگاه آخرین مرد (فیلم)"
+              },
+              {
+                "count": 3,
+                "title": "روابط عراق و لیبی"
+              },
+              {
+                "count": 3,
+                "title": "ستاره داوود سرخ"
+              },
+              {
+                "count": 3,
+                "title": "هری پاتر (مجموعه تلویزیونی)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
         }
       }
     },

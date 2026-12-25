@@ -2206,6 +2206,50 @@
         }
       }
     },
+    "78bd739455f400f14cfd370e996aaf75c0e1efcc5a79679a4d0e2d460953d637": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:POWDER RIVER 4 HIGH MOA:1234:entered:2026-12-25T03:21:20",
+      "members": {
+        "beh:d6ee425b4ff9aeee61a6784dd387": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T10:47:06Z",
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:powder river 4 high moa:1234",
+          "geography_label": "POWDER RIVER 4 HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d6ee425b4ff9aeee61a6784dd387",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:POWDER RIVER 4 HIGH MOA:1234:entered:2026-12-25T03:21:20",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T10:47:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "POWDER RIVER 4 HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR984 in POWDER RIVER 4 HIGH MOA (Special use airspace)"
+        }
+      }
+    },
     "78bf2bec141607e688873bd663524983dea97883107a5936227a84f8f87617e0": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-077c20:112308-2026",
       "members": {
@@ -2736,6 +2780,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T10%3A03%3A34&updatedTo=2026-12-17T10%3A03%3A34",
           "title": "Notification of a planned procurement in connection with a framework for the appointment of Payment Service Providers (PSPs) in conjunction with the introduction of a new Pay As Yo · Phoenix Energy Group Ltd"
+        }
+      }
+    },
+    "78ebbac88bf9225652099f12b4690ad95d71a1e5627d1902426ab5606fea9313": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:9b6b8e805d1eb7022fbc96636d7e",
+      "members": {
+        "beh:e1ea78be308c2245bf359eab2a21": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T08:52:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e1ea78be308c2245bf359eab2a21",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:9b6b8e805d1eb7022fbc96636d7e",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-25T08:52:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBL20261225003_alert.xml",
+          "title": "Thunderstorm This Evening in Bali"
         }
       }
     },

@@ -1674,6 +1674,52 @@
         }
       }
     },
+    "1492c9ab2d68b462884c18c8fdfdcced342043a427e95dbe92748156ae2519b1": {
+      "information_root": "ris_bgp:ris_bgp:AS9654:20261225T07",
+      "members": {
+        "beh:b78a79763f4e102403a1fa3d0690": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "asn:9654",
+          "geography_label": "AS9654",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b78a79763f4e102403a1fa3d0690",
+          "information_root": "ris_bgp:ris_bgp:AS9654:20261225T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-25T07:00:00Z",
+            "target_asn": "AS9654",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9654&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9654"
+        }
+      }
+    },
     "14958e8ced52ee041e85fb3340eaa09abe9a6aa6ff99c0c1499b39e02004f753": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:eb460f6a1643dd062bafb4303956",
       "members": {
@@ -2645,6 +2691,81 @@
           "source_updated_at": null,
           "source_url": "https://en.wikipedia.org/wiki/Panmunjom",
           "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)"
+        }
+      }
+    },
+    "14e5678bee6b0e1d2e6f9a08e3a9cc7bc9957443d665ba4a4dbd6c64baf5b534": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261225T10",
+      "members": {
+        "beh:85c781cf7839930c8817981a14c4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T10:46:35Z",
+          "first_observed_at": "2026-12-25T10:46:35+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:85c781cf7839930c8817981a14c4",
+          "information_root": "wiki_edits:wiki_edits:sw:20261225T10",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-25T10:46:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 60,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 2,
+                "title": "Bad Vöslau"
+              },
+              {
+                "count": 2,
+                "title": "Hollabrunn"
+              },
+              {
+                "count": 2,
+                "title": "Korneuburg"
+              },
+              {
+                "count": 2,
+                "title": "Marchtrenk"
+              },
+              {
+                "count": 2,
+                "title": "Mto Enns"
+              },
+              {
+                "count": 2,
+                "title": "Tuban, Kuta"
+              },
+              {
+                "count": 2,
+                "title": "Zwettl"
+              },
+              {
+                "count": 1,
+                "title": "03 Greedo"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 67
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
         }
       }
     },

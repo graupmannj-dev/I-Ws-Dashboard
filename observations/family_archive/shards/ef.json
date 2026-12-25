@@ -811,6 +811,50 @@
         }
       }
     },
+    "ef2e77ed3e42a784979148655a53abb3ee538baf41a74e1ef141af6a59374c7e": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:MISTY 3 MOA:193:entered:2026-12-25T10:41:32",
+      "members": {
+        "beh:adf0ec169f0413d7f7b016b3c0db": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T10:47:06Z",
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:misty 3 moa:193",
+          "geography_label": "MISTY 3 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:adf0ec169f0413d7f7b016b3c0db",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:MISTY 3 MOA:193:entered:2026-12-25T10:41:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-25T10:47:06Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "MISTY 3 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM250L in MISTY 3 MOA (Special use airspace)"
+        }
+      }
+    },
     "ef2e80e9c61bc01d7b01b9cf22c3760ce8eab9269d603967aecc26f0641b0f9f": {
       "information_root": "cbp_wait:cbp_wait:240301:2026-12-18:13:49:54",
       "members": {
@@ -2167,6 +2211,53 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t",
           "title": "M 5.1 - 100 km W of El Aguilar, Argentina"
+        }
+      }
+    },
+    "efa9d6364e9e3367b20ccd195022a76aefd9088b381d5bf7e2d0b0d3641af40a": {
+      "information_root": "cbp_wait:cbp_wait:240601:2026-12-25:03:40:02",
+      "members": {
+        "beh:0ebf9fe204219d619fbd93e675f1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-25T10:50:10+00:00",
+          "geography_key": "us-border-port:240601",
+          "geography_label": "Columbus",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:0ebf9fe204219d619fbd93e675f1",
+          "information_root": "cbp_wait:cbp_wait:240601:2026-12-25:03:40:02",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "03:40:02",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Columbus"
         }
       }
     },
