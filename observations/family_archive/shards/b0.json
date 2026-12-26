@@ -1352,6 +1352,50 @@
         }
       }
     },
+    "b04e6c5f522f8ce50297362deb786052e75fc04b17ef156311b92ea4b85f379a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-104B:669:entered:2026-12-26T08:26:31",
+      "members": {
+        "beh:0ee8d75d57a36126c8fffb647eb5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T10:16:36Z",
+          "first_observed_at": "2026-12-26T10:19:12+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0ee8d75d57a36126c8fffb647eb5",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-104B:669:entered:2026-12-26T08:26:31",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T10:16:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR981",
+            "icao24": "0101db",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR981 in W-104B (Special use airspace)"
+        }
+      }
+    },
     "b04f94b33c181ddd3f80b8dc4f71886bec4b2336ce157238807928575c03ca64": {
       "information_root": "cbp_wait:cbp_wait:070401:2026-12-22:05:27:33",
       "members": {
@@ -3007,6 +3051,81 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country GN"
+        }
+      }
+    },
+    "b0d367df35644095d8e0aab4b847200e239884053af6350674cb2c6538b3be6c": {
+      "information_root": "wiki_edits:wiki_edits:es:20261226T10",
+      "members": {
+        "beh:c871353d7adcd6e114bb8bbdeb7b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T10:16:32Z",
+          "first_observed_at": "2026-12-26T10:16:32+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c871353d7adcd6e114bb8bbdeb7b",
+          "information_root": "wiki_edits:wiki_edits:es:20261226T10",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-26T10:16:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 392,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "Parachutes"
+              },
+              {
+                "count": 9,
+                "title": "Microsoft Windows"
+              },
+              {
+                "count": 6,
+                "title": "Derlina"
+              },
+              {
+                "count": 6,
+                "title": "Oscar Davies"
+              },
+              {
+                "count": 6,
+                "title": "USS John F. Kennedy (CVN-79)"
+              },
+              {
+                "count": 5,
+                "title": "Elecciones provinciales del Neuquén de 2023"
+              },
+              {
+                "count": 5,
+                "title": "Gallo muerto"
+              },
+              {
+                "count": 4,
+                "title": "Asesino de los torsos de Cleveland"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://es.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia es public article-edit activity (sampled)"
         }
       }
     },

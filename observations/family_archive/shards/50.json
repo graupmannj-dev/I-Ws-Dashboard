@@ -493,6 +493,47 @@
         }
       }
     },
+    "501aef461d4cb37875f040bbf785e895665604c3a9097ac268f90e738778ea0c": {
+      "information_root": "gdacs:gdacs:WF1034713",
+      "members": {
+        "beh:4ca04206631e9d98a63fc525c12d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T08:08:33Z",
+          "first_observed_at": "2026-12-26T10:19:12+00:00",
+          "geography_key": null,
+          "geography_label": "Central African Republic",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:4ca04206631e9d98a63fc525c12d",
+          "information_root": "gdacs:gdacs:WF1034713",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-26T08:08:33Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Central African Republic",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034713/cap_1034713.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Central African Republic"
+        }
+      }
+    },
     "501bfe2ad2f693c15c938119623ceea838b28c020356dd6c35bb1a14de8ac677": {
       "information_root": "cbp_wait:cbp_wait:240207:2026-12-12:11:32:04",
       "members": {
@@ -1979,6 +2020,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T23%3A56%3A51&updatedTo=2026-11-24T23%3A56%3A51",
           "title": "Cheshire and Merseyside WorkWell Service · NHS Cheshire and Merseyside Integrated Care Board"
+        }
+      }
+    },
+    "507b2f14af5662631085d4e22b261334ca53988c38ea45cc5c66f29ea2f4dd55": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261226T07",
+      "members": {
+        "beh:dfb336cb0ebc738ba121c34cefb4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T10:19:12+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:dfb336cb0ebc738ba121c34cefb4",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261226T07",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-26T07:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 25700,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },

@@ -1807,6 +1807,39 @@
         }
       }
     },
+    "129b93c874ad66816e46f29d59a35380cb0e957b120149f9afa9e98b46d9a461": {
+      "information_root": "nws:e9f7b83ee6ac60fd7332242f",
+      "members": {
+        "beh:43e0ef9af09bfccfcbf46eb7c966": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T01:42:00Z",
+          "first_observed_at": "2026-12-26T01:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:43e0ef9af09bfccfcbf46eb7c966",
+          "information_root": "nws:e9f7b83ee6ac60fd7332242f",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-26T01:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a1de22496335ce27f4840cadcc1b379c5de07f0f.001.1",
+          "title": "Flood Warning - Baker, FL; Nassau, FL; Charlton, GA"
+        }
+      }
+    },
     "129ed0b822880afa573e4c7580f36d0aacd21be17745afc2afb0ac80d891a8c7": {
       "information_root": "cbp_wait:cbp_wait:535502:2026-12-25:19:18:30",
       "members": {
@@ -1945,6 +1978,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Derby Line / Derby Line I-91"
+        }
+      }
+    },
+    "12a7eba70365700ab93690fb917e28086e564ed876146d38c34dc8ff3f317f66": {
+      "information_root": "cbp_wait:cbp_wait:260401:2026-12-26:03:05:34",
+      "members": {
+        "beh:17c91b0db72487004541fad0673d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T10:19:12+00:00",
+          "geography_key": "us-border-port:260401",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:17c91b0db72487004541fad0673d",
+          "information_root": "cbp_wait:cbp_wait:260401:2026-12-26:03:05:34",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "03:05:34",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Deconcini"
         }
       }
     },

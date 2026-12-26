@@ -436,6 +436,53 @@
         }
       }
     },
+    "ab29156147f0ee33a26951260ccbb70af87764e07f5f2d206f07faa3331cb4a0": {
+      "information_root": "cbp_wait:cbp_wait:535504:2026-12-26:04:05:34",
+      "members": {
+        "beh:f79baa30370bad4bcebe4f858c6c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T10:19:12+00:00",
+          "geography_key": "us-border-port:535504",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f79baa30370bad4bcebe4f858c6c",
+          "information_root": "cbp_wait:cbp_wait:535504:2026-12-26:04:05:34",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "04:05:34",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / Gateway"
+        }
+      }
+    },
     "ab2e33ab359fd83550ada7a9f9e0c63ab7510bae5ab8a8819dcda0d5fc1febbe": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:9c8a1e401ff736a7aabc09a39c1f",
       "members": {
@@ -1066,6 +1113,46 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Ogdensburg"
+        }
+      }
+    },
+    "ab6875d08a98a5df9b893c8dc48afede2183b38b2c091789a57d5dbe9e625c66": {
+      "information_root": "coops:8724580:20261226T1006Z",
+      "members": {
+        "beh:6fd503f451a81f00b35d60ce544f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T10:06:00Z",
+          "first_observed_at": "2026-12-26T10:06:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6fd503f451a81f00b35d60ce544f",
+          "information_root": "coops:8724580:20261226T1006Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-26T10:06:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": -0.181
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
         }
       }
     },

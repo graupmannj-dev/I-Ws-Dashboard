@@ -455,6 +455,50 @@
         }
       }
     },
+    "b4247f89e2a5c3f1e27e4bd023df18aa6ce5601ea80fc93d6635bfd601d7e7ac": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-104B:669:exited:2026-12-26T08:31:28",
+      "members": {
+        "beh:f396c7bff30ed50bf0fe4cb72b8b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T10:16:36Z",
+          "first_observed_at": "2026-12-26T10:19:12+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f396c7bff30ed50bf0fe4cb72b8b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-104B:669:exited:2026-12-26T08:31:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T10:16:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR981",
+            "icao24": "0101db",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR981 in W-104B (Special use airspace)"
+        }
+      }
+    },
     "b426b0cfcc8b098d3fbc8f5ac84886bf23cd677c0b55dfc20a9d189bc5afcb81": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ce82:122324-2026",
       "members": {
@@ -1316,6 +1360,45 @@
           "source_updated_at": null,
           "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56562",
           "title": "Aviso de Tempestade. Severidade Grau: Perigo"
+        }
+      }
+    },
+    "b44cc66101ac731eff258b2eb73a76b39e52c22a00902eb6119ee5aba81efb8b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:46190bda535792ead140d28ceaf1",
+      "members": {
+        "beh:ee6f72b5925ca66c8c87a1ae3771": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T08:10:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ee6f72b5925ca66c8c87a1ae3771",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:46190bda535792ead140d28ceaf1",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-26T08:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20261226001_alert.xml",
+          "title": "Thunderstorm This Evening in Sulawesi Tenggara"
         }
       }
     },
