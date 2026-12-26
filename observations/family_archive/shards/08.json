@@ -1352,6 +1352,53 @@
         }
       }
     },
+    "0862ef174bc8b195336f55d42cc172829beed6290d12591ab769571b7d2594df": {
+      "information_root": "cbp_wait:cbp_wait:300403:2026-12-25:17:18:30",
+      "members": {
+        "beh:8e46ddf1d19a54cbe875826a33c1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:300403",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:8e46ddf1d19a54cbe875826a33c1",
+          "information_root": "cbp_wait:cbp_wait:300403:2026-12-25:17:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "17:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Point Roberts"
+        }
+      }
+    },
     "08658659d7401163c376aec7cd937f33c9807cd97d17c0482c5525fa68e8888e": {
       "information_root": "gdacs:gdacs:WF1034459",
       "members": {
@@ -1642,6 +1689,51 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-22T10%3A39%3A43&updatedTo=2026-12-24T10%3A39%3A43",
           "title": "Fire Door Replacement 26/27 (ESF) · Isle of Wight"
+        }
+      }
+    },
+    "087b2157f0b6974653c0d4e37f2ed4f87b3efe47ffc311b5ccf12584a1e69d74": {
+      "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-25",
+      "members": {
+        "beh:87116a504564655c99b05516b10d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "corridor:afpak_border",
+          "geography_label": "Afghanistan-Pakistan border corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:87116a504564655c99b05516b10d",
+          "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 198,
+            "bad_aircraft": 951,
+            "baseline_status": "not_calibrated",
+            "case_id": "afpak",
+            "corridor_id": "afpak_border",
+            "jam_hexes": 67,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 10320,
+            "unit": "percent",
+            "value": 9.22
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-25",
+          "title": "Afghanistan-Pakistan border corridor: GPS interference — 9.2% of flights affected (67 areas)"
         }
       }
     },

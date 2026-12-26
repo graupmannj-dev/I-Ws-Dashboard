@@ -2087,6 +2087,52 @@
         }
       }
     },
+    "39a5f3eff7c25f43152ad4e32a691d255abab0a44131c81faff369a26808300d": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261225T21",
+      "members": {
+        "beh:9d18c153fa53b84d512854eaf26b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:9d18c153fa53b84d512854eaf26b",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261225T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-25T21:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 22242,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
+        }
+      }
+    },
     "39a7c0a136d30ec000bec4520ebd3a9275d56ad5b6b501df6381043239aa149e": {
       "information_root": "cbp_wait:cbp_wait:240301:2026-12-19:15:22:24",
       "members": {
@@ -3589,6 +3635,46 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSB20261214011_alert.xml",
           "title": "Thunderstorm Tonight in Sumatera Barat"
+        }
+      }
+    },
+    "39fa2244d5988c7562ced7c2c630460a5e44c2712f04327ef28888692a237a45": {
+      "information_root": "coops:8638610:20261226T0112Z",
+      "members": {
+        "beh:ce27be3adc3c71f4d5dbde823949": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:12:00Z",
+          "first_observed_at": "2026-12-26T01:12:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ce27be3adc3c71f4d5dbde823949",
+          "information_root": "coops:8638610:20261226T0112Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-26T01:12:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.505
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
         }
       }
     },

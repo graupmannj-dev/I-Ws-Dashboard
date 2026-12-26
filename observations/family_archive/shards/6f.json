@@ -2266,6 +2266,51 @@
         }
       }
     },
+    "6f7f6e0681ce4b70becb7f6e780c45b7fdb7f50d658f8591186995d155c2dc0f": {
+      "information_root": "gpsjam:gpsjam:corridor:korean_peninsula:2026-12-25",
+      "members": {
+        "beh:d83038886da5e5ebf62150ea26af": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "corridor:korean_peninsula",
+          "geography_label": "Korean Peninsula / DMZ corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:d83038886da5e5ebf62150ea26af",
+          "information_root": "gpsjam:gpsjam:corridor:korean_peninsula:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 161,
+            "bad_aircraft": 8,
+            "baseline_status": "not_calibrated",
+            "case_id": "korea",
+            "corridor_id": "korean_peninsula",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 18448,
+            "unit": "percent",
+            "value": 0.04
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-25",
+          "title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)"
+        }
+      }
+    },
     "6f81a3e778b6bc3155a3b807cda33cbfb5fe4ab72e4ae5134d8d558bd0786115": {
       "information_root": "nws:b21c9b732ce6788a415064b8",
       "members": {
@@ -3571,6 +3616,53 @@
           "source_updated_at": "2026-11-29T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/69f7fed4-e597-495b-b8aa-194ac3d1ce9a",
           "title": "Denmark. Skagerrak. EK R 48 Tranum S. Firing exercises. Warning."
+        }
+      }
+    },
+    "6fcadf2b34e1c945c02017008299dd15bcaf559b812bc3b08e713aabacee166e": {
+      "information_root": "cbp_wait:cbp_wait:070401:2026-12-25:20:18:30",
+      "members": {
+        "beh:3f462dec28d34a74478bcec2daac": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:070401",
+          "geography_label": "Massena",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3f462dec28d34a74478bcec2daac",
+          "information_root": "cbp_wait:cbp_wait:070401:2026-12-25:20:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 pm EST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "20:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Massena"
         }
       }
     },

@@ -94,6 +94,51 @@
         }
       }
     },
+    "830c04901f29cbeada3cd46f2166f52f510ce929dc148023f2c67d7a7ad8af19": {
+      "information_root": "gpsjam:gpsjam:corridor:black_sea:2026-12-25",
+      "members": {
+        "beh:07663461912bbf533a0b6ccd9792": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "corridor:black_sea",
+          "geography_label": "Black Sea / Crimea maritime corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:07663461912bbf533a0b6ccd9792",
+          "information_root": "gpsjam:gpsjam:corridor:black_sea:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 223,
+            "bad_aircraft": 1290,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "black_sea",
+            "jam_hexes": 72,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 13042,
+            "unit": "percent",
+            "value": 9.89
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=44.5&lon=34.0&z=4&date=2026-12-25",
+          "title": "Black Sea / Crimea maritime corridor: GPS interference — 9.9% of flights affected (72 areas)"
+        }
+      }
+    },
     "830e50907831d9b6927daee1b1b286b7229074384093832853d37d742998417c": {
       "information_root": "cbp_wait:cbp_wait:231002:2026-11-25:02:45:24",
       "members": {
@@ -1117,6 +1162,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-12T19%3A37%3A43&updatedTo=2026-12-14T19%3A37%3A43",
           "title": "HomeRun STEP · Leicestershire County Council"
+        }
+      }
+    },
+    "836fac45cbc0ee6e28611b31a9bafc6483567aa64bb4a31a60961ba8cbb8c8ff": {
+      "information_root": "cbp_wait:cbp_wait:090102:2026-12-25:20:18:30",
+      "members": {
+        "beh:8c773bc108fc315b574fef4d1f8e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:090102",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:8c773bc108fc315b574fef4d1f8e",
+          "information_root": "cbp_wait:cbp_wait:090102:2026-12-25:20:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "20:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Rainbow Bridge"
         }
       }
     },

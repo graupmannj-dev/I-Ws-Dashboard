@@ -2591,6 +2591,51 @@
         }
       }
     },
+    "3aa949ad92db889e6df95bebe7d58a2b4ae90095f0818f649ce1f97180c3ddb8": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-25",
+      "members": {
+        "beh:2657f4ef990fbefdf993101e5b4e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "h3res1:8111bffffffffff",
+          "geography_label": "Russia (54.1, 36.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:2657f4ef990fbefdf993101e5b4e",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 17,
+            "bad_aircraft": 504,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "8111bffffffffff",
+            "jam_hexes": 17,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 1168,
+            "unit": "percent",
+            "value": 43.15
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.13&lon=36.81&z=5&date=2026-12-25",
+          "title": "Russia (54.1, 36.8): GPS interference — 43.1% of flights affected (17 areas)"
+        }
+      }
+    },
     "3aaad29ebfedd570dcad02ef45556ae92fc5f50eabf8b1f9e02d3ac145259dac": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07ced6:116810-2026",
       "members": {
@@ -3702,6 +3747,53 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
           "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "3af9078935d322c6b22d7a75fceedbc6357bbd734ed83fd89f1adbc1e7149992": {
+      "information_root": "cbp_wait:cbp_wait:010601:2026-12-25:20:18:30",
+      "members": {
+        "beh:8eb265768784d4610c6612acc56f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:010601",
+          "geography_label": "Houlton",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:8eb265768784d4610c6612acc56f",
+          "information_root": "cbp_wait:cbp_wait:010601:2026-12-25:20:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 8:00 pm EST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "20:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Houlton"
         }
       }
     },

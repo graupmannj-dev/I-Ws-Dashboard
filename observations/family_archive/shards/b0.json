@@ -1189,6 +1189,50 @@
         }
       }
     },
+    "b047cfb535a196a1b8299c34676479660833badb56e91d352e887bfa85784c96": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:CONDOR 1 MOA:88:exited:2026-12-25T19:16:37",
+      "members": {
+        "beh:1cfbca80a9cec3d2f4d458225ead": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:condor 1 moa:88",
+          "geography_label": "CONDOR 1 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:1cfbca80a9cec3d2f4d458225ead",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:CONDOR 1 MOA:88:exited:2026-12-25T19:16:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CONDOR 1 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR986 in CONDOR 1 MOA (Special use airspace)"
+        }
+      }
+    },
     "b04a1eed2dbb007ec57b459575f7962682ce91fdd02b2e47aa5a2166e461a495": {
       "information_root": "cbp_wait:cbp_wait:260802:2026-11-29:00:35:54",
       "members": {
@@ -1543,6 +1587,53 @@
         }
       }
     },
+    "b063ddb60c8617de7c31c2468a1d95359619093425e8cbe97153c6a895d7079f": {
+      "information_root": "cbp_wait:cbp_wait:250602:2026-12-25:17:18:30",
+      "members": {
+        "beh:25b622481cccd795ee7f57e50531": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:250602",
+          "geography_label": "Otay Mesa",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:25b622481cccd795ee7f57e50531",
+          "information_root": "cbp_wait:cbp_wait:250602:2026-12-25:17:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "17:18:30",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Otay Mesa / Commercial"
+        }
+      }
+    },
     "b068b2514e962fdc1b45bd25dbf83cf7b02c3a2445300b5ade1e9f4b27cb20e4": {
       "information_root": "ioda:bdd8eda3da69a6cf60dea7f4",
       "members": {
@@ -1751,6 +1842,57 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM209M in CONDOR 2 MOA (Special use airspace)"
+        }
+      }
+    },
+    "b07fb77297c35a854627082a0934a653982bd4c9ff0f172045c91aac2ea61ab0": {
+      "information_root": "voidly_censorship:voidly_censorship:CU:2026-12-26",
+      "members": {
+        "beh:48ae4f30e30f6160d0cdb903824e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T00:30:20Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "country:CU",
+          "geography_label": "Cuba (CU)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:48ae4f30e30f6160d0cdb903824e",
+          "information_root": "voidly_censorship:voidly_censorship:CU:2026-12-26",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-26T00:30:20Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "WhatsApp",
+              "Telegram",
+              "Signal",
+              "Web Access",
+              "Tor"
+            ],
+            "level": "medium",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 4552,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.4106,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 41.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CU",
+          "title": "Voidly Censorship Index: Cuba (CU) score 41/100 (medium; WhatsApp, Telegram, Signal, Web Access, Tor)"
         }
       }
     },
@@ -3025,6 +3167,57 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T23%3A56%3A51&updatedTo=2026-11-24T23%3A56%3A51",
           "title": "Care Home Spot Purchasing · West Northamptonshire Council"
+        }
+      }
+    },
+    "b0f0d24abbda000b122ae0d6f9dc95d751cb8f2922e99f5b1c4691326e6aeeb4": {
+      "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-26",
+      "members": {
+        "beh:6c6d8a630c3b6198f1693a6755ab": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T00:30:20Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "China (CN)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:6c6d8a630c3b6198f1693a6755ab",
+          "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-26",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-26T00:30:20Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "WhatsApp",
+              "Web Access",
+              "Tor",
+              "Telegram",
+              "Signal"
+            ],
+            "level": "high",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 242705,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.5323,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 53.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CN",
+          "title": "Voidly Censorship Index: China (CN) score 53/100 (high; WhatsApp, Web Access, Tor, Telegram, Signal)"
         }
       }
     },

@@ -2085,6 +2085,50 @@
         }
       }
     },
+    "fe9da17a52baa32488a6d09dabae8a9d72688e3fa186361b0d099b4dee7f8e86": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:CONDOR 2 MOA:89:traversed_between_samples:2026-12-25T19:16:37",
+      "members": {
+        "beh:b32ba73621840c43e9b47f0f7054": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:condor 2 moa:89",
+          "geography_label": "CONDOR 2 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b32ba73621840c43e9b47f0f7054",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:CONDOR 2 MOA:89:traversed_between_samples:2026-12-25T19:16:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CONDOR 2 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR986 in CONDOR 2 MOA (Special use airspace)"
+        }
+      }
+    },
     "fe9f1587e71cff552a1aefd75281d6534912de0bbd06053abdcfd276f5be5c97": {
       "information_root": "cbp_wait:cbp_wait:202401:2026-12-11:01:35:48",
       "members": {
@@ -3077,6 +3121,53 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM205F in W-497B (Special use airspace)"
+        }
+      }
+    },
+    "feed456ac0098af7651d5c6792fb484cfcffa1b7e649ab29f99b01fe5d8acaa0": {
+      "information_root": "cbp_wait:cbp_wait:230902:2026-12-25:19:18:30",
+      "members": {
+        "beh:ec443164e1e08f0a7b09600568b5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:230902",
+          "geography_label": "Progreso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:ec443164e1e08f0a7b09600568b5",
+          "information_root": "cbp_wait:cbp_wait:230902:2026-12-25:19:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "19:18:30",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Progreso / Donna International Bridge"
         }
       }
     },

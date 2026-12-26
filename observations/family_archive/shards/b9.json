@@ -1654,6 +1654,49 @@
         }
       }
     },
+    "b969fa5a2ad42e3d119b9cba94045559a10684669213f454df0e4b7f19d90a73": {
+      "information_root": "ooni:ooni:signal:ET",
+      "members": {
+        "beh:efcb7bb5be9d28ee43bbda82ee9c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "country:ET",
+          "geography_label": "ET",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:efcb7bb5be9d28ee43bbda82ee9c",
+          "information_root": "ooni:ooni:signal:ET",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 81,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 317,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "ET",
+            "test_name": "signal",
+            "unit": "ratio",
+            "value": 0.2555
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=ET&test_name=signal",
+          "title": "OONI ET signal probe anomaly 25.6% (81/317)"
+        }
+      }
+    },
     "b96f562cc7a9a002255c14104f7728e431e1ea553692ff31c97540f6fba65dc7": {
       "information_root": "cbp_wait:cbp_wait:360401:2026-12-17:11:54:15",
       "members": {
@@ -1969,6 +2012,50 @@
         }
       }
     },
+    "b996cf01a0e352ea405815c42641fcfc77595984b46c2bfd8e247dc6099f0313": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-106B:674:exited:2026-12-25T23:01:31",
+      "members": {
+        "beh:cf29a1217992f4496013ca762995": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:cf29a1217992f4496013ca762995",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-106B:674:exited:2026-12-25T23:01:31",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM218W",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM218W in W-106B (Special use airspace)"
+        }
+      }
+    },
     "b99ac56ffd6761cc46980ef1df13d02701519b214f7480945590e3d6bd08d322": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:VANCE 1B MOA:295:exited:2026-12-22T20:13:32",
       "members": {
@@ -2103,6 +2190,100 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / World Trade Bridge"
+        }
+      }
+    },
+    "b9ac1eada0a6ef18e411692dc10379510b118146641e8becdeb661142cbcd682": {
+      "information_root": "cbp_wait:cbp_wait:l24501:2026-12-25:18:18:30",
+      "members": {
+        "beh:5395415504b3be37ad01989b0ba2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:l24501",
+          "geography_label": "Fort Hancock",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:5395415504b3be37ad01989b0ba2",
+          "information_root": "cbp_wait:cbp_wait:l24501:2026-12-25:18:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "18:18:30",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Fort Hancock / Fort Hancock"
+        }
+      }
+    },
+    "b9ac55e4c885698a732f3a7c56c9f79169f14daf4e33f7b17d41e063ff1004a6": {
+      "information_root": "cbp_wait:cbp_wait:331001:2026-12-25:18:18:30",
+      "members": {
+        "beh:1c3721fd9958d87a983dc1e866c3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:331001",
+          "geography_label": "Sweetgrass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:1c3721fd9958d87a983dc1e866c3",
+          "information_root": "cbp_wait:cbp_wait:331001:2026-12-25:18:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 pm MST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "18:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sweetgrass"
         }
       }
     },

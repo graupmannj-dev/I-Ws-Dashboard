@@ -1521,6 +1521,53 @@
         }
       }
     },
+    "d674b6dad3b188ceb38f6ff723f3ac33a8acc334a3bfaff7797fbc57547c4ef5": {
+      "information_root": "cbp_wait:cbp_wait:L01901:2026-12-25:20:18:30",
+      "members": {
+        "beh:1a06afb5780de64152f48bf288c7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:L01901",
+          "geography_label": "Madawaska",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:1a06afb5780de64152f48bf288c7",
+          "information_root": "cbp_wait:cbp_wait:L01901:2026-12-25:20:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 8:00 pm EST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "20:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Madawaska"
+        }
+      }
+    },
     "d6801ffcaa70f07628f84d6e97a78213c45e1b257b4fa7f470a9cc5aa43f5a1c": {
       "information_root": "ioda:3076628dbd01df5502249c94",
       "members": {
@@ -1864,6 +1911,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-08T13%3A34%3A35&updatedTo=2026-12-10T13%3A34%3A35",
           "title": "P3617 - Project for delivery of Local Safety Schemes (LSS) Heybarnes Road & Stoney Lane"
+        }
+      }
+    },
+    "d6aca585b54bc40bf18b5650a8535ffa1ffe5a3f0345d6a2d8539649be25aee0": {
+      "information_root": "ris_bgp:ris_bgp:AS1756:20261225T21",
+      "members": {
+        "beh:8cb6d0627eb3ff70e822d32f03c1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "asn:1756",
+          "geography_label": "AS1756",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:8cb6d0627eb3ff70e822d32f03c1",
+          "information_root": "ris_bgp:ris_bgp:AS1756:20261225T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-25T21:00:00Z",
+            "target_asn": "AS1756",
+            "unit": "announcements",
+            "value": 59119,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS1756"
         }
       }
     },
@@ -2292,6 +2385,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calais / Milltown"
+        }
+      }
+    },
+    "d6cedb95e6cc4afcd757d1edb47974236992d0cf54a3ccf9e9452f71cf00f531": {
+      "information_root": "ons_br:ons_br:NE:20261225T030000Z",
+      "members": {
+        "beh:81701d2f13ccbdd7b430ef8efea8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T03:00:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "br-ons-loadarea:NE",
+          "geography_label": "Northeast",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:81701d2f13ccbdd7b430ef8efea8",
+          "information_root": "ons_br:ons_br:NE:20261225T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-24",
+            "historical_verified_not_live": true,
+            "load_area_code": "NE",
+            "load_area_name": "Northeast",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 15549.811
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Northeast verified half-hourly system load"
         }
       }
     },

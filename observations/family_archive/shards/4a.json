@@ -1419,6 +1419,53 @@
         }
       }
     },
+    "4a6a827bc0fe2cf0813bec40e0d1c3118be1772ba909fe583da2c23ee2c377ee": {
+      "information_root": "ons_br:ons_br:N:20261225T030000Z",
+      "members": {
+        "beh:67f1afd67cbb3e2531251ddd9b25": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T03:00:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "br-ons-loadarea:N",
+          "geography_label": "North",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:67f1afd67cbb3e2531251ddd9b25",
+          "information_root": "ons_br:ons_br:N:20261225T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-24",
+            "historical_verified_not_live": true,
+            "load_area_code": "N",
+            "load_area_name": "North",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 8777.263
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS North verified half-hourly system load"
+        }
+      }
+    },
     "4a74b8887bf5ce7a71b728aead6f5f13cabb2d65158526518ef84eee5c801660": {
       "information_root": "niord:fd585098-74b9-49ea-a826-82951a0a3ad3:2:0:0",
       "members": {
@@ -1796,6 +1843,49 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country LR"
+        }
+      }
+    },
+    "4a985028ad53de9170ef4b72fb3924651cbd271762e1559a688fcc60629dbdbe": {
+      "information_root": "ooni:ooni:telegram:AE",
+      "members": {
+        "beh:17ad2bd8396dc2c57dc7b5aaac36": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "probe_reported_messaging_anomaly_not_complete_blackout",
+          "collection_mode": "ooni",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "country:AE",
+          "geography_label": "AE",
+          "geography_precision": "provider_reported_country",
+          "id": "beh:17ad2bd8396dc2c57dc7b5aaac36",
+          "information_root": "ooni:ooni:telegram:AE",
+          "origin": "behavioral_registry",
+          "provider": "ooni",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "ooni_messaging_probe_censorship_measurement",
+          "source_family": "information_controls",
+          "source_kind": "network_censorship_measurement",
+          "source_measurement": {
+            "anomaly_count": 46,
+            "baseline_status": "not_calibrated",
+            "confirmed_count": 0,
+            "measurement_count": 165,
+            "name": "ooni_probe_anomaly_ratio",
+            "probe_cc": "AE",
+            "test_name": "telegram",
+            "unit": "ratio",
+            "value": 0.2788
+          },
+          "source_scope": "OONI 7-day aggregated censorship anomaly rates across WhatsApp, Telegram, Signal, and NEWS web probes by country; probe-sample dependent",
+          "source_updated_at": null,
+          "source_url": "https://explorer.ooni.org/chart/mat?probe_cc=AE&test_name=telegram",
+          "title": "OONI AE telegram probe anomaly 27.9% (46/165)"
         }
       }
     },

@@ -343,6 +343,53 @@
         }
       }
     },
+    "4526f255882f74668144c409b04c9ad7d9f1169be0175ec9d0bea42ed5b0ca24": {
+      "information_root": "cbp_wait:cbp_wait:230402:2026-12-25:19:18:30",
+      "members": {
+        "beh:91fbbb52fbe863dde45b0d58e20e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:230402",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:91fbbb52fbe863dde45b0d58e20e",
+          "information_root": "cbp_wait:cbp_wait:230402:2026-12-25:19:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "19:18:30",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Bridge II"
+        }
+      }
+    },
     "4527ed317849dc6a1a60cb3d7ac35be1ac99677fb0c7d3ae2418612f4c640795": {
       "information_root": "wiki_edits:wiki_edits:sw:20261127T12",
       "members": {
@@ -2391,6 +2438,50 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS4134"
+        }
+      }
+    },
+    "45d16eb118d53f38402bcbd5fbaed03551d24c3a037528d4fb8e8518aa1213f7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:BIG BEAR MOA:791:exited:2026-12-25T20:41:32",
+      "members": {
+        "beh:f5bac09c87a59f43d421cfec02ce": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:big bear moa:791",
+          "geography_label": "BIG BEAR MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:f5bac09c87a59f43d421cfec02ce",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:BIG BEAR MOA:791:exited:2026-12-25T20:41:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "BIG BEAR MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM251L in BIG BEAR MOA (Special use airspace)"
         }
       }
     },

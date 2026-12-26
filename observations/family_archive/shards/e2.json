@@ -2169,6 +2169,50 @@
         }
       }
     },
+    "e298d20dfaa13c0f834ca0d6ca71739fbed88919cfb737a011274999922e226d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-506:753:exited:2026-12-25T22:36:33",
+      "members": {
+        "beh:b169c3720b6fdc20aaa8d0f223cc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b169c3720b6fdc20aaa8d0f223cc",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-506:753:exited:2026-12-25T22:36:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM218W",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM218W in W-506 (Special use airspace)"
+        }
+      }
+    },
     "e298f9b7ccf4e2c40d0ad5605cd47c296c9552364072222ca4e41e063008ad2a": {
       "information_root": "gdacs:gdacs:WF1034715",
       "members": {
@@ -3437,6 +3481,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Rio Grande City"
+        }
+      }
+    },
+    "e2fadc1b0469b6364cd8a754589b3e95c0ed192cf328a9a428e7aca762e66bc6": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:1aa295e71a136d95b5c552c231ad",
+      "members": {
+        "beh:6d34dc886d1bf164fe8c897ae308": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T00:25:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6d34dc886d1bf164fe8c897ae308",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:1aa295e71a136d95b5c552c231ad",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-26T00:25:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBT20261226001_alert.xml",
+          "title": "Thunderstorm This Morning in Banten"
         }
       }
     },

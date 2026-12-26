@@ -1340,6 +1340,50 @@
         }
       }
     },
+    "da6399456adbd95539d1e3de41e8b0788c2204abf7a2c2ebf2c7bcca20c1e949": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:LAKE ANDES MOA:164:traversed_between_samples:2026-12-25T19:46:37",
+      "members": {
+        "beh:0d92779ec462341fec9354d66523": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:lake andes moa:164",
+          "geography_label": "LAKE ANDES MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0d92779ec462341fec9354d66523",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:LAKE ANDES MOA:164:traversed_between_samples:2026-12-25T19:46:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "LAKE ANDES MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM251L in LAKE ANDES MOA (Special use airspace)"
+        }
+      }
+    },
     "da65c179c6c40dadf18a9282b27765868c643db1c0a56cba9dd6de21b312c8fa": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-077f7b:119550-2026",
       "members": {
@@ -3006,6 +3050,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Ysidro / PedWest"
+        }
+      }
+    },
+    "dadc438508334e92224eb29a3d95d7211d68a1ba271f36ba7c8cc76751b3a30b": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:81257ffffffffff:2026-12-25",
+      "members": {
+        "beh:42c92c370ea63ce594f439184c97": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "h3res1:81257ffffffffff",
+          "geography_label": "Russia (51.8, 106.5)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:42c92c370ea63ce594f439184c97",
+          "information_root": "gpsjam:gpsjam:dyn_res1:81257ffffffffff:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 10,
+            "bad_aircraft": 49,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "81257ffffffffff",
+            "jam_hexes": 10,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 131,
+            "unit": "percent",
+            "value": 37.4
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=51.84&lon=106.46&z=5&date=2026-12-25",
+          "title": "Russia (51.8, 106.5): GPS interference — 37.4% of flights affected (10 areas)"
         }
       }
     },

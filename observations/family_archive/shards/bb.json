@@ -2592,6 +2592,53 @@
         }
       }
     },
+    "bba150db1b27f75f2f1ed41a99eb8b94e103d5328daf28ed28a122641d321d35": {
+      "information_root": "ons_br:ons_br:SECO:20261225T030000Z",
+      "members": {
+        "beh:958c8f57ee895f29255bd38b99ae": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T03:00:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:958c8f57ee895f29255bd38b99ae",
+          "information_root": "ons_br:ons_br:SECO:20261225T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-24",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 48558.473
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
+        }
+      }
+    },
     "bba31b976991cbf361b24420794953e7b9d198868c95c67166cdc0f033e35fe6": {
       "information_root": "cbp_wait:cbp_wait:230502:2026-12-21:15:05:56",
       "members": {
@@ -3299,6 +3346,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Norton"
+        }
+      }
+    },
+    "bbe34379d758e19a27b4d79411c296305f6baf5d5b5aebb26dd08bb0ee58f455": {
+      "information_root": "ris_bgp:ris_bgp:AS3263:20261225T21",
+      "members": {
+        "beh:e962eb4bc57449726e0df9c1ae6d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "asn:3263",
+          "geography_label": "AS3263",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e962eb4bc57449726e0df9c1ae6d",
+          "information_root": "ris_bgp:ris_bgp:AS3263:20261225T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-25T21:00:00Z",
+            "target_asn": "AS3263",
+            "unit": "announcements",
+            "value": 36,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3263"
         }
       }
     },

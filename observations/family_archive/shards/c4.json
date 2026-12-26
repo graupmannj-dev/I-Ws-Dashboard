@@ -602,6 +602,53 @@
         }
       }
     },
+    "c4259a19a86a6d3d8de46d35fc06df93a3032fcecb9d64f6f27de31085fc420c": {
+      "information_root": "cbp_wait:cbp_wait:340101:2026-12-25:19:18:30",
+      "members": {
+        "beh:ec1223ab5f2333709d0520532cac": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:340101",
+          "geography_label": "Pembina",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:ec1223ab5f2333709d0520532cac",
+          "information_root": "cbp_wait:cbp_wait:340101:2026-12-25:19:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 pm CST",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "19:18:30",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Pembina"
+        }
+      }
+    },
     "c428a4c849790a905cd19d365bad2cca05f4f3fcd7f49da87e99db7af1beda43": {
       "information_root": "usgs:us6000uf17",
       "members": {
@@ -2555,6 +2602,81 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: MSR984 in TURTLE MOA (Special use airspace)"
+        }
+      }
+    },
+    "c4b1ca306284c757a337d043e06823f79086d4665cb03972c0adf72de060bb4b": {
+      "information_root": "wiki_edits:wiki_edits:en:20261226T01",
+      "members": {
+        "beh:39001f1c45cf8cdeb094d428a302": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T01:18:50Z",
+          "first_observed_at": "2026-12-26T01:18:50+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:39001f1c45cf8cdeb094d428a302",
+          "information_root": "wiki_edits:wiki_edits:en:20261226T01",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-26T01:18:50Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 417,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 6,
+                "title": "Invasion of England (1326)"
+              },
+              {
+                "count": 5,
+                "title": "Railway electrification in the Soviet Union"
+              },
+              {
+                "count": 5,
+                "title": "Tax protester constitutional arguments"
+              },
+              {
+                "count": 4,
+                "title": "1048 Yellow River flood"
+              },
+              {
+                "count": 4,
+                "title": "Charles Kasibante"
+              },
+              {
+                "count": 3,
+                "title": "2026 Buffalo Bills season"
+              },
+              {
+                "count": 3,
+                "title": "Brainwashed: Sex-Camera-Power"
+              },
+              {
+                "count": 3,
+                "title": "Datalogy"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia en public article-edit activity (sampled)"
         }
       }
     },

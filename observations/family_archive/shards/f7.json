@@ -968,6 +968,39 @@
         }
       }
     },
+    "f752a6743884608f71dfa05e83d518d461a58c3eb328d7b3c11f8d177d141fdc": {
+      "information_root": "nws:5a96fdbbb52bf11645a56700",
+      "members": {
+        "beh:8d240eb0d5567bf3bdeb585c9a44": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-25T19:02:00Z",
+          "first_observed_at": "2026-12-25T19:02:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8d240eb0d5567bf3bdeb585c9a44",
+          "information_root": "nws:5a96fdbbb52bf11645a56700",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-25T19:02:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f81ae3e5c24f9a5482d2dcf14fc55575ab570158.001.1",
+          "title": "Flood Warning - Baker, FL; Nassau, FL; Charlton, GA"
+        }
+      }
+    },
     "f7554ec6de269d1bf84a709c9811c5f6d8299c87b700acb68d956e00964db29d": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cb4c:115162-2026",
       "members": {
@@ -1144,6 +1177,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calexico / West"
+        }
+      }
+    },
+    "f7613c00167a72d60d15cff0f3b3573f0136a6e28afd074f59db457b997f4af0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:CARTHAGE WEST MOA:69:exited:2026-12-25T23:06:33",
+      "members": {
+        "beh:a5daff08f8ea5ac6e1cebc8b9e55": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T01:18:51Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:carthage west moa:69",
+          "geography_label": "CARTHAGE WEST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a5daff08f8ea5ac6e1cebc8b9e55",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:CARTHAGE WEST MOA:69:exited:2026-12-25T23:06:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T01:18:51Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CARTHAGE WEST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM210B",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM210B in CARTHAGE WEST MOA (Special use airspace)"
         }
       }
     },

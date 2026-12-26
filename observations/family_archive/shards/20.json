@@ -298,6 +298,53 @@
         }
       }
     },
+    "201a36025f45c5d39c8083b26a99f79017bd2538343aadfa45325b35249db137": {
+      "information_root": "cbp_wait:cbp_wait:240204:2026-12-25:18:18:30",
+      "members": {
+        "beh:3c0de5360199829bd4e77593f271": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "us-border-port:240204",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3c0de5360199829bd4e77593f271",
+          "information_root": "cbp_wait:cbp_wait:240204:2026-12-25:18:18:30",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/25/2026",
+            "reported_local_time": "18:18:30",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Stanton DCL"
+        }
+      }
+    },
     "201a8e05ed9082de132b4a319125c2d806f6c0f597f21d4aeba9aafd3e92e78f": {
       "information_root": "ioda:bccd4cf6aa4f09db0e724ff2",
       "members": {
@@ -726,6 +773,51 @@
           "source_updated_at": null,
           "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia ja public article-edit activity (sampled)"
+        }
+      }
+    },
+    "2040f87c5b98aef0b100ba458374a804d770978165c829c454a198998528c55c": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8108bffffffffff:2026-12-25",
+      "members": {
+        "beh:5a7ef066a24184404c5ec1a9c924": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "h3res1:8108bffffffffff",
+          "geography_label": "Sweden (60.2, 18.3)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:5a7ef066a24184404c5ec1a9c924",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8108bffffffffff:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 7,
+            "bad_aircraft": 66,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "sweden",
+            "h3_res1": "8108bffffffffff",
+            "jam_hexes": 7,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 264,
+            "unit": "percent",
+            "value": 25.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=60.19&lon=18.26&z=5&date=2026-12-25",
+          "title": "Sweden (60.2, 18.3): GPS interference — 25.0% of flights affected (7 areas)"
         }
       }
     },
@@ -3157,6 +3249,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Derby Line / Derby Line I-91"
+        }
+      }
+    },
+    "20fcb82d9776723d63db5f974506721a30cad93f325363e03955220c9d38bac0": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:812c7ffffffffff:2026-12-25",
+      "members": {
+        "beh:dabd0655620be23bcec61d416e7a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-25T23:59:00Z",
+          "first_observed_at": "2026-12-26T01:21:39+00:00",
+          "geography_key": "h3res1:812c7ffffffffff",
+          "geography_label": "Kazakhstan (45.0, 51.5)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:dabd0655620be23bcec61d416e7a",
+          "information_root": "gpsjam:gpsjam:dyn_res1:812c7ffffffffff:2026-12-25",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-25T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 13,
+            "bad_aircraft": 38,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "kazakhstan",
+            "h3_res1": "812c7ffffffffff",
+            "jam_hexes": 13,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-25",
+            "total_aircraft": 162,
+            "unit": "percent",
+            "value": 23.46
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=44.98&lon=51.5&z=5&date=2026-12-25",
+          "title": "Kazakhstan (45.0, 51.5): GPS interference — 23.5% of flights affected (13 areas)"
         }
       }
     }
