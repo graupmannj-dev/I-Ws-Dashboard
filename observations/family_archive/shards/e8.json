@@ -1796,6 +1796,45 @@
         }
       }
     },
+    "e87bf13a585b2ee3d38c2a8cd9daea2fe170e07462798d7bef5f6826af1b849a": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:e31b272f86e66f45cac8769435c0",
+      "members": {
+        "beh:494a3d92644b45c3156c6dce8f85": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T14:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:494a3d92644b45c3156c6dce8f85",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:e31b272f86e66f45cac8769435c0",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-26T14:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CLG20261226006_alert.xml",
+          "title": "Thunderstorm Tonight in Lampung"
+        }
+      }
+    },
     "e87d17f9fa553bd72d959c8661d168b96dabe8a08be88b611632980357ca916b": {
       "information_root": "cbp_wait:cbp_wait:010401:2026-11-26:20:40:28",
       "members": {
@@ -2124,6 +2163,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Whirlpool Bridge"
+        }
+      }
+    },
+    "e89cd3aaea95ada19454275ed4b30b2fd61e7b90134ce0b11de9ece310a3e542": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:A-220:1:traversed_between_samples:2026-12-26T17:36:32",
+      "members": {
+        "beh:15519c3e6f6c106a914622759d46": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T17:44:14Z",
+          "first_observed_at": "2026-12-26T17:47:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:a-220:1",
+          "geography_label": "A-220",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:15519c3e6f6c106a914622759d46",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:A-220:1:traversed_between_samples:2026-12-26T17:36:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T17:44:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "A-220",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR982",
+            "icao24": "0101db",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR982 in A-220 (Special use airspace)"
         }
       }
     },

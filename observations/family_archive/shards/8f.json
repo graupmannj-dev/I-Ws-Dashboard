@@ -2010,6 +2010,53 @@
         }
       }
     },
+    "8f751b8c97d106ce6dc72b0d27150547064762cae6cac904d9198e03ede932fe": {
+      "information_root": "cbp_wait:cbp_wait:240204:2026-12-26:10:35:04",
+      "members": {
+        "beh:a4fa7f2056b505e985323861eddd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T17:47:10+00:00",
+          "geography_key": "us-border-port:240204",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a4fa7f2056b505e985323861eddd",
+          "information_root": "cbp_wait:cbp_wait:240204:2026-12-26:10:35:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "10:35:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Stanton DCL"
+        }
+      }
+    },
     "8f75e1cbcde789a451636ed6bda93c70ff9ccb2fa2300574b6e399c222706628": {
       "information_root": "cbp_wait:cbp_wait:240207:2026-12-09:14:19:35",
       "members": {
@@ -3331,6 +3378,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calexico / West"
+        }
+      }
+    },
+    "8fcffb1e68038db573f0c1ec3af66065be7be05f9aff42e1357e2cd92ccb17cf": {
+      "information_root": "wiki_edits:wiki_edits:id:20261226T17",
+      "members": {
+        "beh:e48a972047c2f6fa5dacc74cd554": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T17:44:14Z",
+          "first_observed_at": "2026-12-26T17:44:14+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e48a972047c2f6fa5dacc74cd554",
+          "information_root": "wiki_edits:wiki_edits:id:20261226T17",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-26T17:44:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 474,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 8,
+                "title": "Jusman Syafii Djamal"
+              },
+              {
+                "count": 8,
+                "title": "Pegunungan Rumpin–Cigudeg"
+              },
+              {
+                "count": 3,
+                "title": "Dondy Tan"
+              },
+              {
+                "count": 3,
+                "title": "Gunung Citomo"
+              },
+              {
+                "count": 3,
+                "title": "Minute Maid"
+              },
+              {
+                "count": 2,
+                "title": "Frestea"
+              },
+              {
+                "count": 2,
+                "title": "Graha Al-Badegel"
+              },
+              {
+                "count": 2,
+                "title": "Gunung Tela"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
         }
       }
     },

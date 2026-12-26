@@ -844,6 +844,45 @@
         }
       }
     },
+    "ec422539b51a98ebf808e846b5b48dbe92330c789c2f59ffc391e3de0628b562": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:b060aeb7c6c502e6e660b4e88745",
+      "members": {
+        "beh:f719553b5b6486992134a40b6583": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T15:20:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f719553b5b6486992134a40b6583",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:b060aeb7c6c502e6e660b4e88745",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-26T15:20:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKG20261226007_alert.xml",
+          "title": "Thunderstorm Tonight in Kalimantan Tengah"
+        }
+      }
+    },
     "ec42c21dbbce238b648561ad9775f2ca12cfc4fa7c24b9b40322995a815ec119": {
       "information_root": "nws:375a7161efbdb565173e5208",
       "members": {
@@ -1090,6 +1129,53 @@
           "source_updated_at": null,
           "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fr public article-edit activity (sampled)"
+        }
+      }
+    },
+    "ec4b6c6b326a78d55bbd38371779cff11f52791e437e2e8ce5a8021706c632e9": {
+      "information_root": "cbp_wait:cbp_wait:260101:2026-12-26:09:35:03",
+      "members": {
+        "beh:f3afb201e0f55c737d957c01399a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T17:47:10+00:00",
+          "geography_key": "us-border-port:260101",
+          "geography_label": "Douglas (Raul Hector Castro)",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f3afb201e0f55c737d957c01399a",
+          "information_root": "cbp_wait:cbp_wait:260101:2026-12-26:09:35:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "09:35:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Douglas (Raul Hector Castro)"
         }
       }
     },
@@ -2443,6 +2529,52 @@
         }
       }
     },
+    "ec99fd76cefa4982f882f57d6c9ad0948052837e753532b43f25a5621d09c41a": {
+      "information_root": "ris_bgp:ris_bgp:AS3460:20261226T13",
+      "members": {
+        "beh:0d22d075ef2bde1fa2cad5500961": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T17:47:10+00:00",
+          "geography_key": "asn:3460",
+          "geography_label": "AS3460",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:0d22d075ef2bde1fa2cad5500961",
+          "information_root": "ris_bgp:ris_bgp:AS3460:20261226T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-26T13:00:00Z",
+            "target_asn": "AS3460",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3460"
+        }
+      }
+    },
     "ec9c98ca2c709bade207fd30065990ee9fea51e23fdd4874ed72926c9b8b9079": {
       "information_root": "inmet_br:inmet_br:7c289dc2f6a7e809f3484225bcb9",
       "members": {
@@ -2479,6 +2611,53 @@
           "source_updated_at": null,
           "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56494",
           "title": "Aviso de Tempestade. Severidade Grau: Perigo"
+        }
+      }
+    },
+    "ec9cafb7ac76b43d4f343d84eee1a01746b7efa981bb282298961e541274cc44": {
+      "information_root": "cbp_wait:cbp_wait:230403:2026-12-26:11:35:04",
+      "members": {
+        "beh:8f864bc9a54e85a71ca3a750a06b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T17:47:10+00:00",
+          "geography_key": "us-border-port:230403",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:8f864bc9a54e85a71ca3a750a06b",
+          "information_root": "cbp_wait:cbp_wait:230403:2026-12-26:11:35:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am CST",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "11:35:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Colombia Solidarity"
         }
       }
     },
