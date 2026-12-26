@@ -925,6 +925,50 @@
         }
       }
     },
+    "0f3f2b1cf23dd04ec210a5d23babb468b47793b5fbd0ba65a43ffc65a3a04b3a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:BRISTOL MOA:47:traversed_between_samples:2026-12-26T19:56:36",
+      "members": {
+        "beh:a2d3bf349ce9422c0748e2622f10": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T22:01:54Z",
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:bristol moa:47",
+          "geography_label": "BRISTOL MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a2d3bf349ce9422c0748e2622f10",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:BRISTOL MOA:47:traversed_between_samples:2026-12-26T19:56:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T22:01:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "BRISTOL MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in BRISTOL MOA (Special use airspace)"
+        }
+      }
+    },
     "0f3f393f94e01ec1ba33f306a5cd20cc1a857bb4f6627480ffd436243cd5c737": {
       "information_root": "niord:bbdcd7f3-3353-4f9d-939d-cf5b7d0dba74:4:0:0",
       "members": {
@@ -1185,6 +1229,81 @@
         }
       }
     },
+    "0f4333bd90dc0b2f868c059d37c6233d9bfdad7892f6a037b605400f79940009": {
+      "information_root": "wiki_edits:wiki_edits:sw:20261226T22",
+      "members": {
+        "beh:3f9384a9ec99422bd94775eb04be": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T22:01:47Z",
+          "first_observed_at": "2026-12-26T22:01:47+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3f9384a9ec99422bd94775eb04be",
+          "information_root": "wiki_edits:wiki_edits:sw:20261226T22",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-26T22:01:47Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 277,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 3,
+                "title": "Pariwari"
+              },
+              {
+                "count": 3,
+                "title": "Red Buttons"
+              },
+              {
+                "count": 3,
+                "title": "Seko, Indonesia"
+              },
+              {
+                "count": 3,
+                "title": "Wilaya ya Toli-Toli"
+              },
+              {
+                "count": 2,
+                "title": "Adam Buxton"
+              },
+              {
+                "count": 2,
+                "title": "Aline Mare"
+              },
+              {
+                "count": 2,
+                "title": "B. Smyth"
+              },
+              {
+                "count": 2,
+                "title": "B.G. Knocc Out"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 325
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://sw.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia sw public article-edit activity (sampled)"
+        }
+      }
+    },
     "0f455742dc00782668ae9612eecfc827466b8093a80186ef3ea8c2fd7d50cd8e": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:94bff04dd054caf7649c27f8a2a5",
       "members": {
@@ -1395,6 +1514,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Massena"
+        }
+      }
+    },
+    "0f4a02196afe3a3d599f0e79b6906131da5316a1ea6c36749ed7089d8d386b83": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-102H:665:entered:2026-12-26T18:46:29",
+      "members": {
+        "beh:3b4961662312f02747e0a91a34c7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T22:01:54Z",
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-102h:665",
+          "geography_label": "W-102H",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:3b4961662312f02747e0a91a34c7",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:W-102H:665:entered:2026-12-26T18:46:29",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T22:01:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-102H",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR986 in W-102H (Special use airspace)"
         }
       }
     },

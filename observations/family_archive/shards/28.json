@@ -4255,6 +4255,45 @@
         }
       }
     },
+    "28eaadbc076a9c4e45c4f095d2ad9777ee5480898c2c6d130c1598f6a695efa2": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:d3f315575e7567f52d339e8d9274",
+      "members": {
+        "beh:c1f3298c10c2e38507536731153c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T19:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c1f3298c10c2e38507536731153c",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:d3f315575e7567f52d339e8d9274",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-26T19:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSB20261226009_alert.xml",
+          "title": "Thunderstorm Tonight in Sumatera Barat"
+        }
+      }
+    },
     "28eb8824fd3f2ea535acf6c989a08a7292bd6bd1be5f389b44cc1375a36ab1c1": {
       "information_root": "ripe:measurement:1001:20261126T17",
       "members": {
@@ -4586,6 +4625,50 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3d13d21bda5b03598d1394050fbfd2a0f18eccd0.001.1",
           "title": "Rip Current Statement - Coastal Palm Beach County; Coastal Broward County; Coastal Miami Dade County"
+        }
+      }
+    },
+    "28fdb5880a16e2f7c97862a1b78107900d19831f6d1d4c253c39d5891592e4ff": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:HAYS MOA:138:traversed_between_samples:2026-12-26T18:01:36",
+      "members": {
+        "beh:b798013df290c7fea53b26ce100b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T22:01:54Z",
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:hays moa:138",
+          "geography_label": "HAYS MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b798013df290c7fea53b26ce100b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:HAYS MOA:138:traversed_between_samples:2026-12-26T18:01:36",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T22:01:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "HAYS MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in HAYS MOA (Special use airspace)"
         }
       }
     },

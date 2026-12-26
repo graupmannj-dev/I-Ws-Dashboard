@@ -1513,6 +1513,53 @@
         }
       }
     },
+    "a25435a4f2264928f15a7ec28428613c918fe643d3d4f7a7c3b9e7d43a33bea3": {
+      "information_root": "cbp_wait:cbp_wait:230103:2026-12-26:15:54:48",
+      "members": {
+        "beh:59d19a369be80c7b01cfe399fc31": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "us-border-port:230103",
+          "geography_label": "Gateway",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:59d19a369be80c7b01cfe399fc31",
+          "information_root": "cbp_wait:cbp_wait:230103:2026-12-26:15:54:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "15:54:48",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Gateway"
+        }
+      }
+    },
     "a257024c80e8ce80782272dabae66a85b40705295b63fba3046b9b63007fd565": {
       "information_root": "ioda:f450c4be431914e56128ee93",
       "members": {
@@ -2261,6 +2308,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Gateway"
+        }
+      }
+    },
+    "a28052d734beea6655081f162b4a40c59a88a363ba9f99d0776825e8cba11800": {
+      "information_root": "wiki_edits:wiki_edits:zh:20261226T22",
+      "members": {
+        "beh:bdfafa3dbbe04984ef8d60d3a03e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-26T22:01:33Z",
+          "first_observed_at": "2026-12-26T22:01:33+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:bdfafa3dbbe04984ef8d60d3a03e",
+          "information_root": "wiki_edits:wiki_edits:zh:20261226T22",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-26T22:01:33Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 309,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 14,
+                "title": "法兰西第一共和国"
+              },
+              {
+                "count": 11,
+                "title": "阿尔金断裂带"
+              },
+              {
+                "count": 7,
+                "title": "HTR-PM"
+              },
+              {
+                "count": 7,
+                "title": "張真源"
+              },
+              {
+                "count": 6,
+                "title": "馬丁·路德"
+              },
+              {
+                "count": 5,
+                "title": "2027年中華民國立法委員補選"
+              },
+              {
+                "count": 5,
+                "title": "冷却剂"
+              },
+              {
+                "count": 5,
+                "title": "帝政風格服裝"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 422
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://zh.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia zh public article-edit activity (sampled)"
         }
       }
     },

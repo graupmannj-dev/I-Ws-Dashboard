@@ -1541,6 +1541,45 @@
         }
       }
     },
+    "e565736e3ac55544b103bd3337c1e09ce6489eecf7c35a2672bbed30dd5d83c8": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:3c1e073940c8aba577279f91e004",
+      "members": {
+        "beh:c68fd705fc61ac0d9ac2967258c4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T20:35:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c68fd705fc61ac0d9ac2967258c4",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:3c1e073940c8aba577279f91e004",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-26T20:35:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKS20261226011_alert.xml",
+          "title": "Thunderstorm Tonight in Kalimantan Selatan"
+        }
+      }
+    },
     "e566e199e3ce1a314b4437f9b966bda7b3ec89c0ede70d125baae5dbb5df1a01": {
       "information_root": "cbp_wait:cbp_wait:260802:2026-11-20:19:23:04",
       "members": {
@@ -1660,6 +1699,50 @@
           "source_updated_at": null,
           "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
+    "e570661ab816a51b390dc322c3bd7c7a1f216ccb75e37eefb9b0364b66914c79": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-102H:665:entered:2026-12-26T18:21:37",
+      "members": {
+        "beh:42466ec4043f49f6cd5edb1b7771": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T22:01:54Z",
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-102h:665",
+          "geography_label": "W-102H",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:42466ec4043f49f6cd5edb1b7771",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-102H:665:entered:2026-12-26T18:21:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-26T22:01:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-102H",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR988 in W-102H (Special use airspace)"
         }
       }
     },

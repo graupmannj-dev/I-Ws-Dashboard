@@ -708,6 +708,50 @@
         }
       }
     },
+    "9d372d042cbed4ceb50a4173669038a1b38985b08841482f1edc2275e90dc013": {
+      "information_root": "tw_power:tw_power:20261226T2150Z",
+      "members": {
+        "beh:ed33185597c9f1a8e6a2e440174b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_power_snapshot_not_outage_attribution",
+          "collection_mode": "tw_power",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "country:TW",
+          "geography_label": "Taiwan",
+          "geography_precision": "national_not_facility",
+          "id": "beh:ed33185597c9f1a8e6a2e440174b",
+          "information_root": "tw_power:tw_power:20261226T2150Z",
+          "origin": "behavioral_registry",
+          "provider": "tw_power",
+          "published_at": "2026-12-26T21:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_national_power_snapshot",
+          "source_family": "grid_load",
+          "source_kind": "national_grid_load_aggregate_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "measurement_clock_distinct_from_release_not_verified": true,
+            "name": "nationwide_reported_current_load",
+            "not_grid_frequency_or_outage_attribution": true,
+            "observation_coverage": "single_national_snapshot_not_24h",
+            "reported_utilization_percent": 66.0,
+            "source_published_clock": "2026-12-26T21:50:00Z",
+            "source_value_10k_kilowatts": 2254.9,
+            "unit": "MW",
+            "value": 22549.0
+          },
+          "source_scope": "Taiwan Taipower public nationwide current load snapshot and publisher release clock, not power-station or local outage data",
+          "source_updated_at": null,
+          "source_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+          "title": "Taipower nationwide publicly reported current electricity load"
+        }
+      }
+    },
     "9d3d822480aa1f809a1687efc021a85dd39e458cd61d90b852e2694eb7cbf2f1": {
       "information_root": "inmet_br:inmet_br:cef0975586cbdc1d6123b5fdc99d",
       "members": {
@@ -1056,6 +1100,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Douglas (Raul Hector Castro)"
+        }
+      }
+    },
+    "9d53ae5f6f380fc3ee4d61e0713fd2df2cefa2b7020807d002ab6c9e26fa5124": {
+      "information_root": "cbp_wait:cbp_wait:300402:2026-12-26:13:54:48",
+      "members": {
+        "beh:7d93f3b30ef045f3ff4eb70410d4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-26T22:05:14+00:00",
+          "geography_key": "us-border-port:300402",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:7d93f3b30ef045f3ff4eb70410d4",
+          "information_root": "cbp_wait:cbp_wait:300402:2026-12-26:13:54:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "13:54:48",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Peace Arch"
         }
       }
     },
