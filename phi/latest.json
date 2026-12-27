@@ -1,20 +1,221 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-27T06:29:46.701147Z",
-  "source_build_generated_at": "2026-12-27T06:12:11+00:00",
+  "generated_at": "2026-12-27T13:43:24.927261Z",
+  "source_build_generated_at": "2026-12-27T13:25:10+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "Independent verification step: Satellite imagery analysis to confirm troop movements and clashes near the Ethiopia-Eritrea border."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "Independent verification step: Cross-referencing Tigrayan Peace Force (TPF) official statements with Ethiopian federal forces' reported activities."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "observation": "Eritrea - Level 2: Exercise Increased Caution",
+          "verification_step": "Monitor Eritrean official communications for changes in diplomatic stance or increased caution.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "observation": "Ethiopia - Level 3: Reconsider Travel",
+          "verification_step": "Track travel advisories and public sentiment in Ethiopia regarding border security.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "observation": "Direct border clashes alleged",
+          "verification_step": "Seek out corroborating reports from multiple independent sources regarding direct border clashes.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "908e0eb64c683ba2962adf8e0624f466efbdf504af1655b9580d552b203dd5fb",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 2,
+      "format_retry_succeeded": true,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:f3c000f5d4ff2dd71268",
+          "family_title": "ER · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T01:50:34+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "family_title": "Ethiopia",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
+              "title": "Ethiopia",
+              "provider": "official",
+              "first_observed_at": "2026-11-23T23:55:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T08:46:15Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "8550d43a1097632111e5839ae0049c0e60ec62809a1768f1100d70e2433dfdcc",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
@@ -22,26 +223,26 @@
         {
           "hypothesis_index": 0,
           "meaning": "The ongoing fighting in northern Ethiopia and high tensions with Eritrea suggest a possibility of spillover and interstate escalation.",
-          "discriminator": "Monitor for sudden changes in flight schedules or cancellations in Ethiopia and Eritrea."
+          "discriminator": "Monitor for sudden changes in flight schedules or new reports of conflict spreading to neighboring countries."
         },
         {
           "hypothesis_index": 1,
           "meaning": "The situation may involve diplomatic retaliation and information campaigns amidst internal conflicts, rather than a decision for interstate war.",
-          "discriminator": "Investigate for any new diplomatic statements or information campaigns targeting Ethiopia or Eritrea."
+          "discriminator": "Look for evidence of diplomatic communications or public statements that indicate a response to internal conflict rather than an escalation to interstate conflict."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
-          "observation": "There is ongoing fighting between Ethiopian federal government forces and forces opposed to the federal government in northern Ethiopia. Tensions between Eritrea and Ethiopia are high and the security situation may change with little notice.",
-          "verification_step": "Monitor for sudden changes in flight schedules or cancellations in Ethiopia and Eritrea.",
+          "observation": "There is ongoing fighting between Ethiopian federal government forces and forces opposed to the federal government in northern Ethiopia.",
+          "verification_step": "Monitor for sudden changes in flight schedules or new reports of conflict spreading to neighboring countries.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:126e71c214b5b73731b76651a60b",
-          "observation": "Sudan - Level 4: Do Not Travel",
-          "verification_step": "Investigate for any new diplomatic statements or information campaigns targeting Ethiopia or Eritrea.",
+          "observation": "Sudan - Level 4: Do Not Travel.",
+          "verification_step": "Look for evidence of diplomatic communications or public statements that indicate a response to internal conflict rather than an escalation to interstate conflict.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -161,7 +362,7 @@
         }
       ],
       "input_sha256": "7c9268857df693e8fc81edef810d9269a6d6b3c6bf089909cd1dcee3984d5728",
-      "model_generated_at": "2026-12-27T06:13:21.013872Z",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
       "cache_status": "fresh_inference"
     },
     "afpak": {
@@ -239,6 +440,33 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:b5a9a71b3f21e78be30d",
+          "family_title": "AF · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T01:50:34+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:55c582e4261504438d29d5fd7ee0",
           "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 8.0% of flights affected (61 areas)",
           "family_mechanism": "gnss_interference",
@@ -264,21 +492,6 @@
               "title": "Afghanistan-Pakistan border corridor: GPS interference — 9.2% of flights affected (67 areas)",
               "provider": "gpsjam",
               "first_observed_at": "2026-12-26T01:21:39Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:a5449355280c933f160c784619c7",
-          "family_title": "IODA detected connectivity anomaly: country AF",
-          "family_mechanism": "internet_reachability",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ioda.inetintel.cc.gatech.edu/",
-              "title": "IODA detected connectivity anomaly: country AF",
-              "provider": "ioda",
-              "first_observed_at": "2026-12-22T08:46:15Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -449,8 +662,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "601b8a2a05311cdf360dc035fad15f4412972e533676a89e17c7bd40d825c068",
-      "model_generated_at": "2026-12-27T06:13:21.013872Z",
+      "input_sha256": "d54a319a9cba60cdefbd467a28e91e240b986784fc6baec9a403539d7b07bfe8",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
       "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
@@ -458,51 +671,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The M23 conflict is becoming more localized within South Kivu, indicating a regionalization of the conflict.",
-          "discriminator": "Observation of reduced conflict intensity in neighboring regions compared to South Kivu."
+          "meaning": "The M23 conflict is becoming more localized within South Kivu, suggesting a regionalization of the conflict.",
+          "discriminator": "Observation of the conflict's geographic concentration in South Kivu."
         },
         {
           "hypothesis_index": 1,
           "meaning": "The conflict is sustained through indirect means, such as proxy warfare, without escalating to a direct interstate war.",
-          "discriminator": "Evidence of continued diplomatic engagements and protective travel notices for involved countries."
+          "discriminator": "Evidence of diplomatic efforts like joint security coordination meetings and protective travel notices for Rwanda."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8dc76c13118f5334f24fabc0",
-          "observation": "Continued fighting in South Kivu suggests a localized conflict, supporting the regionalization hypothesis.",
-          "verification_step": "Monitor conflict intensity in neighboring regions to South Kivu.",
+          "observation": "Continued fighting in South Kivu suggests a regionalization of the M23 conflict, as the conflict appears to be concentrated in this region rather than spreading across multiple regions or countries.",
+          "verification_step": "Monitor the intensity and frequency of conflict-related incidents in South Kivu over time.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:1c0bddfa689ba438bdced1a7",
-          "observation": "Joint security coordination meeting indicates ongoing diplomatic efforts, supporting the proxy conflict hypothesis.",
-          "verification_step": "Investigate the outcomes of diplomatic meetings for evidence of proxy conflict.",
+          "observation": "Joint security coordination meetings indicate ongoing diplomatic efforts to manage the conflict, supporting the hypothesis of a continuing proxy conflict without transition to overt conventional interstate war.",
+          "verification_step": "Review meeting agendas and outcomes to assess the effectiveness of diplomatic efforts in managing the conflict.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:af8d1dfd62b748acc2ee7a3b8d9d",
-          "observation": "Travel advisory for the Democratic Republic of the Congo suggests a protective measure, supporting the proxy conflict hypothesis.",
-          "verification_step": "Examine the reasons behind protective travel notices for involved countries.",
+          "observation": "The protective travel notice for Rwanda suggests a concern for safety in the region, which could be related to the ongoing conflict and its regionalization.",
+          "verification_step": "Examine the reasons behind the protective travel notice for Rwanda and its correlation with conflict-related events.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:b7d94feb9c985aef27c8",
-          "observation": "IODA detected connectivity anomaly for Rwanda, indicating a potential indirect link to the conflict, supporting the proxy conflict hypothesis.",
-          "verification_step": "Analyze the nature of the connectivity anomaly for evidence of indirect involvement.",
+          "observation": "The connectivity anomaly detected by IODA for Rwanda may indicate disruptions related to the conflict, supporting the hypothesis of a continuing proxy conflict.",
+          "verification_step": "Investigate the nature of the connectivity anomaly and its potential link to conflict activities.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:357ed7a9a33ff0c0d729191ab63f",
-          "observation": "Travel advisory for Rwanda suggests a protective measure, supporting the proxy conflict hypothesis.",
-          "verification_step": "Investigate the reasons behind protective travel notices for Rwanda.",
+          "observation": "The protective travel notice for Rwanda suggests a concern for safety in the region, which could be related to the ongoing conflict and its regionalization.",
+          "verification_step": "Examine the reasons behind the protective travel notice for Rwanda and its correlation with conflict-related events.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:44582437903e704935983830",
-          "observation": "U.S. sanctions against the Rwandan Ministry of Defense indicate a diplomatic response to the conflict, supporting the proxy conflict hypothesis.",
-          "verification_step": "Examine the impact of sanctions on the conflict dynamics.",
+          "observation": "U.S. sanctions against the Rwandan Ministry of Defense indicate international involvement in the conflict, which could be related to the hypothesis of a continuing proxy conflict.",
+          "verification_step": "Review the sanctions' objectives and their impact on the conflict dynamics.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -561,6 +774,33 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:28bb6025e5e43c9de56c",
+          "family_title": "CD · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-21T19:24:28+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country CD",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T01:50:34+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:357ed7a9a33ff0c0d729191ab63f",
           "family_title": "Rwanda - Level 3: Reconsider Travel",
           "family_mechanism": "protective_notice",
@@ -606,8 +846,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "7b8f7601baa11cb2904e20596b3201c157aa50cbe3d8f5699722848aff9e0668",
-      "model_generated_at": "2026-12-27T06:13:21.013872Z",
+      "input_sha256": "484146bcd3aa4bd8b79f6b122a3de88d4db10fed415f66c4493e36356000865e",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
       "cache_status": "fresh_inference"
     },
     "thailand_cambodia": {
@@ -719,7 +959,7 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:7b4438bda51decde45c73637af3f",
+          "evidence_key": "beh:09e4d32e6ad7699e4b273d52e0ff",
           "family_title": "IODA detected connectivity anomaly: country DE",
           "family_mechanism": "internet_reachability",
           "source_health": "current",
@@ -728,7 +968,7 @@
               "url": "https://ioda.inetintel.cc.gatech.edu/",
               "title": "IODA detected connectivity anomaly: country DE",
               "provider": "ioda",
-              "first_observed_at": "2026-12-27T02:29:13Z"
+              "first_observed_at": "2026-12-27T09:23:45Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1004,8 +1244,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "908a78b93b752848028174ff61006c00542c9bf6f5e951090f8f6baa30d42780",
-      "model_generated_at": "2026-12-27T06:13:21.013872Z",
+      "input_sha256": "7c8325b67e155b0ced5d685a9e9fcc0656bef372353f8eeccd1a72dd053b252b",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
       "cache_status": "fresh_inference"
     },
     "iran_gulf": {
@@ -1014,26 +1254,50 @@
         {
           "hypothesis_index": 0,
           "meaning": "There is a possibility of a wider escalation in the ongoing armed conflict in the region.",
-          "discriminator": "An observable increase in military activity or conflict-related incidents in the region would support this hypothesis."
+          "discriminator": "An observable increase in military activity or engagement in the region would support this hypothesis."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "There may be a reinforcement of deterrence or localized strikes without a new theater-wide campaign.",
-          "discriminator": "Evidence of targeted strikes or reinforcement of deterrence measures without a significant increase in regional military activity would support this hypothesis."
+          "meaning": "Deterrent reinforcement or localized strikes may occur without a new theater-wide campaign.",
+          "discriminator": "Evidence of targeted strikes or reinforcement actions without a broader escalation would support this hypothesis."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:8d5f511ee8a63383a7285fb5",
-          "observation": "An increase in military activity or conflict-related incidents in the region would support the hypothesis of wider escalation in ongoing armed conflict.",
-          "verification_step": "Monitor and record any increase in military activity or conflict-related incidents in the region.",
+          "observation": "Warnings to partners and force reinforcement could indicate preparation for a wider escalation or localized action, depending on the context and timing of the warnings relative to any observed military activity in the region.",
+          "verification_step": "Monitor for any subsequent military activity or engagement in the region following the warnings.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "Evidence of targeted strikes or reinforcement of deterrence measures without a significant increase in regional military activity would support the hypothesis of deterrent reinforcement or localized strikes.",
-          "verification_step": "Monitor and record any targeted strikes or reinforcement of deterrence measures in the region.",
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "observation": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew. This incident could be part of a localized strike or a broader escalation, depending on the context and timing of the attack relative to any observed military activity in the region.",
+          "verification_step": "Monitor for any subsequent military activity or engagement in the region following the vessel attack.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:3a95598e68d814f8330026504892",
+          "observation": "RIPE RIS sampled BGP announcements: AS3263. This data could indicate changes in internet routing that may be related to military activity or preparation for a wider escalation or localized action, depending on the context and timing of the routing changes relative to any observed military activity in the region.",
+          "verification_step": "Monitor for any subsequent military activity or engagement in the region following the routing changes.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:6e3bc9c07f7438b980a52fd72900",
+          "observation": "RIPE RIS sampled BGP announcements: AS1756. This data could indicate changes in internet routing that may be related to military activity or preparation for a wider escalation or localized action, depending on the context and timing of the routing changes relative to any observed military activity in the region.",
+          "verification_step": "Monitor for any subsequent military activity or engagement in the region following the routing changes.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:214afd8c24cbfdc65630",
+          "observation": "RIPE RIS sampled BGP announcements: AS1756. This data could indicate changes in internet routing that may be related to military activity or preparation for a wider escalation or localized action, depending on the context and timing of the routing changes relative to any observed military activity in the region.",
+          "verification_step": "Monitor for any subsequent military activity or engagement in the region following the routing changes.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:6c80fc24f13612a7623f",
+          "observation": "RIPE RIS sampled BGP announcements: AS3263. This data could indicate changes in internet routing that may be related to military activity or preparation for a wider escalation or localized action, depending on the context and timing of the routing changes relative to any observed military activity in the region.",
+          "verification_step": "Monitor for any subsequent military activity or engagement in the region following the routing changes.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1072,6 +1336,48 @@
               "title": "Warnings to partners and force reinforcement",
               "provider": "AP",
               "first_observed_at": "2026-10-28"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:37706b1dc2139e9cf5d8",
+          "family_title": "IR · connectivity / anomaly",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country IR",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-24T08:44:33+00:00"
+            },
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country IR",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-24T08:44:33+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:1b8d523d1b0819128b1b",
+          "family_title": "adnoc / attack / confirms / crew",
+          "family_mechanism": "commercial_media, source_observation",
+          "source_health": "stale_or_unavailable",
+          "sources": [
+            {
+              "url": "https://www.adnoc.ae/media-center/adnoc-operational-updates",
+              "title": "ADNOC confirms November 17 Hormuz vessel attack with injured and missing crew",
+              "provider": "ADNOC",
+              "first_observed_at": "2026-11-18T10:32:02.090000+00:00"
+            },
+            {
+              "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSVJDU0ZXQlBweXJMRDlLT1lVY0NNT0VaamhlakYyaG0yaDQ0U0ZqMko5RlkwLWZpZkpQZDZzQkx6d2ZlUU5EdWJkWEViaUpxcDhnbmM4M0M0QmhaYjVEUFp4WEFkQ2VlNWNvcDhiQnhXbkFPVzhWTXh1dzQwang5RUlMRy1GTm1xdlBGWEtaRTdfQXR3dVVRcHNQeVhiUmp5MUtqLWlxS3pwcHA5eEF1MjFIS2s2TXpqVEg2MkZBU0x0TXRKNzBKNVZuTGpLWXh3RTlvV2JUd3pZbnRlOHRLeThFWFBBcmRjdjQtcGF3cVJYTWtqWTNjNi1hcWpnZTFuQzVVM0dLcjJtSGgt?oc=5",
+              "title": "[MARKET ANALYSIS] Oil prices remain afloat following last week's resurgence and with continued reports of vessels being hit in the Strait of Hormuz - Newsquawk",
+              "provider": "commercial",
+              "first_observed_at": "2026-12-21T16:57:19+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1272,8 +1578,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "3acd5b77e4bf31158071781fb7038e1b9cd0672c099a7fbc4ac782e435c9f36c",
-      "model_generated_at": "2026-12-27T06:13:21.013872Z",
+      "input_sha256": "f2a7d9a8f72f6b076de50842b13d5f14936de53c53bd66faad48eb42cd81f5ad",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
       "cache_status": "fresh_inference"
     },
     "taiwan": {
@@ -1281,51 +1587,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The first hypothesis suggests that there is a blockade, quarantine, or a major armed attack occurring in Taiwan.",
-          "discriminator": "An observable independent verification step would be to monitor and confirm the presence of a blockade or armed conflict in the region through satellite imagery or reports from neutral observers."
+          "meaning": "Taiwan is preparing for a potential blockade, quarantine, or major armed attack by exercising normal precautions.",
+          "discriminator": "Observe if there are any sudden changes in Taiwan's normal activities or if there are any official announcements regarding the blockade, quarantine, or armed attack."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The second hypothesis posits that there is persistent coercive activity in Taiwan without a decision to initiate a blockade.",
-          "discriminator": "An observable independent verification step would be to track and analyze the frequency and nature of coercive activities, such as incursions or other aggressive actions, without evidence of a blockade."
+          "meaning": "Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade.",
+          "discriminator": "Monitor for any signs of coercive activity such as unusual military movements, increased tensions with neighboring countries, or unusual diplomatic communications."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
+          "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
+          "observation": "Taiwan is exercising normal precautions, which could be a response to a potential blockade, quarantine, or major armed attack. Sudden changes in normal activities or official announcements could indicate the initiation of such measures.",
+          "verification_step": "Monitor Taiwan's official communications and activities for sudden changes or announcements related to a blockade, quarantine, or armed attack.",
+          "status": "unverified_source_title_lead"
+        },
+        {
           "evidence_key": "history:78d5020eeb43e1cf06c7",
-          "observation": "Taipower nationwide publicly reported current electricity load. This could be used to infer the level of economic activity and potential disruptions in Taiwan, which might be related to either hypothesis depending on the context of the electricity load changes observed over time.",
-          "verification_step": "Compare the electricity load data with known patterns of economic activity and disruptions to determine if there is a correlation with the hypothesized events.",
+          "observation": "Taipower's electricity load is publicly reported. Changes in electricity load could indicate increased activity or preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor Taipower's electricity load for sudden increases or unusual patterns that could indicate preparation for a blockade, quarantine, or armed attack.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
-          "observation": "Coast guard incursions increase. This could indicate coercive activity as suggested in the second hypothesis.",
-          "verification_step": "Monitor and document the frequency, duration, and nature of coast guard incursions to assess if they align with the pattern of coercive activity without a blockade.",
+          "observation": "Coast guard incursions are increasing. This could be a sign of preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden increase in coast guard incursions or unusual activities in Taiwan's coastal areas.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:3216f31140c56805b60a",
-          "observation": "RIPE RIS sampled BGP announcements: AS4134. This could be used to infer the level of cyber activity or disruptions in Taiwan's internet infrastructure, which might be related to either hypothesis depending on the context of the BGP announcements observed over time.",
-          "verification_step": "Analyze the BGP announcements for patterns that could indicate cyber disruptions or attacks, and compare them with known cyber activity patterns.",
+          "observation": "RIPE RIS sampled BGP announcements: AS4134. Changes in BGP announcements could indicate preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden changes in BGP announcements in Taiwan's network.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:cfd5d9903b4a281ffffa",
-          "observation": "RIPE RIS sampled BGP announcements: AS3717. Similar to the previous note, this could be used to infer the level of cyber activity or disruptions in Taiwan's internet infrastructure, which might be related to either hypothesis depending on the context of the BGP announcements observed over time.",
-          "verification_step": "Analyze the BGP announcements for patterns that could indicate cyber disruptions or attacks, and compare them with known cyber activity patterns.",
+          "observation": "RIPE RIS sampled BGP announcements: AS3717. Changes in BGP announcements could indicate preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden changes in BGP announcements in Taiwan's network.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:d0524209af1232ad029c",
-          "observation": "RIPE RIS sampled BGP announcements: AS3460. Similar to the previous notes, this could be used to infer the level of cyber activity or disruptions in Taiwan's internet infrastructure, which might be related to either hypothesis depending on the context of the BGP announcements observed over time.",
-          "verification_step": "Analyze the BGP announcements for patterns that could indicate cyber disruptions or attacks, and compare them with known cyber activity patterns.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:df1ecd89dff714b2c447",
-          "observation": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h). This could indicate a lack of public discourse or reporting on the situation, which might be related to either hypothesis depending on the context of the observed silence.",
-          "verification_step": "Monitor and compare the frequency and nature of Wiki edits related to Taiwan Strait over time to assess if there is a correlation with the hypothesized events.",
+          "observation": "RIPE RIS sampled BGP announcements: AS3460. Changes in BGP announcements could indicate preparation for a blockade, quarantine, or armed attack.",
+          "verification_step": "Monitor for any sudden changes in BGP announcements in Taiwan's network.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1439,36 +1745,6 @@
               "title": "Taipower nationwide publicly reported current electricity load",
               "provider": "tw_power",
               "first_observed_at": "2026-12-26T10:19:12+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:8300fbdf4981d0705b5c",
-          "family_title": "Voidly Censorship Index: China (CN) score 53/100 (high; WhatsApp, Web Access, Tor, Telegram, Signal)",
-          "family_mechanism": "information_controls",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://voidly.ai/censorship-index#CN",
-              "title": "Voidly Censorship Index: China (CN) score 53/100 (high; WhatsApp, Web Access, Tor, Telegram, Signal)",
-              "provider": "voidly_censorship",
-              "first_observed_at": "2026-12-26T01:21:39+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "family:9462f9cf76f050c3e059",
-          "family_title": "Taipower nationwide publicly reported current electricity load",
-          "family_mechanism": "grid_load",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
-              "title": "Taipower nationwide publicly reported current electricity load",
-              "provider": "tw_power",
-              "first_observed_at": "2026-12-26T01:21:39+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1594,6 +1870,36 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:fb1dcbce2c117849f3f3672e633d",
+          "family_title": "Taiwan invasion by June 30, 2027",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://polymarket.com/event/will-china-invade-taiwan-by-june-30-2027",
+              "title": "Taiwan invasion by June 30, 2027",
+              "provider": "polymarket",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
+          "family_title": "Taiwan - Level 1: Exercise Normal Precautions",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.twn.html",
+              "title": "Taiwan - Level 1: Exercise Normal Precautions",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "history:df1ecd89dff714b2c447",
           "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
@@ -1699,8 +2005,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "63d17b6f7d48b3dfc15a14461c49d68bdd09fafbbb0972877cb3bb0aa8b35724",
-      "model_generated_at": "2026-12-27T06:13:21.013872Z",
+      "input_sha256": "961b2897a1837d7a61438f02ac26589b744636710de3ba1963c03db7611213f4",
+      "model_generated_at": "2026-12-27T13:26:16.797294Z",
       "cache_status": "fresh_inference"
     },
     "korea": {
@@ -1709,7 +2015,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "ceea8763010179780864efdbe245901244d0e92c9ed6e512c532c0a5b4845821",
+      "input_sha256": "d5c453c03ab1c0d96f85435427509723f416625e14b477e04514925911804331",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -1727,7 +2033,7 @@
   "summary": {
     "cases": 10,
     "reused": 0,
-    "new_provisional": 6,
-    "failed": 4
+    "new_provisional": 7,
+    "failed": 3
   }
 }
