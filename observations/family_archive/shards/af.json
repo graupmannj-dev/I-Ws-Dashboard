@@ -83,6 +83,46 @@
         }
       }
     },
+    "af0613af3684d95b86c1e6edb3f1257a251d595eb97855f69a04582f0f0c46f9": {
+      "information_root": "coops:8724580:20261227T1942Z",
+      "members": {
+        "beh:bf5044e51c338533cacfb303a19c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T19:42:00Z",
+          "first_observed_at": "2026-12-27T19:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:bf5044e51c338533cacfb303a19c",
+          "information_root": "coops:8724580:20261227T1942Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-27T19:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.387
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
     "af09a788e7e1b5d13f2e90ec833e5dc0ca2c1618463122e32d753399cf35a62b": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101db:faa_special_use_airspace:W-102H:665:entered:2026-12-24T18:19:28",
       "members": {
@@ -308,6 +348,53 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5a6ae1079ff562eb5ce0e63b076d688829ebaea1.001.1",
           "title": "Flood Warning - Seminole, FL"
+        }
+      }
+    },
+    "af177868d6b54f20a4c4bf34c2afcee7216cce4784b4d3f773df30a820ba1fbc": {
+      "information_root": "cbp_wait:cbp_wait:240104:2026-12-27:12:49:41",
+      "members": {
+        "beh:eeeb1e954ececf7f12caeacdbee4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T19:55:41+00:00",
+          "geography_key": "us-border-port:240104",
+          "geography_label": "YSLETA",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:eeeb1e954ececf7f12caeacdbee4",
+          "information_root": "cbp_wait:cbp_wait:240104:2026-12-27:12:49:41",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "12:49:41",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — YSLETA"
         }
       }
     },

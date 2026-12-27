@@ -121,6 +121,39 @@
         }
       }
     },
+    "aa09d30ab0c758fd716e3bcc847eb79d2a6d20bac7caa1e29dab8af020c1ca02": {
+      "information_root": "nws:b62a6d7798d23914bb503f63",
+      "members": {
+        "beh:79cc0c2e564dc0b29e0b751bb988": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-27T14:28:00Z",
+          "first_observed_at": "2026-12-27T14:28:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:79cc0c2e564dc0b29e0b751bb988",
+          "information_root": "nws:b62a6d7798d23914bb503f63",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-27T14:28:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3ca5ee4980668f179616a51b079283b70b28c76.002.1",
+          "title": "Flood Warning - Holmes, FL; Washington, FL"
+        }
+      }
+    },
     "aa12f2a1d6211446dc6b4ac0bd3ed1e6d58a6fe9f4f3e53d41eabacbeb8b63a9": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-104C:670:entered:2026-12-24T14:04:26",
       "members": {
@@ -3667,6 +3700,53 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c5ecb8336c60b4a35d6f2398eabe3c059199f10.001.1",
           "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
+    "aafd664102a86ed14b84d6cebf6dd903e438dc109fc8b11e63f70e1547889b45": {
+      "information_root": "cbp_wait:cbp_wait:380301:2026-12-27:14:49:41",
+      "members": {
+        "beh:efeee5ef988d7d2f217bc0189d0b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T19:55:41+00:00",
+          "geography_key": "us-border-port:380301",
+          "geography_label": "Sault Ste. Marie",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:efeee5ef988d7d2f217bc0189d0b",
+          "information_root": "cbp_wait:cbp_wait:380301:2026-12-27:14:49:41",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 4:00 pm EST",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "14:49:41",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
         }
       }
     }

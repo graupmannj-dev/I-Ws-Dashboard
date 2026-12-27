@@ -4153,6 +4153,52 @@
         }
       }
     },
+    "77e2285d1941a4d5efeefe219d47eb2ac721f53c3505afbead7982ef64ebb0d7": {
+      "information_root": "ris_bgp:ris_bgp:AS9333:20261227T17",
+      "members": {
+        "beh:de5d17ce51b9efdb6ed9cd011281": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T19:55:41+00:00",
+          "geography_key": "asn:9333",
+          "geography_label": "AS9333",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:de5d17ce51b9efdb6ed9cd011281",
+          "information_root": "ris_bgp:ris_bgp:AS9333:20261227T17",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-27T17:00:00Z",
+            "target_asn": "AS9333",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9333&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9333"
+        }
+      }
+    },
     "77e3815c73fe1ade90c4cf0633e5b4d44e88bff969ba1d096ecaaef9bc6785e5": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c85d:113833-2026",
       "members": {
@@ -4385,6 +4431,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-21T19%3A07%3A29&updatedTo=2026-12-23T19%3A07%3A29",
           "title": "Independent Fostering Agencies (call off) · Hampshire County Council"
+        }
+      }
+    },
+    "77fd95a2d902caf2b2f802dac11583cc3cb281335865ce828e9ad98c4df9f5e3": {
+      "information_root": "wiki_edits:wiki_edits:fr:20261227T19",
+      "members": {
+        "beh:316069f567b5172754d185c9d0d3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-27T19:52:24Z",
+          "first_observed_at": "2026-12-27T19:52:24+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:316069f567b5172754d185c9d0d3",
+          "information_root": "wiki_edits:wiki_edits:fr:20261227T19",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-27T19:52:24Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 382,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "Moteur DV/DLD PSA / Ford"
+              },
+              {
+                "count": 8,
+                "title": "Fraxinet"
+              },
+              {
+                "count": 6,
+                "title": "Ann M. Martin"
+              },
+              {
+                "count": 6,
+                "title": "Histoire culturelle de la nudité"
+              },
+              {
+                "count": 6,
+                "title": "Laure Morali"
+              },
+              {
+                "count": 6,
+                "title": "Servantes de l'Immaculée Conception de Silésie"
+              },
+              {
+                "count": 5,
+                "title": "Déclaration de Corfou"
+              },
+              {
+                "count": 5,
+                "title": "Man (Côte d'Ivoire)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
         }
       }
     }

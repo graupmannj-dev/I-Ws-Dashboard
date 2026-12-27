@@ -1066,6 +1066,50 @@
         }
       }
     },
+    "995db7653c9c5e4889c1a4c94984a8aa40aa962fb06b3a35c01a4642b7833249": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01003d:faa_special_use_airspace:TIGER SOUTH MOA:271:entered:2026-12-27T19:20:49",
+      "members": {
+        "beh:abf29af864b865d8bdbdcaa1063a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T19:52:24Z",
+          "first_observed_at": "2026-12-27T19:55:41+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:tiger south moa:271",
+          "geography_label": "TIGER SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:abf29af864b865d8bdbdcaa1063a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01003d:faa_special_use_airspace:TIGER SOUTH MOA:271:entered:2026-12-27T19:20:49",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T19:52:24Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "TIGER SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SUBNC",
+            "icao24": "01003d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: SUBNC in TIGER SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
     "9960cbd4f9c1667b20129b4d9d0c300dace86e404983ecae95af98f67602e454": {
       "information_root": "cbp_wait:cbp_wait:240204:2026-12-08:11:39:03",
       "members": {
@@ -2962,6 +3006,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T02%3A19%3A12&updatedTo=2026-11-24T02%3A19%3A12",
           "title": "Merthyr Housing Maintenance Contract (Individual Job Value up to £5,000) [10] · Merthyr Tydfil Housing Association"
+        }
+      }
+    },
+    "99bb2dd7e52f42593e195685562457d26ed3a0080c4a5ddebc0736443f656e61": {
+      "information_root": "cbp_wait:cbp_wait:090104:2026-12-27:14:49:41",
+      "members": {
+        "beh:b34e582a0504a2a4f3ec5a009f08": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T19:55:41+00:00",
+          "geography_key": "us-border-port:090104",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b34e582a0504a2a4f3ec5a009f08",
+          "information_root": "cbp_wait:cbp_wait:090104:2026-12-27:14:49:41",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 2:37 pm EST",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "14:49:41",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 1
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
         }
       }
     },
