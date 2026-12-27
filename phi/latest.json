@@ -1,20 +1,209 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-27T14:55:00.035714Z",
-  "source_build_generated_at": "2026-12-27T14:43:46+00:00",
+  "generated_at": "2026-12-27T19:13:55.194639Z",
+  "source_build_generated_at": "2026-12-27T19:03:35+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "Independent verification step: Satellite imagery analysis to confirm troop movements and clashes near the Ethiopia-Eritrea border."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "Independent verification step: Cross-referencing Tigrayan Peace Force (TPF) official statements with Ethiopian federal forces' reported activities."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "observation": "Eritrea - Level 2: Exercise Increased Caution",
+          "verification_step": "Monitor Eritrean official communications for changes in diplomatic stance or increased caution.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "observation": "Ethiopia - Level 3: Reconsider Travel",
+          "verification_step": "Track travel advisories and public sentiment in Ethiopia regarding border security.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "observation": "Direct border clashes alleged",
+          "verification_step": "Seek out corroborating reports from multiple independent sources regarding direct border clashes.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 2,
+      "format_retry_succeeded": true,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:5661a97eedb7239f573adeaedb98",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "internet_reachability",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T08:46:15Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "family_title": "Ethiopia",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
+              "title": "Ethiopia",
+              "provider": "official",
+              "first_observed_at": "2026-11-23T23:55:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country ER",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country ER",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T08:46:15Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "908e0eb64c683ba2962adf8e0624f466efbdf504af1655b9580d552b203dd5fb",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-27T19:04:40.626017Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "provisional_complete",
@@ -22,26 +211,26 @@
         {
           "hypothesis_index": 0,
           "meaning": "The ongoing fighting in northern Ethiopia and high tensions with Eritrea suggest a possibility of spillover and interstate escalation.",
-          "discriminator": "Monitor for sudden changes in flight schedules or cancellations in Ethiopia and Eritrea."
+          "discriminator": "Monitor for sudden changes in flight schedules or new reports of conflict spreading to neighboring countries."
         },
         {
           "hypothesis_index": 1,
           "meaning": "The situation may involve diplomatic retaliation and information campaigns amidst internal conflicts, rather than a decision for interstate war.",
-          "discriminator": "Investigate for any new diplomatic statements or information campaigns targeting Ethiopia or Eritrea."
+          "discriminator": "Look for evidence of diplomatic communications or public statements that indicate a response to internal conflict rather than an escalation to interstate conflict."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
-          "observation": "There is ongoing fighting between Ethiopian federal government forces and forces opposed to the federal government in northern Ethiopia. Tensions between Eritrea and Ethiopia are high and the security situation may change with little notice.",
-          "verification_step": "Monitor for sudden changes in flight schedules or cancellations in Ethiopia and Eritrea.",
+          "observation": "There is ongoing fighting between Ethiopian federal government forces and forces opposed to the federal government in northern Ethiopia.",
+          "verification_step": "Monitor for sudden changes in flight schedules or new reports of conflict spreading to neighboring countries.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:126e71c214b5b73731b76651a60b",
-          "observation": "Sudan - Level 4: Do Not Travel",
-          "verification_step": "Investigate for any new diplomatic statements or information campaigns targeting Ethiopia or Eritrea.",
+          "observation": "Sudan - Level 4: Do Not Travel.",
+          "verification_step": "Look for evidence of diplomatic communications or public statements that indicate a response to internal conflict rather than an escalation to interstate conflict.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -161,18 +350,282 @@
         }
       ],
       "input_sha256": "7c9268857df693e8fc81edef810d9269a6d6b3c6bf089909cd1dcee3984d5728",
-      "model_generated_at": "2026-12-27T14:45:03.614313Z",
+      "model_generated_at": "2026-12-27T19:04:40.626017Z",
       "cache_status": "fresh_inference"
     },
     "afpak": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "The FCDO's travel advisories against all travel within 10 miles of the Pakistan-Afghanistan border suggest a heightened security concern, possibly due to an ongoing conflict or insurgency activities.",
+          "discriminator": "An observable independent verification step would be to monitor the actual travel advisories issued by FCDO over time to see if there is a consistent pattern of advisories against travel near the border, which would support the hypothesis of an ongoing conflict."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "The FCDO's travel advisories against all but essential travel within 5 miles of the Pakistan-India border, with exceptions for specific routes, indicate a targeted security concern that may not escalate into a full-scale conventional interstate war.",
+          "discriminator": "An observable independent verification step would be to track the frequency and nature of cross-border incidents between Pakistan and India, particularly around the Grand Trunk highway and the Kartarpur Corridor, to determine if the advisories are a response to specific incidents rather than a general escalation."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
+          "observation": "Travel advisories issued by FCDO against travel to Afghanistan, indicating a protective notice for travelers, which could be related to the hypotheses regarding cross-border conflict or counterinsurgency actions.",
+          "verification_step": "Review FCDO's travel advisories for Afghanistan to see if there is a correlation with the hypotheses regarding cross-border conflict or counterinsurgency actions.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:00dba2ee2f23a7778c4c",
+          "observation": "Reports of GPS interference affecting flights in the Afghanistan-Pakistan border corridor, which could be indicative of security measures or conflict-related disruptions.",
+          "verification_step": "Analyze flight data for GPS interference in the Afghanistan-Pakistan border corridor to assess if there is a correlation with the hypotheses regarding cross-border conflict or counterinsurgency actions.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:57a903f8237eb5a04a58",
+          "observation": "Data showing a significant percentage of flights affected by GPS interference in the Afghanistan-Pakistan border corridor, which may reflect security concerns or conflict-related disruptions.",
+          "verification_step": "Examine the percentage of flights affected by GPS interference in the Afghanistan-Pakistan border corridor to determine if there is a correlation with the hypotheses regarding cross-border conflict or counterinsurgency actions.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "601b8a2a05311cdf360dc035fad15f4412972e533676a89e17c7bd40d825c068",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
+          "family_title": "Border mortar and drone strike accusations",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
+              "title": "Border mortar and drone strike accusations",
+              "provider": "CFR Global Conflict Tracker",
+              "first_observed_at": "2026-10-29"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:ad91751fcec87bbd7b0bea0d",
+          "family_title": "Emergency rule in Khyber Pakhtunkhwa",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
+              "title": "Emergency rule in Khyber Pakhtunkhwa",
+              "provider": "CFR Global Conflict Tracker",
+              "first_observed_at": "2026-10-11"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:55c582e4261504438d29d5fd7ee0",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 8.0% of flights affected (61 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-26",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 8.0% of flights affected (61 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-27T06:01:50Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:87116a504564655c99b05516b10d",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 9.2% of flights affected (67 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-25",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 9.2% of flights affected (67 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-26T01:21:39Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
+          "family_title": "Afghanistan - Level 4: Do Not Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
+              "title": "Afghanistan - Level 4: Do Not Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3ef0335aa391a59c3ad47c1f55f9",
+          "family_title": "Pakistan",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/pakistan",
+              "title": "Pakistan",
+              "provider": "official",
+              "first_observed_at": "2026-11-18T20:34:35Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f484cbeac74a33ff4c3f2c3b25ac",
+          "family_title": "Pakistan - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
+              "title": "Pakistan - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:8dac0c20f7019011b3e8",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 8.0% of flights affected (61 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-26",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 8.0% of flights affected (61 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-27T06:01:50Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:d56a9ee1d37413f4b9e4",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 9.2% of flights affected (67 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-25",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 9.2% of flights affected (67 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-26T01:21:39Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:00dba2ee2f23a7778c4c",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 6.8% of flights affected (57 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-24",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 6.8% of flights affected (57 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-25T01:29:16Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:57a903f8237eb5a04a58",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.8% of flights affected (52 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-23",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.8% of flights affected (52 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-24T01:37:31Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:a9c33bad58177e808c10",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 6.7% of flights affected (47 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-22",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 6.7% of flights affected (47 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-23T10:28:03Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country AF",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-22T08:46:15Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:f316d041452194e6f102",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.5% of flights affected (57 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-21",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.5% of flights affected (57 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-22T02:48:04Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:07cc5ec652b86d44e4f9",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.0% of flights affected (53 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-20",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.0% of flights affected (53 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-21T10:54:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "1bee38a296cc5c98b9ee4bb15a72e547cc23ea842ea32eb0042c127b99679eab",
+      "model_generated_at": "2026-12-27T19:04:40.626017Z",
+      "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -333,7 +786,7 @@
     },
     "thailand_cambodia": {
       "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
+      "error_code": "invalid_evidence_key",
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
@@ -346,27 +799,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Major conventional or limited hybrid escalation",
-          "discriminator": "NATO finds no imminent conventional threat"
+          "meaning": "Major conventional or limited hybrid escalation refers to a significant increase in hostile activities, possibly involving conventional military forces or limited hybrid warfare tactics, which could escalate tensions between NATO and Russia.",
+          "discriminator": "A sudden increase in hostile rhetoric or military exercises near NATO borders could indicate escalation. Independent verification: Monitor for sudden increases in hostile rhetoric or military exercises near NATO borders."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Defensive precautions may deter or prevent incidents; suspicious observations can be innocuous.",
-          "discriminator": "Poland - Level 1: Exercise Normal Precautions"
+          "meaning": "Defensive precautions may deter or prevent incidents; suspicious observations can be innocuous refers to the idea that nations may take defensive measures to deter potential threats, and not all suspicious activities are indicative of hostile intentions.",
+          "discriminator": "A sudden increase in defensive measures or military exercises near NATO borders could indicate defensive precautions. Independent verification: Monitor for sudden increases in defensive measures or military exercises near NATO borders."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:087124e2a731652ec6bcfa21",
-          "observation": "NATO's diplomatic statement indicating no imminent conventional threat can be independently verified through NATO's official communications channels or public statements regarding their assessment of the situation in the region. This would help distinguish between a genuine conventional threat and a situation where def",
-          "verification_step": "Review NATO's official communications channels or public statements regarding their assessment of the situation in the region.",
+          "observation": "NATO finds no imminent conventional threat. This suggests that NATO does not currently perceive a significant conventional threat from Russia, which could indicate that defensive precautions are working or that Russia is not escalating militarily in a conventional sense.",
+          "verification_step": "Monitor NATO's public statements and intelligence assessments for changes in their perception of the threat level.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:e7078875412062856418d2fa",
+          "observation": "Polish sabotage/provocation warning. This could indicate that Poland perceives a potential threat from Russia, possibly related to hybrid warfare tactics, which could be a sign of escalation or defensive measures.",
+          "verification_step": "Monitor for any increase in hostile rhetoric or military exercises near Polish borders.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:9b9b732e9f1e4d9a1e51095d88aa",
-          "observation": "Poland's protective notice indicating they are exercising normal precautions can be independently verified through Poland's official communications channels or public statements regarding their security measures. This would help distinguish between a genuine conventional threat and a situation where defensive precautio",
-          "verification_step": "Review Poland's official communications channels or public statements regarding their security measures.",
+          "observation": "Poland - Level 1: Exercise Normal Precautions. This suggests that Poland is taking defensive measures, which could be a response to perceived threats or a precautionary measure.",
+          "verification_step": "Monitor for any increase in defensive measures or military exercises near Polish borders.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:a45b1bbdb996b537eb61b7e70e0b",
+          "observation": "Latvia - Level 1: Exercise Normal Precautions. This suggests that Latvia is taking defensive measures, which could be a response to perceived threats or a precautionary measure.",
+          "verification_step": "Monitor for any increase in defensive measures or military exercises near Latvian borders.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:cb73ff1bcb0892283f406e02b8f6",
+          "observation": "Finland - Level 1: Exercise Normal Precautions. This suggests that Finland is taking defensive measures, which could be a response to perceived threats or a precautionary measure.",
+          "verification_step": "Monitor for any increase in defensive measures or military exercises near Finnish borders.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:d8787ea55ac795e88cd132cf32d1",
+          "observation": "Estonia - Level 1: Exercise Normal Precautions. This suggests that Estonia is taking defensive measures, which could be a response to perceived threats or a precautionary measure.",
+          "verification_step": "Monitor for any increase in defensive measures or military exercises near Estonian borders.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -440,7 +917,7 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:09e4d32e6ad7699e4b273d52e0ff",
+          "evidence_key": "beh:8f86275b519328352a89e45903c4",
           "family_title": "IODA detected connectivity anomaly: country DE",
           "family_mechanism": "internet_reachability",
           "source_health": "current",
@@ -449,7 +926,7 @@
               "url": "https://ioda.inetintel.cc.gatech.edu/",
               "title": "IODA detected connectivity anomaly: country DE",
               "provider": "ioda",
-              "first_observed_at": "2026-12-27T09:23:45Z"
+              "first_observed_at": "2026-12-27T16:35:58Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -725,9 +1202,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "ab0c2eb78310479fccb49d79c824562b929a4cadccb642f53c64e8e6d36d6104",
-      "model_generated_at": "2026-12-27T13:46:44.244236Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "5b2290bcbb53d8885d065652889512d40418317ae5d71a304b9d93e86e8a27ec",
+      "model_generated_at": "2026-12-27T19:04:40.626017Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -1684,8 +2161,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 5,
-    "new_provisional": 1,
-    "failed": 4
+    "reused": 4,
+    "new_provisional": 4,
+    "failed": 2
   }
 }
