@@ -1005,6 +1005,53 @@
         }
       }
     },
+    "2d3547f09caa07ec25e6c5780a945c42c2c0534bf82f7977bbda6d24806d8df8": {
+      "information_root": "cbp_wait:cbp_wait:260201:2026-12-27:06:30:12",
+      "members": {
+        "beh:76c6cb0a48685ce9ca086bc62a5e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T13:40:00+00:00",
+          "geography_key": "us-border-port:260201",
+          "geography_label": "Lukeville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:76c6cb0a48685ce9ca086bc62a5e",
+          "information_root": "cbp_wait:cbp_wait:260201:2026-12-27:06:30:12",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "06:30:12",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Lukeville"
+        }
+      }
+    },
     "2d3b02ead1520836c1d64aec2b5630a7175d7b0f0513acecda861f7b25531adc": {
       "information_root": "coops:8724580:20261214T0100Z",
       "members": {
@@ -1042,6 +1089,44 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "2d3cfff50d11eed57a14b779d203730eed2c6646ab0d3f0a72bb9f53f59bc843": {
+      "information_root": "usgs:us7000u8tp",
+      "members": {
+        "beh:fa2c0a03ec276065492db150dc10": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T12:29:03Z",
+          "first_observed_at": "2026-12-27T12:29:03+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:fa2c0a03ec276065492db150dc10",
+          "information_root": "usgs:us7000u8tp",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-27T13:33:58Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.9
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8tp",
+          "title": "M 4.9 - 47 km NNE of Chamba, India"
         }
       }
     },
