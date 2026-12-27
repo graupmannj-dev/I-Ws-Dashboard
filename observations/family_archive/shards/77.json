@@ -3538,6 +3538,50 @@
         }
       }
     },
+    "77be6d08de20cd8f4a331ca34f6c9b383b030f5fa4c987c4f1034f87a79aa4a3": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-105A:671:entered:2026-12-27T01:27:23",
+      "members": {
+        "beh:df28950fedc53e58eb4767cf175a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:58:36Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:df28950fedc53e58eb4767cf175a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-105A:671:entered:2026-12-27T01:27:23",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T05:58:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM201N in W-105A (Special use airspace)"
+        }
+      }
+    },
     "77c03f13755ad254ffa789b1925bdfd080f9489184d089a2f0134f33bf396747": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d729:120551-2026",
       "members": {
@@ -4067,6 +4111,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-19T21%3A09%3A29&updatedTo=2026-12-21T21%3A09%3A29",
           "title": "UKRI-7612 Dimensions Software · UK Research & Innovation (UKRI)"
+        }
+      }
+    },
+    "77e127bec35b28a3006f56c71dee17f548625ab480599c93e64538371492ba27": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:03decc889d3bbad54cff97f2e7d4",
+      "members": {
+        "beh:e13972ba3f5d3e6acc5432b7d5af": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T03:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e13972ba3f5d3e6acc5432b7d5af",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:03decc889d3bbad54cff97f2e7d4",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-27T03:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CRU20261227002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Riau"
         }
       }
     },

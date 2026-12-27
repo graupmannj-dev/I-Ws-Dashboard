@@ -438,6 +438,45 @@
         }
       }
     },
+    "f81fcd96140771880e4647e685a8bb3040257348e8e9a939a0c2e6ae31be9efe": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:56806a1bb04974ffc5e5b5aa2479",
+      "members": {
+        "beh:92ee88af5606b5297f849d47f8f3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T04:40:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:92ee88af5606b5297f849d47f8f3",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:56806a1bb04974ffc5e5b5aa2479",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-27T04:40:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJT20261227002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Jawa Timur"
+        }
+      }
+    },
     "f8207d777e4263ea11b2a1db06574399470ddcc80e59702d7651f018492ab92d": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d72f:120563-2026",
       "members": {
@@ -3599,6 +3638,50 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM211B in TUPPER WEST MOA (Special use airspace)"
+        }
+      }
+    },
+    "f8e4cd65c58b9c8c981526dadd3a0ac866c8aee0a93123f9fb4cfd58db2de2b5": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:R-2910E:416:entered:2026-12-27T01:42:33",
+      "members": {
+        "beh:0a9632bd6eb0ea82f60dd155dd17": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:58:36Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2910e:416",
+          "geography_label": "R-2910E",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0a9632bd6eb0ea82f60dd155dd17",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:R-2910E:416:entered:2026-12-27T01:42:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T05:58:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2910E",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ETA43",
+            "icao24": "010042",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ETA43 in R-2910E (Special use airspace)"
         }
       }
     },

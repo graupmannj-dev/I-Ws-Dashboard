@@ -1071,6 +1071,50 @@
         }
       }
     },
+    "2b69c61b392fb9038c7924a9619c75fc5f85ac0b2a178351f7081f7b3c5c000f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-105A:671:exited:2026-12-26T22:27:37",
+      "members": {
+        "beh:c77bf522bd7a2f9bda2e9834d780": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:58:36Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c77bf522bd7a2f9bda2e9834d780",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020123:faa_special_use_airspace:W-105A:671:exited:2026-12-26T22:27:37",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T05:58:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "020123",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM219W in W-105A (Special use airspace)"
+        }
+      }
+    },
     "2b69dea26b9fa85b55817822b20683d69435fb7f59266f8ddfe0dc0e3d7cb230": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-104B:669:entered:2026-12-09T21:36:14",
       "members": {
@@ -1456,6 +1500,51 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
+    "2b7f27f849878e9b7686ba2215474de2dd8b88e6ddd8ef7d865aa2d83758f455": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8108bffffffffff:2026-12-26",
+      "members": {
+        "beh:bcc1383ef7de2a3dc8cdd2d97841": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T23:59:00Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "h3res1:8108bffffffffff",
+          "geography_label": "Sweden (60.2, 18.3)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:bcc1383ef7de2a3dc8cdd2d97841",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8108bffffffffff:2026-12-26",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-26T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 8,
+            "bad_aircraft": 120,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "sweden",
+            "h3_res1": "8108bffffffffff",
+            "jam_hexes": 8,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-26",
+            "total_aircraft": 467,
+            "unit": "percent",
+            "value": 25.7
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=60.19&lon=18.26&z=5&date=2026-12-26",
+          "title": "Sweden (60.2, 18.3): GPS interference — 25.7% of flights affected (8 areas)"
         }
       }
     },

@@ -2097,6 +2097,50 @@
         }
       }
     },
+    "73bbcb9f5acf4cbc6ec229214b8f8549f81e124d42c23f9b1467735b69e112e6": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:STEELHEAD LOW NORTH MOA:1526:traversed_between_samples:2026-12-27T04:17:28",
+      "members": {
+        "beh:240da03e507a47fc1f6a3e2860f9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:58:36Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:steelhead low north moa:1526",
+          "geography_label": "STEELHEAD LOW NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:240da03e507a47fc1f6a3e2860f9",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:STEELHEAD LOW NORTH MOA:1526:traversed_between_samples:2026-12-27T04:17:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T05:58:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "STEELHEAD LOW NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010283",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in STEELHEAD LOW NORTH MOA (Special use airspace)"
+        }
+      }
+    },
     "73bf58e3afacd64cb249b2a04af5eb873d82f9ce0fd87fdd569fb508d41d594a": {
       "information_root": "ioda:85126250e3b3c969f10c9bc0",
       "members": {
@@ -2499,6 +2543,45 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.afec529b68e3e66383d3c4f2a93fce98e1e8bb2d.001.1",
           "title": "High Surf Advisory - Mobile Coastal; Baldwin Coastal; Escambia Coastal; Santa Rosa Coastal; Okaloosa Coastal"
+        }
+      }
+    },
+    "73d9f0ceb6005b806f95011795fca0f87840126e9abdade9228ac28f09ddc792": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:dc473e2f3ccf2623601cd89e35ad",
+      "members": {
+        "beh:0b1144d5dd59e1b04a5756e5b36a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T02:37:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0b1144d5dd59e1b04a5756e5b36a",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:dc473e2f3ccf2623601cd89e35ad",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-27T02:37:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSR20261227001_alert.xml",
+          "title": "Thunderstorm This Morning in Sulawesi Utara"
         }
       }
     },

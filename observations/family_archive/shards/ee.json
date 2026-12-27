@@ -1871,6 +1871,50 @@
         }
       }
     },
+    "ee8474b21a9c1be8bd9b251370f5b69a03d2a36777ec2df77c777ac1dffd8658": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:R-2907A:410:traversed_between_samples:2026-12-27T01:47:38",
+      "members": {
+        "beh:7f81857f00bdb3282ea630bf2e76": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:58:36Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2907a:410",
+          "geography_label": "R-2907A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:7f81857f00bdb3282ea630bf2e76",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:R-2907A:410:traversed_between_samples:2026-12-27T01:47:38",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T05:58:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2907A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ETA43",
+            "icao24": "010042",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: ETA43 in R-2907A (Special use airspace)"
+        }
+      }
+    },
     "ee8c8bdb0f9f537ba7da014e66c553542504608a45a33cd2934f4fe5cf443584": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:678284dc93e69b2fa979175303ee",
       "members": {
@@ -3153,6 +3197,46 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Ysleta"
+        }
+      }
+    },
+    "eef269681152ce0187a58317277422a8209c2c0eb7fa6919c978d380450e6a22": {
+      "information_root": "bmkg_quake:bmkg_quake:a5fc7308c6ff7141e47b04cde366",
+      "members": {
+        "beh:e753840dc5d7a330e15d7d3cd1b7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_quake",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T04:03:09Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_earthquake_epicenter",
+          "id": "beh:e753840dc5d7a330e15d7d3cd1b7",
+          "information_root": "bmkg_quake:bmkg_quake:a5fc7308c6ff7141e47b04cde366",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_quake",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_seismic_reporting_may_represent_same_usgs_event",
+          "source_family": "environmental_context",
+          "source_kind": "national_seismic_measurement_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "depth_km": 10.0,
+            "name": "earthquake_magnitude",
+            "possible_same_physical_event_as_usgs": true,
+            "unit": "source_reported_magnitude",
+            "value": 5.2
+          },
+          "source_scope": "Indonesia BMKG 15 latest magnitude-5+ earthquakes; not global; same physical events may appear in USGS",
+          "source_updated_at": null,
+          "source_url": "https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json",
+          "title": "BMKG earthquake M5.2 · 17 km TimurLaut BURU-MALUKU"
         }
       }
     },

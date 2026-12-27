@@ -574,6 +574,81 @@
         }
       }
     },
+    "cd2f93615cdfa638f9b08d19208e5ef49ad5b1828b9080e036d6db377343d869": {
+      "information_root": "wiki_edits:wiki_edits:id:20261227T05",
+      "members": {
+        "beh:54501fb294453c57b319c15fb76c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-27T05:57:49Z",
+          "first_observed_at": "2026-12-27T05:57:49+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:54501fb294453c57b319c15fb76c",
+          "information_root": "wiki_edits:wiki_edits:id:20261227T05",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-27T05:57:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 290,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 14,
+                "title": "Cathleen Nixie"
+              },
+              {
+                "count": 10,
+                "title": "Politeknik Kesehatan Kementerian Kesehatan Malang"
+              },
+              {
+                "count": 9,
+                "title": "Dondy Tan"
+              },
+              {
+                "count": 9,
+                "title": "PLTU Tarahan"
+              },
+              {
+                "count": 7,
+                "title": "A2o soul"
+              },
+              {
+                "count": 6,
+                "title": "Andi Matja Amirullah"
+              },
+              {
+                "count": 6,
+                "title": "Greesella Adhalia"
+              },
+              {
+                "count": 5,
+                "title": "Gunung Cingaleng"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 413
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
+        }
+      }
+    },
     "cd3044da6b9011bc27bd825c6e47e285c4a416d0efee75a04e0ad83bed6e84cf": {
       "information_root": "cbp_wait:cbp_wait:070401:2026-12-12:13:32:04",
       "members": {
@@ -2058,6 +2133,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Progreso / Donna International Bridge"
+        }
+      }
+    },
+    "cdab051c129ebcd228325ab87b265f9bdfa766de99382109cbd5a5167f8953f9": {
+      "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-26",
+      "members": {
+        "beh:55c582e4261504438d29d5fd7ee0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T23:59:00Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "corridor:afpak_border",
+          "geography_label": "Afghanistan-Pakistan border corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:55c582e4261504438d29d5fd7ee0",
+          "information_root": "gpsjam:gpsjam:corridor:afpak_border:2026-12-26",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-26T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 198,
+            "bad_aircraft": 857,
+            "baseline_status": "not_calibrated",
+            "case_id": "afpak",
+            "corridor_id": "afpak_border",
+            "jam_hexes": 61,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-26",
+            "total_aircraft": 10763,
+            "unit": "percent",
+            "value": 7.96
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-26",
+          "title": "Afghanistan-Pakistan border corridor: GPS interference — 8.0% of flights affected (61 areas)"
         }
       }
     },

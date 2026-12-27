@@ -38,6 +38,50 @@
         }
       }
     },
+    "5702d364c11f02d1ffee5bd00646141e520d6c7c38a61e99925ea770084bcdba": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:LAKE PLACID WEST MOA:167:entered:2026-12-27T01:27:23",
+      "members": {
+        "beh:d4ec58d93dca1bf83c828bd36423": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:58:36Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:lake placid west moa:167",
+          "geography_label": "LAKE PLACID WEST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d4ec58d93dca1bf83c828bd36423",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:LAKE PLACID WEST MOA:167:entered:2026-12-27T01:27:23",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-27T05:58:36Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "LAKE PLACID WEST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "ETA43",
+            "icao24": "010042",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: ETA43 in LAKE PLACID WEST MOA (Special use airspace)"
+        }
+      }
+    },
     "570647d4e3034752bd60a7132d38e796bf3e2218e8c71876a9f613177ba6538b": {
       "information_root": "cbp_wait:cbp_wait:021201:2026-12-25:13:44:59",
       "members": {
@@ -989,6 +1033,91 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM250L in R-4101C (Special use airspace)"
+        }
+      }
+    },
+    "5749ab414a6ff185e00cac76af09212ed47eaba81e2d962acb5323ac3b5590f4": {
+      "information_root": "cbp_wait:cbp_wait:535504:2026-12-26:23:53:06",
+      "members": {
+        "beh:22f528482c0ecfbc3d8e76919711": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "us-border-port:535504",
+          "geography_label": "Brownsville",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:22f528482c0ecfbc3d8e76919711",
+          "information_root": "cbp_wait:cbp_wait:535504:2026-12-26:23:53:06",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/26/2026",
+            "reported_local_time": "23:53:06",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Brownsville / Gateway"
+        }
+      }
+    },
+    "574d88b1c97c7b553f5f3155175efd257f01e9de8992a2239b99f022a1656298": {
+      "information_root": "usgs:us7000u8rj",
+      "members": {
+        "beh:029574386708ed1ca03563acf3b0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T03:28:22Z",
+          "first_observed_at": "2026-12-27T03:28:22+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:029574386708ed1ca03563acf3b0",
+          "information_root": "usgs:us7000u8rj",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-27T04:46:38Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.7
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8rj",
+          "title": "M 4.7 - 30 km SE of Camiña, Chile"
         }
       }
     },
@@ -2439,6 +2568,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Ysidro / Cross Border Express"
+        }
+      }
+    },
+    "57bc4217d597cf072e1b2797e9249e6eb72a16e04ef19878c16fce414fa79baa": {
+      "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-26",
+      "members": {
+        "beh:54f8562ae86565e5e3aacbc68af9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T23:59:00Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "corridor:south_china_sea",
+          "geography_label": "South China Sea / Spratly Shoals corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:54f8562ae86565e5e3aacbc68af9",
+          "information_root": "gpsjam:gpsjam:corridor:south_china_sea:2026-12-26",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-26T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 195,
+            "bad_aircraft": 0,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "south_china_sea",
+            "jam_hexes": 0,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-26",
+            "total_aircraft": 6360,
+            "unit": "percent",
+            "value": 0.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=11.5&lon=115.0&z=4&date=2026-12-26",
+          "title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)"
         }
       }
     },

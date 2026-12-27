@@ -3310,6 +3310,57 @@
         }
       }
     },
+    "33c42c3999eac348f1ff00e65f4eba9ca40985fdcf516f2d34d1091d735f60af": {
+      "information_root": "voidly_censorship:voidly_censorship:CU:2026-12-27",
+      "members": {
+        "beh:d4a9268209aec9caa7a171a16ced": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T02:30:07Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "country:CU",
+          "geography_label": "Cuba (CU)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:d4a9268209aec9caa7a171a16ced",
+          "information_root": "voidly_censorship:voidly_censorship:CU:2026-12-27",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-27T02:30:07Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "WhatsApp",
+              "Telegram",
+              "Signal",
+              "Web Access",
+              "Tor"
+            ],
+            "level": "medium",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 4397,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.4093,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 41.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CU",
+          "title": "Voidly Censorship Index: Cuba (CU) score 41/100 (medium; WhatsApp, Telegram, Signal, Web Access, Tor)"
+        }
+      }
+    },
     "33c87bd8da9e5ab67eb645cecbd713c65a9f308dc6605fc4d8f53d1002538f30": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d106:117819-2026",
       "members": {
@@ -4024,6 +4075,45 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM201N in W-105A (Special use airspace)"
+        }
+      }
+    },
+    "33f7a371c6d722e3dc1253f4e9642ca9a58f76ab32bc1370d11da2885f062757": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:8005c2ac1b3099b34d6095d935e4",
+      "members": {
+        "beh:f72481ead618d3a617c1255db924": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T04:58:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f72481ead618d3a617c1255db924",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:8005c2ac1b3099b34d6095d935e4",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-27T04:58:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKG20261227003_alert.xml",
+          "title": "Thunderstorm This Afternoon in Kalimantan Tengah"
         }
       }
     },

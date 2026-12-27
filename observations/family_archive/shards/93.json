@@ -637,6 +637,52 @@
         }
       }
     },
+    "9329a4a4ea97f7a9841bcb1e76f301663557855548735f87b0cddba6c7a2bfcf": {
+      "information_root": "ris_bgp:ris_bgp:AS2148:20261227T03",
+      "members": {
+        "beh:8b46a002d0b21b53660da07fd5bf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "asn:2148",
+          "geography_label": "AS2148",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:8b46a002d0b21b53660da07fd5bf",
+          "information_root": "ris_bgp:ris_bgp:AS2148:20261227T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-27T03:00:00Z",
+            "target_asn": "AS2148",
+            "unit": "announcements",
+            "value": 14,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2148"
+        }
+      }
+    },
     "932d13554f82d43b57f4348eb0502c7c7923f3df020397427f1f632dd6f16f25": {
       "information_root": "cbp_wait:cbp_wait:535501:2026-12-22:19:21:04",
       "members": {
@@ -1795,6 +1841,46 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Ysleta"
+        }
+      }
+    },
+    "93751e2b97f3277a7b6b3a6f2c976d54b74de92873779b1cee86f24731bba3c8": {
+      "information_root": "coops:8638610:20261227T0548Z",
+      "members": {
+        "beh:a1ec7bc6d3dbfd42b283af598f11": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T05:48:00Z",
+          "first_observed_at": "2026-12-27T05:48:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a1ec7bc6d3dbfd42b283af598f11",
+          "information_root": "coops:8638610:20261227T0548Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-27T05:48:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8638610",
+            "unit": "meters_MLLW",
+            "value": 0.458
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
+          "title": "Sewells Point, VA observed water level (no anomaly classification)"
         }
       }
     },

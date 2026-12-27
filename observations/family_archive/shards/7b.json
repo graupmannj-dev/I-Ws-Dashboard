@@ -2505,6 +2505,45 @@
         }
       }
     },
+    "7b8a1e36b736fd692549326c137c2ad3328746af3383a506006dc8810b3e5071": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:ac58e2048b83ee7bf2e467877cc9",
+      "members": {
+        "beh:14fe92541875e7fd9744f2555cae": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-27T04:52:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:14fe92541875e7fd9744f2555cae",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:ac58e2048b83ee7bf2e467877cc9",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-27T04:52:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CNB20261227005_alert.xml",
+          "title": "Thunderstorm This Afternoon in Nusa Tenggara Barat"
+        }
+      }
+    },
     "7b8c99dee67d15fa7365570afd6e2522880e32b32352813359e1cde1f342c98a": {
       "information_root": "cbp_wait:cbp_wait:240215:2026-12-18:17:38:22",
       "members": {
@@ -2916,6 +2955,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Pembina"
+        }
+      }
+    },
+    "7b9a68edd77d2bfba82b151ff34aa94887caed640edeed2a4ecf4662736b5a83": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:811e7ffffffffff:2026-12-26",
+      "members": {
+        "beh:f595ce38c29b6878c7b2f7810e70": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-26T23:59:00Z",
+          "first_observed_at": "2026-12-27T06:01:50+00:00",
+          "geography_key": "h3res1:811e7ffffffffff",
+          "geography_label": "Ukraine (48.4, 30.0)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:f595ce38c29b6878c7b2f7810e70",
+          "information_root": "gpsjam:gpsjam:dyn_res1:811e7ffffffffff:2026-12-26",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-26T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 18,
+            "bad_aircraft": 101,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "ukraine",
+            "h3_res1": "811e7ffffffffff",
+            "jam_hexes": 18,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-26",
+            "total_aircraft": 505,
+            "unit": "percent",
+            "value": 20.0
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=48.38&lon=29.99&z=5&date=2026-12-26",
+          "title": "Ukraine (48.4, 30.0): GPS interference — 20.0% of flights affected (18 areas)"
         }
       }
     },
