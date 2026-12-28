@@ -332,8 +332,8 @@ function drawFrame(timestamp){
       const col=colors[ev.severity]||colors.low;
       const sel=state.selected===ev.id&&state.selectionType==="globe_event";
       const j=pointJitter(ev.id);
-      const x=p.x+(ev.coordinate_precision?.includes("centroid")?j.x*0.35:0);
-      const y=p.y+(ev.coordinate_precision?.includes("centroid")?j.y*0.35:0);
+      const x=p.x+(ev.coordinate_precision?.includes("centroid")?j.x*0.14:0);
+      const y=p.y+(ev.coordinate_precision?.includes("centroid")?j.y*0.14:0);
       const r=sel?8.5:(ev.severity==="low"?(state.severity==="low"?5.2:3.0):(ev.severity==="watch"?5.8:7.4));
       c.save();
       if(ev.severity==="low"&&!sel&&state.severity!=="low")c.globalAlpha=.32;
@@ -419,7 +419,7 @@ function drawFrame(timestamp){
   state.animationId=requestAnimationFrame(drawFrame);
 }
 function updateDates(){
-  const today=dayNum(state.atlas.asof)??Math.floor(Date.now()/86400000);
+  const today=Math.max(dayNum(state.atlas.asof)||0,dayNum(state.atlas.generated_at)||0)||Math.floor(Date.now()/86400000);
   const reportDates=state.atlas.reports.map(x=>dayNum(x.date)).filter(x=>x!==null&&x<=today);
   const eventDates=(Array.isArray(state.atlas.globe_events)?state.atlas.globe_events:[])
     .map(eventDayNum).filter(x=>x!==null&&x<=today);

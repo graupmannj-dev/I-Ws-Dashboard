@@ -154,8 +154,15 @@ class CairnSocialOsintTests(unittest.TestCase):
         })
         self.assertIn("cuba", countries)
         self.assertIn("united states of america", countries)
+        self.assertEqual(countries[0], "cuba")
         self.assertNotIn("argentina", countries)
         self.assertEqual(domain, "kinetic_escalation")
+
+        c2, _ = _tag_item({
+            "text": "The Russian Mission to the United Nations: The Security Council will hold an emergency meeting on the situation in Cuba and U.S. strike on Cuba.",
+            "domain_hint": "geopolitics",
+        })
+        self.assertEqual(c2[0], "cuba")
 
 
 if __name__ == "__main__":

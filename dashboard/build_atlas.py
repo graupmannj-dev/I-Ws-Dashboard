@@ -620,7 +620,7 @@ def generate(site, generated=None, state_dir=None):
         "hotspots": hotspots, "globe_events": globe_events, "reports": reports, "report_dates": dates,
         "pre_news_synthesis": {
             "summary": synthesis["summary"],
-            "emergent_hypotheses": synthesis["emergent_hypotheses"][:16],
+            "emergent_hypotheses": synthesis["emergent_hypotheses"][:30],
             "pre_news_divergences": synthesis["pre_news_divergences"][:12],
             "narrative_checks": [
                 {k: v for k, v in n.items() if k not in ("supporting_items", "contradicting_items", "context_items")}
