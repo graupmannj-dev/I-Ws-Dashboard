@@ -38,7 +38,7 @@ FRESH_HOURS = {"ioda": 6, "nga": 6, "amsa": 6,
                "usgs": 8, "eonet": 8, "nws": 8, "usace": 12, "coops": 8,
                "swpc": 8, "ripe": 8, "uk_tenders": 8, "wiki_edits": 8, "cbp_wait": 8, "sg_mpa": 8, "ons_br": 8, "tw_power": 8, "ris_bgp": 8,
                "ooni": 12, "gpsjam": 36, "fx_stress": 36, "gdacs": 12, "wiki_chokepoint_revs": 12,
-               "voidly_censorship": 12, "phantom_airspace": 6,
+               "voidly_censorship": 12, "phantom_airspace": 9,
                **{mode:8 for mode in NATIONAL_MODES}}
 FAMILIES = {"ioda": "internet_reachability", "nga": "maritime_restriction",
             "amsa": "maritime_restriction", "official": "protective_notice",

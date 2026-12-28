@@ -10,9 +10,13 @@ import datetime as dt
 import math
 import re
 from urllib.parse import urlencode,parse_qs,urlsplit
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 UTC=dt.timezone.utc
+try:
+    TAIPEI_TZ=ZoneInfo("Asia/Taipei")
+except ZoneInfoNotFoundError:
+    TAIPEI_TZ=dt.timezone(dt.timedelta(hours=8))
 TAIPOWER_URL="https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json"
 TAIPOWER_DOC="https://data.gov.tw/en/datasets/162595"
 RIPE_ROOT="https://stat.ripe.net/data/bgp-update-activity/data.json?"
@@ -51,7 +55,7 @@ def taiwan_release(value):
     if not m:return None
     year,month,day,hour,minute=map(int,m.groups())
     try:return dt.datetime(year+1911,month,day,hour,minute,
-                           tzinfo=ZoneInfo("Asia/Taipei")).astimezone(UTC)
+                           tzinfo=TAIPEI_TZ).astimezone(UTC)
     except ValueError:return None
 
 def taiwan(data,checked,url,entry):

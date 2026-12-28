@@ -37,7 +37,7 @@ const FRESH_HOURS={amsa:6,commercial:48,ioda:6,live_airspace:2,live_maritime:2,
   uk_tenders:8,wiki_edits:8,cbp_wait:8,sg_mpa:8,ons_br:8,tw_power:8,ris_bgp:8,
   bmkg_quake:8,bmkg_nowcast:8,inmet_br:8,imd_in:8,saws_za:8,
   ooni:12,gpsjam:36,fx_stress:36,gdacs:12,wiki_chokepoint_revs:12,
-  voidly_censorship:12,phantom_airspace:6};
+  voidly_censorship:12,phantom_airspace:9};
 // A source's ROLE and its HEALTH are separate. News can corroborate a lead,
 // but syndicated reports do not by themselves constitute independent sensors.
 const SOURCE_META={
