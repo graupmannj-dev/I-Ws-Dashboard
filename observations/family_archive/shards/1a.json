@@ -676,6 +676,52 @@
         }
       }
     },
+    "1a354b67ba648d6fb2c5f56c3e7d43732f3724d8c6875ca09ce134ebe9281a0d": {
+      "information_root": "ris_bgp:ris_bgp:AS9333:20261227T21",
+      "members": {
+        "beh:34b008981147c75ad127bc069edd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "asn:9333",
+          "geography_label": "AS9333",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:34b008981147c75ad127bc069edd",
+          "information_root": "ris_bgp:ris_bgp:AS9333:20261227T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-27T21:00:00Z",
+            "target_asn": "AS9333",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9333&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9333"
+        }
+      }
+    },
     "1a388d24e327673f871e7ebf8502d5fa9e182082c90ed8d2ca08ed9dc5fed1ac": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d412:121721-2026",
       "members": {
@@ -706,6 +752,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-21T10%3A24%3A48&updatedTo=2026-12-23T10%3A24%3A48",
           "title": "Supply and Management of Microsoft 365 Charity Licences for St Basils · ST BASILS"
+        }
+      }
+    },
+    "1a3a125a49c077c3ae729dc3d391b74381b6345daccb16a9d532fb04f55c0fbe": {
+      "information_root": "cbp_wait:cbp_wait:240201:2026-12-27:18:13:47",
+      "members": {
+        "beh:3839077ee45e8ea9ebb089698e5a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "us-border-port:240201",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3839077ee45e8ea9ebb089698e5a",
+          "information_root": "cbp_wait:cbp_wait:240201:2026-12-27:18:13:47",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "18:13:47",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Bridge of the Americas (BOTA)"
         }
       }
     },
@@ -2542,6 +2635,81 @@
           "source_updated_at": null,
           "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fr public article-edit activity (sampled)"
+        }
+      }
+    },
+    "1aae369a008f22dfa88ce0c826e10608f5a07650dbb6fbe93cd8a8f0c3cfa4a2": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261228T01",
+      "members": {
+        "beh:fcc58a9a7f7da18ecef812df4f3c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T01:20:32Z",
+          "first_observed_at": "2026-12-28T01:20:32+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:fcc58a9a7f7da18ecef812df4f3c",
+          "information_root": "wiki_edits:wiki_edits:fa:20261228T01",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-28T01:20:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 468,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 11,
+                "title": "اپراتور چهارم"
+              },
+              {
+                "count": 9,
+                "title": "ماجرای تورنسل"
+              },
+              {
+                "count": 5,
+                "title": "جشنواره فیلم فجر"
+              },
+              {
+                "count": 4,
+                "title": "حمیرا"
+              },
+              {
+                "count": 3,
+                "title": "ترانه‌شناسی حمیرا"
+              },
+              {
+                "count": 2,
+                "title": "باشگاه فوتبال جیمناسیا و اسگریما لاپلاتا"
+              },
+              {
+                "count": 2,
+                "title": "باشگاه فوتبال روساریو سنترال"
+              },
+              {
+                "count": 2,
+                "title": "باشگاه فوتبال نیویورک کاسموس"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
         }
       }
     },

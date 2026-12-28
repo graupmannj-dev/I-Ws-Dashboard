@@ -1223,6 +1223,50 @@
         }
       }
     },
+    "215b2d100552a751b44080a054ec5fb0cf0e35cfdeba5133946b352a929a634f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01003d:faa_special_use_airspace:POWDER RIVER 3 LOW MOA:1253:traversed_between_samples:2026-12-27T21:01:26",
+      "members": {
+        "beh:0f5f422d13687347e8c2d915db24": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T01:20:38Z",
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:powder river 3 low moa:1253",
+          "geography_label": "POWDER RIVER 3 LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0f5f422d13687347e8c2d915db24",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01003d:faa_special_use_airspace:POWDER RIVER 3 LOW MOA:1253:traversed_between_samples:2026-12-27T21:01:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T01:20:38Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "POWDER RIVER 3 LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SUBNC",
+            "icao24": "01003d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: SUBNC in POWDER RIVER 3 LOW MOA (Special use airspace)"
+        }
+      }
+    },
     "215bf4d8d6ee2c6869d34bca8d049c95be2bb1d1d6d436596d753f93ca842d08": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c550:112508-2026",
       "members": {
@@ -3484,6 +3528,44 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Santa Teresa / Santa Teresa Port of Entry"
+        }
+      }
+    },
+    "21ff9f206b6e00dbf1b687eeee2cbc3fb46a5ee1c21587f54595c15260d66766": {
+      "information_root": "usgs:us7000u8ww",
+      "members": {
+        "beh:16c358daba9c41e8b953856445cf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T22:30:36Z",
+          "first_observed_at": "2026-12-27T22:30:36+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:16c358daba9c41e8b953856445cf",
+          "information_root": "usgs:us7000u8ww",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-28T00:25:41Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.9
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8ww",
+          "title": "M 4.9 - 31 km WNW of Fry, Greece"
         }
       }
     }

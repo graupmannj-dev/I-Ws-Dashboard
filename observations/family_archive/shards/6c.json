@@ -1548,6 +1548,50 @@
         }
       }
     },
+    "6c672588fa6deb8a085766d57f310cd80ec374e8295364889d9ca6e39f882027": {
+      "information_root": "tw_power:tw_power:20261228T0110Z",
+      "members": {
+        "beh:c91bcf515601985d8bfe5b7f679e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_power_snapshot_not_outage_attribution",
+          "collection_mode": "tw_power",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "country:TW",
+          "geography_label": "Taiwan",
+          "geography_precision": "national_not_facility",
+          "id": "beh:c91bcf515601985d8bfe5b7f679e",
+          "information_root": "tw_power:tw_power:20261228T0110Z",
+          "origin": "behavioral_registry",
+          "provider": "tw_power",
+          "published_at": "2026-12-28T01:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_national_power_snapshot",
+          "source_family": "grid_load",
+          "source_kind": "national_grid_load_aggregate_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "measurement_clock_distinct_from_release_not_verified": true,
+            "name": "nationwide_reported_current_load",
+            "not_grid_frequency_or_outage_attribution": true,
+            "observation_coverage": "single_national_snapshot_not_24h",
+            "reported_utilization_percent": 74.0,
+            "source_published_clock": "2026-12-28T01:10:00Z",
+            "source_value_10k_kilowatts": 2825.7,
+            "unit": "MW",
+            "value": 28257.0
+          },
+          "source_scope": "Taiwan Taipower public nationwide current load snapshot and publisher release clock, not power-station or local outage data",
+          "source_updated_at": null,
+          "source_url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
+          "title": "Taipower nationwide publicly reported current electricity load"
+        }
+      }
+    },
     "6c6b9b4ef6915918ba595b7f5fbeff3f8324d2953b4cbffbd67b98f057cf7f52": {
       "information_root": "commercial:052032c0f2bf725c011a",
       "members": {
@@ -2893,6 +2937,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-21T13%3A10%3A09&updatedTo=2026-11-23T13%3A10%3A09",
           "title": "The Provision of Extraction Licences – XAMN and XRY · The Police, Fire and Crime Commissioner for Northamptonshire"
+        }
+      }
+    },
+    "6ccd11de1de41aceaef90dbdee22e9044ba92b0c59b29510de920769d9cc4520": {
+      "information_root": "ons_br:ons_br:SECO:20261227T030000Z",
+      "members": {
+        "beh:d5b5866e61b5776c9a14bf2efbb8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T03:00:00Z",
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "br-ons-loadarea:SECO",
+          "geography_label": "Southeast/Central West",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:d5b5866e61b5776c9a14bf2efbb8",
+          "information_root": "ons_br:ons_br:SECO:20261227T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-26",
+            "historical_verified_not_live": true,
+            "load_area_code": "SECO",
+            "load_area_name": "Southeast/Central West",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 54935.504
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS Southeast/Central West verified half-hourly system load"
         }
       }
     },

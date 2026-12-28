@@ -78,6 +78,48 @@
         }
       }
     },
+    "6908bb18ce84ea46084a0dc3560f86ff860535c2f02a6cb849352f6b08c47f03": {
+      "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Taiwan_Strait:2026-12-28",
+      "members": {
+        "beh:62735048a70ad2e2379cf94e7191": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "wikipedia_chokepoint_edit_velocity_not_event_confirmation",
+          "collection_mode": "wiki_chokepoint_revs",
+          "direct_measurement": false,
+          "event_at": "2026-12-20T18:10:17Z",
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "chokepoint:taiwan_strait",
+          "geography_label": "Taiwan Strait",
+          "geography_precision": "strategic_chokepoint_centroid",
+          "id": "beh:62735048a70ad2e2379cf94e7191",
+          "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Taiwan_Strait:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "wiki_chokepoint_revs",
+          "published_at": "2026-12-20T18:10:17Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "wikipedia_chokepoint_revision_sample",
+          "source_family": "public_attention",
+          "source_kind": "encyclopedia_chokepoint_edit_velocity",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "country": "taiwan",
+            "edits_24h": 0,
+            "edits_30d_sample": 1,
+            "edits_72h": 0,
+            "name": "wikipedia_article_edits_24h",
+            "unit": "revisions_24h",
+            "value": 0
+          },
+          "source_scope": "English Wikipedia revision velocity on 10 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+          "title": "Wiki edits (Taiwan Strait): 0 in 24h (0 in 72h)"
+        }
+      }
+    },
     "690d97478b0970e8981ef183fdf574310ccd861306dd8946730627910a374acc": {
       "information_root": "cbp_wait:cbp_wait:380002:2026-11-26:12:00:02",
       "members": {
@@ -2385,6 +2427,52 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: MSR948 in PIKE WEST MOA (Special use airspace)"
+        }
+      }
+    },
+    "6990f00dde6ab9c5dbc598d9864c6c462c4fb9868eff595d382f6de0344db322": {
+      "information_root": "ris_bgp:ris_bgp:AS1756:20261227T21",
+      "members": {
+        "beh:b56b0980a4bebf2659f6c2738d67": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "asn:1756",
+          "geography_label": "AS1756",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:b56b0980a4bebf2659f6c2738d67",
+          "information_root": "ris_bgp:ris_bgp:AS1756:20261227T21",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-27T21:00:00Z",
+            "target_asn": "AS1756",
+            "unit": "announcements",
+            "value": 4815,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS1756"
         }
       }
     },

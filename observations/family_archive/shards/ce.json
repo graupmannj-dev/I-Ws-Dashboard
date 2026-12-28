@@ -1589,6 +1589,53 @@
         }
       }
     },
+    "ce6b4d5d5e32b8c739d04f638a522d6675fe77c21ce41dfde1f800818347919e": {
+      "information_root": "cbp_wait:cbp_wait:240104:2026-12-27:18:13:47",
+      "members": {
+        "beh:abd78bafcd96ccfb41ac630f6a05": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "us-border-port:240104",
+          "geography_label": "YSLETA",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:abd78bafcd96ccfb41ac630f6a05",
+          "information_root": "cbp_wait:cbp_wait:240104:2026-12-27:18:13:47",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "18:13:47",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — YSLETA"
+        }
+      }
+    },
     "ce6bdce74d9842a2bbf4510f6337801c781d99a734cdbf82317c2562c94f1b7f": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:1301a2af0f677efd0ae6a34e2b00",
       "members": {
@@ -2826,6 +2873,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Port Huron / Bluewater Bridge"
+        }
+      }
+    },
+    "cec86e1d147eecc403bd99c0a5d216cc58b58f9bcff5f4a7d0901330d290eb5d": {
+      "information_root": "wiki_edits:wiki_edits:en:20261228T01",
+      "members": {
+        "beh:7ff10e0315f8e8068f3ca4b30e45": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T01:20:38Z",
+          "first_observed_at": "2026-12-28T01:20:38+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:7ff10e0315f8e8068f3ca4b30e45",
+          "information_root": "wiki_edits:wiki_edits:en:20261228T01",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-28T01:20:38Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 412,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 7,
+                "title": "One Nation Queensland"
+              },
+              {
+                "count": 6,
+                "title": "Edward D. Maryon"
+              },
+              {
+                "count": 5,
+                "title": "Roscoe Holcomb"
+              },
+              {
+                "count": 4,
+                "title": "Eru Pōmare"
+              },
+              {
+                "count": 4,
+                "title": "International Championship"
+              },
+              {
+                "count": 4,
+                "title": "Qiaoxiang"
+              },
+              {
+                "count": 3,
+                "title": "Deaths in March 1979"
+              },
+              {
+                "count": 3,
+                "title": "Jonathan Haidt"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia en public article-edit activity (sampled)"
         }
       }
     },

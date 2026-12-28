@@ -546,6 +546,47 @@
         }
       }
     },
+    "f4273c7b93a585642f33e9ecee980ee0c87de52a629e63337f3d743851bf8452": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-27",
+      "members": {
+        "beh:ddb1ecf39495ce7bbeadc18d3e69": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T23:59:00Z",
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:ddb1ecf39495ce7bbeadc18d3e69",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-27",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-27T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-27",
+            "robust_z_vs_28d": -1.36,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 487
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-27: 487 bad-aircraft hexes"
+        }
+      }
+    },
     "f429dc545bdac98b3128f5d35859a223624e26524c9047d8324a5b27e711d8b4": {
       "information_root": "gdacs:gdacs:WF1034546",
       "members": {
@@ -1524,6 +1565,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Marcelino Serna / Tornillo"
+        }
+      }
+    },
+    "f462518da1b16f20652e12904fc6c930003ba896d9bdad0765f024e3f61d0d75": {
+      "information_root": "cbp_wait:cbp_wait:090102:2026-12-27:20:13:47",
+      "members": {
+        "beh:450274ab725b343f949b5dd8386b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T01:23:28+00:00",
+          "geography_key": "us-border-port:090102",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:450274ab725b343f949b5dd8386b",
+          "information_root": "cbp_wait:cbp_wait:090102:2026-12-27:20:13:47",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/27/2026",
+            "reported_local_time": "20:13:47",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Rainbow Bridge"
         }
       }
     },
