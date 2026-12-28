@@ -2,7 +2,7 @@
   "alerts_promoted": 0,
   "archive_integrity": "all shards retained; public discovery cache is bounded",
   "automatic_topic_count_total": 580,
-  "automatic_topic_document_count_total": 2537,
+  "automatic_topic_document_count_total": 2538,
   "automatic_topic_index": {
     "assignment_explanations": {
       "0016bfd250665a2cad2dd524e0bd": {
@@ -1602,6 +1602,20 @@
         "latent_semantic_similarity": 1,
         "method": "legacy_sparse_v1",
         "raw_text_similarity": 1.0,
+        "review_status": "unreviewed_automatic_topic_match",
+        "same_incident_proven": false,
+        "same_source_document": false,
+        "score": 1.0,
+        "shared_activity_roles": [],
+        "shared_named_subjects": [],
+        "shared_subject_terms": [],
+        "subject_geography_compatible": true
+      },
+      "372b12655014fc913a4a9b455d80": {
+        "independent_corroboration_proven": false,
+        "latent_semantic_similarity": 1,
+        "method": "legacy_sparse_v1",
+        "raw_text_similarity": 1,
         "review_status": "unreviewed_automatic_topic_match",
         "same_incident_proven": false,
         "same_source_document": false,
@@ -6440,20 +6454,6 @@
         "shared_subject_terms": [],
         "subject_geography_compatible": true
       },
-      "c8ee9eb0b1fd6910b655dd13b869": {
-        "independent_corroboration_proven": false,
-        "latent_semantic_similarity": 1,
-        "method": "legacy_sparse_v1",
-        "raw_text_similarity": 1,
-        "review_status": "unreviewed_automatic_topic_match",
-        "same_incident_proven": false,
-        "same_source_document": false,
-        "score": 1.0,
-        "shared_activity_roles": [],
-        "shared_named_subjects": [],
-        "shared_subject_terms": [],
-        "subject_geography_compatible": true
-      },
       "c93c7346768a6c8b2a7b3603ad12": {
         "independent_corroboration_proven": false,
         "method": "new_analytical_theme",
@@ -8087,6 +8087,7 @@
       "330965e504049bb1ecc90b4ca980": "family:6e5440dc36a80623765d",
       "338001f4484135b0d1268aace619": "family:ce10f6a56306d0a132bc",
       "35e8271240816adbe9a7a14b2d47": "family:3cca7a24b568670121e4",
+      "372b12655014fc913a4a9b455d80": "family:3cca7a24b568670121e4",
       "375919e046917efeafb9e2f1b916": "family:a68d914d5c72f6a22df4",
       "3768e31ce9e5dcf3acced65f62c6": "family:4c59a8699bf29a958119",
       "3781e285356439ddc0428a2077a3": "family:314a485978f32fcbe378",
@@ -8371,7 +8372,6 @@
       "c6629ec39ba47e0a6847a3b79462": "family:aa7cc5ef5399628fa3da",
       "c766852ee742df1fa1307e3d0bfd": "family:58e71ffebf54a6590831",
       "c82479c18248d87d2379629268f1": "family:d49a903ff2c5e52fe38d",
-      "c8ee9eb0b1fd6910b655dd13b869": "family:3352b2c04b9cc3c5c606",
       "c93c7346768a6c8b2a7b3603ad12": "family:cfd9f3b234c8e3293a0d",
       "c949a0741cc9060512cc09ca3da5": "family:1b1053e503c482ab2b08",
       "c9c7505fd0389a1371936c263631": "family:324ed757809130efaa28",
@@ -9179,26 +9179,6 @@
         },
         "source": "hybrid_local_topic_embedding_v2"
       },
-      "family:3352b2c04b9cc3c5c606": {
-        "first_document_at": "2026-11-18T08:28:52+00:00",
-        "last_document_at": "2026-12-22T08:46:15+00:00",
-        "matched_document_count": 11,
-        "seed": {
-          "domain": "network",
-          "geo": [
-            "iso:MC"
-          ],
-          "key": "e6191508f8425cf834545a1e8e03",
-          "publisher": "ioda",
-          "source_family": "internet_reachability",
-          "terms": {
-            "anomaly": 1,
-            "connectivity": 1
-          },
-          "title": "IODA detected connectivity anomaly: country MC"
-        },
-        "source": "automatic_similarity_v1"
-      },
       "family:371bdde04093d6b5f2f9": {
         "first_document_at": "2026-12-11T18:01:54+00:00",
         "last_document_at": "2026-12-24T08:44:33+00:00",
@@ -9326,8 +9306,8 @@
       },
       "family:3cca7a24b568670121e4": {
         "first_document_at": "2026-12-23T01:44:23+00:00",
-        "last_document_at": "2026-12-28T18:55:17+00:00",
-        "matched_document_count": 72,
+        "last_document_at": "2026-12-28T21:31:31+00:00",
+        "matched_document_count": 73,
         "seed": {
           "domain": "network",
           "geo": [
@@ -11829,17 +11809,45 @@
     },
     "public_index_truncated": true,
     "schema": "aiba.automatic-analytical-topics.v1",
-    "total_document_assignments": 2537,
+    "total_document_assignments": 2538,
     "total_stable_topics": 580
   },
-  "generated_at": "2026-12-28T21:31:02.085275+00:00",
+  "generated_at": "2026-12-28T21:31:44.057402+00:00",
   "historical_relationship_count": 0,
   "missing_data_is_not_zero": true,
-  "new_records_added": 188,
+  "new_records_added": 1,
   "public_record_count": 5000,
   "public_snapshot_truncated": true,
-  "record_count_total": 23868,
+  "record_count_total": 23869,
   "records": [
+    {
+      "calibrated_metric": null,
+      "case_hint": null,
+      "claim_level": "measurement_no_attribution",
+      "collection_mode": "ioda",
+      "direct_measurement": true,
+      "event_at": "2026-12-28T20:41:00Z",
+      "first_observed_at": "2026-12-28T21:31:31+00:00",
+      "geography_key": "country:PR",
+      "geography_label": "PR",
+      "geography_precision": "provider_reported_country",
+      "id": "beh:c1f96f187eb03fe3ab4aad6772d2",
+      "information_root": "ioda:111314d6b650bff2209e3b26",
+      "origin": "behavioral_registry",
+      "provider": "ioda",
+      "published_at": null,
+      "restriction_status": "",
+      "scheduled_valid_from": null,
+      "scheduled_valid_until": null,
+      "source_dependency_class": null,
+      "source_family": "internet_reachability",
+      "source_kind": "outage_event",
+      "source_measurement": null,
+      "source_scope": null,
+      "source_updated_at": null,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "title": "IODA detected connectivity anomaly: country PR"
+    },
     {
       "calibrated_metric": null,
       "case_hint": null,
@@ -205406,57 +205414,29 @@
       "source_updated_at": null,
       "source_url": "https://ioda.inetintel.cc.gatech.edu/",
       "title": "IODA detected connectivity anomaly: country ML"
-    },
-    {
-      "calibrated_metric": null,
-      "case_hint": null,
-      "claim_level": "measurement_no_attribution",
-      "collection_mode": "ioda",
-      "direct_measurement": true,
-      "event_at": "2026-12-22T02:45:00Z",
-      "first_observed_at": "2026-12-22T08:46:15+00:00",
-      "geography_key": "country:MC",
-      "geography_label": "MC",
-      "geography_precision": "provider_reported_country",
-      "id": "beh:cd5211bb9bcfd4bc2c2a8a2e8778",
-      "information_root": "ioda:ad28e4cd48852287c5c0163e",
-      "origin": "behavioral_registry",
-      "provider": "ioda",
-      "published_at": null,
-      "restriction_status": "",
-      "scheduled_valid_from": null,
-      "scheduled_valid_until": null,
-      "source_dependency_class": null,
-      "source_family": "internet_reachability",
-      "source_kind": "outage_event",
-      "source_measurement": null,
-      "source_scope": null,
-      "source_updated_at": null,
-      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
-      "title": "IODA detected connectivity anomaly: country MC"
     }
   ],
   "relationship_public_truncated": false,
   "report_relationships": {
     "candidate_groups": []
   },
-  "root_count_total": 23868,
+  "root_count_total": 23869,
   "schema": "aiba.family-archive.v1",
   "source_health": {
     "amsa": {
-      "age_hours": 2.59,
-      "checked_at": "2026-12-28T18:55:17Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-28T21:31:31Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "amsa",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-28T18:55:17Z",
+      "snapshot_at": "2026-12-28T21:31:31Z",
       "source_scope": "AMSA NAVAREA X only",
       "status": "current",
       "truncated_or_partial": false
     },
     "bmkg_nowcast": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205468,7 +205448,7 @@
       "truncated_or_partial": true
     },
     "bmkg_quake": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205480,7 +205460,7 @@
       "truncated_or_partial": true
     },
     "cbp_wait": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205492,7 +205472,7 @@
       "truncated_or_partial": true
     },
     "commercial": {
-      "age_hours": 3.57,
+      "age_hours": 3.59,
       "checked_at": "2026-12-28T17:56:06Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -205504,7 +205484,7 @@
       "truncated_or_partial": false
     },
     "coops": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205516,7 +205496,7 @@
       "truncated_or_partial": true
     },
     "eonet": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205528,7 +205508,7 @@
       "truncated_or_partial": true
     },
     "fx_stress": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205540,7 +205520,7 @@
       "truncated_or_partial": true
     },
     "gdacs": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205552,7 +205532,7 @@
       "truncated_or_partial": true
     },
     "gpsjam": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205564,7 +205544,7 @@
       "truncated_or_partial": true
     },
     "imd_in": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205576,7 +205556,7 @@
       "truncated_or_partial": true
     },
     "inmet_br": {
-      "age_hours": 9.66,
+      "age_hours": 9.68,
       "checked_at": "2026-12-28T21:26:56Z",
       "missingness": "not_measured_not_zero",
       "mode": "inmet_br",
@@ -205587,19 +205567,19 @@
       "truncated_or_partial": false
     },
     "ioda": {
-      "age_hours": 2.59,
-      "checked_at": "2026-12-28T18:55:17Z",
+      "age_hours": 0.0,
+      "checked_at": "2026-12-28T21:31:31Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
       "mode": "ioda",
       "provider_status": "collected",
-      "snapshot_at": "2026-12-28T18:55:17Z",
+      "snapshot_at": "2026-12-28T21:31:31Z",
       "source_scope": "IODA country events (first 100 of first page, 4-hour query)",
       "status": "current",
       "truncated_or_partial": false
     },
     "live_airspace": {
-      "age_hours": 4.53,
+      "age_hours": 4.55,
       "checked_at": "2026-12-28T16:58:50Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_airspace",
@@ -205610,7 +205590,7 @@
       "truncated_or_partial": true
     },
     "live_maritime": {
-      "age_hours": 4.53,
+      "age_hours": 4.55,
       "checked_at": "2026-12-28T16:58:50Z",
       "missingness": "not_measured_not_zero",
       "mode": "live_maritime",
@@ -205621,18 +205601,18 @@
       "truncated_or_partial": false
     },
     "nga": {
-      "age_hours": 2.59,
+      "age_hours": 0.0,
       "checked_at": "2026-12-28T18:55:17Z",
       "missingness": "not_measured_not_zero",
       "mode": "nga",
       "provider_status": "unavailable",
-      "snapshot_at": "2026-12-28T18:55:17Z",
+      "snapshot_at": "2026-12-28T21:31:31Z",
       "source_scope": "NGA active broadcast warnings; provider availability varies",
       "status": "stale_or_unavailable",
       "truncated_or_partial": false
     },
     "nws": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205644,7 +205624,7 @@
       "truncated_or_partial": true
     },
     "official": {
-      "age_hours": 14.81,
+      "age_hours": 14.83,
       "checked_at": "2026-12-28T06:41:50Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -205656,7 +205636,7 @@
       "truncated_or_partial": false
     },
     "ons_br": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205668,7 +205648,7 @@
       "truncated_or_partial": true
     },
     "ooni": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205680,7 +205660,7 @@
       "truncated_or_partial": true
     },
     "phantom_airspace": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205692,7 +205672,7 @@
       "truncated_or_partial": true
     },
     "ripe": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -205704,7 +205684,7 @@
       "truncated_or_partial": false
     },
     "ris_bgp": {
-      "age_hours": 9.66,
+      "age_hours": 9.68,
       "checked_at": "2026-12-28T21:26:56Z",
       "missingness": "not_measured_not_zero",
       "mode": "ris_bgp",
@@ -205715,7 +205695,7 @@
       "truncated_or_partial": false
     },
     "saws_za": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205727,7 +205707,7 @@
       "truncated_or_partial": true
     },
     "sg_mpa": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205739,7 +205719,7 @@
       "truncated_or_partial": true
     },
     "swpc": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -205751,7 +205731,7 @@
       "truncated_or_partial": false
     },
     "tw_power": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205763,7 +205743,7 @@
       "truncated_or_partial": true
     },
     "uk_tenders": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205775,7 +205755,7 @@
       "truncated_or_partial": true
     },
     "usace": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205787,7 +205767,7 @@
       "truncated_or_partial": true
     },
     "usgs": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "provider_bounded_not_exhaustive",
@@ -205799,7 +205779,7 @@
       "truncated_or_partial": false
     },
     "voidly_censorship": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205811,7 +205791,7 @@
       "truncated_or_partial": true
     },
     "watchlist": {
-      "age_hours": 14.81,
+      "age_hours": 14.83,
       "checked_at": "2026-12-28T06:41:50Z",
       "missingness": "not_measured_not_zero",
       "mode": "watchlist",
@@ -205822,7 +205802,7 @@
       "truncated_or_partial": true
     },
     "wiki_chokepoint_revs": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
@@ -205834,7 +205814,7 @@
       "truncated_or_partial": true
     },
     "wiki_edits": {
-      "age_hours": 0.06,
+      "age_hours": 0.08,
       "checked_at": "2026-12-28T21:26:56Z",
       "first_provider_baseline": false,
       "missingness": "partial_sampling_not_worldwide_exhaustive",
