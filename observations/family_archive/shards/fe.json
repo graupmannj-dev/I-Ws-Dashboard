@@ -2074,6 +2074,53 @@
         }
       }
     },
+    "fe8575c5262902a74e4b549cb509af46d753eea9fd3419ba35a4c7f009bcf09e": {
+      "information_root": "cbp_wait:cbp_wait:230302:2026-12-28:15:22:48",
+      "members": {
+        "beh:f5fda9f9ef84430e99e77391c4a8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T21:30:29+00:00",
+          "geography_key": "us-border-port:230302",
+          "geography_label": "Eagle Pass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f5fda9f9ef84430e99e77391c4a8",
+          "information_root": "cbp_wait:cbp_wait:230302:2026-12-28:15:22:48",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 3:00 pm CST",
+            "reported_local_date": "12/28/2026",
+            "reported_local_time": "15:22:48",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 60
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Eagle Pass / Bridge II"
+        }
+      }
+    },
     "fe87e9db101b652ae1b7220c3c4253d1678c149129b1b16055e0c95b9056896c": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d5a1:119872-2026",
       "members": {
@@ -2104,6 +2151,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T15%3A04%3A05&updatedTo=2026-12-17T15%3A04%3A05",
           "title": "Coventry Cluster ~ Catering Tender · Eastern Green Junior School"
+        }
+      }
+    },
+    "fe8aaf26a05fa1804936677131e84c24a146cfeba381e8d68f5ba6e2ab85247f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:R-4101A:1462:traversed_between_samples:2026-12-28T14:02:51",
+      "members": {
+        "beh:982ee1c32ba1b73b13bfa0de332f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T21:26:56Z",
+          "first_observed_at": "2026-12-28T21:30:29+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-4101a:1462",
+          "geography_label": "R-4101A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:982ee1c32ba1b73b13bfa0de332f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028a:faa_special_use_airspace:R-4101A:1462:traversed_between_samples:2026-12-28T14:02:51",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T21:26:56Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-4101A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "01028a",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR988 in R-4101A (Special use airspace)"
         }
       }
     },

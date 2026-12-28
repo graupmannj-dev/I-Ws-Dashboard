@@ -3951,6 +3951,50 @@
         }
       }
     },
+    "c4e6b8401c77f9fea52528125b3bf2d90989073e5fedfddf717324e739a1b4d0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:BRISTOL MOA:47:traversed_between_samples:2026-12-28T20:52:48",
+      "members": {
+        "beh:372cefea79ce3f1643cd69a56a8f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T21:26:56Z",
+          "first_observed_at": "2026-12-28T21:30:29+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:bristol moa:47",
+          "geography_label": "BRISTOL MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:372cefea79ce3f1643cd69a56a8f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:BRISTOL MOA:47:traversed_between_samples:2026-12-28T20:52:48",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T21:26:56Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "BRISTOL MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in BRISTOL MOA (Special use airspace)"
+        }
+      }
+    },
     "c4f114af28b2bb427cbf02dc3844f22f50d6dae99689a63dbf4a5f80ca1755e0": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c5a8:112561-2026",
       "members": {
@@ -4249,6 +4293,51 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-21T19%3A07%3A29&updatedTo=2026-12-23T19%3A07%3A29",
           "title": "DASH Scheme: Demolition and Car Parking Facility Works · Salisbury NHS Foundation Trust"
+        }
+      }
+    },
+    "c4fc1421fe16ff793fb133b1fa6f1337b9171a17b9b33db62899fe98f092c13b": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8143bffffffffff:2026-12-27",
+      "members": {
+        "beh:02c533818a44caf18c5153eb8bff": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-27T23:59:00Z",
+          "first_observed_at": "2026-12-28T21:30:29+00:00",
+          "geography_key": "h3res1:8143bffffffffff",
+          "geography_label": "Oman (22.5, 56.3)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:02c533818a44caf18c5153eb8bff",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8143bffffffffff:2026-12-27",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-27T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 7,
+            "bad_aircraft": 88,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "oman",
+            "h3_res1": "8143bffffffffff",
+            "jam_hexes": 7,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-27",
+            "total_aircraft": 717,
+            "unit": "percent",
+            "value": 12.27
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=22.53&lon=56.28&z=5&date=2026-12-27",
+          "title": "Oman (22.5, 56.3): GPS interference — 12.3% of flights affected (7 areas)"
         }
       }
     }
