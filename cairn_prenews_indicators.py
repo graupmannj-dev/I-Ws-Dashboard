@@ -370,7 +370,7 @@ def adapt_gpsjam(data, checked, url, entry):
                 s["bad"] += bad
                 if bad >= 2 and (good + bad) >= 5 and (bad / (good + bad)) >= 0.10:
                     s["jam_hexes"] += 1
-        elif h3_res1 and bad >= 2 and (good + bad) >= 5 and (bad / (good + bad)) >= 0.15:
+        elif h3_res1 and bad >= 2 and (good + bad) >= 5 and (bad / (good + bad)) >= 0.08:
             r1 = _res4_to_res1(hx)
             if r1 and r1 in h3_res1:
                 u = unmapped_stats.setdefault(r1, {"good": 0, "bad": 0, "jam_hexes": 0})
@@ -432,16 +432,22 @@ def adapt_gpsjam(data, checked, url, entry):
     dyn_candidates = []
     for r1, u in unmapped_stats.items():
         tot = u["good"] + u["bad"]
-        if tot < 20 or u["jam_hexes"] < 2 or u["bad"] < 5:
+        if tot < 30 or u["jam_hexes"] < 2 or u["bad"] < 15:
             continue
         pct = round(100.0 * u["bad"] / tot, 2)
-        if pct < 15.0:
+        if pct < 8.0:
             continue
         cell = h3_res1[r1]
         dyn_candidates.append((pct, u["jam_hexes"], r1, u, tot, cell))
     dyn_candidates.sort(key=lambda t: (-t[1], -t[0], t[2]))
-    for pct, jhex, r1, u, tot, cell in dyn_candidates[:12]:
+    per_country_dyn: dict[str, int] = {}
+    emitted_dyn = 0
+    for pct, jhex, r1, u, tot, cell in dyn_candidates:
         cname = cell.get("country")
+        if cname:
+            if per_country_dyn.get(cname, 0) >= 2:
+                continue
+            per_country_dyn[cname] = per_country_dyn.get(cname, 0) + 1
         area_lbl = f"{cname.title()} ({cell['lat']:.1f}, {cell['lon']:.1f})" if cname else f"Sector ({cell['lat']:.1f}, {cell['lon']:.1f})"
         row = entry(
             "gpsjam",
@@ -479,6 +485,9 @@ def adapt_gpsjam(data, checked, url, entry):
         )
         if row:
             out.append(row)
+            emitted_dyn += 1
+            if emitted_dyn >= 20:
+                break
     return out
 
 
@@ -678,7 +687,7 @@ def adapt_wiki_top_pageviews(data, checked, url, entry):
         return []
     out = []
     day = checked.date().isoformat()
-    for art in articles[:250]:
+    for art in articles[:350]:
         if not isinstance(art, dict):
             continue
         title = str(art.get("article") or "")
@@ -726,7 +735,7 @@ def adapt_wiki_top_pageviews(data, checked, url, entry):
         )
         if row:
             out.append(row)
-        if len(out) >= 12:
+        if len(out) >= 20:
             break
     return out
 

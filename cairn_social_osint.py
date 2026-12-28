@@ -264,15 +264,30 @@ def parse_rss_xml(raw_xml: str, source: dict, cutoff: dt.datetime, clock: dt.dat
     return out
 
 
+_WIRE_DATELINE_RE = re.compile(
+    r"(?:By\s+[A-Z][^.;]{2,60}?\s+)?"
+    r"\b[A-Z][A-Z\s.'-]{2,28},\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}\s*)?"
+    r"\((?:Reuters|AP|AFP|dpa|Bloomberg|UPI|Xinhua|TASS|EFE)\)\s*[-–—:]*",
+)
+
+
+def _strip_wire_datelines(text: str) -> str:
+    """Remove wire-service bureau datelines (e.g. 'BUENOS AIRES, Dec 25 (Reuters) –') before geo-tagging."""
+    return _WIRE_DATELINE_RE.sub(" ", str(text or "")).strip()
+
+
 def _tag_item(item: dict) -> tuple[list[str], str]:
-    low = item["text"].lower()
+    clean_text = _strip_wire_datelines(item["text"])
+    low = clean_text.lower()
     countries = []
     for cname, kws in _THEATER_KEYWORDS:
         if any((k in low if any(ord(ch) > 127 for ch in k) else re.search(rf"\b{re.escape(k)}\b", low)) for k in kws):
             countries.append(cname)
-    for gcountry in match_countries_in_text(item["text"]):
+    for gcountry in match_countries_in_text(clean_text):
         if gcountry not in countries:
             countries.append(gcountry)
+    if re.search(r"\bU\.?S\.?(?=\W|$)", clean_text) and "united states of america" not in countries:
+        countries.append("united states of america")
     domain = "general_geopolitical"
     for dname, kws in _DOMAIN_RULES:
         if any(re.search(rf"\b{re.escape(k)}\b", low) for k in kws):
@@ -284,7 +299,7 @@ def _tag_item(item: dict) -> tuple[list[str], str]:
             "gnss_aviation" if item["domain_hint"] == "aviation" else
             "comms_blackout"
         )
-    return countries[:3], domain
+    return countries[:4], domain
 
 
 _BOILERPLATE_RE = re.compile(
@@ -387,10 +402,10 @@ def synthesize_social_clusters(posts: list[dict], *, generated_at: str) -> dict:
             "raw_recent_posts": len(posts),
             "boilerplate_filtered": boilerplate_filtered,
             "geo_tagged_posts": tagged_count,
-            "clusters_count": len(clusters[:40]),
-            "multi_platform_clusters": sum(c["platform_count"] >= 2 for c in clusters[:40]),
+            "clusters_count": len(clusters[:50]),
+            "multi_platform_clusters": sum(c["platform_count"] >= 2 for c in clusters[:50]),
         },
-        "clusters": clusters[:40],
+        "clusters": clusters[:50],
     }
 
 

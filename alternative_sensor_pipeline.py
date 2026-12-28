@@ -20,6 +20,7 @@ import re
 import time
 from statistics import median
 from pathlib import Path
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -676,7 +677,7 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
             if mode=="wiki_edits" and i and fetcher is json_get:
                 time.sleep(7)
             if mode=="wiki_chokepoint_revs" and i and fetcher is json_get:
-                time.sleep(0.35)
+                time.sleep(1.5)
             try:
                 if urllib.parse.urlsplit(url).hostname not in (WIKI_HOSTS
                                                              if mode=="wiki_edits" else (HOST_ALLOW[mode],)):
@@ -686,6 +687,11 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
                 # uses XML only for declared national CAP/RSS modes.
                 getter=national_fetch if fetcher is json_get else fetcher
                 try:
+                    payload=getter(url)
+                except urllib.error.HTTPError as http_exc:
+                    if mode not in ("wiki_chokepoint_revs","wiki_edits") or http_exc.code!=429 or fetcher is not json_get:
+                        raise
+                    time.sleep(4)
                     payload=getter(url)
                 except (urllib.error.URLError,TimeoutError):
                     # Official Taipower TLS can occasionally time out from shared
@@ -719,7 +725,7 @@ def collect(state,clock=None,fetcher=json_get,selected=MODES):
                         if gkey.startswith("country:") and gkey[8:].upper() not in anomalous_ccs:
                             anomalous_ccs.append(gkey[8:].upper())
                 extra_asns={}
-                for cc in anomalous_ccs[:4]:
+                for cc in anomalous_ccs[:10]:
                     durl=dynamic_asn_discovery_url(cc)
                     if urllib.parse.urlsplit(durl).hostname=="stat.ripe.net":
                         extra_asns.update(extract_country_asns(json_get(durl),cc,limit=2))

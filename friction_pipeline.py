@@ -339,9 +339,9 @@ def collect(state, clock=utcnow, fetcher=fetch, text_fetcher=None):
     state = Path(state)
     checked = clock()
     text_fetcher = text_fetcher or fetch_text
-    # A bounded global 4h event window; source historical backfill can overlap
+    # A bounded global 12h event window; source historical backfill can overlap
     # prior runs, and stable event IDs remove overlap.
-    start = checked - dt.timedelta(hours=4)
+    start = checked - dt.timedelta(hours=12)
     urls = {
         "ioda": IODA + "?" + urllib.parse.urlencode({
             "from": int(start.timestamp()), "until": int(checked.timestamp()),

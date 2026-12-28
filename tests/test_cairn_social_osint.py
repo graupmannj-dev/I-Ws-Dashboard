@@ -146,6 +146,17 @@ class CairnSocialOsintTests(unittest.TestCase):
             self.assertEqual(res["wiki_chokepoint_revs"]["status"], "partial")
             self.assertEqual(res["wiki_chokepoint_revs"]["records"], 13)
 
+    def test_wire_dateline_stripped_before_country_tagging(self):
+        from cairn_social_osint import _tag_item
+        countries, domain = _tag_item({
+            "text": "US Warship Spotted Off Cuba As Fears Of Military Strike Mount. By Alejandro Gael Montiel BUENOS AIRES, Dec 25 (Reuters) – The US navy deployed vessels near Cuba.",
+            "domain_hint": "geopolitics",
+        })
+        self.assertIn("cuba", countries)
+        self.assertIn("united states of america", countries)
+        self.assertNotIn("argentina", countries)
+        self.assertEqual(domain, "kinetic_escalation")
+
 
 if __name__ == "__main__":
     unittest.main()

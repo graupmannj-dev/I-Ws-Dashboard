@@ -167,6 +167,24 @@ class DynamicGlobalPipelineTests(unittest.TestCase):
                 else:
                     os.environ[k] = v
 
+    def test_coastal_h3_cells_mapped_and_gpsjam_per_country_diversity(self):
+        import json
+        h3 = json.loads((Path(__file__).resolve().parent.parent / "data" / "h3_res1_centers.json").read_text(encoding="utf-8"))
+        self.assertEqual(h3["cells"]["8145bffffffffff"]["country"], "cuba")
+        self.assertEqual(h3["cells"]["814bbffffffffff"]["country"], "taiwan")
+        self.assertEqual(h3["cells"]["8152fffffffffff"]["country"], "yemen")
+        # 8445901ffffffff / 8445903ffffffff fall inside H3 res-1 parent 8145bffffffffff (Cuba)
+        # Verify 10% jamming (>= 8% threshold) triggers a Cuba GNSS alert
+        csv_text = (
+            "hex,count_good_aircraft,count_bad_aircraft\n"
+            "8445901ffffffff,90,10\n"
+            "8445903ffffffff,90,10\n"
+        )
+        rows = adapt_gpsjam(csv_text, NOW, "https://gpsjam.org/data/merged/2026-12-15-h3_4.csv", entry)
+        dyn = [r for r in rows if r.get("kind") == "gnss_dynamic_global_cluster"]
+        self.assertEqual(len(dyn), 1)
+        self.assertEqual(dyn[0]["source_measurement"]["country"], "cuba")
+
 
 if __name__ == "__main__":
     unittest.main()
