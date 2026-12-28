@@ -529,6 +529,48 @@ def generate(site, generated=None, state_dir=None):
         dynamic_families=dynamic_families,
         generated_at=now,
     )
+    tier_rank_map = {"critical": 0, "active": 1, "high": 2, "watch": 3, "low": 4}
+    seen_ev_ids = {str(e.get("id") or "") for e in globe_events}
+    for eh in synthesis.get("emergent_hypotheses") or []:
+        if not isinstance(eh, dict) or eh.get("tier") not in ("critical", "active", "high"):
+            continue
+        elat, elon = eh.get("lat"), eh.get("lon")
+        if not (isinstance(elat, (int, float)) and isinstance(elon, (int, float))):
+            continue
+        eid = f"emergent:{eh.get('id')}"
+        if eid in seen_ev_ids:
+            continue
+        already_elevated = any(
+            e.get("severity") in ("critical", "active", "high")
+            and isinstance(e.get("lat"), (int, float))
+            and isinstance(e.get("lon"), (int, float))
+            and abs(float(e["lat"]) - float(elat)) <= 1.2
+            and abs(float(e["lon"]) - float(elon)) <= 1.2
+            for e in globe_events
+        )
+        if already_elevated:
+            continue
+        seen_ev_ids.add(eid)
+        sev = eh["tier"]
+        top_url = next((s.get("source_url") for s in (eh.get("supporting_items") or []) if s.get("source_url")), None)
+        globe_events.append({
+            "id": eid,
+            "title": str(eh.get("title") or "Developing situation")[:180],
+            "lat": round(float(elat), 3),
+            "lon": round(float(elon), 3),
+            "severity": sev,
+            "tier_label": _TIER_LABELS.get(sev, "Escalation"),
+            "category": "Multi-signal escalation",
+            "provider": str(eh.get("trigger_source") or "Multi-source synthesis")[:80],
+            "observed_at": now,
+            "url": sanitize_url(top_url),
+            "detail": str(eh.get("event_bluf") or eh.get("hypothesis_primary") or "")[:240],
+            "coordinate_precision": str(eh.get("coordinate_precision") or "Source-declared country centroid; NOT incident GPS"),
+            "fresh": True,
+        })
+    globe_events.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
+    globe_events.sort(key=lambda e: (tier_rank_map.get(e.get("severity"), 4), 0 if e.get("fresh") else 1))
+    globe_events = globe_events[:250]
     (site / "pre_news_synthesis.json").write_text(
         json.dumps(synthesis, ensure_ascii=False, indent=2), encoding="utf-8")
     attach_provisional_balance(
@@ -578,8 +620,8 @@ def generate(site, generated=None, state_dir=None):
         "hotspots": hotspots, "globe_events": globe_events, "reports": reports, "report_dates": dates,
         "pre_news_synthesis": {
             "summary": synthesis["summary"],
-            "emergent_hypotheses": synthesis["emergent_hypotheses"][:8],
-            "pre_news_divergences": synthesis["pre_news_divergences"][:8],
+            "emergent_hypotheses": synthesis["emergent_hypotheses"][:16],
+            "pre_news_divergences": synthesis["pre_news_divergences"][:12],
             "narrative_checks": [
                 {k: v for k, v in n.items() if k not in ("supporting_items", "contradicting_items", "context_items")}
                 for n in synthesis["narrative_checks"][:8]

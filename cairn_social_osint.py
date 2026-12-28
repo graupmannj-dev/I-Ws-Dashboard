@@ -59,6 +59,7 @@ _THEATER_KEYWORDS = (
     ("thailand", ("thailand", "bangkok", "border clash")),
     ("turkey", ("turkey", "türkiye", "ankara", "bosphorus")),
     ("venezuela", ("venezuela", "caracas", "essequibo")),
+    ("cuba", ("cuba", "havana", "cuban", "guantanamo", "matanzas", "santiago de cuba", "strait of florida", "куба", "гавана")),
     ("sahel", ("mali", "niger", "burkina faso", "sahel", "bamako", "niamey")),
     ("somalia", ("somalia", "mogadishu", "al-shabaab", "somaliland", "berbera")),
     ("azerbaijan", ("azerbaijan", "armenia", "baku", "yerevan", "caucasus")),

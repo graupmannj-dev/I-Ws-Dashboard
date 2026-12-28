@@ -144,7 +144,7 @@ class CairnSocialOsintTests(unittest.TestCase):
             self.assertEqual(res["gdacs"]["status"], "partial")
             self.assertEqual(res["gdacs"]["records"], 1)
             self.assertEqual(res["wiki_chokepoint_revs"]["status"], "partial")
-            self.assertEqual(res["wiki_chokepoint_revs"]["records"], 10)
+            self.assertEqual(res["wiki_chokepoint_revs"]["records"], 13)
 
 
 if __name__ == "__main__":

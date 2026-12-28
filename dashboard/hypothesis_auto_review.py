@@ -72,6 +72,8 @@ SUPPORT_CUES = (
     ("maritime exclusion", r"\b(?:maritime|shipping|navigation|sea) exclusion (?:zone|area)\b|\bshipping (?:halted|suspended)\b"),
     ("force concentration", r"\b(?:troop|force|armou?red|naval) (?:build.?up|concentration|mobilization)\b|\b(?:mass|large.scale) deployment\b"),
     ("cross-border attack", r"\b(?:cross.border|border) (?:attack|strike|shelling|incursion|firing)\b"),
+    ("military strike", r"\b(?:precision|air|missile|naval|military|drone) strikes?\b|\battack(?:s|ed)? on [a-z]"),
+    ("shipping threat", r"\b(?:shipping|tankers?|vessels?|ports?) (?:was |were |is |are )?(?:threatened|attacked|struck|seized|targeted|blockaded)\b"),
 )
 COUNTER_CUES = (
     ("restriction reportedly lifted", r"\b(?:restriction|closure|ban) (?:was |has been )?(?:lifted|rescinded)\b"),

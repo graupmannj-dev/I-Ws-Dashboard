@@ -33,7 +33,7 @@ MODES = ("ioda", "nga", "amsa", "official", "commercial", "watchlist", "live_air
          "uk_tenders", "wiki_edits", "cbp_wait", "sg_mpa", "ons_br", "tw_power", "ris_bgp")+PRENEWS_MODES+NATIONAL_MODES
 ALLOWED_STATES = {"collected", "partial"}
 FRESH_HOURS = {"ioda": 6, "nga": 6, "amsa": 6,
-               "official": 12, "commercial": 48, "watchlist": 12,
+               "official": 18, "commercial": 48, "watchlist": 12,
                "live_airspace": 2, "live_maritime": 2,
                "usgs": 8, "eonet": 8, "nws": 8, "usace": 12, "coops": 8,
                "swpc": 8, "ripe": 8, "uk_tenders": 8, "wiki_edits": 8, "cbp_wait": 8, "sg_mpa": 8, "ons_br": 8, "tw_power": 8, "ris_bgp": 8,

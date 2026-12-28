@@ -32,7 +32,7 @@ const NAMES={amsa:"AMSA NAVAREA X",commercial:"Commercial media sampling",
   voidly_censorship:"Voidly Censorship Index (CC BY 4.0)",
   phantom_airspace:"Phantom Tide restricted-airspace crossings"};
 const FRESH_HOURS={amsa:6,commercial:48,ioda:6,live_airspace:2,live_maritime:2,
-  nga:6,official:12,watchlist:12,faa_nas:25/60,gdelt:48,wikipedia:72,
+  nga:6,official:18,watchlist:12,faa_nas:25/60,gdelt:48,wikipedia:72,
   usgs:8,eonet:8,nws:8,usace:12,coops:8,swpc:8,ripe:8,
   uk_tenders:8,wiki_edits:8,cbp_wait:8,sg_mpa:8,ons_br:8,tw_power:8,ris_bgp:8,
   bmkg_quake:8,bmkg_nowcast:8,inmet_br:8,imd_in:8,saws_za:8,
@@ -110,7 +110,7 @@ const SOURCE_META={
   gdacs:{role:"Environmental context / competing explanation",description:
     "UN/EC JRC GDACS global disaster alerts (earthquakes, cyclones, floods, fires) for environmental attribution control."},
   wiki_chokepoint_revs:{role:"Alternative attention proxy",description:
-    "24h/72h Wikipedia editing velocity on 10 strategic maritime chokepoint and border articles."},
+    "24h/72h Wikipedia editing velocity on 13 strategic maritime chokepoint and border articles."},
   voidly_censorship:{role:"Alternative indicator (CC BY 4.0)",description:
     "Country-level internet blocking risk scores (Voidly / OONI-derived; shares probe lineage with raw OONI)."},
   phantom_airspace:{role:"Alternative indicator",description:
