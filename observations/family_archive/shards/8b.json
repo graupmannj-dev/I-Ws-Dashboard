@@ -2283,6 +2283,52 @@
         }
       }
     },
+    "8b7992c74eabfe718ce7eed251dedaf606df0fff8675957403e1837956bad67f": {
+      "information_root": "ris_bgp:ris_bgp:AS3717:20261228T19",
+      "members": {
+        "beh:c169abd974f5a34505a4c216d1d9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "asn:3717",
+          "geography_label": "AS3717",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:c169abd974f5a34505a4c216d1d9",
+          "information_root": "ris_bgp:ris_bgp:AS3717:20261228T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-28T19:00:00Z",
+            "target_asn": "AS3717",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3717"
+        }
+      }
+    },
     "8b7ad4e48b9f49cd946dee5451bd028190b4e2b941b29c1c78107d4838d82f3e": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c0ce:118343-2026",
       "members": {
@@ -2393,6 +2439,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T17%3A57%3A27&updatedTo=2026-12-17T17%3A57%3A27",
           "title": "Multidisciplinary Engineering Consultancy Services Contract · London Borough of Wandsworth"
+        }
+      }
+    },
+    "8b81d6cc38da9a587b05134d96e25722c5b47f3acdbe1cf6c19d93a433af89f0": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-104B:669:exited:2026-12-28T22:07:55",
+      "members": {
+        "beh:cbd705934b77357b0d2c779ae476": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T22:41:26Z",
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:cbd705934b77357b0d2c779ae476",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-104B:669:exited:2026-12-28T22:07:55",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T22:41:26Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM210B",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM210B in W-104B (Special use airspace)"
         }
       }
     },

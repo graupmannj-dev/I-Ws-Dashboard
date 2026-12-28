@@ -2902,6 +2902,45 @@
         }
       }
     },
+    "26b04af04fc4c49145f3edb0144829b1c04bda9245edd0b20833e01daaae26ff": {
+      "information_root": "inmet_br:inmet_br:6dfc0841fa4367a821b26c402bec",
+      "members": {
+        "beh:c8a80d496bf273e7f21524bcf762": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T10:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c8a80d496bf273e7f21524bcf762",
+          "information_root": "inmet_br:inmet_br:6dfc0841fa4367a821b26c402bec",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-28T10:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56901",
+          "title": "Aviso de Chuvas Intensas. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "26b1d6a026a2eebd4c6ec452f3c0d76a3f36ec3bdaf20fb8cad23aecfbcd74ef": {
       "information_root": "usgs:us6000ug3n",
       "members": {
@@ -4093,6 +4132,52 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a76847f79edd1d5937c30dd08118fb44450a1891.001.1",
           "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
+    "26edfdb1e1309f2ee2d0a85881013349ef5e48efe1df4fb69661764b2b3ff081": {
+      "information_root": "ris_bgp:ris_bgp:AS37203:20261228T19",
+      "members": {
+        "beh:4cb7cac359f3fe8074ad19827a5e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "asn:37203",
+          "geography_label": "AS37203",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:4cb7cac359f3fe8074ad19827a5e",
+          "information_root": "ris_bgp:ris_bgp:AS37203:20261228T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "LR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-28T19:00:00Z",
+            "target_asn": "AS37203",
+            "unit": "announcements",
+            "value": 19,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS37203&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS37203"
         }
       }
     },

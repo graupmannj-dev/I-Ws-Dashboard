@@ -3056,6 +3056,50 @@
         }
       }
     },
+    "a297522c447bdfa4845d9e430437f934e73235776b842889c3da10dfa91a1a41": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:R-5206:555:traversed_between_samples:2026-12-28T22:32:47",
+      "members": {
+        "beh:9c4a69b11a27ad73f5a584f51aeb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T22:41:26Z",
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-5206:555",
+          "geography_label": "R-5206",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:9c4a69b11a27ad73f5a584f51aeb",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:R-5206:555:traversed_between_samples:2026-12-28T22:32:47",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T22:41:26Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-5206",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM218W",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM218W in R-5206 (Special use airspace)"
+        }
+      }
+    },
     "a299e412ded8fd2f378d01f15033f6545160339886434768c77c35327582f020": {
       "information_root": "ripe:measurement:1001:20261225T18",
       "members": {
@@ -3876,6 +3920,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calais / International Avenue"
+        }
+      }
+    },
+    "a2ce69a87b31fd97b9477da4f469806b39851ead58c05087d1c833a289161806": {
+      "information_root": "cbp_wait:cbp_wait:231001:2026-12-28:16:40:03",
+      "members": {
+        "beh:589531e5209ac037cf10bcd8b543": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "us-border-port:231001",
+          "geography_label": "Roma",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:589531e5209ac037cf10bcd8b543",
+          "information_root": "cbp_wait:cbp_wait:231001:2026-12-28:16:40:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/28/2026",
+            "reported_local_time": "16:40:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Roma"
         }
       }
     },

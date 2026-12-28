@@ -2082,6 +2082,53 @@
         }
       }
     },
+    "9a89144321b4efe115c19ba755b774e2ec6caed7934184d3df876596f1446b33": {
+      "information_root": "cbp_wait:cbp_wait:360401:2026-12-28:16:40:02",
+      "members": {
+        "beh:d67b936c2769dcc588a99676fde0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "us-border-port:360401",
+          "geography_label": "International Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d67b936c2769dcc588a99676fde0",
+          "information_root": "cbp_wait:cbp_wait:360401:2026-12-28:16:40:02",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 6:00 pm CST",
+            "reported_local_date": "12/28/2026",
+            "reported_local_time": "16:40:02",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — International Falls"
+        }
+      }
+    },
     "9a8b2e761af6c7297b9c4bc9d3ef74baa389b9c417bf35a80bdc73504f628da9": {
       "information_root": "cbp_wait:cbp_wait:250201:2026-12-18:04:54:36",
       "members": {
@@ -2561,6 +2608,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
+        }
+      }
+    },
+    "9aa36f98b41399b39c8ef65d6634bdadbb3c454567984156e0e4590927fac097": {
+      "information_root": "wiki_edits:wiki_edits:tr:20261228T22",
+      "members": {
+        "beh:6be0fcec37e9aaa35923954f6c74": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T22:41:16Z",
+          "first_observed_at": "2026-12-28T22:41:16+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:6be0fcec37e9aaa35923954f6c74",
+          "information_root": "wiki_edits:wiki_edits:tr:20261228T22",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-28T22:41:16Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 377,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 33,
+                "title": "Türkiye'nin belediyeleri listesi"
+              },
+              {
+                "count": 11,
+                "title": "Tivibu"
+              },
+              {
+                "count": 9,
+                "title": "Çerez"
+              },
+              {
+                "count": 8,
+                "title": "Rojin Nazik"
+              },
+              {
+                "count": 6,
+                "title": "Suna Yıldızoğlu"
+              },
+              {
+                "count": 6,
+                "title": "Tatlı kurabiye"
+              },
+              {
+                "count": 6,
+                "title": "Türk Telekom"
+              },
+              {
+                "count": 4,
+                "title": "1985-86 Bundesliga"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://tr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia tr public article-edit activity (sampled)"
         }
       }
     },

@@ -204,6 +204,50 @@
         }
       }
     },
+    "4817e28e9e522165be9b665fe8346c007c8990b9a06d071c59e7260e55221026": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-104C:670:entered:2026-12-28T22:02:52",
+      "members": {
+        "beh:7422ad973112673413b936f1049b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T22:41:26Z",
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104c:670",
+          "geography_label": "W-104C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:7422ad973112673413b936f1049b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-104C:670:entered:2026-12-28T22:02:52",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T22:41:26Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM210B",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM210B in W-104C (Special use airspace)"
+        }
+      }
+    },
     "481836290d3b267e1acb2803cc6a1c2ea54bd396647f733bada2f9c863cb2fee": {
       "information_root": "cbp_wait:cbp_wait:380001:2026-12-18:07:54:36",
       "members": {
@@ -663,6 +707,52 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace entered: MSR988 in W-103 (Special use airspace)"
+        }
+      }
+    },
+    "482c81fb644e11d30f589f40396fe8ac697e9bbea4d3b27903f5d4692075b7ee": {
+      "information_root": "ris_bgp:ris_bgp:AS2585:20261228T19",
+      "members": {
+        "beh:0bbe955a3e4088412a9b4ed0ce0c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T22:45:26+00:00",
+          "geography_key": "asn:2585",
+          "geography_label": "AS2585",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:0bbe955a3e4088412a9b4ed0ce0c",
+          "information_root": "ris_bgp:ris_bgp:AS2585:20261228T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-28T19:00:00Z",
+            "target_asn": "AS2585",
+            "unit": "announcements",
+            "value": 24,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2585&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2585"
         }
       }
     },
