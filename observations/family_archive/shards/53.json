@@ -1764,6 +1764,39 @@
         }
       }
     },
+    "538fb38b410a5fe0ecf75802ea71cbce85e8fa13a0ee0bc275671d072ec81301": {
+      "information_root": "nws:a00868ba33eff36a38fb7613",
+      "members": {
+        "beh:fd0bf8c5ab7dd9eaa1d93ef7061c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T08:40:00Z",
+          "first_observed_at": "2026-12-28T08:40:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:fd0bf8c5ab7dd9eaa1d93ef7061c",
+          "information_root": "nws:a00868ba33eff36a38fb7613",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-28T08:40:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.39bfc1b431371a9a8bcff6cc5a64084496acd227.001.1",
+          "title": "Rip Current Statement - Coastal Gulf"
+        }
+      }
+    },
     "5391bba0673a1a553a463c711775f675285569b89d4116a18620f8d676457c79": {
       "information_root": "cbp_wait:cbp_wait:021201:2026-12-07:08:40:32",
       "members": {
@@ -3210,6 +3243,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-23T19%3A25%3A03&updatedTo=2026-11-25T19%3A25%3A03",
           "title": "2026-837 Gulfood design and stand build requirements · AGRICULTURE AND HORTICULTURE DEVELOPMENT BOARD"
+        }
+      }
+    },
+    "53f45e0db809f497a34d401e601d900bd888394e4f878ab150657f5279e8af20": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-28T03:07:55",
+      "members": {
+        "beh:0b1e40dd865fa94a4eea25622a1e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T11:51:04Z",
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0b1e40dd865fa94a4eea25622a1e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-28T03:07:55",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T11:51:04Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-506 (Special use airspace)"
         }
       }
     },

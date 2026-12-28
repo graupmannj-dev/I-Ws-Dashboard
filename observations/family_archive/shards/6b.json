@@ -1019,6 +1019,50 @@
         }
       }
     },
+    "6b2bc8632336b2f055d5dd226761bf9f1f3e7fa51d091a2557fdfda5a70acc21": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:HIGH PLAINS MOA:1466:traversed_between_samples:2026-12-27T19:32:57",
+      "members": {
+        "beh:646793cd6e6960c9cc29c6e5f37e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T11:51:04Z",
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:high plains moa:1466",
+          "geography_label": "HIGH PLAINS MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:646793cd6e6960c9cc29c6e5f37e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:HIGH PLAINS MOA:1466:traversed_between_samples:2026-12-27T19:32:57",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T11:51:04Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "HIGH PLAINS MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM251L in HIGH PLAINS MOA (Special use airspace)"
+        }
+      }
+    },
     "6b2d92ed47d6fdbcbcf8d6b4ef17ed0658f38f4dbd593d1e1dcc777d3ce5f0e5": {
       "information_root": "usgs:us6000uhhs",
       "members": {
@@ -1544,6 +1588,53 @@
         }
       }
     },
+    "6b44d347d7a82003ffa4e147358067931e8bbec6c51772bf2565e8f1b0dbaef4": {
+      "information_root": "cbp_wait:cbp_wait:230401:2026-12-28:05:46:46",
+      "members": {
+        "beh:824b9f944015cb64dc93c476a4e2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "us-border-port:230401",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:824b9f944015cb64dc93c476a4e2",
+          "information_root": "cbp_wait:cbp_wait:230401:2026-12-28:05:46:46",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/28/2026",
+            "reported_local_time": "05:46:46",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Bridge I"
+        }
+      }
+    },
     "6b45239998cbe98f4060bd5454768a8f037cb0285c3635fdc3e84755a7677cd9": {
       "information_root": "cbp_wait:cbp_wait:230502:2026-11-24:07:50:03",
       "members": {
@@ -1743,6 +1834,39 @@
           "source_updated_at": null,
           "source_url": "https://es.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia es public article-edit activity (sampled)"
+        }
+      }
+    },
+    "6b4770777b5b7c419ad82c101fce9fe508b8fefd3f2fd0ca19973e529c384efa": {
+      "information_root": "nws:a54eefe60261683773269b86",
+      "members": {
+        "beh:c82bb7590b07da1ca67a59fedbd8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T02:17:00Z",
+          "first_observed_at": "2026-12-28T02:17:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:c82bb7590b07da1ca67a59fedbd8",
+          "information_root": "nws:a54eefe60261683773269b86",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-28T02:17:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.841871099624e478575f56aa5baf29aaf987cb17.001.1",
+          "title": "Flood Warning - DeSoto, FL"
         }
       }
     },

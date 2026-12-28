@@ -1436,6 +1436,52 @@
         }
       }
     },
+    "ee67e4b7abbc8843d2f92ee0960ba116ec3f65bdc7240ed23258621cc9b1a670": {
+      "information_root": "ris_bgp:ris_bgp:AS3460:20261228T06",
+      "members": {
+        "beh:e964d507e3e481db26c75784c278": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "asn:3460",
+          "geography_label": "AS3460",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e964d507e3e481db26c75784c278",
+          "information_root": "ris_bgp:ris_bgp:AS3460:20261228T06",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-28T06:00:00Z",
+            "target_asn": "AS3460",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3460"
+        }
+      }
+    },
     "ee6aeeb7229c51b1494343c0dc8c3c380587e6ffc001202b57b1a22c5795c854": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c0d4:110364-2026",
       "members": {
@@ -2393,6 +2439,50 @@
           "source_updated_at": "2026-11-27T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/552219cb-8bf8-463c-9f2c-e4ff536d89ee",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "eead5584d0889eba3216fac08bd100f662569d22c1e75b129baea20da8701846": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-106B:674:entered:2026-12-28T01:27:47",
+      "members": {
+        "beh:ccd95b1d93a081dab7b426ac6399": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T11:51:04Z",
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:ccd95b1d93a081dab7b426ac6399",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013d:faa_special_use_airspace:W-106B:674:entered:2026-12-28T01:27:47",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T11:51:04Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM201N in W-106B (Special use airspace)"
         }
       }
     },

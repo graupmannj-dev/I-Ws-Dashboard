@@ -75,6 +75,45 @@
         }
       }
     },
+    "36060e449f1eb3f8021d1eff53b4ff8e34c8aa1ee976bd4e66d2422b9a20e220": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:610e7838e6ba372d728b4782eaa0",
+      "members": {
+        "beh:21f9fc0724a4b2d821d61b84b287": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T10:10:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:21f9fc0724a4b2d821d61b84b287",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:610e7838e6ba372d728b4782eaa0",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-28T10:10:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CRU20261228004_alert.xml",
+          "title": "Thunderstorm This Evening in Riau"
+        }
+      }
+    },
     "3608b3a81c4ae898dba0a5fb9d93c2a9bd4f176df68969b7d5397cd19245cb14": {
       "information_root": "nws:40ca3985c7d43cbbcf994d28",
       "members": {
@@ -3326,6 +3365,50 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: RAM203J in W-104C (Special use airspace)"
+        }
+      }
+    },
+    "36de1d88524c28eb3ce21c256405cfad4a89db1d4258d3f50745fc27ceab5eba": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:HIGH PLAINS MOA:1466:traversed_between_samples:2026-12-27T19:42:58",
+      "members": {
+        "beh:51aec47c63765d802aa791a0c704": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T11:51:04Z",
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:high plains moa:1466",
+          "geography_label": "HIGH PLAINS MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:51aec47c63765d802aa791a0c704",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:HIGH PLAINS MOA:1466:traversed_between_samples:2026-12-27T19:42:58",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-28T11:51:04Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "HIGH PLAINS MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM251L in HIGH PLAINS MOA (Special use airspace)"
         }
       }
     },

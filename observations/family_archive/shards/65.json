@@ -1555,6 +1555,81 @@
         }
       }
     },
+    "65711416bd9774ff9f18021e13d3791bca6891c2c290003d79439b8cc0bae2e6": {
+      "information_root": "wiki_edits:wiki_edits:ru:20261228T11",
+      "members": {
+        "beh:99fff60f61c3b4d325443d25bda5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T11:51:00Z",
+          "first_observed_at": "2026-12-28T11:51:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:99fff60f61c3b4d325443d25bda5",
+          "information_root": "wiki_edits:wiki_edits:ru:20261228T11",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-28T11:51:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 331,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 38,
+                "title": "Cairn"
+              },
+              {
+                "count": 16,
+                "title": "Авиаудар США по Кубе (2026)"
+              },
+              {
+                "count": 11,
+                "title": "Бологовский, Дмитрий Николаевич"
+              },
+              {
+                "count": 10,
+                "title": "Кокшетау (аэропорт)"
+              },
+              {
+                "count": 9,
+                "title": "Филин, Сергей Владимирович (полиатлонист)"
+              },
+              {
+                "count": 8,
+                "title": "Новые приключения попугая Кеши"
+              },
+              {
+                "count": 7,
+                "title": "8 дней"
+              },
+              {
+                "count": 6,
+                "title": "Сарухан (санджак)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ru.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ru public article-edit activity (sampled)"
+        }
+      }
+    },
     "657155fae0b75a882363d6356f5154f1084f903b2b2950115e6688c77d63deb5": {
       "information_root": "coops:8724580:20261225T1036Z",
       "members": {
@@ -1711,6 +1786,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Paso Del Norte (PDN)"
+        }
+      }
+    },
+    "657d5325a0ecd00e9c1fe8cdc539c53e3f0a101bab2edb7f9529bc06a6cd6546": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261228T06",
+      "members": {
+        "beh:1efa1ba39ac26bc09d1493167e00": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-28T11:54:03+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:1efa1ba39ac26bc09d1493167e00",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261228T06",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-28T06:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 49094,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
         }
       }
     },
