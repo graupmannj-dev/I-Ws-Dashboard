@@ -48,7 +48,7 @@ WORLD_COUNTRIES = (
     ("CR", "CRI", "costa rica", ("san jose",)),
     ("CI", "CIV", "ivory coast", ("cote d'ivoire", "abidjan", "yamoussoukro")),
     ("HR", "HRV", "croatia", ("zagreb",)),
-    ("CU", "CUB", "cuba", ("havana",)),
+    ("CU", "CUB", "cuba", ("havana", "cuban", "guantanamo", "matanzas", "santiago de cuba", "strait of florida", "florida straits")),
     ("CY", "CYP", "cyprus", ("nicosia", "limassol")),
     ("CZ", "CZE", "czech republic", ("czechia", "prague")),
     ("DK", "DNK", "denmark", ("copenhagen", "kattegat", "skagerrak", "greenland", "nuuk")),

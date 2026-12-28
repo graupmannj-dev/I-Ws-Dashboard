@@ -114,47 +114,61 @@ def _nearest_country_by_coords(lat, lon, country_centers):
     return best_name
 
 
-def _record_country(row, country_centers=None):
-    """Identify country association cleanly from geography key, ASN country hint, title, or bounded coords."""
+def _record_countries(row, country_centers=None):
+    """Return ordered list of canonical countries associated with an observation."""
     geo = row.get("geography") if isinstance(row.get("geography"), dict) else {}
     meas = row.get("source_measurement") if isinstance(row.get("source_measurement"), dict) else {}
+    out = []
     gkey = str(geo.get("key") or "")
     if gkey.startswith("country:"):
         iso2 = gkey.split(":", 1)[1].upper().strip()
         if iso2 in ISO2_TO_COUNTRY:
-            return ISO2_TO_COUNTRY[iso2]
+            out.append(ISO2_TO_COUNTRY[iso2])
     mode = str(row.get("collection_mode") or "").lower()
     if mode == "gpsjam":
         cid = str(meas.get("corridor_id") or "")
         if cid in CORRIDOR_COUNTRY_MAP:
-            return CORRIDOR_COUNTRY_MAP[cid]
+            c = CORRIDOR_COUNTRY_MAP[cid]
+            if c not in out:
+                out.append(c)
     if mode == "ris_bgp":
         hint_cc = str(meas.get("registered_network_country_hint") or "").upper().strip()
-        if hint_cc in ISO2_TO_COUNTRY:
-            return ISO2_TO_COUNTRY[hint_cc]
+        if hint_cc in ISO2_TO_COUNTRY and ISO2_TO_COUNTRY[hint_cc] not in out:
+            out.append(ISO2_TO_COUNTRY[hint_cc])
     if mode == "wiki_chokepoint_revs":
         c = str(meas.get("country") or geo.get("country") or "").strip().lower()
-        if c:
-            return GDELT_COUNTRY_ALIASES.get(c, c)
+        c = GDELT_COUNTRY_ALIASES.get(c, c)
+        if c and c not in out:
+            out.append(c)
     if isinstance(meas.get("country"), str) and meas["country"].strip():
-        c = meas["country"].strip().lower()
-        return GDELT_COUNTRY_ALIASES.get(c, c)
+        c = GDELT_COUNTRY_ALIASES.get(meas["country"].strip().lower(), meas["country"].strip().lower())
+        if c and c not in out:
+            out.append(c)
     title = str(row.get("title") or "")
     if mode == "official":
         head = title.split(" - ", 1)[0].split(" travel advice", 1)[0].split(" · ", 1)[0].strip().lower()
-        return GDELT_COUNTRY_ALIASES.get(head, head if len(head) >= 3 else None)
+        mapped = GDELT_COUNTRY_ALIASES.get(head, head if len(head) >= 3 else None)
+        if mapped and mapped not in out:
+            out.append(mapped)
     label = str(geo.get("label") or "").strip().lower()
-    if label in GDELT_COUNTRY_ALIASES:
-        return GDELT_COUNTRY_ALIASES[label]
-    text_countries = match_countries_in_text(f"{title} {label}")
-    if text_countries:
-        return text_countries[0]
-    if country_centers:
+    if label in GDELT_COUNTRY_ALIASES and GDELT_COUNTRY_ALIASES[label] not in out:
+        out.append(GDELT_COUNTRY_ALIASES[label])
+    if not out or mode in ("commercial", "wiki_chokepoint_revs"):
+        for c in match_countries_in_text(f"{title} {label}"):
+            if c not in out:
+                out.append(c)
+    if not out and country_centers:
         lat, lon = geo.get("latitude"), geo.get("longitude")
         near = _nearest_country_by_coords(lat, lon, country_centers)
         if near:
-            return near
-    return None
+            out.append(near)
+    return out[:3]
+
+
+def _record_country(row, country_centers=None):
+    """Identify primary country association cleanly."""
+    hits = _record_countries(row, country_centers=country_centers)
+    return hits[0] if hits else None
 
 
 def _confidence_and_falsification(supporting, contradicting, hypothesis_alt="", hint_text=""):
@@ -198,6 +212,12 @@ def _score_bucket(support_items, contradict_items, country_hint=""):
     return compute_weighted_balance(support_items, contradict_items, country_hint=country_hint)
 
 
+_WIKI_ARTICLE_CRISIS_RX = re.compile(
+    r"\b(?:attack|attaque|strike|war|invasion|blockade|crisis|conflict|coup|sanctions|protest|unrest|clash|missile|bomb)\b",
+    re.I,
+)
+
+
 def _collect_country_observations(registry, country_centers=None, page_diffs=None):
     """Index current/partial non-hazard, hazard, and page-diff observations by normalized country."""
     alt_by_country = {}
@@ -220,13 +240,36 @@ def _collect_country_observations(registry, country_centers=None, page_diffs=Non
             if any(k in t_low for k in ("g3", "g4", "g5", "r3", "r4", "r5", "s3", "warning", "blackout", "geomagnetic")):
                 global_hazards.append(row)
             continue
-        country = _record_country(row, country_centers=country_centers)
-        if not country:
+        if mode == "wiki_edits":
+            meas = row.get("source_measurement") if isinstance(row.get("source_measurement"), dict) else {}
+            seen_wiki = set()
+            for art in meas.get("most_edited_article_counts") or []:
+                if not isinstance(art, dict):
+                    continue
+                atitle = str(art.get("title") or "").strip()
+                if not atitle or not _WIKI_ARTICLE_CRISIS_RX.search(atitle):
+                    continue
+                for cname in match_countries_in_text(atitle):
+                    key = (cname, atitle.lower())
+                    if key in seen_wiki:
+                        continue
+                    seen_wiki.add(key)
+                    alt_by_country.setdefault(cname, []).append({
+                        "collection_mode": "wiki_edits",
+                        "title": f"Wikipedia edit surge: {atitle}",
+                        "source_url": art.get("source_url") or row.get("source_url"),
+                        "source_measurement": {"name": "wiki_article_edits", "value": art.get("edits") or 1},
+                    })
+            continue
+        countries = _record_countries(row, country_centers=country_centers)
+        if not countries:
             continue
         if mode in HAZARD_MODES or row.get("source_family") == "environmental_context":
-            hazards_by_country.setdefault(country, []).append(row)
+            for country in countries:
+                hazards_by_country.setdefault(country, []).append(row)
         else:
-            alt_by_country.setdefault(country, []).append(row)
+            for country in countries:
+                alt_by_country.setdefault(country, []).append(row)
     # Include non-RSS official web-page change diffs when an actual content shift occurred.
     page_domain_countries = {
         "nato_newsroom": ("russia", "ukraine"),
@@ -276,9 +319,12 @@ def _alt_entry_direction(row):
         return "context", f"FX telemetry: {title}"
     if mode == "wiki_chokepoint_revs":
         edits = meas.get("edits_24h") or 0
-        if edits >= 3:
-            return "supports", f"Chokepoint Wikipedia edit surge: {title}"
+        views = meas.get("value") or 0
+        if edits >= 3 or (meas.get("name") == "wikipedia_daily_top_views" and isinstance(views, (int, float)) and views >= 50000):
+            return "supports", f"Chokepoint/crisis Wikipedia surge: {title}"
         return "context", f"Chokepoint wiki velocity: {title}"
+    if mode == "wiki_edits":
+        return "context", f"Wikipedia live edit surge: {title}"
     if mode == "voidly_censorship":
         val = meas.get("value")
         lvl = str(meas.get("level") or "").lower()
@@ -371,9 +417,12 @@ def build(
                     "origin": f"Alternative feed ({row.get('collection_mode') or 'sensor'})",
                     "reason": _clean(reason, 220),
                 }
-                if bucket == "supports":
+                cmode = str(row.get("collection_mode") or "")
+                if bucket == "supports" and cmode not in ("commercial", "wiki_edits"):
                     supporting.append(item)
-                    alt_modes.add(str(row.get("collection_mode") or ""))
+                    alt_modes.add(cmode)
+                elif bucket == "supports":
+                    contexts.append(item)
                 elif bucket == "contradicts":
                     contradicting.append(item)
                 else:
@@ -521,8 +570,11 @@ def build(
         title = _clean(ev.get("title"), 200)
         ev_id = str(ev.get("id") or "")
         prov = str(ev.get("provider") or "").lower()
+        cat_low = str(ev.get("category") or "").lower()
+        if prov in HAZARD_MODES or any(h in cat_low for h in ("environmental", "natural disaster", "earthquake", "weather")):
+            continue
         is_conv = ev_id.startswith("convergence:")
-        is_series = "matched-cohort" in str(ev.get("category") or "").lower()
+        is_series = "matched-cohort" in cat_low
         is_high_sensor = prov in ("gpsjam", "ooni", "fx_stress") and ev.get("severity") == "high"
         if is_series and "singapore" in title.lower():
             country_norm = "singapore"
@@ -539,6 +591,7 @@ def build(
             country_norm = GDELT_COUNTRY_ALIASES.get(cname, "turkey" if "türkiye" in cname or "turkiye" in cname else cname)
         else:
             country_key = title.split(":", 1)[0].split(" - ", 1)[0].strip().lower()
+            country_key = re.sub(r"\s*\([^)]*\)$", "", country_key).strip()
             country_norm = GDELT_COUNTRY_ALIASES.get(country_key, country_key)
         if not (is_conv or is_series or is_high_sensor or ev.get("severity") in ("active", "critical")):
             continue
@@ -565,7 +618,7 @@ def build(
 
         # Build Emergent Hypothesis for non-standing or active multi-stream anomalies
         ekey = f"ev:{country_norm}:{is_series}"
-        if ekey not in seen_emergent and len(emergent_hypotheses) < 11:
+        if ekey not in seen_emergent and len(emergent_hypotheses) < 10:
             seen_emergent.add(ekey)
             supporting = [{
                 "title": title,
@@ -684,35 +737,85 @@ def build(
             })
 
     # 3B. Add top GDELT discovery surges into Emergent Hypotheses (testing whether alternative evidence backs or denies news claims)
-    for nc in narrative_checks:
-        if nc["kind"] != "gdelt_discovery_surge" or len(emergent_hypotheses) >= 14:
-            continue
+    ranked_surges = [nc for nc in narrative_checks if nc["kind"] == "gdelt_discovery_surge"]
+    ranked_surges.sort(
+        key=lambda nc: (
+            -(nc.get("alternative_stream_count") or 0),
+            -sum(len(social_by_country.get(c, [])) for c in (nc.get("countries") or [])),
+            -(float(nc.get("media_share_ratio") or 0)),
+        )
+    )
+    for nc in ranked_surges:
+        if len(emergent_hypotheses) >= 22:
+            break
         countries = nc["countries"]
-        tag = countries[0] if countries else nc["id"]
+        tag = next((c for c in countries if c != "united states of america"), countries[0]) if countries else nc["id"]
         if f"ev:{tag}:False" in seen_emergent:
             continue
         seen_emergent.add(f"ev:{tag}:False")
-        gdelt_sup = nc["supporting_items"] + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else [])
+        extra_sup = []
+        seen_titles = {x.get("title") for x in nc["supporting_items"]}
+        for c in countries:
+            for sc_row in social_by_country.get(c, [])[:3]:
+                hl = _clean(sc_row.get("headline"), 170)
+                if hl and hl not in seen_titles and (
+                    int(sc_row.get("independent_claims_count") or 1) >= 2
+                    or sc_row.get("domain") in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization")
+                ):
+                    seen_titles.add(hl)
+                    extra_sup.append({
+                        "title": hl,
+                        "source_url": _safe_url(sc_row.get("lead_url")),
+                        "origin": f"Social OSINT ({', '.join(sc_row.get('platforms') or [])}; {sc_row.get('independent_claims_count', 1)} claims)",
+                        "reason": f"Cross-source social OSINT cluster ({sc_row.get('raw_mentions_collapsed', 1)} mentions collapsed).",
+                    })
+            for ctx_row in alt_by_country.get(c, [])[:6]:
+                cm = str(ctx_row.get("collection_mode") or "")
+                b, r = _alt_entry_direction(ctx_row)
+                ct = _clean(ctx_row.get("title"), 180)
+                if ct and ct not in seen_titles and (b == "supports" or cm in ("wiki_edits", "commercial")):
+                    seen_titles.add(ct)
+                    extra_sup.append({
+                        "title": ct,
+                        "source_url": _safe_url(ctx_row.get("source_url")),
+                        "origin": f"Context feed ({cm})",
+                        "reason": _clean(r, 220),
+                    })
+        gdelt_sup = (
+            nc["supporting_items"]
+            + extra_sup[:6]
+            + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else [])
+        )
         conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "Media syndication wave or non-escalatory cluster.", f"gdelt {nc['label']}")
-        g_primary = f"Media-coded escalation in {nc['label']} ({nc.get('media_share_ratio')}× baseline) coincides with corroborating non-news signals." if nc["verdict"] == "corroborated_by_alternative" else f"Rising conflict-related coverage involving {nc['label']} ({nc.get('media_share_ratio')}× baseline) indicates developing tensions, though physical indicators remain mixed."
+        osint_hits = sum(len(social_by_country.get(c, [])) for c in countries)
+        g_primary = (
+            f"Media-coded escalation in {nc['label']} ({nc.get('media_share_ratio')}× baseline) coincides with corroborating non-news signals."
+            if nc["verdict"] == "corroborated_by_alternative"
+            else f"Multi-source reporting and GDELT coverage spike for {nc['label']} ({nc.get('media_share_ratio')}× baseline; {osint_hits} OSINT cluster(s)) indicate an active breaking development, though physical sensor telemetry remains partial."
+            if extra_sup
+            else f"Rising conflict-related coverage involving {nc['label']} ({nc.get('media_share_ratio')}× baseline) indicates developing tensions, though physical indicators remain mixed."
+        )
         g_alt = "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption."
+        lat_lon = centers.get(tag, (nc.get("lat"), nc.get("lon")))
+        pb_em = _score_bucket(gdelt_sup, nc["contradicting_items"], country_hint=tag) if extra_sup else nc["provisional_balance"]
+        tier_val = "high" if (nc["verdict"] == "corroborated_by_alternative" or osint_hits >= 2) else "watch"
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
-            "title": f"{nc['label']}: News coverage spike ({nc.get('media_share_ratio')}× normal)",
-            "trigger_source": f"News coverage spike ({nc.get('verdict', '').replace('_', ' ')})",
-            "tier": "high" if nc["verdict"] == "corroborated_by_alternative" else "watch",
-            "tier_label": "Escalation" if nc["verdict"] == "corroborated_by_alternative" else "Watch",
-            "lat": nc.get("lat"),
-            "lon": nc.get("lon"),
-            "coordinate_precision": "Source-declared country centroid (GDELT lead); NOT incident GPS" if nc.get("lat") else "Unlocated country-pair lead",
+            "title": f"{tag.title() if tag in centers and len(countries) > 1 else nc['label']}: {'Active crisis signals' if osint_hits >= 2 else 'News coverage spike'} ({nc.get('media_share_ratio')}× normal)" if nc.get("media_share_ratio") else f"{nc['label']}: Active news & OSINT signals",
+            "trigger_source": f"News coverage spike ({nc.get('verdict', '').replace('_', ' ')})" + (f" + {osint_hits} OSINT clusters" if osint_hits else ""),
+            "tier": tier_val,
+            "tier_label": "Escalation" if tier_val == "high" else "Watch",
+            "lat": lat_lon[0] if lat_lon else nc.get("lat"),
+            "lon": lat_lon[1] if lat_lon else nc.get("lon"),
+            "coordinate_precision": "Source-declared country centroid (GDELT lead); NOT incident GPS" if (lat_lon and lat_lon[0]) else "Unlocated country-pair lead",
             "hypothesis_primary": g_primary,
             "hypothesis_alternative": g_alt,
             "event_bluf": f"{g_primary} Alternatively, the spike could reflect {g_alt[0].lower() + g_alt[1:]}",
             "confidence_tier": conf_tier,
             "falsification_criteria": falsify,
-            "supporting_items": gdelt_sup,
+            "supporting_items": gdelt_sup[:10],
             "contradicting_items": nc["contradicting_items"],
-            "provisional_balance": nc["provisional_balance"],
+            "provisional_balance": pb_em,
             "analyst_approved": False,
         })
 
@@ -761,11 +864,15 @@ def build(
         }
         osint_early_leads.append(lead_entry)
 
-        if cross_verdict == "corroborated_ahead_of_news" and (
+        high_osint = (
+            int(sc.get("independent_claims_count") or 1) >= 3
+            or len(social_by_country.get(country_norm, [])) >= 2
+        ) and sc.get("domain") in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization")
+        if (cross_verdict == "corroborated_ahead_of_news" and (
             sc.get("platform_count", 1) >= 2 or sc.get("independent_claims_count", 1) >= 2
-        ):
+        )) or (high_osint and f"ev:{country_norm}:False" not in seen_emergent):
             div_key = f"osint:{country_norm}"
-            if div_key not in seen_div:
+            if cross_verdict == "corroborated_ahead_of_news" and div_key not in seen_div:
                 seen_div.add(div_key)
                 pre_news_divergences.append({
                     "id": f"pre:{sc.get('id')}",
@@ -783,7 +890,7 @@ def build(
                     "gdelt_status": "Quiet in GDELT discovery surges; social + physical telemetry lead",
                 })
             ekey = f"ev:{country_norm}:False"
-            if ekey not in seen_emergent and len(emergent_hypotheses) < 16:
+            if ekey not in seen_emergent and len(emergent_hypotheses) < 25:
                 seen_emergent.add(ekey)
                 sup_items = [
                     {
@@ -794,27 +901,32 @@ def build(
                     }
                     for m in sensor_matches[:4]
                 ]
-                sup_items.append({
-                    "title": _clean(sc.get("headline"), 160),
-                    "source_url": _safe_url(sc.get("lead_url")),
-                    "origin": f"Social OSINT ({', '.join(sc.get('platforms') or [])}; {sc.get('independent_claims_count', 1)} claims)",
-                    "reason": f"Collapsed from {sc.get('raw_mentions_collapsed', 1)} raw social posts.",
-                })
+                for sc_extra in social_by_country.get(country_norm, [])[:3]:
+                    sup_items.append({
+                        "title": _clean(sc_extra.get("headline"), 160),
+                        "source_url": _safe_url(sc_extra.get("lead_url")),
+                        "origin": f"Social OSINT ({', '.join(sc_extra.get('platforms') or [])}; {sc_extra.get('independent_claims_count', 1)} claims)",
+                        "reason": f"Collapsed from {sc_extra.get('raw_mentions_collapsed', 1)} raw social posts.",
+                    })
                 ctr_items = [{
-                    "title": "GDELT mainstream discovery share remains below surge threshold",
+                    "title": "GDELT mainstream discovery share remains below surge threshold" if not in_gdelt else "Independent physical sensor telemetry remains partial",
                     "source_url": "https://data.gdeltproject.org/events/",
-                    "origin": "GDELT baseline check",
-                    "reason": "Pre-media divergence: alternative sensor + social OSINT active ahead of news.",
+                    "origin": "GDELT baseline check" if not in_gdelt else "Telemetry coverage check",
+                    "reason": "Pre-media divergence: alternative sensor + social OSINT active ahead of news." if not in_gdelt else "OSINT reporting surged before full physical sensor confirmation.",
                 }]
                 lat_lon = centers.get(country_norm, (None, None))
                 conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, "Localized incident amplification or routine fluctuation.", f"{country_norm} {sc.get('domain') or ''} {sc.get('headline') or ''}")
                 dom_label = (sc.get("domain") or "security").replace("_", " ")
-                o_primary = f"Active {dom_label} developments in {country_norm.title()} are driving synchronized physical telemetry ({_clean(sensor_matches[0]['title'], 90)}) and multi-platform OSINT reporting ahead of mainstream news."
+                o_primary = (
+                    f"Active {dom_label} developments in {country_norm.title()} are driving synchronized physical telemetry ({_clean(sensor_matches[0]['title'], 90)}) and multi-platform OSINT reporting ahead of mainstream news."
+                    if sensor_matches
+                    else f"Active {dom_label} developments in {country_norm.title()} are generating multi-platform OSINT reporting ({sc.get('independent_claims_count', 1)} independent claims)."
+                )
                 o_alt = "Localized incident amplification or routine non-news baseline fluctuation."
                 emergent_hypotheses.append({
                     "id": f"emergent:osint:{country_norm}",
-                    "title": f"{country_norm.title()} — Pre-Media OSINT & Sensor Cluster",
-                    "trigger_source": "Multi-platform OSINT + physical sensor",
+                    "title": f"{country_norm.title()} — {'Pre-Media OSINT & Sensor Cluster' if sensor_matches else 'OSINT Escalation Cluster'}",
+                    "trigger_source": "Multi-platform OSINT + physical sensor" if sensor_matches else "Multi-platform OSINT cluster",
                     "tier": "high",
                     "tier_label": "Escalation",
                     "lat": lat_lon[0],

@@ -52,7 +52,7 @@ CATALOG={
  "gpsjam":("US",[],"regional","GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic maritime/border corridors and global manifest","gnss_interference_telemetry"),
  "fx_stress":("DE",[],"global_bounded","ECB/Frankfurter daily USD exchange-rate moves for 12 emerging/strategic currencies vs 20-day robust baseline","currency_reference_market"),
  "gdacs":("EU",[],"global_bounded","UN/EC JRC GDACS global natural-hazard RSS alerts (quakes, cyclones, floods, fires); environmental control only","environmental_catalog"),
- "wiki_chokepoint_revs":(None,[],"global_bounded","English Wikipedia edit counts (24h/72h) on 10 strategic chokepoint/border articles; attention proxy, not military intent","attention_proxy"),
+ "wiki_chokepoint_revs":(None,[],"global_bounded","English Wikipedia edit counts (24h/72h) on 13 strategic chokepoint/border articles; attention proxy, not military intent","attention_proxy"),
  "voidly_censorship":(None,[],"global_bounded","Voidly Censorship Index (CC BY 4.0): country internet blocking/risk index across 119+ countries; shares OONI lineage with raw ooni feed","information_controls"),
  "phantom_airspace":("GB",[],"regional","Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide); transponder-dependent","airspace_restriction"),
 }
@@ -91,7 +91,7 @@ PLAIN_DESCRIPTIONS={
  "gpsjam":("GPS & Flight Navigation Interference","Daily maps of areas where aircraft navigation systems report degraded GPS signals across 12 key maritime and border corridors."),
  "fx_stress":("Emerging-Market Currency Moves","Daily U.S. dollar exchange-rate moves for 12 strategic currencies tracked against 20-day norms using European Central Bank reference rates."),
  "gdacs":("UN Global Disaster Alerts","Global earthquake, cyclone, flood, and wildfire emergency alerts coordinated by the United Nations and European Union."),
- "wiki_chokepoint_revs":("Wikipedia Attention on Strategic Chokepoints","How often English Wikipedia pages for 10 key shipping straits and border chokepoints are edited over 24 to 72 hours."),
+ "wiki_chokepoint_revs":("Wikipedia Attention on Strategic Chokepoints","How often English Wikipedia pages for 13 key shipping straits and border chokepoints are edited over 24 to 72 hours."),
  "voidly_censorship":("Country Internet Censorship Index","Country-by-country internet blocking risk scores across 119+ countries (built from the same test network as the app blocking probes)."),
  "phantom_airspace":("Restricted Airspace Crossings","Public aircraft transponder tracking showing planes entering or crossing restricted and special-use airspace zones."),
  "gdelt":("Global News & Event Index","Worldwide news coverage and reported event index used for background context and comparison against alternative signals."),

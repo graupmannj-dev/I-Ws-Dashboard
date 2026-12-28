@@ -67,7 +67,10 @@ jobs:
               ;;
           esac
           case "$MODE" in
-            commercial|all) python src/ops_pipeline.py --mode commercial --state state/observations ;;
+            commercial|all)
+              python src/ops_pipeline.py --mode official --state state/observations
+              python src/ops_pipeline.py --mode commercial --state state/observations
+              ;;
           esac
           case "$MODE" in
             audit|all)

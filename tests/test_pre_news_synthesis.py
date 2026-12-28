@@ -114,6 +114,84 @@ class PreNewsSynthesisTests(unittest.TestCase):
         self.assertEqual(row["id"], "case:iran_gulf")
         self.assertEqual(row["verdict"], "pre_media_alternative_lead")
 
+    def test_cuba_multi_signal_crisis_not_truncated_by_hazards_or_slot_caps(self):
+        # Reproduce Dec 28 scenario: hazards + duplicate GPSJam + 4 earlier GDELT leads + Cuba signals
+        collected = {
+            "hotspots": [
+                {"id": f"gdelt_DOM_{i}", "name": f"{c} (domestic activity)", "scope": "Algorithmic lead",
+                 "summary": "Surge", "metrics": {"recent": 20, "baseline": 5, "ratio": 3.0}, "sample_article_urls": []}
+                for i, c in enumerate(["BGD", "FIN", "TCD", "LBN", "IRQ"])
+            ] + [
+                {"id": "gdelt_BILAT_CUB_USA", "name": "CUB–United States", "scope": "Algorithmic lead",
+                 "summary": "Cuba-US surge", "metrics": {"recent": 60, "baseline": 6, "ratio": 8.4},
+                 "sample_article_urls": ["https://example.org/cuba"]}
+            ]
+        }
+        registry = {
+            "source_health": {
+                "bmkg_quake": {"status": "current_partial"},
+                "gpsjam": {"status": "current_partial"},
+                "commercial": {"status": "current"},
+                "wiki_edits": {"status": "current"},
+            },
+            "records": [
+                {"id": "c1", "collection_mode": "commercial", "source_family": "commercial_media",
+                 "title": "US Shipping Was Threatened Says Trump Justifying Attack on Cuba",
+                 "source_url": "https://maritime-executive.com/article/us-shipping"},
+                {"id": "w1", "collection_mode": "wiki_edits", "source_family": "public_attention",
+                 "title": "Wikipedia recent edits",
+                 "source_measurement": {"most_edited_article_counts": [
+                     {"title": "2026 United States attack on Cuba", "edits": 42}
+                 ]}},
+            ],
+        }
+        # Simulate 11 globe events including an earthquake and 3 duplicate-country Russia GPSJam cells
+        globe_events = [
+            {"id": "bmkg1", "title": "Bmkg Earthquake M6.8", "severity": "active", "provider": "bmkg_quake",
+             "category": "earthquake", "lat": -9.0, "lon": 121.0},
+            {"id": "ru1", "title": "Russia (54.1, 36.8): GPS interference", "severity": "high", "provider": "gpsjam",
+             "category": "gnss", "lat": 54.1, "lon": 36.8},
+            {"id": "ru2", "title": "Russia (60.7, 31.3): GPS interference", "severity": "high", "provider": "gpsjam",
+             "category": "gnss", "lat": 60.7, "lon": 31.3},
+            {"id": "ru3", "title": "Russia (52.8, 48.9): GPS interference", "severity": "high", "provider": "gpsjam",
+             "category": "gnss", "lat": 52.8, "lon": 48.9},
+        ] + [
+            {"id": f"conv:{c}", "title": f"{c.title()}: Multi", "severity": "active", "provider": "ooni",
+             "category": "network", "lat": 10.0 + i, "lon": 20.0 + i}
+            for i, c in enumerate(["china", "pakistan", "myanmar", "iran", "ukraine", "sudan", "turkey", "brazil"])
+        ]
+        social_clusters = {
+            "clusters": [
+                {"id": "os1", "country": "cuba", "domain": "kinetic_escalation", "headline": "Cuba (kinetic): US precision strike",
+                 "lead_url": "https://example.org/os1", "platforms": ["telegram", "bluesky"],
+                 "independent_claims_count": 4, "raw_mentions_collapsed": 12, "platform_count": 2},
+                {"id": "os2", "country": "cuba", "domain": "maritime_naval", "headline": "Cuba (maritime): Strike on Havana port",
+                 "lead_url": "https://example.org/os2", "platforms": ["telegram"],
+                 "independent_claims_count": 3, "raw_mentions_collapsed": 6, "platform_count": 1},
+            ]
+        }
+        result = build(
+            collected=collected,
+            gdelt_trends={"cases": {}},
+            registry=registry,
+            descriptive_series={},
+            watchlist={},
+            globe_events=globe_events,
+            country_centers={"cuba": (21.5, -79.5), "russia": (61.5, 105.0)},
+            social_clusters=social_clusters,
+            generated_at="2026-12-28T18:00:00Z",
+        )
+        em_ids = [e["id"] for e in result["emergent_hypotheses"]]
+        self.assertNotIn("emergent:bmkg earthquake m6.8", em_ids)
+        self.assertEqual(sum(1 for e in em_ids if "russia" in e), 1)
+        cuba_em = next((e for e in result["emergent_hypotheses"] if "CUB" in e["id"] or "cuba" in e["id"].lower()), None)
+        self.assertIsNotNone(cuba_em, f"Expected Cuba emergent hypothesis, got {em_ids}")
+        self.assertEqual(cuba_em["tier"], "high")
+        self.assertIsNotNone(cuba_em["lat"])
+        sup_blob = " ".join(s.get("title", "") for s in cuba_em["supporting_items"])
+        self.assertIn("Attack on Cuba", sup_blob)
+        self.assertIn("2026 United States attack on Cuba", sup_blob)
+
 
 if __name__ == "__main__":
     unittest.main()

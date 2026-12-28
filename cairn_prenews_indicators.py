@@ -31,7 +31,7 @@ PRENEWS_SCOPE = {
     "gpsjam": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
     "fx_stress": "Frankfurter/ECB daily USD FX reference moves across 12 emerging/strategic currencies vs 20-day robust baseline; official ECB daily fixing, not intraday stress",
     "gdacs": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
-    "wiki_chokepoint_revs": "English Wikipedia revision velocity on 10 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+    "wiki_chokepoint_revs": "English Wikipedia revision velocity on 13 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
     "voidly_censorship": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
     "phantom_airspace": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
 }
@@ -47,6 +47,9 @@ CHOKEPOINT_ARTICLES = {
     "Panmunjom": ("south korea", 37.96, 126.68),
     "Kerch_Strait": ("ukraine", 45.30, 36.60),
     "Port_Sudan": ("sudan", 19.62, 37.22),
+    "Windward_Passage": ("cuba", 20.00, -74.00),
+    "Straits_of_Florida": ("cuba", 24.00, -81.50),
+    "Guantanamo_Bay": ("cuba", 19.90, -75.15),
 }
 
 _FX_COUNTRY = {
@@ -690,7 +693,7 @@ def adapt_wiki_top_pageviews(data, checked, url, entry):
         views = int(art.get("views") or 0)
         if views < 20000:
             continue
-        cname = countries[0]
+        cname = next((c for c in countries if c != "united states of america"), countries[0])
         wiki_url = f"https://en.wikipedia.org/wiki/{urllib.parse.quote(title, safe='()_-')}"
         row = entry(
             "wiki_chokepoint_revs",
