@@ -781,10 +781,23 @@ def build(
                         "origin": f"Context feed ({cm})",
                         "reason": _clean(r, 220),
                     })
+        sample_urls = [u for u in (nc.get("sample_article_urls") or []) if _safe_url(u)]
+        seen_urls = {x.get("source_url") for x in (nc["supporting_items"] + extra_sup) if x.get("source_url")}
+        sample_news = [
+            {
+                "title": f"News report: {nc['label']}",
+                "source_url": u,
+                "origin": "GDELT reporting",
+                "reason": f"Media-coded coverage ({nc.get('media_share_ratio')}× baseline).",
+            }
+            for u in sample_urls[:3]
+            if u not in seen_urls
+        ]
         gdelt_sup = (
             nc["supporting_items"]
             + extra_sup[:6]
-            + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (nc.get("sample_article_urls") or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") else [])
+            + sample_news
+            + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (sample_urls or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") and not sample_news else [])
         )
         conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "Media syndication wave or non-escalatory cluster.", f"gdelt {nc['label']}")
         osint_hits = sum(len(social_by_country.get(c, [])) for c in countries)
@@ -798,13 +811,20 @@ def build(
         g_alt = "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption."
         lat_lon = centers.get(tag, (nc.get("lat"), nc.get("lon")))
         pb_em = _score_bucket(gdelt_sup, nc["contradicting_items"], country_hint=tag) if extra_sup else nc["provisional_balance"]
-        tier_val = "high" if (nc["verdict"] == "corroborated_by_alternative" or osint_hits >= 2) else "watch"
+        ratio_val = float(nc.get("media_share_ratio") or 0)
+        tier_val = (
+            "critical" if (osint_hits >= 6 and nc["verdict"] == "corroborated_by_alternative" and ratio_val >= 3.0) else
+            "active" if (osint_hits >= 4 and (nc["verdict"] == "corroborated_by_alternative" or ratio_val >= 2.5)) else
+            "high" if (nc["verdict"] == "corroborated_by_alternative" or osint_hits >= 2) else
+            "watch"
+        )
+        tier_lbl = "Critical" if tier_val == "critical" else "Active" if tier_val == "active" else "Escalation" if tier_val == "high" else "Watch"
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
             "title": f"{tag.title() if tag in centers and len(countries) > 1 else nc['label']}: {'Active crisis signals' if osint_hits >= 2 else 'News coverage spike'} ({nc.get('media_share_ratio')}× normal)" if nc.get("media_share_ratio") else f"{nc['label']}: Active news & OSINT signals",
             "trigger_source": f"News coverage spike ({nc.get('verdict', '').replace('_', ' ')})" + (f" + {osint_hits} OSINT clusters" if osint_hits else ""),
             "tier": tier_val,
-            "tier_label": "Escalation" if tier_val == "high" else "Watch",
+            "tier_label": tier_lbl,
             "lat": lat_lon[0] if lat_lon else nc.get("lat"),
             "lon": lat_lon[1] if lat_lon else nc.get("lon"),
             "coordinate_precision": "Source-declared country centroid (GDELT lead); NOT incident GPS" if (lat_lon and lat_lon[0]) else "Unlocated country-pair lead",

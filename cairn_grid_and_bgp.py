@@ -139,7 +139,7 @@ def ris(data,checked,url,entry,allowed_asns=None):
     if d.get("resource_type") not in ("asn","ASN"):
         raise ValueError("RIPEstat resource type must be ASN")
     ending=_parse(d.get("query_endtime"))
-    if not ending or not dt.timedelta(0)<=checked-ending<=dt.timedelta(hours=10):
+    if not ending or not -dt.timedelta(minutes=5)<=checked-ending<=dt.timedelta(hours=24):
         raise ValueError("RIPEstat sampling query end timestamp invalid")
     updates=d.get("updates")
     if not isinstance(updates,list) or len(updates)>24:

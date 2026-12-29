@@ -276,18 +276,46 @@ def _strip_wire_datelines(text: str) -> str:
     return _WIRE_DATELINE_RE.sub(" ", str(text or "")).strip()
 
 
+_TARGET_PREP_RX = r"(?:in|on|against|off|over|near|into|toward|towards|around|across)"
+
+
 def _tag_item(item: dict) -> tuple[list[str], str]:
     clean_text = _strip_wire_datelines(item["text"])
     low = clean_text.lower()
-    countries = []
+    scores: dict[str, tuple[int, int]] = {}
+    def _record_country(cname: str, kws: tuple[str, ...], case_sensitive: bool = False) -> None:
+        text_src = clean_text if case_sensitive else low
+        total_hits = 0
+        prep_hits = 0
+        first_pos = len(text_src)
+        for k in kws:
+            if any(ord(ch) > 127 for ch in k):
+                pos = text_src.find(k)
+                if pos != -1:
+                    total_hits += text_src.count(k)
+                    first_pos = min(first_pos, pos)
+            else:
+                pat = k if case_sensitive else rf"\b{re.escape(k)}\b"
+                flags = 0 if case_sensitive else re.I
+                matches = list(re.finditer(pat, text_src, flags))
+                if matches:
+                    total_hits += len(matches)
+                    first_pos = min(first_pos, matches[0].start())
+                    prep_hits += len(re.findall(rf"\b{_TARGET_PREP_RX}\s+(?:the\s+)?(?:{pat})", text_src, flags))
+        if total_hits > 0:
+            score = prep_hits * 3 + total_hits
+            prev = scores.get(cname)
+            if prev is None or (score, -first_pos) > (prev[0], -prev[1]):
+                scores[cname] = (score, first_pos)
+
     for cname, kws in _THEATER_KEYWORDS:
-        if any((k in low if any(ord(ch) > 127 for ch in k) else re.search(rf"\b{re.escape(k)}\b", low)) for k in kws):
-            countries.append(cname)
+        _record_country(cname, kws)
     for gcountry in match_countries_in_text(clean_text):
-        if gcountry not in countries:
-            countries.append(gcountry)
-    if re.search(r"\bU\.?S\.?(?=\W|$)", clean_text) and "united states of america" not in countries:
-        countries.append("united states of america")
+        _record_country(gcountry, (gcountry,))
+        scores.setdefault(gcountry, (1, len(clean_text)))
+    if re.search(r"\bU\.?S\.?(?=\W|$)", clean_text):
+        _record_country("united states of america", (r"\bU\.?S\.?(?=\W|$)",), case_sensitive=True)
+    countries = [c for c, _ in sorted(scores.items(), key=lambda kv: (-kv[1][0], kv[1][1]))]
     domain = "general_geopolitical"
     for dname, kws in _DOMAIN_RULES:
         if any(re.search(rf"\b{re.escape(k)}\b", low) for k in kws):

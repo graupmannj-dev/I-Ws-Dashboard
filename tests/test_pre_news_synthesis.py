@@ -192,6 +192,31 @@ class PreNewsSynthesisTests(unittest.TestCase):
         self.assertIn("Attack on Cuba", sup_blob)
         self.assertIn("2026 United States attack on Cuba", sup_blob)
 
+    def test_multi_signal_gdelt_and_osint_elevates_to_active_and_links_news(self):
+        from dashboard.pre_news_synthesis import build
+        social_clusters = {
+            "clusters": [
+                {"id": f"sc:cub:{i}", "country": "cuba", "countries": ["cuba", "united states of america"], "domain": "kinetic_escalation",
+                 "headline": f"Strike developments near Cuba report {i}", "lead_url": f"https://example.com/cuba/{i}",
+                 "platforms": ["rss", "bluesky"], "latest_at": "2026-12-28T17:00:00Z", "independent_claims_count": 2, "raw_mentions_collapsed": 4, "platform_count": 2}
+                for i in range(4)
+            ]
+        }
+        collected = {
+            "hotspots": [
+                {"id": "gdelt_BILAT_CUB_USA", "name": "CUB–United States", "scope": "Algorithmic lead",
+                 "summary": "Cuba-US surge", "metrics": {"recent": 50, "baseline": 16, "ratio": 3.125},
+                 "sample_article_urls": ["https://reuters.com/world/cuba-report-1"]}
+            ]
+        }
+        res = build(collected=collected, gdelt_trends={"cases": {}}, registry={}, descriptive_series={}, watchlist={},
+                    globe_events=[], country_centers={"cuba": (21.72, -79.73)}, social_clusters=social_clusters,
+                    generated_at="2026-12-28T18:00:00Z")
+        cub = next(e for e in res["emergent_hypotheses"] if "CUB" in e["id"])
+        self.assertIn(cub["tier"], ("active", "critical"))
+        urls = [s.get("source_url") for s in cub["supporting_items"] if s.get("source_url")]
+        self.assertTrue(any("reuters.com/world/cuba-report-1" in u for u in urls))
+
 
 if __name__ == "__main__":
     unittest.main()
