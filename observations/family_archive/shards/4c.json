@@ -1943,6 +1943,50 @@
         }
       }
     },
+    "4c874e96e287558a9add10226ddc359531195348117c000bad8ce0d6261d2425": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:W-104C:670:exited:2026-12-29T08:58:16",
+      "members": {
+        "beh:a2fe1d3817929a1cfaea9070bd4a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T17:23:56Z",
+          "first_observed_at": "2026-12-29T17:27:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104c:670",
+          "geography_label": "W-104C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a2fe1d3817929a1cfaea9070bd4a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101e0:faa_special_use_airspace:W-104C:670:exited:2026-12-29T08:58:16",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T17:23:56Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR982",
+            "icao24": "0101e0",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: MSR982 in W-104C (Special use airspace)"
+        }
+      }
+    },
     "4c89319563945c243a984214f8862f9af54ddc2a17983e4723e28299d246085a": {
       "information_root": "cbp_wait:cbp_wait:300402:2026-12-23:17:29:42",
       "members": {
@@ -2516,6 +2560,39 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country BW"
+        }
+      }
+    },
+    "4cb5edb26f84f6e04bd856946844c10193b7072f7ded64918a07fc7e82ca111f": {
+      "information_root": "nws:7b9b0b8df236890aa507b68c",
+      "members": {
+        "beh:458866810551204b4c016db8a0de": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T13:46:00Z",
+          "first_observed_at": "2026-12-29T13:46:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:458866810551204b4c016db8a0de",
+          "information_root": "nws:7b9b0b8df236890aa507b68c",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-29T13:46:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e32badb1275c1fc40cc07fc9bcc782286822c86b.001.1",
+          "title": "Flood Warning - Walton, FL; Washington, FL"
         }
       }
     },

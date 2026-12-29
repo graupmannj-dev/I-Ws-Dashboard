@@ -709,6 +709,50 @@
         }
       }
     },
+    "2d2086e642608ac05bab89fb844965e933c989b7696ab68b6b34df10fc21a48e": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:VOLK EAST MOA:1280:exited:2026-12-29T11:08:12",
+      "members": {
+        "beh:5cba8bc6d3be7dcce6b818b8fe87": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T17:23:56Z",
+          "first_observed_at": "2026-12-29T17:27:18+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:volk east moa:1280",
+          "geography_label": "VOLK EAST MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5cba8bc6d3be7dcce6b818b8fe87",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:VOLK EAST MOA:1280:exited:2026-12-29T11:08:12",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T17:23:56Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "VOLK EAST MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM250L in VOLK EAST MOA (Special use airspace)"
+        }
+      }
+    },
     "2d215b54b077aa22ed8d38dbb50d3a997ac6ec1df3ae334acdb7475642e2be96": {
       "information_root": "nws:dbc14807ee3a9868048509f6",
       "members": {
@@ -1539,6 +1583,53 @@
         }
       }
     },
+    "2d517c88656701796f57b6019e9f38c9fb8873c2a5324bf6c26b252fe47c3af8": {
+      "information_root": "cbp_wait:cbp_wait:202401:2026-12-29:11:24:19",
+      "members": {
+        "beh:6508e7d87745717c4a659002cf27": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T17:27:18+00:00",
+          "geography_key": "us-border-port:202401",
+          "geography_label": "Paso Del Norte",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6508e7d87745717c4a659002cf27",
+          "information_root": "cbp_wait:cbp_wait:202401:2026-12-29:11:24:19",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "11:24:19",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Paso Del Norte"
+        }
+      }
+    },
     "2d520726a462ed1ac00ad9945e361360b5a7f25bc5be8285b5d725e5ebe27c10": {
       "information_root": "niord:bab8c526-500f-4000-909a-2536bad8e005:2:0:0",
       "members": {
@@ -1928,6 +2019,39 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calexico / West"
+        }
+      }
+    },
+    "2d75028195d35afa491b0a7af5c3fc1466e8ca197f588c4ae95421a2a114521a": {
+      "information_root": "nws:ece9030725e765b24cfe817d",
+      "members": {
+        "beh:e197dbf7e45ee62a5d97d0b0f437": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T12:44:00Z",
+          "first_observed_at": "2026-12-29T12:44:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e197dbf7e45ee62a5d97d0b0f437",
+          "information_root": "nws:ece9030725e765b24cfe817d",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-29T12:44:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6840f757239925126ad95920a26ec3c65dec0839.001.1",
+          "title": "Flood Warning - Seminole, FL"
         }
       }
     },
@@ -3995,6 +4119,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-28T13%3A57%3A39&updatedTo=2026-11-30T13%3A57%3A39",
           "title": "Decarbonisation Works, Coleg Cambria, Northop · Coleg Cambria"
+        }
+      }
+    },
+    "2df2f79d5f2776cd5a9ffaabac31b7af7557c0a2ccc814b0987ce862688b4bc9": {
+      "information_root": "cbp_wait:cbp_wait:l24501:2026-12-29:10:24:19",
+      "members": {
+        "beh:15d9f71cdf1ad8d46092ae2f4706": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T17:27:18+00:00",
+          "geography_key": "us-border-port:l24501",
+          "geography_label": "Fort Hancock",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:15d9f71cdf1ad8d46092ae2f4706",
+          "information_root": "cbp_wait:cbp_wait:l24501:2026-12-29:10:24:19",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "10:24:19",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Fort Hancock / Fort Hancock"
         }
       }
     },
