@@ -1729,6 +1729,53 @@
         }
       }
     },
+    "9a6cdd6bb1f84108615dac6efb9c7ca5123eea791c3c4bd3639a511e9f12fa38": {
+      "information_root": "cbp_wait:cbp_wait:240201:2026-12-29:16:36:22",
+      "members": {
+        "beh:17ee83b3b491082d40931692f1c5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T23:50:32+00:00",
+          "geography_key": "us-border-port:240201",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:17ee83b3b491082d40931692f1c5",
+          "information_root": "cbp_wait:cbp_wait:240201:2026-12-29:16:36:22",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "16:36:22",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Bridge of the Americas (BOTA)"
+        }
+      }
+    },
     "9a6e38c34f778fb2d386162c5a39517f437b26bf885ea2b087075c4828997134": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cfe3:117311-2026",
       "members": {
@@ -3198,6 +3245,81 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-22T13%3A56%3A02&updatedTo=2026-11-24T13%3A56%3A02",
           "title": "SPS-02394 Maintenance of UPS (Uninterruptible Power Supplies) · Scottish Prison Service"
+        }
+      }
+    },
+    "9ac82370edb9f9d9d122bda463a0f6ef5880525d81455b78a418c05034df430d": {
+      "information_root": "wiki_edits:wiki_edits:ja:20261229T23",
+      "members": {
+        "beh:79ea72561b2e18600206cabe2cb3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T23:45:54Z",
+          "first_observed_at": "2026-12-29T23:45:54+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:79ea72561b2e18600206cabe2cb3",
+          "information_root": "wiki_edits:wiki_edits:ja:20261229T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-29T23:45:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 414,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 12,
+                "title": "SASUKE"
+              },
+              {
+                "count": 8,
+                "title": "川又咲紀"
+              },
+              {
+                "count": 6,
+                "title": "澤田奏音"
+              },
+              {
+                "count": 5,
+                "title": "タイタニック (1997年の映画)"
+              },
+              {
+                "count": 5,
+                "title": "大南友希"
+              },
+              {
+                "count": 3,
+                "title": "コーカン"
+              },
+              {
+                "count": 3,
+                "title": "パプワの登場人物"
+              },
+              {
+                "count": 3,
+                "title": "ユニバーサル・スタジオ・ジャパン"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
         }
       }
     },

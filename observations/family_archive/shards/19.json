@@ -1505,6 +1505,50 @@
         }
       }
     },
+    "195b1ceb5d51af327f57cf49592c6609f13dea5ea7279dcfa1cd025ca238c641": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-107B:678:entered:2026-12-29T22:18:18",
+      "members": {
+        "beh:5415747cd6a4bb76dbaac1335cff": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T23:46:00Z",
+          "first_observed_at": "2026-12-29T23:50:32+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107b:678",
+          "geography_label": "W-107B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5415747cd6a4bb76dbaac1335cff",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-107B:678:entered:2026-12-29T22:18:18",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T23:46:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM251L in W-107B (Special use airspace)"
+        }
+      }
+    },
     "195b7c362b40a57e5a7eda5e9216dcac66acaf44b85f86b58e748c71364e573a": {
       "information_root": "cbp_wait:cbp_wait:535502:2026-12-25:12:44:59",
       "members": {
@@ -3976,6 +4020,81 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CLG20261126001_alert.xml",
           "title": "Thunderstorm This Morning in Lampung"
+        }
+      }
+    },
+    "19ea077adeefa0d523191f942956d58b73c8671f33033d8728f05fab50090e26": {
+      "information_root": "wiki_edits:wiki_edits:id:20261229T23",
+      "members": {
+        "beh:ca09a4fb905ea33ed4fc8ef72dc3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T23:45:54Z",
+          "first_observed_at": "2026-12-29T23:45:54+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ca09a4fb905ea33ed4fc8ef72dc3",
+          "information_root": "wiki_edits:wiki_edits:id:20261229T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-29T23:45:54Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 99,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 7,
+                "title": "Ad libitum"
+              },
+              {
+                "count": 7,
+                "title": "D'Academy (musim 8)"
+              },
+              {
+                "count": 6,
+                "title": "Halte Magelang Alun-alun"
+              },
+              {
+                "count": 6,
+                "title": "Soeharto"
+              },
+              {
+                "count": 5,
+                "title": "Serangan Amerika Serikat terhadap Kuba 2026"
+              },
+              {
+                "count": 4,
+                "title": "Kabupaten Lumajang"
+              },
+              {
+                "count": 3,
+                "title": "Invasi Teluk Babi"
+              },
+              {
+                "count": 3,
+                "title": "Jalur kereta api Ambarawa–Yogyakarta"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 143
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://id.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia id public article-edit activity (sampled)"
         }
       }
     },
