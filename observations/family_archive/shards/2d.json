@@ -168,6 +168,51 @@
         }
       }
     },
+    "2d0799d7937acc09d8c06d00ea63ddb3b1987c93691f5a9e030f9e4c6810809d": {
+      "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-28",
+      "members": {
+        "beh:8b140ab6c67c895ebb3626c2aa72": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "corridor:baltic_kaliningrad",
+          "geography_label": "Baltic / Kaliningrad / Suwalki corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:8b140ab6c67c895ebb3626c2aa72",
+          "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 357,
+            "bad_aircraft": 1202,
+            "baseline_status": "not_calibrated",
+            "case_id": "russia_nato",
+            "corridor_id": "baltic_kaliningrad",
+            "jam_hexes": 127,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-28",
+            "total_aircraft": 11529,
+            "unit": "percent",
+            "value": 10.43
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-28",
+          "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.4% of flights affected (127 areas)"
+        }
+      }
+    },
     "2d09a1fb5e1ee164ded77882c613c37bb451af290c4d6351195ec396e374d027": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07da7c:122141-2026",
       "members": {
@@ -3452,6 +3497,53 @@
           "source_updated_at": null,
           "source_url": "https://tfr.faa.gov/6_2885.html",
           "title": "FAA TFR 6/2885 · ANCHORAGE, AK, Sunday, December 13, 2026 UTC"
+        }
+      }
+    },
+    "2dd25efa9913eff936d1d2a46e79822e88361d2efefa5429d11560be50c8a23c": {
+      "information_root": "cbp_wait:cbp_wait:250407:2026-12-28:23:20:15",
+      "members": {
+        "beh:a3c354c4a4561578557d314a20a4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:250407",
+          "geography_label": "San Ysidro",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a3c354c4a4561578557d314a20a4",
+          "information_root": "cbp_wait:cbp_wait:250407:2026-12-28:23:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/28/2026",
+            "reported_local_time": "23:20:15",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — San Ysidro / PedWest"
         }
       }
     },

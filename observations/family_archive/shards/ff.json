@@ -1727,6 +1727,50 @@
         }
       }
     },
+    "ff99b3b09a72673a58bb84077faf2007f5dbc125b692d9ac11880b36842cf3dd": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:P-204:313:entered:2026-12-29T04:28:12",
+      "members": {
+        "beh:0410e7f947f790dda52c40d8271b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T07:22:55Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:p-204:313",
+          "geography_label": "P-204",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0410e7f947f790dda52c40d8271b",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_special_use_airspace:P-204:313:entered:2026-12-29T04:28:12",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T07:22:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "P-204",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR984 in P-204 (Special use airspace)"
+        }
+      }
+    },
     "ff9aede0432f8d3422b8b753d5512c442a5dc7621d31586f5736f7856dfeb9c7": {
       "information_root": "cbp_wait:cbp_wait:240207:2026-12-13:02:04:54",
       "members": {
@@ -1771,6 +1815,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Bridge of the Americas Port of Entry"
+        }
+      }
+    },
+    "ff9ddd22ea43d5036603f30e71433a70196afe72e56c933b570bfcb592261038": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:81217ffffffffff:2026-12-28",
+      "members": {
+        "beh:95b9e3502220f3ebc56e760e6c09": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "h3res1:81217ffffffffff",
+          "geography_label": "Kazakhstan (54.2, 72.2)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:95b9e3502220f3ebc56e760e6c09",
+          "information_root": "gpsjam:gpsjam:dyn_res1:81217ffffffffff:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 8,
+            "bad_aircraft": 46,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "kazakhstan",
+            "h3_res1": "81217ffffffffff",
+            "jam_hexes": 8,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-28",
+            "total_aircraft": 173,
+            "unit": "percent",
+            "value": 26.59
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.24&lon=72.24&z=5&date=2026-12-28",
+          "title": "Kazakhstan (54.2, 72.2): GPS interference — 26.6% of flights affected (8 areas)"
         }
       }
     },

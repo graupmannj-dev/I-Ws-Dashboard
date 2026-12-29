@@ -2918,6 +2918,39 @@
         }
       }
     },
+    "0cbcf4f6145b173ef6f8b60fe7a654f5f129e80a9061900465185950e54fc4d9": {
+      "information_root": "nws:d6dd2f1bc9dd1014d648df40",
+      "members": {
+        "beh:b21e112d2414d558bdf1b631a2a7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T05:37:00Z",
+          "first_observed_at": "2026-12-29T05:37:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:b21e112d2414d558bdf1b631a2a7",
+          "information_root": "nws:d6dd2f1bc9dd1014d648df40",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-29T05:37:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0af55584fb361db1bb1f1ac979b0d1f5e3fc24fb.001.1",
+          "title": "Flood Warning - Calhoun, FL"
+        }
+      }
+    },
     "0cbe3bd46df86a209ad05ec8ae510149a8bd27e44d67b933f1f051cf38034815": {
       "information_root": "cbp_wait:cbp_wait:011501:2026-11-27:07:34:48",
       "members": {
@@ -3153,6 +3186,50 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM201N in W-106A (Special use airspace)"
+        }
+      }
+    },
+    "0ccc0af61edf75bec435f5cee54b7e6cc04d1698003eefaab5eb465743f63c95": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-105A:671:entered:2026-12-29T01:38:21",
+      "members": {
+        "beh:e1ad1e939e296efec2ac8182bfba": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T07:22:55Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e1ad1e939e296efec2ac8182bfba",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-105A:671:entered:2026-12-29T01:38:21",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T07:22:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM201N in W-105A (Special use airspace)"
         }
       }
     },

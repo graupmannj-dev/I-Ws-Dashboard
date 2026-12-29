@@ -1022,6 +1022,51 @@
         }
       }
     },
+    "735725d87a98e8ef3f3943aa077f4406a9a62244f6998d13c397acdac365892b": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-28",
+      "members": {
+        "beh:7bab9556625e5e5d02bb1e6461bf": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "h3res1:8111bffffffffff",
+          "geography_label": "Russia (54.1, 36.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:7bab9556625e5e5d02bb1e6461bf",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8111bffffffffff:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 28,
+            "bad_aircraft": 490,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "russia",
+            "h3_res1": "8111bffffffffff",
+            "jam_hexes": 28,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-28",
+            "total_aircraft": 1245,
+            "unit": "percent",
+            "value": 39.36
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.13&lon=36.81&z=5&date=2026-12-28",
+          "title": "Russia (54.1, 36.8): GPS interference — 39.4% of flights affected (28 areas)"
+        }
+      }
+    },
     "735c3fbccb15e6729f1cf124fd19e53e2ef0949c77b56d1e7887c6e8ed93cfa0": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:0177ed50befb986e37d3c014dabf",
       "members": {
@@ -3011,6 +3056,53 @@
           "source_updated_at": "2026-12-05T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/2ec55cdc-b79c-4f61-afbc-78780bfb370d",
           "title": "Denmark. Skagerrak. EK R 48 Tranum S. Firing exercises. Warning."
+        }
+      }
+    },
+    "73f0c8e8442fcae0817d46965c4a4088a948f436a3fcfa6ec443fc0880548065": {
+      "information_root": "cbp_wait:cbp_wait:230501:2026-12-29:01:20:15",
+      "members": {
+        "beh:bc03f2321e346e199d2b0b8e6d85": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:230501",
+          "geography_label": "Hidalgo/Pharr",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:bc03f2321e346e199d2b0b8e6d85",
+          "information_root": "cbp_wait:cbp_wait:230501:2026-12-29:01:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "01:20:15",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Hidalgo/Pharr / Hidalgo"
         }
       }
     },

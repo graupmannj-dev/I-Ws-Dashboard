@@ -1469,6 +1469,45 @@
         }
       }
     },
+    "c061fa44c8ff90105bb4ca6e712d5f223792480a824b4d90f24af185a8df5b8c": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:27276e3c5acd3f43499e0dd91dcd",
+      "members": {
+        "beh:7457352edc868041c0e6f795c5e3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T06:35:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:7457352edc868041c0e6f795c5e3",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:27276e3c5acd3f43499e0dd91dcd",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-29T06:35:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJI20261229001_alert.xml",
+          "title": "Thunderstorm This Afternoon in Jambi"
+        }
+      }
+    },
     "c0640a38a553e9517296411d2246c4c7923e41308cc86108df53950d4913a361": {
       "information_root": "cbp_wait:cbp_wait:535504:2026-12-12:12:32:04",
       "members": {
@@ -2000,6 +2039,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-13T15%3A29%3A28&updatedTo=2026-12-15T15%3A29%3A28",
           "title": "Anglian Learning - Dynamic Market for the Supply of Energy · Anglian Learning"
+        }
+      }
+    },
+    "c0846969c5823d33bb8eb25fc5e632714e8b8faac27d1f887c485e8480bd8df5": {
+      "information_root": "ons_br:ons_br:S:20261228T030000Z",
+      "members": {
+        "beh:473f10ff2f6c011405b9952242c5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "verified_grid_load_not_outage_or_intent",
+          "collection_mode": "ons_br",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T03:00:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "br-ons-loadarea:S",
+          "geography_label": "South",
+          "geography_precision": "regional_grid_not_incident_site",
+          "id": "beh:473f10ff2f6c011405b9952242c5",
+          "information_root": "ons_br:ons_br:S:20261228T030000Z",
+          "origin": "behavioral_registry",
+          "provider": "ons_br",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "verified_national_grid_load_measurement",
+          "source_family": "grid_load",
+          "source_kind": "verified_regional_electricity_load_context_not_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collected_history_day": "2026-12-27",
+            "historical_verified_not_live": true,
+            "load_area_code": "S",
+            "load_area_name": "South",
+            "name": "verified_half_hour_global_load",
+            "not_outage_or_attribution": true,
+            "sample_interval_minutes": 30,
+            "sampled_rows": 48,
+            "source_field": "val_cargaglobal",
+            "source_utc_field": "din_referenciautc",
+            "unit": "MWmed",
+            "value": 14342.374
+          },
+          "source_scope": "Brazilian national system operator ONS verified half-hour load, four macroregions, previous two-day sample; no local facilities/outage attribution",
+          "source_updated_at": null,
+          "source_url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
+          "title": "Brazil ONS South verified half-hourly system load"
         }
       }
     },

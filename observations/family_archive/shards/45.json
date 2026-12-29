@@ -1515,6 +1515,51 @@
         }
       }
     },
+    "457be933b86d9a1e419193ffbc0a5f74790c849d3a816e466d98abb69583213b": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8164bffffffffff:2026-12-28",
+      "members": {
+        "beh:4bf96e135a8ae59e68510f488908": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "h3res1:8164bffffffffff",
+          "geography_label": "Thailand (17.8, 98.4)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:4bf96e135a8ae59e68510f488908",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8164bffffffffff:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 18,
+            "bad_aircraft": 162,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "thailand",
+            "h3_res1": "8164bffffffffff",
+            "jam_hexes": 18,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-28",
+            "total_aircraft": 1043,
+            "unit": "percent",
+            "value": 15.53
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=17.82&lon=98.4&z=5&date=2026-12-28",
+          "title": "Thailand (17.8, 98.4): GPS interference — 15.5% of flights affected (18 areas)"
+        }
+      }
+    },
     "457ce177e4b7e85e67a541ebbd99f8ad948d48eac2e73ffe33e7047adf9b8f9f": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:5cc443dbad0c1583c64ff9d837d2",
       "members": {
@@ -3424,6 +3469,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Presidio / PRESIDIO PORT OF ENTRY"
+        }
+      }
+    },
+    "45f01ba0533a52d626b8233efaf5cd3664bd7967e9b534b52379035716bd54bd": {
+      "information_root": "cbp_wait:cbp_wait:230106:2026-12-29:01:20:15",
+      "members": {
+        "beh:74d3eeca3a338b5d248a44a1d1ab": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:230106",
+          "geography_label": "B&M Bridge",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:74d3eeca3a338b5d248a44a1d1ab",
+          "information_root": "cbp_wait:cbp_wait:230106:2026-12-29:01:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "01:20:15",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — B&M Bridge / B&M Bridge"
         }
       }
     },

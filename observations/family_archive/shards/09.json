@@ -720,6 +720,45 @@
         }
       }
     },
+    "093d4b80bee41e0a2cc951fbcdb09d6f2e859a4599c810acd27025b8123e1f7b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:09c4fbc74901d9058274af71e765",
+      "members": {
+        "beh:01d08aef87e1b67b4ac687efcc14": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T05:40:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:01d08aef87e1b67b4ac687efcc14",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:09c4fbc74901d9058274af71e765",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-29T05:40:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKU20261229002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Kalimantan Utara"
+        }
+      }
+    },
     "093f6131a2672bc5ebbcf3589199fd666ae46ef1356b37df71d7a583c82465b6": {
       "information_root": "gpsjam:gpsjam:corridor:horn_ethiopia_sudan:2026-12-14",
       "members": {
@@ -1997,6 +2036,52 @@
           "source_updated_at": "2026-11-22T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/42b7d796-6fdc-4695-9052-4fd5a8e31208",
           "title": "Denmark. Kattegat. EK R 45 Hevring. Firing exercises. Warning."
+        }
+      }
+    },
+    "09af1f0ec655f4a564171ab92159bf9179ab1dc9d60ade87fbbd37c6eac3e01d": {
+      "information_root": "ris_bgp:ris_bgp:AS1756:20261229T03",
+      "members": {
+        "beh:ca883f1cdd06983bb548116ff3ff": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "asn:1756",
+          "geography_label": "AS1756",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:ca883f1cdd06983bb548116ff3ff",
+          "information_root": "ris_bgp:ris_bgp:AS1756:20261229T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-29T03:00:00Z",
+            "target_asn": "AS1756",
+            "unit": "announcements",
+            "value": 1101,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS1756"
         }
       }
     },

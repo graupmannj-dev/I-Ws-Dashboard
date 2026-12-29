@@ -567,6 +567,39 @@
         }
       }
     },
+    "de2e1ff2c4cfd23c9d5dd21bd4c9e0ef152875ee7238825281d06e800918681f": {
+      "information_root": "nws:e02adad6488d5d06e9b0a783",
+      "members": {
+        "beh:03373fa805e4c414b4fb46e2c9fa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T02:38:00Z",
+          "first_observed_at": "2026-12-29T02:38:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:03373fa805e4c414b4fb46e2c9fa",
+          "information_root": "nws:e02adad6488d5d06e9b0a783",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-29T02:38:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb846315870c6cd2fecc7def32f03eb545ef1ead.001.1",
+          "title": "Flood Warning - DeSoto, FL"
+        }
+      }
+    },
     "de2edbb6b11329b33140e1fb9ca2d7a4a1d028034f12c801e756b9837e1b0fc7": {
       "information_root": "cbp_wait:cbp_wait:230403:2026-11-23:07:06:48",
       "members": {
@@ -2447,6 +2480,57 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CYG20261206002_alert.xml",
           "title": "Thunderstorm This Afternoon in DI Yogyakarta"
+        }
+      }
+    },
+    "deb412ea548afd27458c7c1a59d055f9e5fa90bdbced728bee267e91da04cf77": {
+      "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-29",
+      "members": {
+        "beh:247b58982f670ee1dad15e04ff25": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T06:30:20Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "China (CN)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:247b58982f670ee1dad15e04ff25",
+          "information_root": "voidly_censorship:voidly_censorship:CN:2026-12-29",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2026-12-29T06:30:20Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "Web Access",
+              "Signal",
+              "Telegram",
+              "Tor",
+              "WhatsApp"
+            ],
+            "level": "high",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 240111,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.5314,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 53.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CN",
+          "title": "Voidly Censorship Index: China (CN) score 53/100 (high; Web Access, Signal, Telegram, Tor, WhatsApp)"
         }
       }
     },

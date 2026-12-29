@@ -772,6 +772,39 @@
         }
       }
     },
+    "513b799065b94799c0a3473726c15ec61eb565bd361cc2cac1b4e5a90956c6d9": {
+      "information_root": "nws:55e4e52d66503444328b72b6",
+      "members": {
+        "beh:113cc1c181c820b527c924e25707": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T06:00:00Z",
+          "first_observed_at": "2026-12-29T05:51:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:113cc1c181c820b527c924e25707",
+          "information_root": "nws:55e4e52d66503444328b72b6",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-29T05:51:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bad1d61557e0e03b9ece3129b72adca15f16113f.002.2",
+          "title": "Frost Advisory - Suwannee; Baker; Inland Nassau; Union; Bradford; Gilchrist; Eastern Hamilton; Eastern Alachua; Weste"
+        }
+      }
+    },
     "513f8330b76708dacf9567bcdd2119af9f444df44bc0550a051fec03fb301a9a": {
       "information_root": "cbp_wait:cbp_wait:260401:2026-11-20:19:23:04",
       "members": {
@@ -1343,6 +1376,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Whirlpool Bridge"
+        }
+      }
+    },
+    "5167fbe5661735685a7aa48c56b69a9a57ce5ed30d3ca6d7d70e7c73c11ed887": {
+      "information_root": "cbp_wait:cbp_wait:230302:2026-12-29:01:20:15",
+      "members": {
+        "beh:57ac25a381d92a0b9037ccc1d426": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:230302",
+          "geography_label": "Eagle Pass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:57ac25a381d92a0b9037ccc1d426",
+          "information_root": "cbp_wait:cbp_wait:230302:2026-12-29:01:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "01:20:15",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Eagle Pass / Bridge II"
         }
       }
     },
@@ -2133,6 +2213,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
+        }
+      }
+    },
+    "519a177ec26486bf091cdb21e67b67d4434199a584c7aa7d513d54af25d35019": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-28",
+      "members": {
+        "beh:8563d8484f6b2fb73a4035d35f1d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:8563d8484f6b2fb73a4035d35f1d",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-28",
+            "robust_z_vs_28d": 0.12,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 578
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-28: 578 bad-aircraft hexes"
         }
       }
     },

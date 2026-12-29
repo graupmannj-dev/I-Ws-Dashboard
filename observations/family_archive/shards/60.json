@@ -368,6 +368,53 @@
         }
       }
     },
+    "601bd07cd7ef95db4bffc5d064d4396c19c4a1f323be4da2e9fa5cd59ca8fd60": {
+      "information_root": "cbp_wait:cbp_wait:240601:2026-12-29:00:20:15",
+      "members": {
+        "beh:b43141e3e77f6be90b57ce77731d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:240601",
+          "geography_label": "Columbus",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b43141e3e77f6be90b57ce77731d",
+          "information_root": "cbp_wait:cbp_wait:240601:2026-12-29:00:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "00:20:15",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Columbus"
+        }
+      }
+    },
     "601fbb11c3312fe80fb2c42b679a07f547af8c38ee67e90bcb49ea3c221919f4": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:847cf0aa3ef56b077855b05fc77d",
       "members": {
@@ -2959,6 +3006,45 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-20T19%3A27%3A40&updatedTo=2026-12-22T19%3A27%3A40",
           "title": "C1405 - Project Lookout Valuation Services · National Wealth Fund Limited"
+        }
+      }
+    },
+    "60bfc28d77b13c17a088ba96c8ad84a1e139624f0aa818ff500f990e1196770d": {
+      "information_root": "inmet_br:inmet_br:caf7c77224f667192ca6253702c6",
+      "members": {
+        "beh:2b71d1648094eddc65b662fdd8f2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2b71d1648094eddc65b662fdd8f2",
+          "information_root": "inmet_br:inmet_br:caf7c77224f667192ca6253702c6",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-29T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56891",
+          "title": "Aviso de Chuvas Intensas. Severidade Grau: Perigo Potencial"
         }
       }
     },

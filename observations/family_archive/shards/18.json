@@ -1,5 +1,51 @@
 {
   "roots": {
+    "180035d6fccb4d98e48df3f448f61b84b95337e47f4426807fd7b3d89c11edf8": {
+      "information_root": "ris_bgp:ris_bgp:AS9654:20261229T03",
+      "members": {
+        "beh:36fba990d96906715b1136994343": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "asn:9654",
+          "geography_label": "AS9654",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:36fba990d96906715b1136994343",
+          "information_root": "ris_bgp:ris_bgp:AS9654:20261229T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "MM",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-29T03:00:00Z",
+            "target_asn": "AS9654",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9654&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9654"
+        }
+      }
+    },
     "1808a9a44371b017f488969da2c47cdca5ae1222554236a862d6c8d710ac3cd9": {
       "information_root": "coops:9414290:20261215T1524Z",
       "members": {
@@ -2555,6 +2601,48 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CRU20261214001_alert.xml",
           "title": "Thunderstorm This Morning in Riau"
+        }
+      }
+    },
+    "18afbfe3505cd9c27b3f02d148cdb6a95f38f3a4c229243c9eefa797234356fb": {
+      "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Port_Sudan:2026-12-29",
+      "members": {
+        "beh:202963268df6838d79ccf2b1c782": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "wikipedia_chokepoint_edit_velocity_not_event_confirmation",
+          "collection_mode": "wiki_chokepoint_revs",
+          "direct_measurement": false,
+          "event_at": "2026-12-09T18:47:34Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "chokepoint:port_sudan",
+          "geography_label": "Port Sudan",
+          "geography_precision": "strategic_chokepoint_centroid",
+          "id": "beh:202963268df6838d79ccf2b1c782",
+          "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Port_Sudan:2026-12-29",
+          "origin": "behavioral_registry",
+          "provider": "wiki_chokepoint_revs",
+          "published_at": "2026-12-09T18:47:34Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "wikipedia_chokepoint_revision_sample",
+          "source_family": "public_attention",
+          "source_kind": "encyclopedia_chokepoint_edit_velocity",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "country": "sudan",
+            "edits_24h": 0,
+            "edits_30d_sample": 2,
+            "edits_72h": 0,
+            "name": "wikipedia_article_edits_24h",
+            "unit": "revisions_24h",
+            "value": 0
+          },
+          "source_scope": "English Wikipedia revision velocity on 13 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Port_Sudan",
+          "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)"
         }
       }
     },

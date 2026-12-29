@@ -2072,6 +2072,50 @@
         }
       }
     },
+    "0e7b45922faaeb069a4cec667e0273a7dcbaec80d20fce458b5d33ec372deeff": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-506:753:traversed_between_samples:2026-12-29T01:58:21",
+      "members": {
+        "beh:305a6f8a005866f00e770a895661": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T07:22:55Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:305a6f8a005866f00e770a895661",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-506:753:traversed_between_samples:2026-12-29T01:58:21",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T07:22:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM201N in W-506 (Special use airspace)"
+        }
+      }
+    },
     "0e81455c401dd62109345873fb096d6cea362a9e57f6358f41af66c9b0eacc84": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:c94a3de03e00f9ac950f97553791",
       "members": {
@@ -2569,6 +2613,44 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Columbus"
+        }
+      }
+    },
+    "0e98badfe5bd2ec147ff842e3c1b8a15a2cd3d3125c8aecb24886a1f7744fe90": {
+      "information_root": "usgs:us7000u93a",
+      "members": {
+        "beh:85c9a2a69e77ff1fd14f874157fc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T01:08:14Z",
+          "first_observed_at": "2026-12-29T01:08:14+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:85c9a2a69e77ff1fd14f874157fc",
+          "information_root": "usgs:us7000u93a",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-29T01:25:26Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.7
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u93a",
+          "title": "M 4.7 - Southwest Indian Ridge"
         }
       }
     },

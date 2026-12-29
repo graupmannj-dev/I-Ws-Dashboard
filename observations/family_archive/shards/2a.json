@@ -642,6 +642,50 @@
         }
       }
     },
+    "2a23b29c5eff3c5b96ac8980b6dc8bb8a6156606a6d61affa1e6baa3eee41f0d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-29T03:58:20",
+      "members": {
+        "beh:23c736f5bbc8c0b52492d4a4b894": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T07:22:55Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:23c736f5bbc8c0b52492d4a4b894",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-29T03:58:20",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T07:22:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-506 (Special use airspace)"
+        }
+      }
+    },
     "2a2638d3dbf47b6748956e9c7355cc5d08610fd263f785578eae218f15c01332": {
       "information_root": "gpsjam:gpsjam:dyn_res1:811e7ffffffffff:2026-12-22",
       "members": {
@@ -1248,6 +1292,81 @@
           "source_updated_at": null,
           "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fa public article-edit activity (sampled)"
+        }
+      }
+    },
+    "2a46e8bb7a77c62fddf7ac9a437f3134af6872ade168f7d13876d1aec1d590ed": {
+      "information_root": "wiki_edits:wiki_edits:ar:20261229T07",
+      "members": {
+        "beh:9f46dd217b068ba353fa6661df0c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T07:22:44Z",
+          "first_observed_at": "2026-12-29T07:22:44+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:9f46dd217b068ba353fa6661df0c",
+          "information_root": "wiki_edits:wiki_edits:ar:20261229T07",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-29T07:22:44Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 257,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 14,
+                "title": "إيفان بيتسكوي"
+              },
+              {
+                "count": 13,
+                "title": "أبو الهول (رواية)"
+              },
+              {
+                "count": 9,
+                "title": "جيمس تيبتري جونيور"
+              },
+              {
+                "count": 8,
+                "title": "فندق بيفرلي هيلز"
+              },
+              {
+                "count": 6,
+                "title": "حصن ميسيساغا"
+              },
+              {
+                "count": 6,
+                "title": "شعار بروسيا"
+              },
+              {
+                "count": 6,
+                "title": "قائمة الشخصيات المصورة على طوابع البريدية تونس"
+              },
+              {
+                "count": 6,
+                "title": "متحف"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 447
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ar.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ar public article-edit activity (sampled)"
         }
       }
     },
@@ -3090,6 +3209,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Andrade"
+        }
+      }
+    },
+    "2add874dc101b9f145f9315fb3754a6fb5d866aad48dc60224ff257116e6284d": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:811e3ffffffffff:2026-12-28",
+      "members": {
+        "beh:23057f412de3bc90cb7e5e404de5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "h3res1:811e3ffffffffff",
+          "geography_label": "Slovakia (48.8, 18.3)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:23057f412de3bc90cb7e5e404de5",
+          "information_root": "gpsjam:gpsjam:dyn_res1:811e3ffffffffff:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 13,
+            "bad_aircraft": 79,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "slovakia",
+            "h3_res1": "811e3ffffffffff",
+            "jam_hexes": 13,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-28",
+            "total_aircraft": 646,
+            "unit": "percent",
+            "value": 12.23
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=48.76&lon=18.3&z=5&date=2026-12-28",
+          "title": "Slovakia (48.8, 18.3): GPS interference — 12.2% of flights affected (13 areas)"
         }
       }
     },

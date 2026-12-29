@@ -913,6 +913,53 @@
         }
       }
     },
+    "ba31cf406dc6f7b950b2047b6c209bdd88c737ae3121dec956f6963e2843b425": {
+      "information_root": "cbp_wait:cbp_wait:011501:2026-12-29:02:20:15",
+      "members": {
+        "beh:1b8ab3c9874ad5392cb5d5de0e25": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:011501",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:1b8ab3c9874ad5392cb5d5de0e25",
+          "information_root": "cbp_wait:cbp_wait:011501:2026-12-29:02:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "02:20:15",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Ferry Point"
+        }
+      }
+    },
     "ba3355f2828dcb7a2305dfc1935516142d2cf48720fdfc490e23bee535135502": {
       "information_root": "nws:095664ef10a17c45d8f20433",
       "members": {
@@ -3394,6 +3441,48 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country IL"
+        }
+      }
+    },
+    "bac144e81e877ed5976c15f30b54d5eec9cd2c35344cd0d7ae5691a6802ab97b": {
+      "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Straits_of_Florida:2026-12-29",
+      "members": {
+        "beh:c313e24fca3f5fb51e4c9d29ec83": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "wikipedia_chokepoint_edit_velocity_not_event_confirmation",
+          "collection_mode": "wiki_chokepoint_revs",
+          "direct_measurement": false,
+          "event_at": "2026-12-28T18:39:31Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "chokepoint:straits_of_florida",
+          "geography_label": "Straits of Florida",
+          "geography_precision": "strategic_chokepoint_centroid",
+          "id": "beh:c313e24fca3f5fb51e4c9d29ec83",
+          "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Straits_of_Florida:2026-12-29",
+          "origin": "behavioral_registry",
+          "provider": "wiki_chokepoint_revs",
+          "published_at": "2026-12-28T18:39:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "wikipedia_chokepoint_revision_sample",
+          "source_family": "public_attention",
+          "source_kind": "encyclopedia_chokepoint_edit_velocity",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "country": "cuba",
+            "edits_24h": 1,
+            "edits_30d_sample": 1,
+            "edits_72h": 1,
+            "name": "wikipedia_article_edits_24h",
+            "unit": "revisions_24h",
+            "value": 1
+          },
+          "source_scope": "English Wikipedia revision velocity on 13 strategic maritime chokepoint & border articles; public editing burst signal, not verified military activity",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Straits_of_Florida",
+          "title": "Wiki edits (Straits of Florida): 1 in 24h (1 in 72h)"
         }
       }
     },

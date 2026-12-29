@@ -445,6 +445,51 @@
         }
       }
     },
+    "62172ff53f64cb302c29a0c9fbf389d16c386445ca106e745fb0584d1ccd434f": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:813cfffffffffff:2026-12-28",
+      "members": {
+        "beh:287af623f3416c75d3a583bbbb50": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-28T23:59:00Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "h3res1:813cfffffffffff",
+          "geography_label": "India (23.4, 92.3)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:287af623f3416c75d3a583bbbb50",
+          "information_root": "gpsjam:gpsjam:dyn_res1:813cfffffffffff:2026-12-28",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-28T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 9,
+            "bad_aircraft": 58,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "india",
+            "h3_res1": "813cfffffffffff",
+            "jam_hexes": 9,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-28",
+            "total_aircraft": 313,
+            "unit": "percent",
+            "value": 18.53
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=23.44&lon=92.27&z=5&date=2026-12-28",
+          "title": "India (23.4, 92.3): GPS interference — 18.5% of flights affected (9 areas)"
+        }
+      }
+    },
     "62180765ec39904b6e5a85130523dc9ac1d67f42d7c85b9467d2509b1679cbac": {
       "information_root": "cbp_wait:cbp_wait:380301:2026-12-14:14:33:03",
       "members": {
@@ -3375,6 +3420,53 @@
           "source_updated_at": null,
           "source_url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
           "title": "Trinidad and Tobago - Level 3: Reconsider Travel"
+        }
+      }
+    },
+    "62eaf0294d990179809d1464e8ac8dfa8fc950399c6cf7214c0de427536a36b5": {
+      "information_root": "cbp_wait:cbp_wait:021201:2026-12-29:02:20:15",
+      "members": {
+        "beh:cb52e4ddbe401e45b74c9c5b2391": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:021201",
+          "geography_label": "Highgate Springs",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:cb52e4ddbe401e45b74c9c5b2391",
+          "information_root": "cbp_wait:cbp_wait:021201:2026-12-29:02:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "02:20:15",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Highgate Springs"
         }
       }
     },

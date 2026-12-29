@@ -1382,6 +1382,53 @@
         }
       }
     },
+    "d979e92651483bd992037ca5d763bcd0105225e246defe5f978b25360fa0d8c7": {
+      "information_root": "cbp_wait:cbp_wait:240201:2026-12-29:00:20:15",
+      "members": {
+        "beh:56b199133cc519440a8189cf0271": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "us-border-port:240201",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:56b199133cc519440a8189cf0271",
+          "information_root": "cbp_wait:cbp_wait:240201:2026-12-29:00:20:15",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/29/2026",
+            "reported_local_time": "00:20:15",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Bridge of the Americas (BOTA)"
+        }
+      }
+    },
     "d97d45a3502341f76686e7dde1dfdae6eefc558d6599f23e4e9ad8409a223446": {
       "information_root": "usgs:us6000ue1h",
       "members": {
@@ -2247,6 +2294,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-20T10%3A28%3A39&updatedTo=2026-12-22T10%3A28%3A39",
           "title": "Provision of ESG Data Services · National Employment Savings Trust (NEST) Corporation"
+        }
+      }
+    },
+    "d9c17b00055538d609196e27bd38a7d92238e57a4af72b7df617e5f73876637a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_prohibited_areas:P-204:1:entered:2026-12-29T04:28:12",
+      "members": {
+        "beh:4e766b908e96e5fb1e818f1086c6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T07:22:55Z",
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "airspace:faa_prohibited_areas:p-204:1",
+          "geography_label": "P-204",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4e766b908e96e5fb1e818f1086c6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010289:faa_prohibited_areas:P-204:1:entered:2026-12-29T04:28:12",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-29T07:22:55Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "P-204",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010289",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Prohibited area",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR984 in P-204 (Prohibited area)"
         }
       }
     },

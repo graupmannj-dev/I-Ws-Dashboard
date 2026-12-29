@@ -1509,6 +1509,39 @@
         }
       }
     },
+    "1e516033422f96f66e50a12d255db1cac6af19a20ec02c5f950b667e424e7dc1": {
+      "information_root": "nws:d114ed9014b42e0106e64504",
+      "members": {
+        "beh:d419da048d824708e6a9d0953afc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-29T02:38:00Z",
+          "first_observed_at": "2026-12-29T02:38:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:d419da048d824708e6a9d0953afc",
+          "information_root": "nws:d114ed9014b42e0106e64504",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-29T02:38:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6b6a5c8d85018e3c500f050ad68c0469733eb367.001.1",
+          "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
     "1e523d3938a869a88a3e31ffecc1b39450a9cb202d49fb7039d6484bb3a0b861": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:011111:faa_special_use_airspace:PORTERVILLE MOA:228:traversed_between_samples:2026-12-19T21:40:26",
       "members": {
@@ -1583,6 +1616,50 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country DE"
+        }
+      }
+    },
+    "1e5c65bbcffb4d82f341f8bece5b42493f3bb8444295a9a6c7490d342d7a851e": {
+      "information_root": "ripe:measurement:1001:20261229T07",
+      "members": {
+        "beh:05213693d2f755d7e8fdc9ff5a8d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "aggregate_ping_no_country_or_threat_attribution",
+          "collection_mode": "ripe",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-29T07:26:10+00:00",
+          "geography_key": "ripe-msm:1001",
+          "geography_label": "K-root public ping aggregate",
+          "geography_precision": "not_country_or_incident_location",
+          "id": "beh:05213693d2f755d7e8fdc9ff5a8d",
+          "information_root": "ripe:measurement:1001:20261229T07",
+          "origin": "behavioral_registry",
+          "provider": "ripe",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "network_aggregate_monitoring",
+          "source_family": "internet_reachability",
+          "source_kind": "aggregate_public_network_ping",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "cohort_comparable_to_prior_snapshots": false,
+            "failed_or_invalid_rtt_count": 396,
+            "individual_probe_records_published": false,
+            "measurement_id": 1001,
+            "name": "sample_median_ping_rtt",
+            "sampled_probe_count": 14134,
+            "unit": "ms",
+            "valid_rtt_count": 13738,
+            "value": 19.568
+          },
+          "source_scope": "RIPE Atlas built-in K-root ping #1001, global public-probe aggregate; not country coverage",
+          "source_updated_at": null,
+          "source_url": "https://atlas.ripe.net/measurements/1001/",
+          "title": "RIPE Atlas K-root public probe aggregate (13738 usable measurements)"
         }
       }
     },
