@@ -1,16 +1,19 @@
 {
   "case_counts": {
+    "afpak": {
+      "internet_reachability": 1
+    },
     "unlocated": {
-      "internet_reachability": 2,
+      "internet_reachability": 3,
       "maritime_restriction": 5
     }
   },
-  "collected_at": "2026-12-30T03:43:04Z",
+  "collected_at": "2026-12-30T11:15:53Z",
   "coverage": "partial",
   "health": {
     "amsa": {
       "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
-      "checked_at": "2026-12-30T03:43:04Z",
+      "checked_at": "2026-12-30T11:15:53Z",
       "error": null,
       "records": 5,
       "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
@@ -19,16 +22,16 @@
     },
     "ioda": {
       "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
-      "checked_at": "2026-12-30T03:43:04Z",
+      "checked_at": "2026-12-30T11:15:53Z",
       "error": null,
-      "records": 2,
-      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1798558984&until=1798602184&entityType=country&limit=100&page=0&extendWindowSeconds=0",
+      "records": 4,
+      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1798586153&until=1798629353&entityType=country&limit=100&page=0&extendWindowSeconds=0",
       "status": "collected",
       "truncated": false
     },
     "nga": {
       "caveat": "Upstream unavailable or unsupported; NOT evidence of zero activity.",
-      "checked_at": "2026-12-30T03:43:04Z",
+      "checked_at": "2026-12-30T11:15:53Z",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
       "records": null,
       "source_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
@@ -40,7 +43,7 @@
   "records": [
     {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
       "detection_method": "median",
       "end_at": null,
       "entity_code": "MO",
@@ -59,14 +62,14 @@
       ],
       "source": "IODA / Georgia Tech",
       "source_published_at": null,
-      "source_score": 13173.116089613035,
+      "source_score": 15211.812627291243,
       "source_url": "https://ioda.inetintel.cc.gatech.edu/",
       "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
       "title": "IODA detected connectivity anomaly: country MO"
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
       "detection_method": "median",
       "end_at": null,
       "entity_code": "PR",
@@ -85,14 +88,66 @@
       ],
       "source": "IODA / Georgia Tech",
       "source_published_at": null,
-      "source_score": 120800,
+      "source_score": 157200,
       "source_url": "https://ioda.inetintel.cc.gatech.edu/",
       "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
       "title": "IODA detected connectivity anomaly: country PR"
     },
     {
+      "case_id": "afpak",
+      "collected_at": "2026-12-30T11:15:53Z",
+      "detection_method": "median",
+      "end_at": null,
+      "entity_code": "AF",
+      "entity_type": "country",
+      "event_at": "2026-12-30T06:40:00Z",
+      "family": "internet_reachability",
+      "first_seen_at": "2026-12-30T11:15:53Z",
+      "id": "ioda:b4d35812e6969c2443dce45c",
+      "kind": "outage_event",
+      "location_precision": "Country/region/network context, not incident geolocation.",
+      "provider": "ioda",
+      "review_level": "measurement_context",
+      "root": "ioda:d8722b4e89180a1964de353a",
+      "signal_types": [
+        "bgp"
+      ],
+      "source": "IODA / Georgia Tech",
+      "source_published_at": null,
+      "source_score": 76.62538699690401,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
+      "title": "IODA detected connectivity anomaly: country AF"
+    },
+    {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
+      "detection_method": "median",
+      "end_at": null,
+      "entity_code": "DZ",
+      "entity_type": "country",
+      "event_at": "2026-12-30T10:15:00Z",
+      "family": "internet_reachability",
+      "first_seen_at": "2026-12-30T11:15:53Z",
+      "id": "ioda:61bcd5efd679060974a47783",
+      "kind": "outage_event",
+      "location_precision": "Country/region/network context, not incident geolocation.",
+      "provider": "ioda",
+      "review_level": "measurement_context",
+      "root": "ioda:318f96dd6c5a3fb44c848976",
+      "signal_types": [
+        "bgp"
+      ],
+      "source": "IODA / Georgia Tech",
+      "source_published_at": null,
+      "source_score": 128.79236945626988,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
+      "title": "IODA detected connectivity anomaly: country DZ"
+    },
+    {
+      "case_id": null,
+      "collected_at": "2026-12-30T11:15:53Z",
       "event_at": "2026-11-22T23:21:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-23T03:41:07Z",
@@ -110,7 +165,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
       "event_at": "2026-11-27T10:07:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-27T18:26:12Z",
@@ -128,7 +183,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
       "event_at": "2026-12-13T05:06:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-12-16T08:00:05Z",
@@ -146,7 +201,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
       "event_at": "2026-12-15T08:40:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-12-15T17:01:44Z",
@@ -164,7 +219,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-30T03:43:04Z",
+      "collected_at": "2026-12-30T11:15:53Z",
       "event_at": "2026-12-24T00:00:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-12-29T02:20:02Z",
