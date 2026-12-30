@@ -411,6 +411,50 @@
         }
       }
     },
+    "861ac80e209a03d128fd9fca90702205a306cfb8c4154b45ef1cefee81efe883": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:W-104B:669:entered:2026-12-30T13:28:22",
+      "members": {
+        "beh:65f9e5c2c876e4acae88cffcf75e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T17:07:58Z",
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:65f9e5c2c876e4acae88cffcf75e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:W-104B:669:entered:2026-12-30T13:28:22",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T17:07:58Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR987",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR987 in W-104B (Special use airspace)"
+        }
+      }
+    },
     "861ae520dee0a83dd116fcecbdb77e21a3ea79f01d7165699067777b9e52a7db": {
       "information_root": "cbp_wait:cbp_wait:090103:2026-12-04:09:59:26",
       "members": {
@@ -1112,6 +1156,53 @@
           "source_updated_at": null,
           "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKT20261127004_alert.xml",
           "title": "Thunderstorm Tonight in Kalimantan Timur"
+        }
+      }
+    },
+    "863a69d574e62d3ba02e9100bfde9dad33d75bbec77927f2b84cfe47b663f6cb": {
+      "information_root": "cbp_wait:cbp_wait:250301:2026-12-30:09:03:23",
+      "members": {
+        "beh:36b64b60b32c9ee9309e820c988e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "us-border-port:250301",
+          "geography_label": "Calexico",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:36b64b60b32c9ee9309e820c988e",
+          "information_root": "cbp_wait:cbp_wait:250301:2026-12-30:09:03:23",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 am PST",
+            "reported_local_date": "12/30/2026",
+            "reported_local_time": "09:03:23",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 10
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calexico / East"
         }
       }
     },
@@ -1900,6 +1991,51 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg9",
           "title": "M 4.9 - 296 km ESE of Attu Station, Alaska"
+        }
+      }
+    },
+    "8667e628186e39b5a1bb85995a594b92d30e09405f7de24ed9f94be94a05700e": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:811f3ffffffffff:2026-12-29",
+      "members": {
+        "beh:848a872f9650a9ac357336ff6144": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-29T23:59:00Z",
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "h3res1:811f3ffffffffff",
+          "geography_label": "Germany (54.5, 12.0)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:848a872f9650a9ac357336ff6144",
+          "information_root": "gpsjam:gpsjam:dyn_res1:811f3ffffffffff:2026-12-29",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-29T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 4,
+            "bad_aircraft": 31,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "germany",
+            "h3_res1": "811f3ffffffffff",
+            "jam_hexes": 4,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-29",
+            "total_aircraft": 329,
+            "unit": "percent",
+            "value": 9.42
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.47&lon=11.97&z=5&date=2026-12-29",
+          "title": "Germany (54.5, 12.0): GPS interference — 9.4% of flights affected (4 areas)"
         }
       }
     },

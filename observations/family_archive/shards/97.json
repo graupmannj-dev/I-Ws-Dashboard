@@ -1196,6 +1196,53 @@
         }
       }
     },
+    "9766fb4568ee273d5a29957a66b43c48575b37b9da4fa398a8c45c64b41014a5": {
+      "information_root": "cbp_wait:cbp_wait:240204:2026-12-30:10:03:23",
+      "members": {
+        "beh:c6025b09294941c781dd23fb0374": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "us-border-port:240204",
+          "geography_label": "El Paso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:c6025b09294941c781dd23fb0374",
+          "information_root": "cbp_wait:cbp_wait:240204:2026-12-30:10:03:23",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/30/2026",
+            "reported_local_time": "10:03:23",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — El Paso / Stanton DCL"
+        }
+      }
+    },
     "976726d6bf45ef160373dec93302d5deca445758a5d588bbc1d8e06220061661": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07cf9d:117166-2026",
       "members": {
@@ -2373,6 +2420,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Bridge of the Americas (BOTA)"
+        }
+      }
+    },
+    "97a5619bea053c259cb2635a734a5cb30bbd4b445a29ae3f5ab41cd4e5cf063c": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201ac:faa_special_use_airspace:W-497B:1169:traversed_between_samples:2026-12-29T23:57:31",
+      "members": {
+        "beh:27561f1fa70c25377c2b2ce9e8f6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T17:07:58Z",
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1169",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:27561f1fa70c25377c2b2ce9e8f6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201ac:faa_special_use_airspace:W-497B:1169:traversed_between_samples:2026-12-29T23:57:31",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T17:07:58Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "CNKAM",
+            "icao24": "0201ac",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: CNKAM in W-497B (Special use airspace)"
         }
       }
     },

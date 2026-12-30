@@ -1510,6 +1510,53 @@
         }
       }
     },
+    "ef5880188edd5fd0f190153e9e2bf1499c4680abe8b2483f1bb92f27c88545f1": {
+      "information_root": "cbp_wait:cbp_wait:011503:2026-12-30:12:03:23",
+      "members": {
+        "beh:df59d69f9835969e2491bf3b66db": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "us-border-port:011503",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:df59d69f9835969e2491bf3b66db",
+          "information_root": "cbp_wait:cbp_wait:011503:2026-12-30:12:03:23",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon EST",
+            "reported_local_date": "12/30/2026",
+            "reported_local_time": "12:03:23",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / International Avenue"
+        }
+      }
+    },
     "ef596b0231db5bea90b3c4ffff5c61ccf5bb6d373f89975431613e54ebc1e6f0": {
       "information_root": "cbp_wait:cbp_wait:260301:2026-12-24:10:51:09",
       "members": {
@@ -2226,6 +2273,50 @@
           "source_updated_at": null,
           "source_url": "https://tfr.faa.gov/6_7766.html",
           "title": "FAA TFR 6/7766 · Detroit, MI, Friday, November 20, 2026 through Saturday, November 21, 2026 UTC"
+        }
+      }
+    },
+    "ef970d0e06336e82b0df55e35111cfa7efbc89ad7e587d5361e3c6e8cf937041": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-506:753:exited:2026-12-30T01:38:07",
+      "members": {
+        "beh:3ef5a0ed2f5c3dd732d274f5f58a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T17:07:58Z",
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:3ef5a0ed2f5c3dd732d274f5f58a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:W-506:753:exited:2026-12-30T01:38:07",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T17:07:58Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "4OF TT",
+            "icao24": "02013e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: 4OF TT in W-506 (Special use airspace)"
         }
       }
     },

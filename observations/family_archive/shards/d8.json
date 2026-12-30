@@ -276,6 +276,53 @@
         }
       }
     },
+    "d8091c927430ee47bff8ee1e133745e89699242cc8d2c32cf5f671fc07faa82b": {
+      "information_root": "cbp_wait:cbp_wait:021101:2026-12-30:12:03:23",
+      "members": {
+        "beh:4f5033816b4a71317efa0887105c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T17:11:53+00:00",
+          "geography_key": "us-border-port:021101",
+          "geography_label": "Norton",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:4f5033816b4a71317efa0887105c",
+          "information_root": "cbp_wait:cbp_wait:021101:2026-12-30:12:03:23",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 am EST",
+            "reported_local_date": "12/30/2026",
+            "reported_local_time": "12:03:23",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Norton"
+        }
+      }
+    },
     "d8177d7706941db33037879d84d9a7b42f75f12dd1b98313989da84c877d5c4c": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:63829203f3dc3c8b302fcc5ba9cf",
       "members": {
@@ -718,6 +765,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Luis / San Luis I"
+        }
+      }
+    },
+    "d8279dd8b5c62b1011973babf169d4ba62be8bb96f9a8ccf33c6678639c94c26": {
+      "information_root": "inmet_br:inmet_br:6eb73fa4e1bc326532395335ddc8",
+      "members": {
+        "beh:62b439a5ba21b12928f0706da432": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T10:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:62b439a5ba21b12928f0706da432",
+          "information_root": "inmet_br:inmet_br:6eb73fa4e1bc326532395335ddc8",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2026-12-30T10:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56917",
+          "title": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial"
         }
       }
     },
