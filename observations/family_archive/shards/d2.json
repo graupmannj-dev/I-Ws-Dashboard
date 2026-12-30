@@ -279,6 +279,50 @@
         }
       }
     },
+    "d214a4f616f1de5dd7462cdb6a4c1b8b38a78e80be9cc63551c0be50c01dd604": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-106B:674:exited:2026-12-30T22:56:32",
+      "members": {
+        "beh:bf8c0a56910313b3dccae43da5a6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:45:31Z",
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:bf8c0a56910313b3dccae43da5a6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-106B:674:exited:2026-12-30T22:56:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T23:45:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM218W",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM218W in W-106B (Special use airspace)"
+        }
+      }
+    },
     "d218ab4f9115f3ad6149b3db08510561d982411ebb2757598ff2cf22085b10d9": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:687d319bbfb913ed978bbfa54d66",
       "members": {
@@ -2596,6 +2640,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-02T15%3A01%3A47&updatedTo=2026-12-04T15%3A01%3A47",
           "title": "Social Welfare Advice for Trust Staff · The Newcastle Upon Tyne Hospitals NHS Foundation Trust"
+        }
+      }
+    },
+    "d29f9fae9fba1e1c84c1bc09d143484196963b4edf9efad4ec51b6ff9990b731": {
+      "information_root": "cbp_wait:cbp_wait:380301:2026-12-30:18:43:56",
+      "members": {
+        "beh:9fe8e3ff88c3e5da7ee517f55699": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "us-border-port:380301",
+          "geography_label": "Sault Ste. Marie",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:9fe8e3ff88c3e5da7ee517f55699",
+          "information_root": "cbp_wait:cbp_wait:380301:2026-12-30:18:43:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 8:00 pm EST",
+            "reported_local_date": "12/30/2026",
+            "reported_local_time": "18:43:56",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sault Ste. Marie / International Bridge - SSM"
         }
       }
     },

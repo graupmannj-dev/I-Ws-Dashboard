@@ -531,6 +531,50 @@
         }
       }
     },
+    "172b0bdd52c5fb77e8a817c6ec838a0534eb7972c3382100460d42fbd8512131": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:W-104A:668:entered:2026-12-30T18:41:33",
+      "members": {
+        "beh:e3d4bd7a402b0eb392458a4153e2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:45:31Z",
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104a:668",
+          "geography_label": "W-104A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:e3d4bd7a402b0eb392458a4153e2",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:W-104A:668:entered:2026-12-30T18:41:33",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T23:45:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR988 in W-104A (Special use airspace)"
+        }
+      }
+    },
     "172d7005dc9547069246bc6aaf4f22c15433fff349bdd45e179938d4cd7748ac": {
       "information_root": "nws:aeaf626d0c30c81916907701",
       "members": {
@@ -2510,6 +2554,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Nogales / Deconcini"
+        }
+      }
+    },
+    "178b2a037bab3899ef2b07c688ee96c6517cfae50db241339c308c9619e07d91": {
+      "information_root": "wiki_edits:wiki_edits:fa:20261230T23",
+      "members": {
+        "beh:752135735ec76e36f36f242469cc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-30T23:45:00Z",
+          "first_observed_at": "2026-12-30T23:45:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:752135735ec76e36f36f242469cc",
+          "information_root": "wiki_edits:wiki_edits:fa:20261230T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-30T23:45:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 419,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 9,
+                "title": "فهرست رهبران کشورها با طولانی‌ترین عمر"
+              },
+              {
+                "count": 8,
+                "title": "هوشنگ بازوند"
+              },
+              {
+                "count": 8,
+                "title": "پژمان بازغی"
+              },
+              {
+                "count": 7,
+                "title": "کاریان (جویم)"
+              },
+              {
+                "count": 5,
+                "title": "خیزش ۱۴۰۴ ایران"
+              },
+              {
+                "count": 5,
+                "title": "هما میرافشار"
+              },
+              {
+                "count": 4,
+                "title": "باغ‌وحش دوشنبه"
+              },
+              {
+                "count": 4,
+                "title": "دیوژنس (بازیکن فوتبال)"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fa.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fa public article-edit activity (sampled)"
         }
       }
     },

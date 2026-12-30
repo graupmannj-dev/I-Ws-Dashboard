@@ -2341,6 +2341,50 @@
         }
       }
     },
+    "6e77a02314b0d67cc6dc5435dc86f4a444a66fabc4060f70c086cd46b853dda3": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:W-104B:669:entered:2026-12-30T18:46:32",
+      "members": {
+        "beh:61c8b92b58859e98d2017814cc7a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:45:31Z",
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104b:669",
+          "geography_label": "W-104B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:61c8b92b58859e98d2017814cc7a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:W-104B:669:entered:2026-12-30T18:46:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T23:45:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR988",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR988 in W-104B (Special use airspace)"
+        }
+      }
+    },
     "6e7ab8c2284d62c2431d8815ed61608b6ccca943fc43c09cfd6dedd98e91263b": {
       "information_root": "cbp_wait:cbp_wait:260802:2026-12-27:06:30:12",
       "members": {
@@ -4007,6 +4051,45 @@
           "source_updated_at": "2026-11-20T00:21:51Z",
           "source_url": "https://niord.dma.dk/#/message/4fcc4e47-7663-4a9f-9f65-4ff164149b8f",
           "title": "Denmark. The Baltic Sea. EK D 396 Hullebaek. Firing exercises. Warning."
+        }
+      }
+    },
+    "6ef236e050550b533b2fe8ea803a480001b8111460097787d41a9b73ee0ee4a3": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:9acc678fc3f76ccd6fd2209b7e4e",
+      "members": {
+        "beh:19fa0e9035827222a96984d8fb6b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T22:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:19fa0e9035827222a96984d8fb6b",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:9acc678fc3f76ccd6fd2209b7e4e",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-30T22:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJK20261230003_alert.xml",
+          "title": "Thunderstorm This Morning in Jakarta"
         }
       }
     },

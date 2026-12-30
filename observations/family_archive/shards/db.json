@@ -179,6 +179,45 @@
         }
       }
     },
+    "db09d219d64d08891879cef4659550715de415d6aac45ebb563ccbe3acd803b2": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:5552b3b169644867755f695551cf",
+      "members": {
+        "beh:87c6e88aebefc1a6cd7778c14dea": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T22:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:87c6e88aebefc1a6cd7778c14dea",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:5552b3b169644867755f695551cf",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-30T22:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CBK20261230006_alert.xml",
+          "title": "Thunderstorm This Morning in Bengkulu"
+        }
+      }
+    },
     "db09e7b033ebd9c94d43b38962fcf96be25593e7829530fd86109353ad164141": {
       "information_root": "cbp_wait:cbp_wait:021201:2026-11-22:20:44:34",
       "members": {
@@ -2119,6 +2158,50 @@
           "source_updated_at": null,
           "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia ja public article-edit activity (sampled)"
+        }
+      }
+    },
+    "db8e2b116e5aa3bf817f5f657234997fd0b0b7d55695f699fdd5d8d4e7a9d6c5": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01029e:faa_special_use_airspace:R-6714G:653:traversed_between_samples:2026-12-30T19:41:30",
+      "members": {
+        "beh:ecc332ec3432c8478ba48233f3c9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:45:31Z",
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-6714g:653",
+          "geography_label": "R-6714G",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:ecc332ec3432c8478ba48233f3c9",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01029e:faa_special_use_airspace:R-6714G:653:traversed_between_samples:2026-12-30T19:41:30",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T23:45:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-6714G",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "BOE408",
+            "icao24": "01029e",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: BOE408 in R-6714G (Special use airspace)"
         }
       }
     },

@@ -2409,6 +2409,52 @@
         }
       }
     },
+    "e4a0f490f4fd9f2982ddc8f8619cb95238ae2b4bba22353ee941bd6abc69a6b3": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20261230T19",
+      "members": {
+        "beh:bd74d9b753f9370ec2013e0374e7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:bd74d9b753f9370ec2013e0374e7",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20261230T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-30T19:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 48670,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
+        }
+      }
+    },
     "e4a379931923112a11937d43ce930f90a090b6f941c679e9d34dc0772e3c74c0": {
       "information_root": "cbp_wait:cbp_wait:250301:2026-12-06:16:18:40",
       "members": {
@@ -2726,6 +2772,47 @@
           "source_updated_at": null,
           "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034519/cap_1034519.xml",
           "title": "GDACS Green WF: Green forest fire notification in South Sudan"
+        }
+      }
+    },
+    "e4ad1b26e74aded361f57b6e1697eaa3101fb619cf8e1c316978cd0efee0d8e0": {
+      "information_root": "gdacs:gdacs:WF1034765",
+      "members": {
+        "beh:7369b0eacefd8675a06115bb14f0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-30T21:09:53Z",
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": null,
+          "geography_label": "Central African Republic",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:7369b0eacefd8675a06115bb14f0",
+          "information_root": "gdacs:gdacs:WF1034765",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-30T21:09:53Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Central African Republic",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034765/cap_1034765.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Central African Republic"
         }
       }
     },

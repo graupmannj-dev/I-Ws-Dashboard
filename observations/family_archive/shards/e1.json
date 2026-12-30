@@ -204,6 +204,50 @@
         }
       }
     },
+    "e10e3c82a76e914cf7fda68563c7371a138f881dc5a163666549010520c35ee7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-106B:674:entered:2026-12-30T22:51:18",
+      "members": {
+        "beh:74220b9bd51bb523ba834f0a40e8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:45:31Z",
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:74220b9bd51bb523ba834f0a40e8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-106B:674:entered:2026-12-30T22:51:18",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-30T23:45:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM218W",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM218W in W-106B (Special use airspace)"
+        }
+      }
+    },
     "e113b9ee64725a12077cbd609be9a20656f47f8643a6c6230e69716d52fa42a0": {
       "information_root": "cbp_wait:cbp_wait:240301:2026-12-19:03:25:28",
       "members": {
@@ -3195,6 +3239,44 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: MSR984 in STEELHEAD LOW SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
+    "e1dd27ba51746b0ecb1f73e55dca441ef3a1efd0bb2ae981cbc50ea059a95f9f": {
+      "information_root": "usgs:us7000u9ey",
+      "members": {
+        "beh:aa97f844fe618218327b5a1d25de": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T19:56:50Z",
+          "first_observed_at": "2026-12-30T19:56:50+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:aa97f844fe618218327b5a1d25de",
+          "information_root": "usgs:us7000u9ey",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-30T20:15:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 5.1
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ey",
+          "title": "M 5.1 - South Indian Ocean"
         }
       }
     },

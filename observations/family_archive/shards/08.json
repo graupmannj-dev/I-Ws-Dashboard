@@ -2543,6 +2543,52 @@
         }
       }
     },
+    "08aa57543198e4b32eb53f586864252571f3e736b1321f95e9fe7cd870545788": {
+      "information_root": "ris_bgp:ris_bgp:AS7303:20261230T19",
+      "members": {
+        "beh:707346e8028785ecad53a18dbeb9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-30T23:49:56+00:00",
+          "geography_key": "asn:7303",
+          "geography_label": "AS7303",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:707346e8028785ecad53a18dbeb9",
+          "information_root": "ris_bgp:ris_bgp:AS7303:20261230T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "AR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-30T19:00:00Z",
+            "target_asn": "AS7303",
+            "unit": "announcements",
+            "value": 24850,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7303"
+        }
+      }
+    },
     "08aa5c1c503165683c1f8a972ee94563cd53458ecef7b6182a06967262dd199e": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:GRAYLING EAST MOA:1525:traversed_between_samples:2026-12-18T10:45:29",
       "members": {
@@ -4145,6 +4191,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Sumas"
+        }
+      }
+    },
+    "08f3b960cc9e4b7cd76559ec804d9a97c3ba9fd8868fc850b375ebbd8167eff0": {
+      "information_root": "wiki_edits:wiki_edits:hi:20261230T23",
+      "members": {
+        "beh:e2457adf2e8af3f3899a25ce4663": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-30T23:43:07Z",
+          "first_observed_at": "2026-12-30T23:43:07+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e2457adf2e8af3f3899a25ce4663",
+          "information_root": "wiki_edits:wiki_edits:hi:20261230T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-30T23:43:07Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 27,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 1,
+                "title": "1997 पेरिस मास्टर्स"
+              },
+              {
+                "count": 1,
+                "title": "2024 ग्रीष्मकालीन ओलंपिक में भारत"
+              },
+              {
+                "count": 1,
+                "title": "गागर"
+              },
+              {
+                "count": 1,
+                "title": "गुरु गोरखनाथ मंदिर, चंपावत"
+              },
+              {
+                "count": 1,
+                "title": "गुलाम अहमद महजूर"
+              },
+              {
+                "count": 1,
+                "title": "गुल्ली"
+              },
+              {
+                "count": 1,
+                "title": "गुहिल राजवंश"
+              },
+              {
+                "count": 1,
+                "title": "गूगल टॉक"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 27
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://hi.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia hi public article-edit activity (sampled)"
         }
       }
     },
