@@ -1,41 +1,36 @@
 {
   "case_counts": {
-    "afpak": {
-      "internet_reachability": 1
-    },
     "unlocated": {
-      "internet_reachability": 4,
-      "maritime_restriction": 4
+      "internet_reachability": 5,
+      "maritime_restriction": 3
     }
   },
-  "collected_at": "2026-12-31T00:01:49Z",
+  "collected_at": "2026-12-31T06:04:40Z",
   "coverage": "partial",
   "health": {
     "amsa": {
       "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
-      "checked_at": "2026-12-31T00:01:49Z",
+      "checked_at": "2026-12-31T06:04:40Z",
       "error": null,
-      "records": 4,
+      "records": 3,
       "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
       "status": "collected",
       "truncated": false
     },
     "ioda": {
       "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
-      "checked_at": "2026-12-31T00:01:49Z",
+      "checked_at": "2026-12-31T06:04:40Z",
       "error": null,
       "records": 5,
-      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1798632109&until=1798675309&entityType=country&limit=100&page=0&extendWindowSeconds=0",
+      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1798653880&until=1798697080&entityType=country&limit=100&page=0&extendWindowSeconds=0",
       "status": "collected",
       "truncated": false
     },
     "nga": {
-      "caveat": "Source still unavailable; retry cooldown. NOT zero events.",
-      "checked_at": "2026-12-30T18:42:18Z",
+      "caveat": "Upstream unavailable or unsupported; NOT evidence of zero activity.",
+      "checked_at": "2026-12-31T06:04:40Z",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "last_skipped_at": "2026-12-31T00:01:49Z",
       "records": null,
-      "retry_after": "2026-12-31T00:42:18Z",
       "source_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
       "status": "unavailable",
       "truncated": null
@@ -45,7 +40,7 @@
   "records": [
     {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
       "detection_method": "median",
       "end_at": null,
       "entity_code": "MO",
@@ -64,14 +59,14 @@
       ],
       "source": "IODA / Georgia Tech",
       "source_published_at": null,
-      "source_score": 18639.511201629328,
+      "source_score": 20252.54582484725,
       "source_url": "https://ioda.inetintel.cc.gatech.edu/",
       "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
       "title": "IODA detected connectivity anomaly: country MO"
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
       "detection_method": "median",
       "end_at": null,
       "entity_code": "PR",
@@ -90,40 +85,14 @@
       ],
       "source": "IODA / Georgia Tech",
       "source_published_at": null,
-      "source_score": 218400,
+      "source_score": 247200,
       "source_url": "https://ioda.inetintel.cc.gatech.edu/",
       "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
       "title": "IODA detected connectivity anomaly: country PR"
     },
     {
-      "case_id": "afpak",
-      "collected_at": "2026-12-31T00:01:49Z",
-      "detection_method": "median",
-      "end_at": null,
-      "entity_code": "AF",
-      "entity_type": "country",
-      "event_at": "2026-12-30T12:50:00Z",
-      "family": "internet_reachability",
-      "first_seen_at": "2026-12-30T18:42:18Z",
-      "id": "ioda:b0827adbcf76b13d026a0233",
-      "kind": "outage_event",
-      "location_precision": "Country/region/network context, not incident geolocation.",
-      "provider": "ioda",
-      "review_level": "measurement_context",
-      "root": "ioda:9b5eb4c49d670c7b836a8fa9",
-      "signal_types": [
-        "bgp"
-      ],
-      "source": "IODA / Georgia Tech",
-      "source_published_at": null,
-      "source_score": 34.05572755417956,
-      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
-      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
-      "title": "IODA detected connectivity anomaly: country AF"
-    },
-    {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
       "detection_method": "median",
       "end_at": null,
       "entity_code": "PY",
@@ -149,7 +118,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
       "detection_method": "median",
       "end_at": null,
       "entity_code": "PY",
@@ -175,7 +144,33 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
+      "detection_method": "median",
+      "end_at": null,
+      "entity_code": "VE",
+      "entity_type": "country",
+      "event_at": "2026-12-31T05:30:00Z",
+      "family": "internet_reachability",
+      "first_seen_at": "2026-12-31T06:04:40Z",
+      "id": "ioda:347974701546aa6366b19d0d",
+      "kind": "outage_event",
+      "location_precision": "Country/region/network context, not incident geolocation.",
+      "provider": "ioda",
+      "review_level": "measurement_context",
+      "root": "ioda:f694db4d7da9b5d7a5750e0a",
+      "signal_types": [
+        "bgp"
+      ],
+      "source": "IODA / Georgia Tech",
+      "source_published_at": null,
+      "source_score": 72.70932069510269,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
+      "title": "IODA detected connectivity anomaly: country VE"
+    },
+    {
+      "case_id": null,
+      "collected_at": "2026-12-31T06:04:40Z",
       "event_at": "2026-11-22T23:21:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-23T03:41:07Z",
@@ -193,7 +188,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
       "event_at": "2026-11-27T10:07:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-11-27T18:26:12Z",
@@ -211,25 +206,7 @@
     },
     {
       "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
-      "event_at": "2026-12-15T08:40:00Z",
-      "family": "maritime_restriction",
-      "first_seen_at": "2026-12-15T17:01:44Z",
-      "id": "amsa:dae0a26dc19e95d81ec4098b",
-      "kind": "navigation_safety_notice",
-      "location_precision": "NAVAREA X regional warning; no point geolocation inferred.",
-      "provider": "amsa",
-      "review_level": "official_notice_not_kinetic_confirmation",
-      "root": "amsa:NAVAREA-X:26:139",
-      "source": "Australian Maritime Safety Authority (NAVAREA X)",
-      "source_published_at": "2026-12-15T08:40:00Z",
-      "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
-      "summary": "FM JRCC AUSTRALIA 150840Z DEC 26 NAVAREA X 139/26 SPECIAL PURPOSE VESSEL LAYLA / V2YX9 / 304716000 CONDUCTING CABLE RECOVERY OPERATIONS FROM 17-08.37` S 153-11.00` E TO 22-51.21` S 155-04.02` E 2.0NM CLEARANCE REQUESTED.",
-      "title": "NAVAREA X 139/26 official warning"
-    },
-    {
-      "case_id": null,
-      "collected_at": "2026-12-31T00:01:49Z",
+      "collected_at": "2026-12-31T06:04:40Z",
       "event_at": "2026-12-31T00:00:00Z",
       "family": "maritime_restriction",
       "first_seen_at": "2026-12-31T00:01:49Z",
