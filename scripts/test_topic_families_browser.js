@@ -96,7 +96,8 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator("#familyWorkspaceDetail").innerText(),/independent corroboration/i);
     await page.locator("#familyWorkspaceSearch").fill("bridge");
     assert.equal(await page.locator("#familyWorkspaceList .family-workspace-row").count(),1);
-    assert.equal(await page.locator("#familyWorkspace").evaluate(x=>x.open),false);
+    await page.locator("#familyWorkspaceList .family-workspace-row").click();
+    assert.match(await page.locator("#familyWorkspaceDetail").innerText(),/Bridge closed for passage/i);
     assert.deepEqual(errs,[]);
     console.log("Analytical topic grouping and nested 11-notice browser drilldown PASS");
   }finally{
