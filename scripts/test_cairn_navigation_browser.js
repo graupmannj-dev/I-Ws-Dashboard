@@ -65,8 +65,8 @@ const origin="http://127.0.0.1:8765";
           assert.equal(await page.locator("#collectorHealth").count(),0,
                        "Duplicated source health should not exist in Atlas sidebar");
           assert.equal(await page.getByText("Collection health and source times").count(),0);
-          assert.equal(await page.locator(".atlas-meta #kpiAsOf").count(),1,
-                       "Atlas-specific summary remains available below shared header");
+          assert.equal(await page.locator(".atlas-meta").count(),0,
+                       "Atlas-specific sub-header bar should be removed for a cleaner top view");
           assert.equal(await page.locator("#discoveryLeads").count(),1,
                        "Unlocated discovery UI must still load");
           if(viewport.width<=480){
