@@ -1,20 +1,173 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-31T19:36:46.113337Z",
-  "source_build_generated_at": "2026-12-31T19:27:19+00:00",
+  "generated_at": "2026-12-31T20:01:20.767667Z",
+  "source_build_generated_at": "2026-12-31T19:55:54+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
     "horn_ethiopia_eritrea": {
-      "status": "model_or_validation_failed",
-      "error_code": "transport_or_unclassified_error",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Cross-border escalation amid active internal fighting",
+          "discriminator": "Direct border clashes alleged"
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Conflict among Ethiopian federal forces and Tigrayan forces can explain fighting and troop movements without a new Ethiopia–Eritrea war.",
+          "discriminator": "Reported force movements toward Rama"
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "observation": "Direct border clashes alleged",
+          "verification_step": "Monitor for confirmed reports of direct border clashes between Ethiopia and Eritrea.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "observation": "Reported force movements toward Rama",
+          "verification_step": "Track troop movements toward Rama to confirm if they are related to internal conflict within Ethiopia.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:fdbeeb186ca9a6942953c254",
+          "family_title": "Reported force movements toward Rama",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Reported force movements toward Rama",
+              "provider": "Critical Threats / ACLED",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f3f8a5fed8a41b811e65ca0a",
+          "family_title": "Direct border clashes alleged",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/ethiopia-war-security-review-november-3-2026",
+              "title": "Direct border clashes alleged",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-03"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:09d3faf438167c40e27ff06f",
+          "family_title": "Chinese mediation contacts",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Chinese mediation contacts",
+              "provider": "Critical Threats / government statements",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:67cbb28b697d859848306c05",
+          "family_title": "Mekele nighttime curfew",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-6-2026",
+              "title": "Mekele nighttime curfew",
+              "provider": "Critical Threats",
+              "first_observed_at": "2026-11-05"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:781badaf4a147b656be8af3da59c",
+          "family_title": "Ethiopia–Eritrea conflict onset by end-2026",
+          "family_mechanism": "market_expectation",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://manifold.markets/Kynakwado/will-armed-conflict-break-out-betwe-IQN6NqOp09",
+              "title": "Ethiopia–Eritrea conflict onset by end-2026",
+              "provider": "manifold",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0b1e111b72d3663404280b572315",
+          "family_title": "Eritrea - Level 2: Exercise Increased Caution",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+              "title": "Eritrea - Level 2: Exercise Increased Caution",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "family_title": "Ethiopia",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
+              "title": "Ethiopia",
+              "provider": "official",
+              "first_observed_at": "2026-11-23T23:55:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "3e70dd3e7036f85b1f2c9f1be010ff8a8770477418fad2d6d977b441251f7ef0",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-31T19:57:00.417627Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
       "status": "model_or_validation_failed",
@@ -198,32 +351,56 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The ceasefire between Thailand and Cambodia has failed, leading to renewed border combat.",
-          "discriminator": "Evidence of ongoing fighting along the border, including rocket and artillery fire, and the closure of tourist sites near the border."
+          "meaning": "The conflict between Thailand and Cambodia has escalated due to a breakdown in the ceasefire agreement, leading to renewed border combat.",
+          "discriminator": "An observable independent verification step would be to monitor and confirm reports of active military engagements along the border between Thailand and Cambodia."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The situation is a result of domestic political posturing and difficult negotiations within a still-functioning ceasefire.",
-          "discriminator": "Evidence of protective notices and diplomatic talks, suggesting that the conflict may not be as severe as it appears."
+          "meaning": "The conflict between Thailand and Cambodia is being influenced by domestic political maneuvers, with negotiations continuing under the guise of a ceasefire that remains operational.",
+          "discriminator": "An observable independent verification step would be to analyze political speeches, official statements, and diplomatic communications to discern if there is a disconnect between public posturing and actual ceasefire adherence."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "beh:b0e9736211bfc10712c6bbe0accf",
-          "observation": "Fighting occurred along parts of the border in July 2025, and further clashes took place in early December, involving rocket and artillery fire. Land borders and crossings between Thailand and Cambodia remain suspended. Tourist sites close to the border, including the Khao Phra Wihan Preah Vihear temple, the Ta Kwai Ta",
-          "verification_step": "Independent verification through satellite imagery or third-party reports confirming the closure of tourist sites and the occurrence of fighting.",
+          "evidence_key": "dossier:6af632f2ae7e6a37b61da7da",
+          "observation": "Diplomatic talks are ongoing, indicating that negotiations are still taking place despite the conflict, which could support the hypothesis of domestic political posturing influencing the situation.",
+          "verification_step": "Monitor the outcomes and progress of the diplomatic talks to see if they align with the hypothesis of domestic political posturing.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:41ecd9ec387fd2cff47f92d72bec",
+          "observation": "A protective notice has been issued, suggesting that there is an increased level of caution being exercised, possibly due to the conflict situation.",
+          "verification_step": "Assess the context and timing of the protective notice to determine if it correlates with the hypothesis of renewed border combat.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
+          "observation": "Disputes over temple and maritime claims are continuing, which could be a factor in the conflict dynamics.",
+          "verification_step": "Investigate the nature and recent developments of the temple and maritime disputes to see if they are contributing to the conflict.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:1583ff41aa42b0f23e2a",
+          "observation": "This case-linked history is provisional and may not directly relate to the current conflict situation.",
+          "verification_step": "Examine the relevance of this historical data to the current conflict to determine if it provides any insight into the hypothesis.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:dab9db24018276159c68",
+          "observation": "This case-linked history is provisional and may not directly relate to the current conflict situation.",
+          "verification_step": "Examine the relevance of this historical data to the current conflict to determine if it provides any insight into the hypothesis.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
-          "observation": "Thailand - Level 1: Exercise Normal Precautions",
-          "verification_step": "Independent verification through third-party travel advisories or reports from international observers confirming the level of caution advised for travelers.",
+          "observation": "A protective notice has been issued, suggesting that there is an increased level of caution being exercised, possibly due to the conflict situation.",
+          "verification_step": "Assess the context and timing of the protective notice to determine if it correlates with the hypothesis of renewed border combat.",
           "status": "unverified_source_title_lead"
         }
       ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 2,
+      "grounding_mode": "title_only",
+      "grounding_passages_inspected": 0,
       "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
@@ -277,21 +454,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:b0e9736211bfc10712c6bbe0accf",
-          "family_title": "Thailand",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gov.uk/foreign-travel-advice/thailand",
-              "title": "Thailand",
-              "provider": "official",
-              "first_observed_at": "2026-12-22T14:06:30Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
           "family_title": "Thailand - Level 1: Exercise Normal Precautions",
           "family_mechanism": "protective_notice",
@@ -337,8 +499,8 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "98748e87d324d58f84df528be3d2f993da3d9b5b5bbb41a72a24abf4d6318e9d",
-      "model_generated_at": "2026-12-31T19:28:24.336481Z",
+      "input_sha256": "7c2d1392fb169b939bf0977d063b8720580ca5bafcaf2e5024d6a7b7bf192915",
+      "model_generated_at": "2026-12-31T19:57:00.417627Z",
       "cache_status": "fresh_inference"
     },
     "russia_nato": {
@@ -1777,20 +1939,158 @@
       "cache_status": "reused_exact_input"
     },
     "horn_ethiopia_kenya_moyale": {
-      "status": "model_or_validation_failed",
-      "error_code": "invalid_evidence_key",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "Civil conflict spillover and refugee movement across Ethiopia–Kenya border",
+          "discriminator": "Observation of increased border security measures in Kenya, as reported by Kenyan police, could indicate a response to refugee movements across the border."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "Population flight may reflect localized intra-Ethiopian fighting and civilian risk avoidance without expansion into an interstate confrontation. Reporting and registrations lag actual movements.",
+          "discriminator": "The lack of verified truth for the passage regarding the suspension of flights across northern Ethiopia suggests that actual movements may not be fully captured in official reports."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:26e66d26883aec8a9b4975589ca3",
+          "observation": "Kenyan police announce border security measures, which could be a response to refugee movements across the border, supporting the hypothesis of spillover and refugee movement across Ethiopia–Kenya border.",
+          "verification_step": "Monitor Kenyan border security announcements for further evidence of refugee movements.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "observation": "The passage regarding the suspension of flights across northern Ethiopia may not fully reflect actual movements, suggesting that reporting and registrations lag actual movements, supporting the hypothesis of localized intra-Ethiopian fighting and civilian risk avoidance without expansion into an interstate confrontatio",
+          "verification_step": "Compare flight suspension announcements with actual flight cancellations to assess the accuracy of reporting.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 3,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:158a60e30077a96d4064ca6c",
+          "family_title": "Fighting reported around Ethiopian Moyale",
+          "family_mechanism": "Conflict onset",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.unhcr.org/news/press-releases/unhcr-warns-growing-humanitarian-needs-thousands-flee-ethiopia-kenya",
+              "title": "Fighting reported around Ethiopian Moyale",
+              "provider": "UNHCR / Kenya News Agency",
+              "first_observed_at": "2026-10-22"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:573ea3cf0ee2775d0dd009f1",
+          "family_title": "UNHCR reports substantial cross-border movement",
+          "family_mechanism": "Humanitarian AIBA",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.unhcr.org/news/press-releases/unhcr-warns-growing-humanitarian-needs-thousands-flee-ethiopia-kenya",
+              "title": "UNHCR reports substantial cross-border movement",
+              "provider": "UNHCR",
+              "first_observed_at": "2026-10-28"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:f99d9f308c505c10fd4e2bdf",
+          "family_title": "Kenyan police announce border security measures",
+          "family_mechanism": "Institutional protection AIBA",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.kenyanews.go.ke/ig-kanja-assures-moyale-residents-of-security-as-ethiopia-conflict-displaces-thousands-into-kenya/",
+              "title": "Kenyan police announce border security measures",
+              "provider": "Kenya News Agency",
+              "first_observed_at": "2026-11-06"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:26e66d26883aec8a9b4975589ca3",
+          "family_title": "Kenya - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html",
+              "title": "Kenya - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "family_title": "Ethiopia",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
+              "title": "Ethiopia",
+              "provider": "official",
+              "first_observed_at": "2026-11-23T23:55:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:4ab82c6bb7dcea2003f5b2da5a10",
+          "family_title": "Kenya",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/kenya",
+              "title": "Kenya",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
       "input_sha256": "a44337e17581984c22cdbbebb64c217918ee2d1974905d8afa525c260f3d0e8d",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "model_generated_at": "2026-12-31T19:57:00.417627Z",
+      "cache_status": "fresh_inference"
     }
   },
   "summary": {
     "cases": 10,
     "reused": 5,
-    "new_provisional": 1,
-    "failed": 4
+    "new_provisional": 3,
+    "failed": 2
   }
 }
