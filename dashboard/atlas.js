@@ -2293,14 +2293,14 @@ function bindControls(){
   $("northView").addEventListener("click",reset);
   $("zoomIn").addEventListener("click",()=>changeZoom(1.28));
   $("zoomOut").addEventListener("click",()=>changeZoom(1/1.28));
-  $("openControls").addEventListener("click",()=>{
+  $("openControls")?.addEventListener("click",()=>{
     const on=$("sidebar").classList.toggle("mobile-open");
-    $("openControls").setAttribute("aria-expanded",on?"true":"false");
+    $("openControls")?.setAttribute("aria-expanded",on?"true":"false");
   });
   $("collapseControls").addEventListener("click",()=>{
     if(window.innerWidth<=690){
       $("sidebar").classList.remove("mobile-open");
-      $("openControls").setAttribute("aria-expanded","false");
+      $("openControls")?.setAttribute("aria-expanded","false");
     }else{
       const collapsed=$("sidebar").classList.toggle("sidebar-minimized");
       document.querySelector(".workspace").classList.toggle("sidebar-collapsed",collapsed);
@@ -2341,13 +2341,6 @@ function updateKpis(){
   $("familyTabCount").textContent=familyCount?"("+familyCount+" new)":"";
   const geCount=Array.isArray(a.globe_events)?a.globe_events.length:0;
   if($("globalSignalsTabCount"))$("globalSignalsTabCount").textContent=geCount?"("+geCount+")":"";
-    const hasDynamic=Number(a.dynamic_bins?.candidate_count_total)>0;
-  $("kpiWatch").parentElement.querySelector("small").textContent=
-    hasDynamic?"Indicator groups":"Monitored regions";
-  $("kpiWatch").textContent=hasDynamic?a.dynamic_bins.candidate_count_total:a.hotspots.length;
-  $("kpiUpdates").textContent=a.hotspots.filter(x=>x.new_evidence||frictionIsReview(x.id)).length;
-  $("kpiReports").textContent=a.reports.length;
-  $("kpiAsOf").textContent=(dayNum(a.generated_at)||0)>(dayNum(a.asof)||0)?String(a.generated_at).slice(0,10):a.asof;
   $("dataNotice").textContent=a.geographic_notice+" "+a.algorithmic_caveat;
   if(a.dynamic_bins?.registry_status==="available")$("dataNotice").textContent+=" Standing theater pins are historical context; dimming indicates no recent linked source in current coverage, not confirmed calm."
   if(a.algorithmic_unlocated_count) $("dataNotice").textContent+=" ("+a.algorithmic_unlocated_count+" unlocated GDELT leads).";

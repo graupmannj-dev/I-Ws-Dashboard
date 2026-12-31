@@ -733,54 +733,35 @@
 
   function updateAccountBanner() {
     const sess = loadSession();
-    const activeAor = getActiveAor();
     const briefDropdown = document.querySelector('.cairn-nav [data-nav-group="briefings"] .cairn-dropdown');
-    if (briefDropdown && !briefDropdown.querySelector('[data-cairn-open="aors"]')) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cairn-nav-action";
-      btn.setAttribute("data-cairn-open", "aors");
-      btn.textContent = sess?.user ? `My AORs (${sess.user.email?.split("@")[0] || "Account"})` : "Sign in / My AORs";
-      briefDropdown.insertBefore(btn, briefDropdown.firstChild);
-    } else if (briefDropdown) {
-      const existing = briefDropdown.querySelector('[data-cairn-open="aors"]');
-      if (existing) {
-        existing.textContent = sess?.user ? `My AORs (${sess.user.email?.split("@")[0] || "Account"})` : "Sign in / My AORs";
+    if (briefDropdown) {
+      let aorItem = briefDropdown.querySelector('[data-cairn-open="aors"]');
+      if (!aorItem) {
+        aorItem = document.createElement("button");
+        aorItem.type = "button";
+        aorItem.className = "cairn-nav-action";
+        aorItem.setAttribute("data-cairn-open", "aors");
+        briefDropdown.insertBefore(aorItem, briefDropdown.firstChild);
+      }
+      const labelName = isAdminUser ? "admin" : (sess?.user?.email?.split("@")[0] || "Account");
+      aorItem.textContent = sess?.user ? `My AORs (${labelName})` : "Sign in / My AORs";
+
+      let leadItem = briefDropdown.querySelector('[data-cairn-open="leadtimes"]');
+      if (isAdminUser) {
+        const strongCount = cloudLeadTimes.filter((x) => x.status === "strong_lead" || x.status === "confirmed_lead").length;
+        if (!leadItem) {
+          leadItem = document.createElement("button");
+          leadItem.type = "button";
+          leadItem.className = "cairn-nav-action";
+          leadItem.setAttribute("data-cairn-open", "leadtimes");
+          aorItem.after(leadItem);
+        }
+        leadItem.textContent = `Admin · Lead Times (${strongCount})`;
+      } else if (leadItem) {
+        leadItem.remove();
       }
     }
-
-    // Compact live AOR ribbon on Atlas / Hypotheses workspaces (never touches .cairn-nav geometry)
-    const stripHost =
-      document.querySelector(".atlas-meta") ||
-      document.querySelector(".hero") ||
-      document.getElementById("rollupWorkbenchHost");
-    if (!stripHost) return;
-    let bar = document.getElementById("cairnAccountBar");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "cairnAccountBar";
-      bar.className = "cairn-account-bar";
-      stripHost.appendChild(bar);
-    }
-    const aors = listAors();
-    const displayIdent = isAdminUser ? "admin" : sess?.user?.email;
-    const userLabel = sess?.user?.email
-      ? `<span class="cairn-acct-pill is-signed-in" title="Synced with Supabase">${esc(displayIdent)}</span>`
-      : `<button type="button" class="cairn-acct-pill" data-cairn-open="aors">Sign in</button>`;
-    const adminBtn = isAdminUser
-      ? `<button type="button" class="cairn-admin-pill" data-cairn-open="leadtimes">Admin · Lead Times (${cloudLeadTimes.filter((x) => x.status === "strong_lead" || x.status === "confirmed_lead").length})</button>`
-      : "";
-    const options = aors
-      .map((a) => `<option value="${esc(a.id)}"${activeAor && String(activeAor.id) === String(a.id) ? " selected" : ""}>${esc(a.name)}</option>`)
-      .join("");
-    const selectHtml = aors.length
-      ? `<label class="cairn-aor-picker"><span>AOR:</span><select id="cairnQuickAorSelect" aria-label="Select Active Area of Responsibility"><option value="">Global (All)</option>${options}</select></label>`
-      : "";
-    const manageBtn = `<button type="button" class="cairn-acct-manage" data-cairn-open="aors">${aors.length ? "Manage AORs" : "+ Create AOR"}</button>`;
-    bar.innerHTML = `${userLabel}${adminBtn}${selectHtml}${manageBtn}`;
-    bar.querySelector("#cairnQuickAorSelect")?.addEventListener("change", (e) => {
-      void setActiveAor(e.target.value || null);
-    });
+    document.getElementById("cairnAccountBar")?.remove();
   }
 
   function renderAorsTab(container) {
