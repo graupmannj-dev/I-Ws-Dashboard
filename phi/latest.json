@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2026-12-31T20:01:20.767667Z",
-  "source_build_generated_at": "2026-12-31T19:55:54+00:00",
+  "generated_at": "2026-12-31T21:06:15.601987Z",
+  "source_build_generated_at": "2026-12-31T21:01:39+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -167,7 +167,7 @@
       ],
       "input_sha256": "3e70dd3e7036f85b1f2c9f1be010ff8a8770477418fad2d6d977b441251f7ef0",
       "model_generated_at": "2026-12-31T19:57:00.417627Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "horn_ethiopia_sudan": {
       "status": "model_or_validation_failed",
@@ -501,7 +501,7 @@
       ],
       "input_sha256": "7c2d1392fb169b939bf0977d063b8720580ca5bafcaf2e5024d6a7b7bf192915",
       "model_generated_at": "2026-12-31T19:57:00.417627Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -1939,158 +1939,20 @@
       "cache_status": "reused_exact_input"
     },
     "horn_ethiopia_kenya_moyale": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "Civil conflict spillover and refugee movement across Ethiopia–Kenya border",
-          "discriminator": "Observation of increased border security measures in Kenya, as reported by Kenyan police, could indicate a response to refugee movements across the border."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "Population flight may reflect localized intra-Ethiopian fighting and civilian risk avoidance without expansion into an interstate confrontation. Reporting and registrations lag actual movements.",
-          "discriminator": "The lack of verified truth for the passage regarding the suspension of flights across northern Ethiopia suggests that actual movements may not be fully captured in official reports."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "invalid_evidence_key",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "beh:26e66d26883aec8a9b4975589ca3",
-          "observation": "Kenyan police announce border security measures, which could be a response to refugee movements across the border, supporting the hypothesis of spillover and refugee movement across Ethiopia–Kenya border.",
-          "verification_step": "Monitor Kenyan border security announcements for further evidence of refugee movements.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
-          "observation": "The passage regarding the suspension of flights across northern Ethiopia may not fully reflect actual movements, suggesting that reporting and registrations lag actual movements, supporting the hypothesis of localized intra-Ethiopian fighting and civilian risk avoidance without expansion into an interstate confrontatio",
-          "verification_step": "Compare flight suspension announcements with actual flight cancellations to assess the accuracy of reporting.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "ephemeral_original_source",
-      "grounding_passages_inspected": 3,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "dossier:158a60e30077a96d4064ca6c",
-          "family_title": "Fighting reported around Ethiopian Moyale",
-          "family_mechanism": "Conflict onset",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.unhcr.org/news/press-releases/unhcr-warns-growing-humanitarian-needs-thousands-flee-ethiopia-kenya",
-              "title": "Fighting reported around Ethiopian Moyale",
-              "provider": "UNHCR / Kenya News Agency",
-              "first_observed_at": "2026-10-22"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:573ea3cf0ee2775d0dd009f1",
-          "family_title": "UNHCR reports substantial cross-border movement",
-          "family_mechanism": "Humanitarian AIBA",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.unhcr.org/news/press-releases/unhcr-warns-growing-humanitarian-needs-thousands-flee-ethiopia-kenya",
-              "title": "UNHCR reports substantial cross-border movement",
-              "provider": "UNHCR",
-              "first_observed_at": "2026-10-28"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "dossier:f99d9f308c505c10fd4e2bdf",
-          "family_title": "Kenyan police announce border security measures",
-          "family_mechanism": "Institutional protection AIBA",
-          "source_health": "historical_reference_not_live",
-          "sources": [
-            {
-              "url": "https://www.kenyanews.go.ke/ig-kanja-assures-moyale-residents-of-security-as-ethiopia-conflict-displaces-thousands-into-kenya/",
-              "title": "Kenyan police announce border security measures",
-              "provider": "Kenya News Agency",
-              "first_observed_at": "2026-11-06"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
-          "family_title": "Ethiopia - Level 3: Reconsider Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
-              "title": "Ethiopia - Level 3: Reconsider Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:26e66d26883aec8a9b4975589ca3",
-          "family_title": "Kenya - Level 3: Reconsider Travel",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html",
-              "title": "Kenya - Level 3: Reconsider Travel",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
-          "family_title": "Ethiopia",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
-              "title": "Ethiopia",
-              "provider": "official",
-              "first_observed_at": "2026-11-23T23:55:57Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:4ab82c6bb7dcea2003f5b2da5a10",
-          "family_title": "Kenya",
-          "family_mechanism": "protective_notice",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gov.uk/foreign-travel-advice/kenya",
-              "title": "Kenya",
-              "provider": "official",
-              "first_observed_at": "2026-11-11T02:48:00Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
       "input_sha256": "a44337e17581984c22cdbbebb64c217918ee2d1974905d8afa525c260f3d0e8d",
-      "model_generated_at": "2026-12-31T19:57:00.417627Z",
-      "cache_status": "fresh_inference"
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     }
   },
   "summary": {
     "cases": 10,
-    "reused": 5,
-    "new_provisional": 3,
-    "failed": 2
+    "reused": 7,
+    "new_provisional": 0,
+    "failed": 3
   }
 }
