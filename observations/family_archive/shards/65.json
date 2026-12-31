@@ -3132,6 +3132,39 @@
         }
       }
     },
+    "65b87e037a823a998a089219626b5ff7e635dd120b817194a4b62c53c93b0843": {
+      "information_root": "nws:93f304164086031eef9bd5f0",
+      "members": {
+        "beh:280feff4053fef9f40c02db4426c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T07:00:00Z",
+          "first_observed_at": "2026-12-31T05:57:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:280feff4053fef9f40c02db4426c",
+          "information_root": "nws:93f304164086031eef9bd5f0",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-31T05:57:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.19d706c8aa2e6ebd4aba2dbf5fedbe2cb0936ac1.001.1",
+          "title": "Rip Current Statement - Coastal Nassau; Coastal Duval; Coastal Flagler; Northeast Coastal St. Johns; Southeast Coastal St. J"
+        }
+      }
+    },
     "65b93188b9cc5783632ae9939b86fef5dd62f4e998457fb5eb9739b0c2a6ef84": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-0775f3:122158-2026",
       "members": {
@@ -3914,6 +3947,50 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6bcf0577a9bba678ead221f6d71acce032f69131.001.1",
           "title": "Flood Warning - Alachua, FL; Columbia, FL"
+        }
+      }
+    },
+    "65ef186c3ace8d58f1ce6fa2b2416b3cf55db5d22a26561fc805a42b3a831200": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01025d:faa_special_use_airspace:W-104A:668:entered:2026-12-31T09:06:30",
+      "members": {
+        "beh:044579f933e811c76db071471067": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T17:20:01Z",
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104a:668",
+          "geography_label": "W-104A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:044579f933e811c76db071471067",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01025d:faa_special_use_airspace:W-104A:668:entered:2026-12-31T09:06:30",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T17:20:01Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR982",
+            "icao24": "01025d",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: MSR982 in W-104A (Special use airspace)"
         }
       }
     },

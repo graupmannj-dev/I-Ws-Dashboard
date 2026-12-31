@@ -1551,6 +1551,39 @@
         }
       }
     },
+    "414f19a29e0169f0575cac8f55bd5c57d3d01568edd72116ff5d7d77068942b6": {
+      "information_root": "nws:a3dd84b2805d168f88cfdd5a",
+      "members": {
+        "beh:2c63204720c77c1af213f7033a82": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T14:30:00Z",
+          "first_observed_at": "2026-12-31T14:30:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:2c63204720c77c1af213f7033a82",
+          "information_root": "nws:a3dd84b2805d168f88cfdd5a",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-31T14:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.57b115e4939bdeda75b3ad8cf0f6640ad4aee05d.002.1",
+          "title": "Flood Warning - Alachua, FL; Columbia, FL"
+        }
+      }
+    },
     "4150890c416ef38270e47c24a4b03bda4fd41f5224cdec3af1ea7079f76df6f8": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013e:faa_special_use_airspace:R-4101A:1462:traversed_between_samples:2026-12-15T10:15:18",
       "members": {
@@ -2843,6 +2876,50 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufg9",
           "title": "M 4.9 - 275 km ESE of Attu Station, Alaska"
+        }
+      }
+    },
+    "4189091fe53acf16c01a45c5747e8baa19a7e715e01f7b59c408046c8fb96683": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-106B:674:exited:2026-12-31T15:46:32",
+      "members": {
+        "beh:ec99dc6a29cfcde85ca010be9c63": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T17:20:01Z",
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:ec99dc6a29cfcde85ca010be9c63",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-106B:674:exited:2026-12-31T15:46:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T17:20:01Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM203J",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM203J in W-106B (Special use airspace)"
         }
       }
     },

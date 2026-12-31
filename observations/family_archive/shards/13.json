@@ -309,6 +309,50 @@
         }
       }
     },
+    "130ea503db7f0575f52867019b524e9e50a06cf1c3067eb7a9253d527afc250a": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-31T16:01:09",
+      "members": {
+        "beh:645be5c0cd3162dec029a9438def": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T17:20:01Z",
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-506:753",
+          "geography_label": "W-506",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:645be5c0cd3162dec029a9438def",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200ca:faa_special_use_airspace:W-506:753:entered:2026-12-31T16:01:09",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T17:20:01Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-506",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM203J",
+            "icao24": "0200ca",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM203J in W-506 (Special use airspace)"
+        }
+      }
+    },
     "130ecf14b8d9850a7370d9b79b4e7d978894131297f9ad50b71d110bf419b38d": {
       "information_root": "cbp_wait:cbp_wait:250301:2026-11-27:04:34:48",
       "members": {
@@ -2873,6 +2917,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Otay Mesa"
+        }
+      }
+    },
+    "13b62965afcb294949de3bf2f9381b15a0296f0a0806c135295580eea406ebe8": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:b6041592421ab74a9e4bb5b48b8b",
+      "members": {
+        "beh:90c6d60804980f1a418e03996ec0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T16:25:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:90c6d60804980f1a418e03996ec0",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:b6041592421ab74a9e4bb5b48b8b",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-31T16:25:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKB20261231003_alert.xml",
+          "title": "Thunderstorm Tonight in Kalimantan Barat"
         }
       }
     },

@@ -1535,6 +1535,39 @@
         }
       }
     },
+    "c25ef93f7213738742f9b80202b7c975bf94221ef220a9ee57b9eb3628ed6d87": {
+      "information_root": "nws:3aa0a716a5394e3dae043395",
+      "members": {
+        "beh:1087cebd67d790d30a1b42aee4f1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T15:03:00Z",
+          "first_observed_at": "2026-12-31T15:03:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1087cebd67d790d30a1b42aee4f1",
+          "information_root": "nws:3aa0a716a5394e3dae043395",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-31T15:03:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.246fa614b9b94bba7f97ee676dc7b7883c44c4c3.001.1",
+          "title": "Flood Warning - Hamilton, FL; Madison, FL"
+        }
+      }
+    },
     "c2648ce2ae8f1506a6056ccca011d32637e3654a2b72e620673d14224426a893": {
       "information_root": "niord:977d59f3-ce27-47bb-8aec-42ea6aef5ec3:0:4:0",
       "members": {
@@ -2316,6 +2349,53 @@
         }
       }
     },
+    "c288b4f64431789188fb92924486f0d4f99e06c08e591a68b3587acdaee7375f": {
+      "information_root": "cbp_wait:cbp_wait:260402:2026-12-31:10:17:55",
+      "members": {
+        "beh:dddf2ef3a241b7da07d340738898": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "us-border-port:260402",
+          "geography_label": "Nogales",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:dddf2ef3a241b7da07d340738898",
+          "information_root": "cbp_wait:cbp_wait:260402:2026-12-31:10:17:55",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 5,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 10:00 am MST",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "10:17:55",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Nogales / Mariposa"
+        }
+      }
+    },
     "c28963c62bf8fdaf6130a3183b06c7788979d74b6de74d1d8bd83d303a6cafbe": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d76a:120682-2026",
       "members": {
@@ -2878,6 +2958,52 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace entered: RAM205F in W-497B (Special use airspace)"
+        }
+      }
+    },
+    "c2a8da819d85edf99ab8aeaad02ca3e22c9f07f47cd552cc041f397c13c9ebd6": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261231T13",
+      "members": {
+        "beh:cb72aabd77da4aa3c286ee76bbe4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:cb72aabd77da4aa3c286ee76bbe4",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261231T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T13:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 25737,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
         }
       }
     },

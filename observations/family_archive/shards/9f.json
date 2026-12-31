@@ -1559,6 +1559,50 @@
         }
       }
     },
+    "9f5e95fc4faaa02bf8b4b49b866a22a90ce8a722c49663582bb4726696724291": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b5:faa_special_use_airspace:EVERS SOUTH MOA:1490:entered:2026-12-31T11:41:18",
+      "members": {
+        "beh:9ff103fa3c44dd90dad6d5598464": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T17:20:01Z",
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:evers south moa:1490",
+          "geography_label": "EVERS SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:9ff103fa3c44dd90dad6d5598464",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b5:faa_special_use_airspace:EVERS SOUTH MOA:1490:entered:2026-12-31T11:41:18",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T17:20:01Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "EVERS SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "NIA9502",
+            "icao24": "0102b5",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: NIA9502 in EVERS SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
     "9f6323c91d80fb05b31dc281da57c4f207e333e69a1102b77efd9324ca3167bd": {
       "information_root": "cbp_wait:cbp_wait:230901:2026-12-21:04:47:03",
       "members": {
@@ -4132,6 +4176,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calais / Milltown"
+        }
+      }
+    },
+    "9ff165eeb846f55dc8361c559fc662d238f23142f0ace00681927fc8bfaca9ce": {
+      "information_root": "gdacs:gdacs:WF1034816",
+      "members": {
+        "beh:60e2d147cf231c7ec7c767e97f56": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "natural_hazard_control_not_conflict_indicator",
+          "collection_mode": "gdacs",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T17:09:03Z",
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": null,
+          "geography_label": "Brazil",
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:60e2d147cf231c7ec7c767e97f56",
+          "information_root": "gdacs:gdacs:WF1034816",
+          "origin": "behavioral_registry",
+          "provider": "gdacs",
+          "published_at": "2026-12-31T17:09:03Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gdacs_global_natural_hazard_rss",
+          "source_family": "environmental_context",
+          "source_kind": "natural_hazard_control",
+          "source_measurement": {
+            "alert_level": "Green",
+            "baseline_status": "not_calibrated",
+            "country": "Brazil",
+            "event_type": "WF",
+            "name": "gdacs_alert_level",
+            "unit": "gdacs_severity_tier",
+            "value": 1
+          },
+          "source_scope": "UN/EC JRC GDACS global natural-hazard RSS catalog (earthquakes, cyclones, floods, fires, volcanoes); environmental context control, not conflict indicator",
+          "source_updated_at": null,
+          "source_url": "https://www.gdacs.org/contentdata/resources/WF/1034816/cap_1034816.xml",
+          "title": "GDACS Green WF: Green forest fire notification in Brazil"
         }
       }
     },

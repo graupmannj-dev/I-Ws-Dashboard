@@ -2143,6 +2143,45 @@
         }
       }
     },
+    "de91483fb71bb374fd9c5ca3303c808fcf9c6906a3fa6526dc8acaddd7e04712": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:3cff9ed366697399c01300a83e5b",
+      "members": {
+        "beh:f5169f3fe738160756737aba6a68": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T13:33:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f5169f3fe738160756737aba6a68",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:3cff9ed366697399c01300a83e5b",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-31T13:33:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJI20261231006_alert.xml",
+          "title": "Thunderstorm Tonight in Jambi"
+        }
+      }
+    },
     "de93b5b7ba59e14b733ba57a97419c9a52a4ecbb320834115b87f34f97f3f445": {
       "information_root": "cbp_wait:cbp_wait:090104:2026-12-26:12:35:03",
       "members": {
@@ -2472,6 +2511,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-28T17%3A07%3A58&updatedTo=2026-12-30T17%3A07%3A58",
           "title": "BLS Training · KENT COMMUNITY HEALTH NHS FOUNDATION TRUST"
+        }
+      }
+    },
+    "deaa4d48644fdd13d5c66f96730be32189fd6d932606e50e166be85dcdf5f465": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20261231T13",
+      "members": {
+        "beh:e634cdb2eca9bc45f9db312153f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T17:23:44+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e634cdb2eca9bc45f9db312153f5",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20261231T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T13:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 661921,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
         }
       }
     },
