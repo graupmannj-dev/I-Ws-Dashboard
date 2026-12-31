@@ -931,6 +931,50 @@
         }
       }
     },
+    "7e54d7d0d26cbde4d2b711ab3822d79a68dcf8b71d0227f0c33b9331dc6d412e": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101d3:faa_special_use_airspace:TIGER NORTH MOA:947:exited:2026-12-31T17:56:15",
+      "members": {
+        "beh:7815554ef38d4b2bda7d10030676": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:42:49Z",
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:tiger north moa:947",
+          "geography_label": "TIGER NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:7815554ef38d4b2bda7d10030676",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101d3:faa_special_use_airspace:TIGER NORTH MOA:947:exited:2026-12-31T17:56:15",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T23:42:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "TIGER NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SUBTT",
+            "icao24": "0101d3",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: SUBTT in TIGER NORTH MOA (Special use airspace)"
+        }
+      }
+    },
     "7e59ae5f5bae42af65044b66f639fe1a2901a76fe4ef1a028fe2534d48be2f03": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:a4032b05f5cfaa01deee6c691531",
       "members": {
@@ -3236,6 +3280,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-05T13%3A48%3A13&updatedTo=2026-12-07T13%3A48%3A13",
           "title": "Protection & Control Panels - Lorg and HolmHill · SCOTTISH POWER UK PLC"
+        }
+      }
+    },
+    "7ef26ea497203988e76a329d937f4d96e71002a8a27483a0508dd2b8e9a69bcf": {
+      "information_root": "ris_bgp:ris_bgp:AS2585:20261231T19",
+      "members": {
+        "beh:00a5f743e8f1f32830272d03b4b5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "asn:2585",
+          "geography_label": "AS2585",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:00a5f743e8f1f32830272d03b4b5",
+          "information_root": "ris_bgp:ris_bgp:AS2585:20261231T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T19:00:00Z",
+            "target_asn": "AS2585",
+            "unit": "announcements",
+            "value": 23,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2585&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2585"
         }
       }
     },

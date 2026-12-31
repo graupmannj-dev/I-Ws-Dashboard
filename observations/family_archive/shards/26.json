@@ -588,6 +588,52 @@
         }
       }
     },
+    "26200595e5a1ff12017b043364a0651e1cf5223d9d530f3262cdf27b6b11b091": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261231T19",
+      "members": {
+        "beh:a49e3b1378d62225ab7d61d3dd76": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:a49e3b1378d62225ab7d61d3dd76",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261231T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T19:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 55007,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
+        }
+      }
+    },
     "26248390deeda111ff488934ea8de22d175f45d18aed7a1b7437905e82969f7e": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010283:faa_special_use_airspace:LEMOORE A MOA:169:exited:2026-12-12T20:15:27",
       "members": {
@@ -1492,6 +1538,50 @@
           "source_kind": "unreviewed_analyst_report",
           "source_url": "https://www.reuters.com/world/middle-east/trump-clears-syria-receive-us-military-assistance-latest-step-towards-2026-12-02/",
           "title": "US publishes Syria military assistance eligibility determination"
+        }
+      }
+    },
+    "265b8ff94c7ca4463ff6d5d695ba1c472bd942f0b68b373b1f946038a6d5c007": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-104A:668:traversed_between_samples:2026-12-31T19:26:32",
+      "members": {
+        "beh:b0408c00c0d4702f127a1832a433": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:42:49Z",
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-104a:668",
+          "geography_label": "W-104A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b0408c00c0d4702f127a1832a433",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:01028b:faa_special_use_airspace:W-104A:668:traversed_between_samples:2026-12-31T19:26:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T23:42:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-104A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR986",
+            "icao24": "01028b",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR986 in W-104A (Special use airspace)"
         }
       }
     },

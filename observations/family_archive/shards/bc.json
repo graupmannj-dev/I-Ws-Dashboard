@@ -524,6 +524,53 @@
         }
       }
     },
+    "bc271e94e32d2d2204db110ac91ae286b872f3bae0e508b082510709dab220c0": {
+      "information_root": "cbp_wait:cbp_wait:300403:2026-12-31:15:37:08",
+      "members": {
+        "beh:50b13569e03cea955e2a5c2bf95d": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "us-border-port:300403",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:50b13569e03cea955e2a5c2bf95d",
+          "information_root": "cbp_wait:cbp_wait:300403:2026-12-31:15:37:08",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "15:37:08",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Point Roberts"
+        }
+      }
+    },
     "bc2d79ee41b0e7ecc56fe699c744fc291acc0308af5c638dd246706726180bac": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-06c3df:113258-2026",
       "members": {
@@ -874,6 +921,50 @@
           "source_updated_at": "2026-12-11T00:21:51Z",
           "source_url": "https://niord.dma.dk/#/message/beae6789-2fcf-4866-9505-54fc6878f1d4",
           "title": "Denmark. Kattegat. EK R 18 Jaegerspris. Firing exercises. Warning."
+        }
+      }
+    },
+    "bc523f0d945943172d72df3c6db9ca2bd4509d3901e4fbc101949880a9e93afe": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:GAP B LOW MOA:1211:traversed_between_samples:2026-12-31T18:41:26",
+      "members": {
+        "beh:b58dedfee314baba23e655773251": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:42:49Z",
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:gap b low moa:1211",
+          "geography_label": "GAP B LOW MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:b58dedfee314baba23e655773251",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:GAP B LOW MOA:1211:traversed_between_samples:2026-12-31T18:41:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T23:42:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "GAP B LOW MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in GAP B LOW MOA (Special use airspace)"
         }
       }
     },

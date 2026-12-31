@@ -428,6 +428,50 @@
         }
       }
     },
+    "7422fb308fbc39abae1d493108fc872f48b666125a5d5153a98d6f7b5a48a704": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101d3:faa_special_use_airspace:TIGER SOUTH MOA:271:exited:2026-12-31T20:00:04",
+      "members": {
+        "beh:437044688f2ba34bd749f12828d3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:42:49Z",
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:tiger south moa:271",
+          "geography_label": "TIGER SOUTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:437044688f2ba34bd749f12828d3",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0101d3:faa_special_use_airspace:TIGER SOUTH MOA:271:exited:2026-12-31T20:00:04",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T23:42:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "TIGER SOUTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SUBTT",
+            "icao24": "0101d3",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: SUBTT in TIGER SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
     "74247df7b8b0f497c05d98169710da9b19127dad2967fd9524a670dc0fd1baab": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0200cb:faa_special_use_airspace:DEMO 1 MOA:1276:traversed_between_samples:2026-12-15T00:00:26",
       "members": {
@@ -1523,6 +1567,52 @@
         }
       }
     },
+    "74620458491099cf4189688f6bb5d70e7824df6ad4320869b87bbbe878f74808": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20261231T19",
+      "members": {
+        "beh:886c5b0c2a644b513aa2e69ae5c1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:886c5b0c2a644b513aa2e69ae5c1",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20261231T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T19:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 8771,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
     "746859cfb12920f0855a360e63a1d447dcb238a0b13e85dbab36b69f107d3c32": {
       "information_root": "swpc:K05W:2283:20261230T012207Z",
       "members": {
@@ -2044,6 +2134,52 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: MSR983 in GAP A HIGH MOA (Special use airspace)"
+        }
+      }
+    },
+    "748ea26378579ae3184722274b6f50d5fadafca288308f00702a0bb3bf5ca18f": {
+      "information_root": "ris_bgp:ris_bgp:AS2148:20261231T19",
+      "members": {
+        "beh:4f0fd523e53536bc709090bf52e7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "asn:2148",
+          "geography_label": "AS2148",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:4f0fd523e53536bc709090bf52e7",
+          "information_root": "ris_bgp:ris_bgp:AS2148:20261231T19",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T19:00:00Z",
+            "target_asn": "AS2148",
+            "unit": "announcements",
+            "value": 29,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2148"
         }
       }
     },

@@ -119,6 +119,50 @@
         }
       }
     },
+    "8a08a352ac7883fd309fee4f2a912cadcf3d45a3558468ca6e7dff6ef0649237": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:GAP B HIGH MOA:1210:traversed_between_samples:2026-12-31T18:41:26",
+      "members": {
+        "beh:4e6152eef205b4425001d419c1bb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:42:49Z",
+          "first_observed_at": "2026-12-31T23:48:16+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:gap b high moa:1210",
+          "geography_label": "GAP B HIGH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:4e6152eef205b4425001d419c1bb",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:GAP B HIGH MOA:1210:traversed_between_samples:2026-12-31T18:41:26",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T23:42:49Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "GAP B HIGH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR983",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR983 in GAP B HIGH MOA (Special use airspace)"
+        }
+      }
+    },
     "8a0af9333955b9cd7361e49d287ddd3614068b0ce9351dfd4c1855a80d02ba6f": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07d0c6:119790-2026",
       "members": {
@@ -2392,6 +2436,44 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "8a9d17add92198ca7f847eecb2168bea1389984a85f4e66db09673d11d82c717": {
+      "information_root": "usgs:us7000u9p8",
+      "members": {
+        "beh:6a7bd1f0418898b35799810a0c4f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T22:47:42Z",
+          "first_observed_at": "2026-12-31T22:47:42+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:6a7bd1f0418898b35799810a0c4f",
+          "information_root": "usgs:us7000u9p8",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-31T23:15:29Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.8
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9p8",
+          "title": "M 4.8 - 92 km SSE of Lakatoro, Vanuatu"
         }
       }
     },
