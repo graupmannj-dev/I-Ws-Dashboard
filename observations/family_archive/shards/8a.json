@@ -355,6 +355,39 @@
         }
       }
     },
+    "8a14d306936f51c31d01a4836a7dd424c4a5c151e48b6979f4756f88b734a90b": {
+      "information_root": "nws:8e36912a6df83011ce260168",
+      "members": {
+        "beh:3549935c720d334b197ae729a5b8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T06:00:00Z",
+          "first_observed_at": "2026-12-31T04:17:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3549935c720d334b197ae729a5b8",
+          "information_root": "nws:8e36912a6df83011ce260168",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-31T04:17:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Minor",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.41e515b144cb3ee3319503218642352c0e5a56f0.004.1",
+          "title": "Frost Advisory - Union; Gilchrist"
+        }
+      }
+    },
     "8a156797382e4220ba025f015048340240ee5d0cb37d5bc84bb868890fa0e606": {
       "information_root": "cbp_wait:cbp_wait:090101:2026-12-27:00:53:06",
       "members": {
@@ -1193,6 +1226,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-08T14%3A35%3A24&updatedTo=2026-12-10T14%3A35%3A24",
           "title": "Homecare Service Market Engagement · London Borough of Redbridge"
+        }
+      }
+    },
+    "8a56e32385a4cb37dbee0da1181bc3fe3e05f18292abb0469117af36853b12a5": {
+      "information_root": "ris_bgp:ris_bgp:AS7303:20261231T03",
+      "members": {
+        "beh:9f91b7f2450a3d8536c68fd3e674": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "asn:7303",
+          "geography_label": "AS7303",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:9f91b7f2450a3d8536c68fd3e674",
+          "information_root": "ris_bgp:ris_bgp:AS7303:20261231T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "AR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T03:00:00Z",
+            "target_asn": "AS7303",
+            "unit": "announcements",
+            "value": 4911,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7303&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7303"
         }
       }
     },
@@ -3080,6 +3159,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-20T19%3A27%3A40&updatedTo=2026-12-22T19%3A27%3A40",
           "title": "Stock Exchange Daily Official List (SEDOL) data · BANK OF ENGLAND"
+        }
+      }
+    },
+    "8ac96e67d37105f035bf809d7b903bd2c4e30b43be2224110ecee4dfab6e7b74": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-497B:1168:entered:2026-12-31T03:21:20",
+      "members": {
+        "beh:fc80f9c94b2962e474913b1ccc2e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:47:35Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1168",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:fc80f9c94b2962e474913b1ccc2e",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-497B:1168:entered:2026-12-31T03:21:20",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T06:47:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM205F",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM205F in W-497B (Special use airspace)"
         }
       }
     },

@@ -1114,6 +1114,51 @@
         }
       }
     },
+    "f63c830ec4a540f25b66b14c2e020c106c7a2537aa9000f7b20f0132a5fb361a": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:81643ffffffffff:2026-12-30",
+      "members": {
+        "beh:21041c715198d3b0f768a0ce4984": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:59:00Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "h3res1:81643ffffffffff",
+          "geography_label": "Sector (9.9, 96.2)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:21041c715198d3b0f768a0ce4984",
+          "information_root": "gpsjam:gpsjam:dyn_res1:81643ffffffffff:2026-12-30",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-30T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 8,
+            "bad_aircraft": 81,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": null,
+            "h3_res1": "81643ffffffffff",
+            "jam_hexes": 8,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-30",
+            "total_aircraft": 463,
+            "unit": "percent",
+            "value": 17.49
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=9.9&lon=96.15&z=5&date=2026-12-30",
+          "title": "Sector (9.9, 96.2): GPS interference — 17.5% of flights affected (8 areas)"
+        }
+      }
+    },
     "f63d638773a243600d7be5af9249f60a4c882ce7d2965804b3af949770798945": {
       "information_root": "cbp_wait:cbp_wait:260403:2026-12-23:03:15:36",
       "members": {
@@ -1766,6 +1811,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-23T19%3A25%3A03&updatedTo=2026-11-25T19%3A25%3A03",
           "title": "Specialist Geberit Mapress Stainless Steel pipework, fittings and sealing elements · UK Atomic Energy Authority"
+        }
+      }
+    },
+    "f66e9dd6c5c7d765969f59b70930726d5691bbcf6d3d4355ab83039e15b8d8c3": {
+      "information_root": "ris_bgp:ris_bgp:AS4766:20261231T03",
+      "members": {
+        "beh:f95988e2133d1b82f51fed640a0a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "asn:4766",
+          "geography_label": "AS4766",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:f95988e2133d1b82f51fed640a0a",
+          "information_root": "ris_bgp:ris_bgp:AS4766:20261231T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "KR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2026-12-31T03:00:00Z",
+            "target_asn": "AS4766",
+            "unit": "announcements",
+            "value": 28757,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4766"
         }
       }
     },

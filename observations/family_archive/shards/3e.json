@@ -2460,6 +2460,50 @@
         }
       }
     },
+    "3e89b39c475de3f1c26824d52be0adc87ff5c40546ecdb5a1749d69ca077c71f": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-105A:671:exited:2026-12-31T03:26:27",
+      "members": {
+        "beh:c83bc40796dc8f10a1624480dd22": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:47:35Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c83bc40796dc8f10a1624480dd22",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-105A:671:exited:2026-12-31T03:26:27",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T06:47:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM219W in W-105A (Special use airspace)"
+        }
+      }
+    },
     "3e8d8f412c40fc960631e5be4d07752bd9287491cc2f5faf8e4e84b5186a5a5c": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010042:faa_special_use_airspace:R-2910A:412:traversed_between_samples:2026-12-27T01:42:33",
       "members": {
@@ -3266,6 +3310,51 @@
         }
       }
     },
+    "3ecdf1124cca131e6ac5f6ff5325a3a2dcf99af5abacc455f9e2146fcf3af90d": {
+      "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-30",
+      "members": {
+        "beh:233a28dd44cf4c78f5c379a869e8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:59:00Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "corridor:hormuz_persian_gulf",
+          "geography_label": "Strait of Hormuz / Persian Gulf corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:233a28dd44cf4c78f5c379a869e8",
+          "information_root": "gpsjam:gpsjam:corridor:hormuz_persian_gulf:2026-12-30",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-30T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 397,
+            "bad_aircraft": 2638,
+            "baseline_status": "not_calibrated",
+            "case_id": "iran_gulf",
+            "corridor_id": "hormuz_persian_gulf",
+            "jam_hexes": 26,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-30",
+            "total_aircraft": 50015,
+            "unit": "percent",
+            "value": 5.27
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-30",
+          "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.3% of flights affected (26 areas)"
+        }
+      }
+    },
     "3ed2ea0249c747a8fae3911e23d3642f41d38acddf0798d069888e710646f7cf": {
       "information_root": "usgs:us7000u5vq",
       "members": {
@@ -3705,6 +3794,53 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wa",
           "title": "M 4.7 - Banda Sea"
+        }
+      }
+    },
+    "3eef7c840cb95727321f2f4dcdff462c12bd5bca259320bd13c4bfaa40a40eaf": {
+      "information_root": "cbp_wait:cbp_wait:230901:2026-12-31:00:45:37",
+      "members": {
+        "beh:d129edb8eec3fa6d8bcab5a9b4f5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "us-border-port:230901",
+          "geography_label": "Progreso",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d129edb8eec3fa6d8bcab5a9b4f5",
+          "information_root": "cbp_wait:cbp_wait:230901:2026-12-31:00:45:37",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "00:45:37",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Progreso / Progreso International Bridge"
         }
       }
     },

@@ -1651,6 +1651,45 @@
         }
       }
     },
+    "c5551f4b2d9ae885f7bfd91996ab3836f129e66664b139e0443e90249e262129": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:526a04510730ed2beb887e8ba070",
+      "members": {
+        "beh:72ec2a8ca10b7b8743925bf78278": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T05:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:72ec2a8ca10b7b8743925bf78278",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:526a04510730ed2beb887e8ba070",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-31T05:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKT20261231001_alert.xml",
+          "title": "Thunderstorm This Afternoon in Kalimantan Timur"
+        }
+      }
+    },
     "c555cd9d2f09ea0fb9a858b7b97d9e505066f2ec591edf07b8c570f544dbfd14": {
       "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-10",
       "members": {
@@ -3768,6 +3807,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Gateway"
+        }
+      }
+    },
+    "c5f436e312a99d1129ae4ff9d368facd787f39bb0828b67d7b819597fe664678": {
+      "information_root": "cbp_wait:cbp_wait:250501:2026-12-30:22:45:37",
+      "members": {
+        "beh:2c282f05340e66a133ea92ef265f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "us-border-port:250501",
+          "geography_label": "Tecate",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:2c282f05340e66a133ea92ef265f",
+          "information_root": "cbp_wait:cbp_wait:250501:2026-12-30:22:45:37",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/30/2026",
+            "reported_local_time": "22:45:37",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Tecate"
         }
       }
     },

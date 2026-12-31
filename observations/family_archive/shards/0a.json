@@ -2531,6 +2531,46 @@
         }
       }
     },
+    "0a79549b1dad605fe9e89675852a308af1437c685eecca893fe0c7dd26c8fc52": {
+      "information_root": "coops:8724580:20261231T0642Z",
+      "members": {
+        "beh:a04a9b712aef163e499441675aaa": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:42:00Z",
+          "first_observed_at": "2026-12-31T06:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a04a9b712aef163e499441675aaa",
+          "information_root": "coops:8724580:20261231T0642Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2026-12-31T06:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "8724580",
+            "unit": "meters_MLLW",
+            "value": 0.255
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
+          "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
     "0a796d71bb92bb8612448826a5c0f03b0676462aebd792f734e8b6651191a5be": {
       "information_root": "nws:c4cbedf0ad35a0ea20126bd3",
       "members": {
@@ -4825,6 +4865,53 @@
           "source_updated_at": null,
           "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
           "title": "RIPE RIS sampled BGP announcements: AS5713"
+        }
+      }
+    },
+    "0ae558cd5ded3f68652b55a11d29bf83186773d45f53d5ca07e078bafaad5ee5": {
+      "information_root": "cbp_wait:cbp_wait:090104:2026-12-31:01:45:37",
+      "members": {
+        "beh:47f8e6d990bea7a23fe02ee60ec8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "us-border-port:090104",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:47f8e6d990bea7a23fe02ee60ec8",
+          "information_root": "cbp_wait:cbp_wait:090104:2026-12-31:01:45:37",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:37 am EST",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "01:45:37",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Lewiston Bridge"
         }
       }
     },

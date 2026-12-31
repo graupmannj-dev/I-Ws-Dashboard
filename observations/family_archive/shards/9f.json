@@ -1125,6 +1125,50 @@
         }
       }
     },
+    "9f42669098a31440028955e4d26fef502431a63f0d78c76e4e546c2c2f694355": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:CONDOR 2 MOA:89:traversed_between_samples:2026-12-31T03:46:32",
+      "members": {
+        "beh:5e62df8cc2e0a112cdb7d3b3160c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:47:35Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:condor 2 moa:89",
+          "geography_label": "CONDOR 2 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5e62df8cc2e0a112cdb7d3b3160c",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:CONDOR 2 MOA:89:traversed_between_samples:2026-12-31T03:46:32",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T06:47:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CONDOR 2 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM211B",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM211B in CONDOR 2 MOA (Special use airspace)"
+        }
+      }
+    },
     "9f429e70420472d2b4252fdaed65bd983639df9be71bf6e4488bd0e688324def": {
       "information_root": "ioda:ebc01e71a125a0c551621282",
       "members": {
@@ -3457,6 +3501,50 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucrp",
           "title": "M 5.1 - 45 km SE of Ürümqi, China"
+        }
+      }
+    },
+    "9fd71d7eb3b2b82335baaa5af59d6974f36c4ed6f1b43c983d479ff0846d962c": {
+      "information_root": "ripe:measurement:1001:20261231T06",
+      "members": {
+        "beh:4d5fed1d0838dbcba677e4840ffb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "aggregate_ping_no_country_or_threat_attribution",
+          "collection_mode": "ripe",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "ripe-msm:1001",
+          "geography_label": "K-root public ping aggregate",
+          "geography_precision": "not_country_or_incident_location",
+          "id": "beh:4d5fed1d0838dbcba677e4840ffb",
+          "information_root": "ripe:measurement:1001:20261231T06",
+          "origin": "behavioral_registry",
+          "provider": "ripe",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "network_aggregate_monitoring",
+          "source_family": "internet_reachability",
+          "source_kind": "aggregate_public_network_ping",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "cohort_comparable_to_prior_snapshots": false,
+            "failed_or_invalid_rtt_count": 398,
+            "individual_probe_records_published": false,
+            "measurement_id": 1001,
+            "name": "sample_median_ping_rtt",
+            "sampled_probe_count": 14140,
+            "unit": "ms",
+            "valid_rtt_count": 13742,
+            "value": 19.281
+          },
+          "source_scope": "RIPE Atlas built-in K-root ping #1001, global public-probe aggregate; not country coverage",
+          "source_updated_at": null,
+          "source_url": "https://atlas.ripe.net/measurements/1001/",
+          "title": "RIPE Atlas K-root public probe aggregate (13742 usable measurements)"
         }
       }
     },

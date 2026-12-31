@@ -254,6 +254,53 @@
         }
       }
     },
+    "e30a9df6b8e4423122ce1b676fecd5704403e4181d0c48cdaf0f213468545377": {
+      "information_root": "cbp_wait:cbp_wait:380102:2026-12-31:01:45:37",
+      "members": {
+        "beh:6c7a11d5f151be9f2692c8e13f33": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "us-border-port:380102",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6c7a11d5f151be9f2692c8e13f33",
+          "information_root": "cbp_wait:cbp_wait:380102:2026-12-31:01:45:37",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 2,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 am EST",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "01:45:37",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Gordie Howe International Bridge"
+        }
+      }
+    },
     "e3126745b4bc9175acd3d05fdfabdbf87ba7f6b3aaa64286519437c10fae716c": {
       "information_root": "cbp_wait:cbp_wait:230403:2026-11-22:13:38:51",
       "members": {
@@ -981,6 +1028,81 @@
           "source_updated_at": "2026-11-29T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/306f7e8d-8a22-43f2-9c2d-7278926f485b",
           "title": "Denmark. The North Sea. 15 Nymindegab. Firing exercises. Warning."
+        }
+      }
+    },
+    "e336d232a5cd16207e2d19052aa0fccf730cc937f0db3af4c543d542061697f1": {
+      "information_root": "wiki_edits:wiki_edits:hi:20261231T06",
+      "members": {
+        "beh:984bc7819cbf0e0b16087d4698bd": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T06:46:59Z",
+          "first_observed_at": "2026-12-31T06:46:59+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:984bc7819cbf0e0b16087d4698bd",
+          "information_root": "wiki_edits:wiki_edits:hi:20261231T06",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2026-12-31T06:46:59Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 23,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 1,
+                "title": "2024 ग्रीष्मकालीन ओलंपिक"
+              },
+              {
+                "count": 1,
+                "title": "कराटे"
+              },
+              {
+                "count": 1,
+                "title": "जगन्नाथ"
+              },
+              {
+                "count": 1,
+                "title": "जगन्नाथ मिश्र"
+              },
+              {
+                "count": 1,
+                "title": "जनमार्ग"
+              },
+              {
+                "count": 1,
+                "title": "जन्मेजय साईबाबू"
+              },
+              {
+                "count": 1,
+                "title": "जफर-उल-इस्लाम खान"
+              },
+              {
+                "count": 1,
+                "title": "जबलपुर"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 23
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://hi.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia hi public article-edit activity (sampled)"
         }
       }
     },

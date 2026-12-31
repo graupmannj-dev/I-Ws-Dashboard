@@ -333,6 +333,39 @@
         }
       }
     },
+    "7b108260019a2c572d9483c68cef8f8528fb5a5578a63d29371d53081d3de4e4": {
+      "information_root": "nws:90a0d251f377137cbb10f926",
+      "members": {
+        "beh:8ea8550665e5e97b3d921a183454": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2026-12-31T06:25:00Z",
+          "first_observed_at": "2026-12-31T06:25:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8ea8550665e5e97b3d921a183454",
+          "information_root": "nws:90a0d251f377137cbb10f926",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2026-12-31T06:25:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Moderate",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.24a23f5d0f669cbe95c59c4f0d037c939fe033e7.001.1",
+          "title": "Rip Current Statement - Coastal Volusia; Coastal Indian River; Coastal St. Lucie; Coastal Martin; Mainland Northern Brevard;"
+        }
+      }
+    },
     "7b127815f5fdee3d60568e18447a80fe8944bd9377bb037f0ebd64cdc98aebad": {
       "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Panmunjom:2026-12-20",
       "members": {
@@ -577,6 +610,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Paso Del Norte (PDN)"
+        }
+      }
+    },
+    "7b1ef03c53dbed4f4a60974e7c06e8d478a56ef28a160cafbc157a614d1d91d9": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:811efffffffffff:2026-12-30",
+      "members": {
+        "beh:643ea86b084ec3b6c2568290ead2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:59:00Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "h3res1:811efffffffffff",
+          "geography_label": "Bulgaria (42.2, 23.7)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:643ea86b084ec3b6c2568290ead2",
+          "information_root": "gpsjam:gpsjam:dyn_res1:811efffffffffff:2026-12-30",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-30T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 19,
+            "bad_aircraft": 634,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "bulgaria",
+            "h3_res1": "811efffffffffff",
+            "jam_hexes": 19,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-30",
+            "total_aircraft": 5513,
+            "unit": "percent",
+            "value": 11.5
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=42.2&lon=23.73&z=5&date=2026-12-30",
+          "title": "Bulgaria (42.2, 23.7): GPS interference — 11.5% of flights affected (19 areas)"
         }
       }
     },

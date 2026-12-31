@@ -1389,6 +1389,50 @@
         }
       }
     },
+    "8062b2de6bc82f84c7f61f3f823d22667852ad8df0015c7e08573c273593f04d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-107B:678:exited:2026-12-31T03:06:31",
+      "members": {
+        "beh:bc0be9b7f930f9c683d00e15adc5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:47:35Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107b:678",
+          "geography_label": "W-107B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:bc0be9b7f930f9c683d00e15adc5",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-107B:678:exited:2026-12-31T03:06:31",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T06:47:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM219W in W-107B (Special use airspace)"
+        }
+      }
+    },
     "8063820636dd4edd0c32923c61a21ecf9f1a7836145b0e460f20b7bb0ad6ba0a": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07c951:115147-2026",
       "members": {
@@ -3724,6 +3768,47 @@
         }
       }
     },
+    "80e4fb82c244fbc33ba29e68bf7795c76c87c51d9db7668f00c2d1921d0f1423": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-30",
+      "members": {
+        "beh:c6fb3d9ac92074bc4b9d4dfe7b20": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:59:00Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:c6fb3d9ac92074bc4b9d4dfe7b20",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-30",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-30T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-30",
+            "robust_z_vs_28d": -0.95,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 515
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-30: 515 bad-aircraft hexes"
+        }
+      }
+    },
     "80e5b0b47a4faf58c7709b2bf38347ddc66f40158c144058aa51b872ce3014a2": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:934a72b402d803839a7ef75a8984",
       "members": {
@@ -3997,6 +4082,50 @@
           "source_updated_at": "2026-11-17T00:21:54Z",
           "source_url": "https://niord.dma.dk/#/message/853b0835-0a77-4c76-9f7e-01090edb2e75",
           "title": "Denmark. The North Sea. 15 Nymindegab. Firing exercises. Warning."
+        }
+      }
+    },
+    "80f1cb5b4b7b2a47312477c74178ae0c07a9ecc4b02be8046f981fc7e8668594": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-107B:678:entered:2026-12-31T03:01:31",
+      "members": {
+        "beh:7c4536d6c4845d087cb4efb9eca7": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:47:35Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-107b:678",
+          "geography_label": "W-107B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:7c4536d6c4845d087cb4efb9eca7",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a4:faa_special_use_airspace:W-107B:678:entered:2026-12-31T03:01:31",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T06:47:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-107B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM219W",
+            "icao24": "0201a4",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM219W in W-107B (Special use airspace)"
         }
       }
     },

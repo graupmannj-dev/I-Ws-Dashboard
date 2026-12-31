@@ -653,6 +653,50 @@
         }
       }
     },
+    "cd2a77dd621452c834cfae132be8f7f6e387e99c7974d67896dc47d18f1778d1": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-497B:1167:entered:2026-12-31T03:26:28",
+      "members": {
+        "beh:d971d50c310e346576bd235d54f6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T06:47:35Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-497b:1167",
+          "geography_label": "W-497B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:d971d50c310e346576bd235d54f6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:020122:faa_special_use_airspace:W-497B:1167:entered:2026-12-31T03:26:28",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2026-12-31T06:47:35Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-497B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM205F",
+            "icao24": "020122",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM205F in W-497B (Special use airspace)"
+        }
+      }
+    },
     "cd2f6315d66063e34270069b64baada0691f62185feed963958ced0c2dc0b1fc": {
       "information_root": "cbp_wait:cbp_wait:240401:2026-12-07:21:20:16",
       "members": {
@@ -2955,6 +2999,45 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8638610",
           "title": "Sewells Point, VA observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "cdb7e7d47c713890a09c2329a474514f992df69525bf61f9c7903c02888ac05a": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:bf193ac3daf399532aac26156ff7",
+      "members": {
+        "beh:1ea5cab6f156ec3aca9a23f5695c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2026-12-31T04:40:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1ea5cab6f156ec3aca9a23f5695c",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:bf193ac3daf399532aac26156ff7",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2026-12-31T04:40:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20261231001_alert.xml",
+          "title": "Thunderstorm This Afternoon in Sulawesi Tenggara"
         }
       }
     },

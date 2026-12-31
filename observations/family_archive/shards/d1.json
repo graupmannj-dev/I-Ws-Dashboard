@@ -580,6 +580,44 @@
         }
       }
     },
+    "d123dcc31f79a3768a93146fb00e13609e1f2844b8a3a76dea362f8aa9d02a09": {
+      "information_root": "usgs:us7000u9hu",
+      "members": {
+        "beh:88b502c4ede44918f85cd5aab400": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T02:06:04Z",
+          "first_observed_at": "2026-12-31T02:06:04+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:88b502c4ede44918f85cd5aab400",
+          "information_root": "usgs:us7000u9hu",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2026-12-31T02:33:41Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.5
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9hu",
+          "title": "M 4.5 - Southwest Indian Ridge"
+        }
+      }
+    },
     "d124dce5a5ed1da9786740daf843089cb08845e9bfc8ddc8b0a76b5c28daabc0": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:33dd5350965242cc01321deadf3f",
       "members": {
@@ -693,6 +731,51 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Blaine / Pacific Highway"
+        }
+      }
+    },
+    "d12950d57c33569b8901c4e954c64912987dc901fb13b9248c760631ab96b203": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8164bffffffffff:2026-12-30",
+      "members": {
+        "beh:34212db19304c3a4ae6b53e93fd6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-30T23:59:00Z",
+          "first_observed_at": "2026-12-31T06:51:07+00:00",
+          "geography_key": "h3res1:8164bffffffffff",
+          "geography_label": "Thailand (17.8, 98.4)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:34212db19304c3a4ae6b53e93fd6",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8164bffffffffff:2026-12-30",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-30T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 13,
+            "bad_aircraft": 117,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "thailand",
+            "h3_res1": "8164bffffffffff",
+            "jam_hexes": 13,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-30",
+            "total_aircraft": 732,
+            "unit": "percent",
+            "value": 15.98
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=17.82&lon=98.4&z=5&date=2026-12-30",
+          "title": "Thailand (17.8, 98.4): GPS interference — 16.0% of flights affected (13 areas)"
         }
       }
     },
