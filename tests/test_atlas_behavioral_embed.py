@@ -176,9 +176,10 @@ class BehavioralEmbedTests(unittest.TestCase):
             html=(site/"index.html").read_text()
         self.assertEqual(result["behavioral_discovery"]["status"],"read_only_shadow_evidence")
         self.assertEqual(out["behavioral_discovery"]["single_source_count_total"],1)
-        self.assertIn('id="tabBehavior"',html)
-        self.assertIn('id="openBehavior"',html)
-        self.assertIn("Raw signals",html)
+        self.assertIn('href="families.html"',html)
+        self.assertIn('href="behavior/"',html)
+        self.assertNotIn('id="tabBehavior"',html)
+        self.assertNotIn('id="tabFamilies"',html)
         self.assertTrue(out["behavioral_discovery"]["map_coordinates_inferred"] is False)
 
 

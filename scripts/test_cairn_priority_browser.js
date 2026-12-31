@@ -44,28 +44,23 @@ const assert=require("node:assert/strict");
     await page.route("**/aiba-feed-data/**",route=>route.fulfill({
       status:503,body:"offline test",
     }));
-    await page.goto("http://127.0.0.1:8765/",{
+    await page.goto("http://127.0.0.1:8765/families.html",{
       waitUntil:"domcontentloaded",timeout:30000,
     });
-    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===3);
+    await page.waitForFunction(()=>document.querySelectorAll(".family-workspace-row").length===3);
     assert.match(await page.title(),/CAIRN/);
     assert.match(await page.locator(".brand").innerText(),/CAIRN/);
-    assert.equal(await page.locator("#tabFamilies").getAttribute("aria-pressed"),"true");
-    const titles=await page.locator(".family-card .family-card-head strong").allTextContents();
+    const titles=await page.locator(".family-workspace-row > strong").allTextContents();
     assert.match(titles[0],/unusual measured network reachability/i);
     assert.match(titles[1],/market expectation/i);
     assert.match(titles[2],/conventional reporting/i);
-    assert.match(await page.locator(".family-card").first().innerText(),/Alternative-source evidence/i);
-    assert.match(await page.locator(".family-card").last().innerText(),/Reporting and institutional context/i);
-    assert.equal(await page.locator(".family-card").count(),3,
+    assert.match(await page.locator(".family-workspace-row").first().innerText(),/Alternative-source evidence/i);
+    assert.match(await page.locator(".family-workspace-row").last().innerText(),/Reporting and institutional context/i);
+    assert.equal(await page.locator(".family-workspace-row").count(),3,
       "Conventional news must remain accessible in the candidate list");
-    assert.equal(await page.locator(".family-card").first().locator(".family-gauge-marker").count(),1);
-    assert.equal(await page.locator(".family-card").nth(1).locator(".family-gauge-marker").count(),0);
-    await page.locator(".family-card").first().click();
-    assert.equal(await page.locator("#familyWorkspace").evaluate(x=>x.open),true);
-    const workspaceTitles=await page.locator("#familyWorkspaceList .family-workspace-row").allTextContents();
-    assert.match(workspaceTitles[0],/network reachability/i);
-    assert.match(workspaceTitles[2],/conventional reporting/i);
+    assert.equal(await page.locator(".family-workspace-row").first().locator(".family-gauge-marker").count(),1);
+    assert.equal(await page.locator(".family-workspace-row").nth(1).locator(".family-gauge-marker").count(),0);
+    await page.locator(".family-workspace-row").first().click();
     assert.match(await page.locator("#familyWorkspaceDetail").innerText(),/Unreviewed/i);
     assert.deepEqual(errors,[]);
     console.log("CAIRN alternative-source evidence priority and context-retention PASS");

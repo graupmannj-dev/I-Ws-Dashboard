@@ -54,13 +54,12 @@ const assert=require("node:assert/strict");
     await page.route("**/aiba-feed-data/**",route=>route.fulfill({
       status:503,body:"offline test"
     }));
-    await page.goto("http://127.0.0.1:8765/",{waitUntil:"domcontentloaded",timeout:30000});
-    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===1,{
+    await page.goto("http://127.0.0.1:8765/families.html",{waitUntil:"domcontentloaded",timeout:30000});
+    await page.waitForFunction(()=>document.querySelectorAll(".family-workspace-row").length===1,{
       timeout:15000
     });
-    assert.match(await page.locator(".family-card").innerText(),/2 distinct source documents/i);
-    await page.locator(".family-card").click();
-    assert.equal(await page.locator("#familyWorkspace").evaluate(node=>node.open),true);
+    assert.match(await page.locator(".family-workspace-row").innerText(),/2 distinct source documents/i);
+    await page.locator(".family-workspace-row").click();
     assert.match(await page.locator("#familyWorkspaceDetail").innerText(),/Similar source documents \(2\)/);
     assert.equal(await page.locator(".topic-notice").count(),2);
     await page.locator(".topic-notice").first().locator("summary").click();

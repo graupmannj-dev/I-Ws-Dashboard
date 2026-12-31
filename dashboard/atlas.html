@@ -24,7 +24,7 @@
         <summary>Analysis ▾</summary>
         <div class="cairn-dropdown">
           <a href="hypotheses.html" class="hypothesis-link" data-nav="hypotheses">Hypotheses</a>
-          <a href="./#tabFamilies" data-nav="families">Indicator families</a>
+          <a href="families.html" data-nav="families">Indicator families</a>
         </div>
       </details>
       <details class="cairn-nav-group" data-nav-group="health">
@@ -132,10 +132,7 @@
       <section class="side-section">
         <button type="button" class="outline-btn" id="resetView">Reset globe position</button>
         <details class="cairn-secondary-detail" id="sidebarDiagnostics"><summary>Related views</summary>
-          <button type="button" class="outline-btn" id="openBehavior">Behavioral signals</button>
-          <button type="button" class="outline-btn" id="openEvaluation">Evaluation readiness</button>
-          <button type="button" class="outline-btn" id="openPipeline">Pipeline visibility</button>
-          <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="behavior/">Behavioral signals</a><a href="ops/">Briefs</a></div>
+          <div class="quick-links"><a href="hypotheses.html">Hypotheses</a><a href="families.html">Indicator families</a><a href="behavior/">Behavioral signals</a><a href="ops/">Briefs</a></div>
         </details>
       </section>
     </aside>
@@ -185,10 +182,10 @@
       <div id="selectedDetail" class="selected-detail" aria-live="polite" hidden></div>
     </main>
 
-    <aside class="watch-panel" aria-label="CAIRN alternative indicator evidence, conventional context and warning evaluation">
+    <aside class="watch-panel" aria-label="Filtered live events matching map controls">
       <div class="watch-heading">
         <div class="watch-heading-top">
-          <h2 id="watchPanelTitle">Signals <span id="watchCount"></span></h2>
+          <h2 id="watchPanelTitle">Events <span id="watchCount"></span></h2>
           <label class="watch-sort-label">Sort
             <select id="watchSort" aria-label="Sort items">
               <option value="criticality">Criticality</option>
@@ -197,34 +194,9 @@
             </select>
           </label>
         </div>
-        <div class="panel-tabs" aria-label="Monitoring views">
-          <button type="button" id="tabFamilies" class="active" aria-pressed="true">Signals <span id="familyTabCount"></span></button>
-          <button type="button" id="tabGlobalSignals" aria-pressed="false">Live events <span id="globalSignalsTabCount"></span></button>
-          <details class="panel-more-tabs">
-            <summary aria-label="More views and diagnostics">⋯</summary>
-            <div class="panel-more-menu">
-              <button type="button" id="tabAll" aria-pressed="false">All regions</button>
-              <button type="button" id="tabNew" aria-pressed="false">Changes</button>
-              <button type="button" id="tabQueue" aria-pressed="false">Review queue <span id="queueTabCount"></span></button>
-              <button type="button" id="tabPipeline" aria-pressed="false">Pipeline</button>
-              <button type="button" id="tabBehavior" aria-pressed="false">Raw signals <span id="behaviorTabCount"></span></button>
-              <button type="button" id="tabEvaluation" aria-pressed="false">Track record</button>
-            </div>
-          </details>
-        </div>
       </div>
-      <div id="queueBanner" class="queue-banner" hidden><strong id="queueBannerCount">0 source reports awaiting review</strong><button id="openQueue" type="button">Inspect</button></div>
-      <section class="friction-briefing" id="frictionBriefing" aria-label="Cross-source early-warning briefing">
-        <div class="friction-head">
-          <strong>Cross-source watch</strong>
-          <button id="frictionExpand" type="button" class="friction-expand" aria-expanded="false">Expand</button>
-        </div>
-        <p class="friction-summary" id="frictionSummary">Checking coverage…</p>
-        <p class="friction-time" id="frictionTime"></p>
-        <div id="frictionHighlights" class="friction-highlights"></div>
-      </section>
-      <div class="watchlist" id="watchlist"><p class="empty">Loading watchspots…</p></div>
-      <div class="watch-footer"><span id="watchFoot">Current case states</span><a id="watchDetailLink" href="ops/">Full analysis →</a></div>
+      <div class="watchlist" id="watchlist"><p class="empty">Loading events…</p></div>
+      <div class="watch-footer"><span id="watchFoot">Filtered by map controls &amp; timeline</span><a id="watchDetailLink" href="families.html">Indicator families →</a></div>
     </aside>
 
     <section class="timeline" aria-labelledby="timelineTitle">
@@ -261,43 +233,6 @@
       </div>
     </section>
   </div>
-  <dialog id="familyWorkspace" class="family-workspace" aria-labelledby="familyWorkspaceTitle" aria-describedby="familyWorkspaceCaveat">
-    <div class="family-workspace-header">
-      <div>
-        <p class="workspace-eyebrow">INDICATOR GROUPS</p>
-        <h2 id="familyWorkspaceTitle">Indicator group details</h2>
-        <details class="cairn-secondary-detail"><summary>Methodology</summary><p id="familyWorkspaceCaveat">Unusual readings are separated from how many independent sources back them up.</p></details>
-      </div>
-      <button type="button" id="familyWorkspaceClose" class="family-workspace-close" aria-label="Close indicator group workspace">✕ Close</button>
-    </div>
-    <div class="family-workspace-toolbar">
-      <label>Find
-        <input id="familyWorkspaceSearch" type="search" placeholder="Country, topic, or source" autocomplete="off">
-      </label>
-      <label>Activity
-        <select id="familyWorkspaceState">
-          <option value="all">All states</option>
-          <option value="emerging">Active</option>
-          <option value="monitoring">Monitoring</option>
-          <option value="quiet">Quiet</option>
-          <option value="unavailable">No baseline</option>
-        </select>
-      </label>
-      <label>Source class
-        <select id="familyWorkspaceSource"><option value="all">All sources</option></select>
-      </label>
-      <p id="familyWorkspaceCount" aria-live="polite">Loading candidate families…</p>
-    </div>
-    <div class="family-workspace-columns">
-      <section class="family-workspace-list-pane" aria-label="Searchable evidence family candidates">
-        <div id="familyWorkspaceList" class="family-workspace-list"></div>
-      </section>
-      <article id="familyWorkspaceDetail" class="family-workspace-detail" aria-label="Selected family analysis" aria-live="polite">
-        Select a family to inspect its measurements and underlying sources.
-      </article>
-    </div>
-    <footer class="family-workspace-footer">Evidence may be uncorroborated or unlocated. Missing collector coverage is not a normal measurement. Original links and first-capture dates remain visible.</footer>
-  </dialog>
   <noscript><p class="noscript">Enable JavaScript to use the interactive globe. The <a href="classic.html">classic watchboard</a> remains available.</p></noscript>
   <script defer src="dashboard/layers.js"></script>
   <script defer src="dashboard/atlas.js"></script>

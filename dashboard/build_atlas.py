@@ -731,6 +731,7 @@ def generate(site, generated=None, state_dir=None):
     asset_dir.mkdir(exist_ok=True)
     for name in ("atlas.css", "cairn-nav.css", "cairn-nav.js", "atlas.js", "layers.js", "countries.geojson",
                  "hypotheses.css", "hypotheses.js",
+                 "families.css", "families.js",
                  "coverage.css", "coverage.js",
                  "cairn_profile.css", "cairn_telemetry.js", "cairn_profile.js"):
         if name == "cairn_telemetry.js":
@@ -755,6 +756,7 @@ def generate(site, generated=None, state_dir=None):
     shutil.copyfile(WEB / "sources.html", site / "sources.html")
     shutil.copyfile(WEB / "hypotheses.html", site / "hypotheses.html")
     shutil.copyfile(WEB / "coverage.html", site / "coverage.html")
+    shutil.copyfile(WEB / "families.html", site / "families.html")
     shutil.copyfile(WEB / "rollup.html", site / "rollup.html")
     shutil.copyfile(WEB / "source_status.js", asset_dir / "source_status.js")
     return payload

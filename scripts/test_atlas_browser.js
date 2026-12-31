@@ -41,33 +41,20 @@ const assert = require("node:assert/strict");
   page.on("pageerror",err=>errors.push(err.message));
   page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text());});
   await page.goto("http://127.0.0.1:8765/",{waitUntil:"networkidle",timeout:30000});
-  await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length>0,{timeout:15000});
+  await page.waitForSelector("#watchlist");
   assert.match(await page.title(),/CAIRN/);
-  assert.equal(await page.locator(".watch-card").count(),10);
-  // The source queue must remain discoverable even with zero accepted reports.
-
-  await page.locator(".panel-more-tabs summary").click();
-  await page.locator("#tabPipeline").click();
-  assert.match(await page.locator("#watchlist").innerText(),/Evidence visibility audit|COUNTS DESCRIBE DIFFERENT FUNNELS/);
-  assert.match(await page.locator("#watchlist").innerText(),/No counts are verified threats/i);
-  await page.locator(".panel-more-tabs summary").click();
-  await page.locator("#tabAll").click();
-  await page.locator(".panel-more-tabs summary").click();
-  await page.locator("#tabQueue").click();
-  assert.match(await page.locator("#watchlist").innerText(),/UNREVIEWED SOURCE EVIDENCE/);
-  assert.equal(await page.locator('input[aria-label="Search source queue"]').count(),1);
-  await page.locator(".panel-more-tabs summary").click();
-  await page.locator("#tabAll").click();
-  assert.equal(await page.locator(".watch-card").count(),10);
+  assert.equal(await page.locator("#tabFamilies").count(),0,"Indicator families moved to separate page");
+  assert.equal(await page.locator("#familyWorkspace").count(),0,"Indicator families dialog removed from Atlas");
+  assert.equal(await page.locator(".panel-more-tabs").count(),0,"Right panel has no extra tabs");
+  assert.equal(await page.locator("#frictionBriefing").count(),0,"Right panel shows only filtered events");
+  await page.locator("#layerHotspots").check();
+  await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length===10,{timeout:15000});
   await page.locator("#watchSort").selectOption("newest");
   await page.locator("#watchSort").selectOption("criticality");
-
-  await page.waitForFunction(()=>document.querySelector("#frictionSummary").textContent.includes("Synthetic source observations"));
-  assert.match(await page.locator("#frictionTime").innerText(),/Gaps: nga/i);
-  assert.equal(await page.locator("#frictionHighlights img").count(),0,"Untrusted source strings must be escaped");
-  await page.locator("#frictionExpand").click();
-  assert.match(await page.locator("#frictionHighlights").innerText(),/test-only source/i);
-  await page.locator("#frictionExpand").click();
+  await page.locator("#layerHotspots").uncheck();
+  assert.equal(await page.locator(".watch-card").count(),0,"Unchecking layer clears its events from right panel");
+  await page.locator("#layerHotspots").check();
+  assert.equal(await page.locator(".watch-card").count(),10);
   const pixels=await page.locator("#globe").evaluate(canvas=>{
     const context=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
     const samples=[[w/2,h/2],[w/2+40,h/2],[w/2-60,h/2],[w/2,h/2-45]];
@@ -101,18 +88,13 @@ const assert = require("node:assert/strict");
   await page.locator("#layerCommands").check();
   await page.locator("#layerReports").uncheck();
   await page.locator("#layerReports").check();
-  await page.locator(".panel-more-tabs summary").click();
-  await page.locator("#tabNew").click();
-  assert(await page.locator(".watch-card").count()>=0);
-  await page.locator(".panel-more-tabs summary").click();
-  await page.locator("#tabAll").click();
   await page.locator(".watch-card").first().click();
   await page.locator("#selectedDetail").waitFor({state:"visible"});
   assert.match(await page.locator("#selectedDetail").innerText(),/So what|Next signpost/i);
-  // Confirm the selected theater has a source-linked shadow mode comparison.
+  // Confirm the selected theater has a source-linked shadow mode comparison and XSS strings are escaped.
   await page.locator("#selectedDetail .detail-close").click();
   await page.locator(".watch-card").filter({hasText:"Taiwan"}).click();
-  assert.match(await page.locator("#selectedDetail").innerText(),/Cross-source comparison|Structural friction|What changed/i);
+  assert.match(await page.locator("#selectedDetail").innerText(),/Cross-source comparison|test-only source|What changed/i);
   assert.equal(await page.locator("#selectedDetail img").count(),0);
 
   await page.locator("#selectedDetail .detail-close").click();
@@ -184,6 +166,7 @@ const assert = require("node:assert/strict");
 
   await page.setViewportSize({width:1450,height:900});
   await page.reload({waitUntil:"networkidle"});
+  await page.locator("#layerHotspots").check();
   await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length>0);
   await page.waitForTimeout(350);
   await page.screenshot({path:"atlas-preview.jpg",type:"jpeg",quality:72});
