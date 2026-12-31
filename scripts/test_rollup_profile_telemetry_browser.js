@@ -65,12 +65,14 @@ const assert = require("node:assert/strict");
     const aorState = await page.evaluate(() => ({
       list: JSON.parse(localStorage.getItem("cairn_custom_aors_v1") || "[]"),
       active: window.CAIRN_PROFILE?.getActiveAor?.(),
-      quickSelect: document.getElementById("cairnQuickAorSelect")?.value || "",
+      hasAccountBar: Boolean(document.getElementById("cairnAccountBar")),
+      hasLoginAorAction: Boolean(document.querySelector('[data-nav-group="briefings"] [data-cairn-open="aors"]')),
       cookieStillEmpty: document.cookie,
     }));
     assert.equal(aorState.list.length, 1);
     assert.equal(aorState.active?.name, "Hormuz Test");
-    assert.ok(aorState.quickSelect, "Quick AOR select should reflect newly created AOR");
+    assert.equal(aorState.hasAccountBar, false, "Floating account bar should be removed from sub-header");
+    assert.equal(aorState.hasLoginAorAction, true, "AOR management action must live inside Log-In dropdown");
     assert.equal(aorState.cookieStillEmpty, "");
     await page.click('[data-activate-aor]');
     assert.equal(await page.evaluate(() => window.CAIRN_PROFILE?.getActiveAor?.()), null);

@@ -163,43 +163,11 @@
   outline-offset:2px;
 }
 
-/* Atlas-only real-time KPIs stay visible without shifting page navigation. */
-.atlas-meta {
-  display:flex;
-  align-items:center;
-  min-height:54px;
-  gap:14px;
-  padding:6px 22px;
-  background:#101d2b;
-  border-bottom:1px solid #263d54;
-  color:#eaf2fa;
-}
-.atlas-meta-heading {
-  display:flex;
-  flex-direction:column;
-  gap:0;
-  flex:0 0 auto;
-}
-.atlas-meta-heading strong {font-size:13px;line-height:1.2}
-.atlas-meta-heading span {color:#a5b6c8;font-size:11px}
-.atlas-meta .header-status {
-  display:flex;
-  margin-left:auto;
-  align-items:center;
-  height:40px;
-  gap:0;
-}
-.atlas-meta .header-status>div {padding:0 17px}
-.atlas-meta .header-status small {font-size:11px}
-.atlas-meta .header-status strong {font-size:16px}
-.atlas-meta .mobile-toggle {margin-left:auto}
-
 @media(max-width:1100px){
   .topbar.cairn-topbar {grid-template-columns:160px minmax(0,1fr) 500px;column-gap:12px;padding:0 14px}
   .topbar.cairn-topbar nav.cairn-nav {width:500px;gap:4px}
   .topbar.cairn-topbar .cairn-header-title strong {font-size:14px}
   .topbar.cairn-topbar .brand.cairn-brand {font-size:20px}
-  .atlas-meta .header-status>div {padding:0 10px}
 }
 @media(max-width:850px){
   .topbar.cairn-topbar {grid-template-columns:158px minmax(0,1fr);grid-template-rows:54px 43px;column-gap:10px;height:97px;min-height:97px;padding:0 12px}
@@ -211,8 +179,6 @@
   .topbar.cairn-topbar nav.cairn-nav>a,
   .topbar.cairn-topbar nav.cairn-nav .cairn-nav-group>summary {min-height:32px;padding:4px 10px}
   .topbar.cairn-topbar nav.cairn-nav .cairn-dropdown {left:0;right:auto}
-  .atlas-meta {padding:6px 12px}
-  .atlas-meta .header-status>div {padding:0 8px}
 }
 @media(max-width:480px){
   .topbar.cairn-topbar {grid-template-columns:1fr;grid-template-rows:47px 46px;height:93px;min-height:93px}
@@ -221,10 +187,6 @@
   .topbar.cairn-topbar nav.cairn-nav {grid-row:2;grid-column:1;justify-content:flex-start;gap:4px}
   .topbar.cairn-topbar nav.cairn-nav>a,
   .topbar.cairn-topbar nav.cairn-nav .cairn-nav-group>summary {padding:4px 8px;min-height:34px;font-size:11px}
-  .atlas-meta {min-height:44px}
-  .atlas-meta-heading span {display:none}
-  .atlas-meta .header-status {display:none}
-  .atlas-meta .mobile-toggle {display:block}
 }
 
 /* Common keyboard bypass: fixed position avoids shifting page geometry. */
