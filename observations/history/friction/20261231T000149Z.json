@@ -1,0 +1,119 @@
+{
+  "case_counts": {
+    "afpak": {
+      "internet_reachability": 1
+    },
+    "unlocated": {
+      "internet_reachability": 4,
+      "maritime_restriction": 4
+    }
+  },
+  "collected_at": "2026-12-31T00:01:49Z",
+  "coverage": "partial",
+  "health": {
+    "amsa": {
+      "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
+      "checked_at": "2026-12-31T00:01:49Z",
+      "error": null,
+      "records": 4,
+      "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
+      "status": "collected",
+      "truncated": false
+    },
+    "ioda": {
+      "caveat": "Source observation only. Does not independently establish military preparations or event attribution.",
+      "checked_at": "2026-12-31T00:01:49Z",
+      "error": null,
+      "records": 5,
+      "source_url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?from=1798632109&until=1798675309&entityType=country&limit=100&page=0&extendWindowSeconds=0",
+      "status": "collected",
+      "truncated": false
+    },
+    "nga": {
+      "caveat": "Source still unavailable; retry cooldown. NOT zero events.",
+      "checked_at": "2026-12-30T18:42:18Z",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "last_skipped_at": "2026-12-31T00:01:49Z",
+      "records": null,
+      "retry_after": "2026-12-31T00:42:18Z",
+      "source_url": "https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json",
+      "status": "unavailable",
+      "truncated": null
+    }
+  },
+  "new_records": [
+    {
+      "case_id": null,
+      "collected_at": "2026-12-31T00:01:49Z",
+      "detection_method": "median",
+      "end_at": null,
+      "entity_code": "PY",
+      "entity_type": "country",
+      "event_at": "2026-12-30T20:30:00Z",
+      "family": "internet_reachability",
+      "first_seen_at": "2026-12-31T00:01:49Z",
+      "id": "ioda:68cab682c68d7afdfd6ed5c7",
+      "kind": "outage_event",
+      "location_precision": "Country/region/network context, not incident geolocation.",
+      "provider": "ioda",
+      "review_level": "measurement_context",
+      "root": "ioda:696c44038e14f407ed38058a",
+      "signal_types": [
+        "ping-slash24"
+      ],
+      "source": "IODA / Georgia Tech",
+      "source_published_at": null,
+      "source_score": 1919.3548387096773,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
+      "title": "IODA detected connectivity anomaly: country PY"
+    },
+    {
+      "case_id": null,
+      "collected_at": "2026-12-31T00:01:49Z",
+      "detection_method": "median",
+      "end_at": null,
+      "entity_code": "PY",
+      "entity_type": "country",
+      "event_at": "2026-12-30T20:45:00Z",
+      "family": "internet_reachability",
+      "first_seen_at": "2026-12-31T00:01:49Z",
+      "id": "ioda:e924ce45b675006f430b98a7",
+      "kind": "outage_event",
+      "location_precision": "Country/region/network context, not incident geolocation.",
+      "provider": "ioda",
+      "review_level": "measurement_context",
+      "root": "ioda:9680ff008d2a7a12087bec74",
+      "signal_types": [
+        "bgp"
+      ],
+      "source": "IODA / Georgia Tech",
+      "source_published_at": null,
+      "source_score": 140.9366869037294,
+      "source_url": "https://ioda.inetintel.cc.gatech.edu/",
+      "summary": "Internet outage detection candidate; network measurements are not evidence of state attribution or an impending cyber offensive.",
+      "title": "IODA detected connectivity anomaly: country PY"
+    },
+    {
+      "case_id": null,
+      "collected_at": "2026-12-31T00:01:49Z",
+      "event_at": "2026-12-31T00:00:00Z",
+      "family": "maritime_restriction",
+      "first_seen_at": "2026-12-31T00:01:49Z",
+      "id": "amsa:1c279305679f0d121a50b382",
+      "kind": "administrative_inforce_summary",
+      "location_precision": "NAVAREA X regional warning; no point geolocation inferred.",
+      "provider": "amsa",
+      "review_level": "official_notice_not_kinetic_confirmation",
+      "root": "amsa:NAVAREA-X:26:146",
+      "source": "Australian Maritime Safety Authority (NAVAREA X)",
+      "source_published_at": "2026-12-31T00:00:00Z",
+      "source_url": "https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/",
+      "summary": "FM JRCC AUSTRALIA 310000Z DEC 26 NAVAREA X 146/26 1. NAVAREA X WARNINGS IN FORCE AT 310000 UTC DEC 26 126/26, 130/26, 139/26, 146/26 2. AUSCOAST WARNINGS IN FORCE AT 310000 UTC DEC 26 AREA A NIL AREA B NIL AREA C NIL AREA D 364/26 AREA E 351/26 AREA F NIL AREA G 120/26, 267/26, 347/26, 352/26, 369/26, 395/26 AREA H 372/26, 398/26, 399/26 3. COMPLETE TEXTS OF ALL WARNINGS IN FORCE ARE AVAILABLE FROM WEBSITE WWW.AMSA.GOV.AU. 4. CANCEL THIS MESSAGE 070000 UTC JAN 27",
+      "title": "NAVAREA X 146/26 official warning"
+    }
+  ],
+  "note": "Only successful sources appear in records. Missing sources remain unavailable.",
+  "record_count": 9,
+  "schema_version": 1
+}
