@@ -74,17 +74,16 @@ const assert=require("node:assert/strict");
     await page.route("**/aiba-feed-data/**",route=>route.fulfill({
       status:503,body:"offline browser test"
     }));
-    await page.goto("http://127.0.0.1:8765/",{
+    await page.goto("http://127.0.0.1:8765/families.html",{
       waitUntil:"domcontentloaded",timeout:30000
     });
-    await page.waitForFunction(()=>document.querySelectorAll(".family-card").length===2,{
+    await page.waitForFunction(()=>document.querySelectorAll(".family-workspace-row").length===2,{
       timeout:15000
     });
-    assert.equal(await page.locator(".family-card").count(),2);
-    assert.match(await page.locator(".family-card").first().innerText(),/11 distinct notices/i);
-    assert.match(await page.locator(".family-card").first().innerText(),/66 source fragments/i);
-    await page.locator(".family-card").first().click();
-    assert.equal(await page.locator("#familyWorkspace").evaluate(x=>x.open),true);
+    assert.equal(await page.locator(".family-workspace-row").count(),2);
+    assert.match(await page.locator(".family-workspace-row").first().innerText(),/11 distinct notices/i);
+    assert.match(await page.locator(".family-workspace-row").first().innerText(),/66 source fragments/i);
+    await page.locator(".family-workspace-row").first().click();
     assert.equal(await page.locator("#familyWorkspaceDetail .topic-notice").count(),11);
     assert.equal(await page.locator("#familyWorkspaceDetail .topic-source-fragments li").count(),66);
     assert.match(await page.locator(".topic-family-summary").innerText(),/not one verified event/i);
@@ -97,7 +96,6 @@ const assert=require("node:assert/strict");
     assert.match(await page.locator("#familyWorkspaceDetail").innerText(),/independent corroboration/i);
     await page.locator("#familyWorkspaceSearch").fill("bridge");
     assert.equal(await page.locator("#familyWorkspaceList .family-workspace-row").count(),1);
-    await page.keyboard.press("Escape");
     assert.equal(await page.locator("#familyWorkspace").evaluate(x=>x.open),false);
     assert.deepEqual(errs,[]);
     console.log("Analytical topic grouping and nested 11-notice browser drilldown PASS");

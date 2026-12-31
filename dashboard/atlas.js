@@ -38,8 +38,7 @@ const state = {
   rangeDrag:null,
   lon:52,lat:20,zoom:1,pins:[],reports:[],hitTargets:[],dimensions:{w:1,h:1,dpr:1,cx:0,cy:0,r:1},
   canvas:null,ctx:null,staticCanvas:null,staticValid:false,drag:null,lastFrame:0,
-  animationId:0,showControls:true,
-  familyWorkspaceSelected:null,familyWorkspaceOpener:null,familyWorkspaceLimit:100
+  animationId:0,showControls:true
 };
 function safe(value){return String(value??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));}
 function safeUrl(value){return typeof value==="string"&&/^https:\/\//.test(value)?value:null;}
@@ -652,6 +651,7 @@ function renderFriction(){
   const f=state.friction;
   const summary=$("frictionSummary"),time=$("frictionTime");
   const list=$("frictionHighlights"),expand=$("frictionExpand");
+  if(!summary||!time||!list||!expand)return;
   if(!validFriction(f)){
     summary.textContent="Structural-friction briefing unavailable.";
     time.textContent="Coverage unavailable.";
@@ -1005,10 +1005,12 @@ function behaviorAge(){
   return Number.isFinite(then)?(Date.now()-then)/60000:Infinity;
 }
 function updateBehaviorTabCount(){
+  const el=$("behaviorTabCount");
+  if(!el)return;
   const b=state.behavior;
   const total=b?(b.cross_family_count_total||0)+(b.single_source_count_total||0):0;
   const observed=b?.discovery_visibility?.recent_unique_record_count_72h;
-  $("behaviorTabCount").textContent=b?(
+  el.textContent=b?(
     Number.isInteger(observed)?"("+total+" new / "+observed+" observed)":"("+total+")"):"";
 }
 function behaviorHealthTable(b){
@@ -1094,1007 +1096,100 @@ function openReportRelationship(group){
     'Standing watch severity and issued warning counts are unchanged.</p>';
   panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;});
 }
-function renderBehaviorList(){
-  const list=$("watchlist");list.classList.add("behavior-view");list.replaceChildren();
-  $("watchPanelTitle").firstChild.textContent="Behavioral signals ";
-  $("frictionBriefing").hidden=true;
-  $("watchDetailLink").href="behavior/";
-  $("watchDetailLink").textContent="Detailed source records →";
-  const b=state.behavior;
-  if(!b){
-    $("watchCount").textContent="(unavailable)";
-    $("watchFoot").textContent="No current source evidence; not an all-clear.";
-    list.innerHTML='<p class="behavior-disclaimer">SHADOW MODE · No automatic warning classifications</p>'+
-      '<p class="behavior-empty">A validated behavioral source snapshot is unavailable. Source collection may be delayed or incomplete; no absence of activity can be inferred.</p>'+
-      '<a href="behavior/">Open original behavioral source table →</a>';
-    return;
-  }
-  const age=behaviorAge(),recent=age>=0&&age<=90;
-  const visibility=b.discovery_visibility;
-  const context=b.recent_source_observations||[];
-  $("watchCount").textContent=visibility?
-    "("+b.cross_family_count_total+" cross-family / "+visibility.recent_unique_record_count_72h+" observed)":
-    "("+(b.cross_family_count_total+b.single_source_count_total)+")";
-  $("watchFoot").textContent="Investigatory sources, not issued forecasts.";
-  const frag=document.createElement("div");
-  frag.className="behavior-panel-body";
-  const stamp=Number.isFinite(age)&&age>=0?Math.round(age)+"m ago":"clock unverified";
-  const introduction=document.createElement("div");
-  introduction.className="behavior-overview"+(recent?"":" stale");
-  introduction.innerHTML='<span class="behavior-status">'+(recent?"SOURCE SNAPSHOT WITHIN 90 MIN":"STALE OR UNVERIFIED SNAPSHOT")+'</span>'+
-    '<div class="behavior-counts"><span><b>'+safe(b.cross_family_count_total)+'</b> cross-family</span>'+
-    '<span><b>'+safe(b.single_source_count_total)+'</b> single-source leads</span>'+
-    '<span>'+safe(stamp)+'</span></div>'+
-    (recent?'':'<p class="behavior-caution">Historical context only (snapshot > 90m).</p>');
-  frag.appendChild(introduction);
-  const relationships=b.report_relationships;
-  if(relationships){
-    const head=document.createElement("h3");head.className="behavior-section-title";
-    head.textContent="Possible event/report links";
-    frag.appendChild(head);
-    if(!relationships.candidate_groups.length){
-      const p=document.createElement("p");p.className="behavior-empty";
-      p.textContent="No candidate report links.";
-      frag.appendChild(p);
-    }
-    for(const g of relationships.candidate_groups){
-      const item=document.createElement("button");item.type="button";
-      item.className="watch-card relationship-card";
-      const label=g.status==="shared_source_document_unreviewed"?
-        "SHARED SOURCE":g.status==="possible_same_source_story_unreviewed"?
-        "SYNDICATION":g.status==="possible_same_event_unreviewed"?
-        "POSSIBLE SAME EVENT":"RELATED";
-      const row=g.source_reports[0];
-      item.innerHTML='<div class="watch-card-head"><strong>'+
-        safe(row?.title||"Unreviewed report link")+
-        '</strong><span class="behavior-status">'+safe(label)+'</span></div>'+
-        '<p>'+safe(g.source_reports.length)+' linked reports · unreviewed</p>';
-      item.addEventListener("click",()=>openReportRelationship(g));
-      frag.appendChild(item);
-    }
-  }
-  const groups=b.review_groups;
-  const groupTitle=document.createElement("h3");groupTitle.className="behavior-section-title";groupTitle.textContent="Cross-family observations";frag.appendChild(groupTitle);
-  if(!groups.length){
-    const p=document.createElement("p");p.className="behavior-empty";
-    p.textContent="No newly nominated co-occurrences in this source snapshot. This is not evidence of no threat.";frag.appendChild(p);
-  }
-  for(const row of groups){
-    const button=document.createElement("button");button.type="button";button.className="watch-card behavior-card";
-    const loc=row.geography?.label||"Location not verified";
-    button.innerHTML='<div class="watch-card-head"><strong>'+safe(loc)+'</strong>'+
-      '<span class="behavior-status">REVIEW</span></div>'+
-      '<p>'+safe(row.assessment||"Co-occurring sources; causal independence not established.")+'</p>'+
-      '<small>'+safe((row.distinct_source_families||[]).join(" · "))+'</small>'+
-      '<small>First observed '+safe(row.first_observed_at||"unavailable")+'</small>';
-    button.addEventListener("click",()=>selectBehavior(row,"group"));
-    frag.appendChild(button);
-  }
-  const leadTitle=document.createElement("h3");leadTitle.className="behavior-section-title";leadTitle.textContent="New single-source leads";frag.appendChild(leadTitle);
-  if(!b.new_single_source_leads.length){
-    const p=document.createElement("p");p.className="behavior-empty";
-    p.textContent="No new source-only leads in this snapshot; observation coverage remains bounded.";frag.appendChild(p);
-  }
-  for(const row of b.new_single_source_leads){
-    const button=document.createElement("button");button.type="button";button.className="watch-card behavior-card";
-    button.innerHTML='<div class="watch-card-head"><strong>'+safe(row.title||row.observation_id)+'</strong>'+
-      '<span class="behavior-status">SOURCE</span></div>'+
-      '<p>'+safe(row.source_family||"Unclassified source family")+' · '+
-      safe(row.geography?.label||"Location not verified")+'</p>'+
-      '<small>Observed '+safe(row.first_observed_at||"unknown")+
-      (row.requires_geolocation?' · GEOGRAPHY UNVERIFIED':'')+'</small>';
-    button.addEventListener("click",()=>selectBehavior(row,"lead"));
-    frag.appendChild(button);
-  }
-  if(context.length){
-    const historical=document.createElement("h3");historical.className="behavior-section-title";
-    historical.textContent="Recent source observations · 72h (NOT warnings)";
-    frag.appendChild(historical);
-    for(const row of context){
-      const btn=document.createElement("button");btn.type="button";
-      btn.className="watch-card behavior-history-card";
-      btn.innerHTML='<div class="watch-card-head"><strong>'+safe(row.title||row.observation_id)+
-        '</strong><span class="behavior-status">OBSERVED</span></div>'+
-        '<p>'+safe(row.source_family||"source")+" · "+safe(row.provider||"provider unknown")+
-        ' · '+safe(row.geography?.label||"Location not verified")+'</p>';
-      btn.addEventListener("click",()=>selectBehavior(row,"lead"));
-      frag.appendChild(btn);
-    }
-  }else if(visibility&&visibility.recent_unique_record_count_72h>0){
-    const p=document.createElement("p");p.className="behavior-empty";
-    p.textContent="Recent observations exist but no sample was published.";
-    frag.appendChild(p);
-  }
-  const health=document.createElement("div");
-  health.innerHTML=behaviorHealthTable(b);frag.appendChild(health);
-  const funnel=document.createElement("details");funnel.className="meta-drill";
-  funnel.innerHTML='<summary>Pipeline counts &amp; source provenance'+(visibility?' ('+safe(visibility.latest_registry_record_count)+' records)':'')+'</summary>'+
-    (visibility?'<p><b>'+safe(visibility.latest_registry_record_count)+'</b> current · <b>'+
-      safe(visibility.recent_unique_record_count_72h)+'</b> 72h unique · <b>'+
-      safe(visibility.latest_registry_newly_observed_count)+'</b> new · <b>'+
-      safe(visibility.recent_unlocated_count_72h)+'</b> unlocated · <b>'+
-      safe(visibility.shared_exact_geography_keys_across_behavior_families)+'</b> shared keys</p>':'')+
-    '<p>Source time: '+safe(b.source_generated_at)+' · '+safe(state.behaviorRemoteStatus)+'</p></details>';
-  frag.appendChild(funnel);
-  list.appendChild(frag);
-}
-/* Public AIBA performance-readiness tab. Private tipper ledgers are NOT
- * imported by Pages; no 0/0 rate or "all quiet" is ever inferred.
- */
-function validEvaluation(value){
-  if(!value||value.schema!=="aiba.atlas-public-evaluation-readiness.v1"||
-     value.status!=="prospective_skill_not_established"||
-     value.public_forecast_ledger!=="not_connected"||
-     value.publication_of_private_ledger!==false||
-     value.production_warning_updates!==false||
-     value.forecast_probability!==null||
-     value.claims_of_predictive_skill!==false||
-     !value.observation||!value.verification_gates||!value.metrics)return false;
-  if(Object.values(value.metrics).some(x=>x!==null))return false;
-  if(Object.values(value.verification_gates).some(x=>x!=="not_connected"))return false;
-  return value.observation.worldwide_source_completeness_verified===false&&
-    value.observation.unobserved_intervals_are_negative_events===false;
-}
-function renderEvaluationList(){
-  const list=$("watchlist");list.replaceChildren();
-  list.classList.add("behavior-view","evaluation-view");
-  $("watchPanelTitle").firstChild.textContent="Warning evaluation ";
-  $("watchCount").textContent="";
-  $("frictionBriefing").hidden=true;
-  $("watchDetailLink").href="https://github.com/graupmannj-dev/I-Ws-Dashboard/blob/main/docs/AIBA_PROSPECTIVE_SHADOW_PILOT.md";
-  $("watchDetailLink").textContent="Evaluation protocol →";
-  $("watchFoot").textContent="Read-only public review · no private forecast content.";
-  const e=state.atlas?.warning_evaluation;
-  if(!validEvaluation(e)){
-    list.innerHTML='<p class="evaluation-caution"><b>Evaluation data unavailable.</b> No prospectively verified forecast outcomes can be established. This is not a zero-event result.</p>';
-    return;
-  }
-  const b=validBehavior(state.behavior)?state.behavior:null;
-  const age=b?behaviorAge():Infinity;
-  const current=Number.isFinite(age)&&age>=0&&age<=90;
-  const health=b?.collection_coverage||{};
-  const observed=b?Object.keys(health).length:e.observation.source_adapters_reported;
-  const impaired=b?Object.values(health).filter(r=>
-    !r||r.status!=="current"||r.missingness!=="none").length:
-    e.observation.source_adapters_bounded_or_degraded;
-  const observedAsOf=b?.source_generated_at||e.observation.behavioral_source_asof;
-  const frag=document.createElement("div");frag.className="evaluation-panel-body";
-  const hero=document.createElement("section");hero.className="evaluation-hero";
-  const ageLabel=Number.isFinite(age)&&age>=0?Math.round(age)+" min old":
-    (observedAsOf?"unverified":"unavailable");
-  hero.innerHTML='<div class="detail-top"><strong>Warning evaluation</strong><span class="evaluation-state">SKILL NOT YET ESTABLISHED</span></div>'+
-    '<p class="sub"><b>'+(current?"Snapshot recent":"Snapshot stale or unavailable")+'</b> ('+safe(ageLabel)+') · Source adapters represented: <b>'+safe(observed??"unavailable")+'</b> · bounded or degraded: <b>'+safe(impaired??"unavailable")+'</b></p>';
-  frag.appendChild(hero);
-  const tiles=document.createElement("div");tiles.className="evaluation-metrics";
-  const items=[
-    ["Pre-news lead time","median_verified_prepublication_lead_seconds"],
-    ["False alarms/day","false_alarms_per_analyst_day"],
-    ["Missed-event recall","recall_against_registered_outcomes"],
-    ["Calibration score","brier_calibration_score"],
-  ];
-  for(const [name,key] of items){
-    const tile=document.createElement("div");tile.className="evaluation-metric";
-    // The v1 public contract requires null metrics; a number from an
-    // external or unchecked summary cannot be rendered as validated skill.
-    const value=e.metrics[key];
-    tile.innerHTML='<small>'+safe(name)+'</small><strong>'+
-      (value===null?"—":"Unavailable")+'</strong><span>Unverified</span>';
-    tiles.appendChild(tile);
-  }
-  frag.appendChild(tiles);
-  const meta=document.createElement("details");meta.className="meta-drill";
-  meta.innerHTML='<summary>Methodology &amp; readiness requirements</summary>'+
-    '<p><b>Snapshot time:</b> '+safe(observedAsOf||"unavailable")+'</p>'+
-    '<p>The 90-minute freshness gate checks snapshot age, <b>not source completeness</b>. Unobserved time/geography remains UNKNOWN; collection gaps cannot be scored as quiet periods.</p>'+
-    '<p>The source engine nominates investigative signals; it has not supplied an independently verified prospective forecast dataset.</p>'+
-    '<p><a href="https://github.com/graupmannj-dev/I-Ws-Dashboard/actions/workflows/aiba-shadow-readiness-manual.yml" target="_blank" rel="noopener noreferrer">Manual readiness check</a> · <a href="https://github.com/graupmannj-dev/I-Ws-Dashboard/blob/main/docs/AIBA_SIGNED_TIPPER_LEDGER_ANCHORS.md" target="_blank" rel="noopener noreferrer">Witness protocol</a></p>';
-  frag.appendChild(meta);
-  list.appendChild(frag);
-}
-
-/* Source-grounded families from all normalized collectors. Visible novelty
- * never implies independent corroboration or a measured z-score. */
-/* Two deliberately independent dimensions: calibrated magnitude and
- * source-facet evidence. Missing calibration is not zero deviation. */
-function familyGaugeHtml(metric, showUncalibrated=false){
-  const m=metric&&typeof metric==="object"?metric:{};
-  const z=Number(m.z_score);
-  const calibrated=m.status==="calibrated_metric"&&m.z_score!==null&&m.z_score!==undefined&&Number.isFinite(z);
-  if(!calibrated&&!showUncalibrated)return "";
-  const score=calibrated?Math.round(z*100)/100:null;
-  const pos=calibrated?Math.max(0,Math.min(100,50+10*z)):null;
-  const label=calibrated?
-    safe(m.metric||"Named source metric")+" · "+score+"σ ("+safe(m.observed)+" "+safe(m.unit||"")+")":
-    "Not calibrated · No comparable numeric baseline";
-  return '<div class="family-gauge" role="img" aria-label="'+safe("Deviation from baseline: "+label)+'">'+
-    '<div class="family-gauge-head"><span>Deviation from baseline</span><strong>'+label+'</strong></div>'+
-    '<div class="family-gauge-track"><span class="family-gauge-zero"></span>'+
-    (calibrated?'<span class="family-gauge-marker" style="left:'+pos+'%"></span>':'')+'</div>'+
-    '<div class="family-gauge-axis"><span>−5σ</span><span>0</span><span>+5σ</span></div></div>';
-}
-function descriptiveFamilyGaugeHtml(m){
-  if(!m||m.status!=="descriptive_matched_cohort"||
-     typeof m.robust_deviation_score!=="number"||!Number.isFinite(m.robust_deviation_score))return "";
-  const z=m.robust_deviation_score;
-  const pos=Math.max(0,Math.min(100,50+10*z));
-  const label=(z>0?"+":"")+z.toFixed(2)+" robust units";
-  return '<div class="family-gauge" role="img" aria-label="'+safe("Historical descriptive comparison: "+label)+'">'+
-    '<div class="family-gauge-head"><span>Historical descriptive comparison</span><strong>'+safe(label)+'</strong></div>'+
-    '<div class="family-gauge-track"><span class="family-gauge-zero"></span>'+
-    '<span class="family-gauge-marker" style="left:'+pos+'%"></span></div>'+
-    '<div class="family-gauge-axis"><span>−5</span><span>0</span><span>+5</span></div>'+
-    '<small>'+safe(m.current_period)+' · '+safe(m.comparable_periods)+' comparable periods · '+safe(m.source_health)+
-    ' · Median/MAD units, not σ or security evidence</small></div>';
-}
-function descriptiveChangeHtml(c,detail=false){
-  if(!c||typeof c.status!=="string")return "";
-  const labels={no_prior_comparison:"No earlier retained comparison",
-    prior_unavailable:"Previous comparison unavailable",
-    history_integrity_gap:"Historical integrity gap · comparison withheld",
-    period_regression_or_invalid:"Source period regressed or is invalid",
-    previously_retained_period:"Previously retained source period",
-    unavailable:"Comparison unavailable",
-    unchanged_comparison:"Same source period and comparison",
-    same_period_baseline_recomputed:"Same period · baseline recomputed",
-    same_period_value_revision:"Same period · source value revised",
-    new_measurement_period:"New source period"};
-  const label=labels[c.status]||"Comparison status unknown";
-  const delta=c.status==="new_measurement_period"&&typeof c.score_delta==="number"&&
-    Number.isFinite(c.score_delta)?" · "+(c.score_delta>0?"+":"")+c.score_delta.toFixed(2)+" robust units vs prior receipt":"";
-  let out='<small class="descriptive-change">'+safe(label+delta)+'</small>';
-  if(detail&&Array.isArray(c.points)&&c.points.length){
-    out+='<h4>Retained comparisons (computation times)</h4><ul class="family-sources">';
-    for(const p of c.points.slice(-13).reverse()){
-      const measured=p.status==="descriptive"&&typeof p.score==="number"&&Number.isFinite(p.score);
-      out+='<li><small>'+safe(p.computed_at||"Unknown time")+' · '+safe(p.period||"Unknown period")+
-        ' · '+safe(measured?(p.score>0?"+":"")+p.score.toFixed(2)+" robust units":"Unavailable")+'</small></li>';
-    }
-    out+='</ul><small>Different periods may have different matched historical cohorts. These comparisons are not a security assessment.</small>';
-  }
-  return out;
-}
-function familyAttributionHtml(f){
-  const am=f&&f.anomaly_metric&&typeof f.anomaly_metric==="object"?f.anomaly_metric:null;
-  const dm=f&&f.descriptive_metric&&typeof f.descriptive_metric==="object"?f.descriptive_metric:null;
-  const facets=Array.isArray(f?.evidence_facets?.values)?f.evidence_facets.values:[];
-  const providers=Array.isArray(f?.providers)?f.providers:[];
-  const roots=Number(f?.information_root_count)||providers.length||1;
-  const items=[];
-  if(am&&am.status==="calibrated_metric"&&am.z_score!==null&&am.z_score!==undefined){
-    items.push("<strong>Calibrated deviation:</strong> "+safe(am.metric||"Metric")+" at "+safe(Math.round(Number(am.z_score)*100)/100)+"σ (observed "+safe(am.observed)+" "+safe(am.unit||"")+")");
-  }
-  if(dm&&dm.status==="descriptive_matched_cohort"&&typeof dm.robust_deviation_score==="number"){
-    const s=dm.robust_deviation_score;
-    items.push("<strong>Historical cohort weight:</strong> "+(s>0?"+":"")+s.toFixed(2)+" robust units vs "+safe(dm.comparable_periods||0)+" matched periods ("+safe(dm.source_health||"unknown")+")");
-  }
-  if(facets.length){
-    const activeFacets=facets.filter(v=>v.status==="supported"||v.status==="contradicted"||v.status==="partial");
-    const summary=(activeFacets.length?activeFacets:facets.slice(0,4)).map(v=>safe((v.label||v.key||"source")+": "+String(v.status||"not_measured").replace(/_/g," "))).join(" · ");
-    items.push("<strong>Indicator facets ("+facets.length+"):</strong> "+summary);
-  }
-  items.push("<strong>Signal class &amp; roots:</strong> "+safe(f?.kind||"behavioral_family").replace(/_/g," ")+" · "+safe(roots)+" information root(s) · "+safe(providers.slice(0,4).join(", ")||"provider unspecified"));
-  return '<details class="attr-drill"><summary>Signal attribution &amp; weighting · Why this gauge moved</summary>'+
-    '<div class="attr-drill-body">'+items.map(line=>'<p>'+line+'</p>').join("")+'</div></details>';
-}
-function familyTrendSvgHtml(f){
-  const rawPts=Array.isArray(f?.descriptive_change?.points)?f.descriptive_change.points:[];
-  const pts=rawPts.filter(p=>p&&p.status==="descriptive"&&typeof p.score==="number"&&Number.isFinite(p.score));
-  if(pts.length<2)return "";
-  const slice=pts.slice(-30);
-  const vals=slice.map(p=>p.score);
-  let minV=Math.min(...vals,0),maxV=Math.max(...vals,0);
-  if(minV===maxV){minV-=1;maxV+=1;}
-  const W=320,H=76,padX=8,padY=10,plotW=W-2*padX,plotH=H-2*padY;
-  const coords=slice.map((p,i)=>{
-    const x=padX+(slice.length===1?plotW/2:(i/(slice.length-1))*plotW);
-    const y=padY+plotH-((p.score-minV)/(maxV-minV))*plotH;
-    return {x:Math.round(x*10)/10,y:Math.round(y*10)/10,p};
-  });
-  const zeroY=Math.round((padY+plotH-((0-minV)/(maxV-minV))*plotH)*10)/10;
-  const linePts=coords.map(c=>c.x+","+c.y).join(" ");
-  const circles=coords.map(c=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="2.5" fill="#38bdf8"><title>'+safe(c.p.period||c.p.computed_at||"")+': '+(c.p.score>0?"+":"")+c.p.score.toFixed(2)+' robust units</title></circle>').join("");
-  return '<div class="atlas-trend-wrap"><div class="atlas-trend-head"><span>Retained trend ('+slice.length+' receipts)</span>'+
-    '<strong>'+safe(slice[0].period||"")+' → '+safe(slice[slice.length-1].period||"")+'</strong></div>'+
-    '<svg class="atlas-trend-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Retained descriptive metric trend">'+
-      '<line x1="'+padX+'" y1="'+zeroY+'" x2="'+(W-padX)+'" y2="'+zeroY+'" stroke="#334155" stroke-dasharray="3,3" stroke-width="1"/>'+
-      '<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="'+linePts+'"/>'+circles+
-    '</svg></div>';
-}
-function familyFacetHtml(data){
-  const vals=Array.isArray(data?.values)?data.values:[];
-  const keys={supported:"✓",partial:"~",not_measured:"?",not_observed:"○",contradicted:"!"};
-  const allowed=new Set(Object.keys(keys));
-  return '<div class="family-facets" role="group" aria-label="Evidence facets, not event verification">'+
-    vals.map(v=>{
-      const status=allowed.has(v.status)?v.status:"not_measured";
-      const label=safe((v.label||v.key||"source")+" — "+status.replace(/_/g," ")+
-        ". "+(v.reason||"Review source coverage."));
-      return '<span class="family-facet facet-'+status+'" role="img" tabindex="0" aria-label="'+label+'" title="'+label+'">'+keys[status]+'</span>';
-    }).join("")+'</div>';
-}
-function familyEvidenceCountLabel(f){
-  if(f.kind==="analytical_topic_family")
-    return (Number(f.notice_count)||0)+
-      (f.activity==="automatically_discovered_shared_subject"?
-        " distinct source documents":
-        " distinct notices")+
-      (f.automatic_grouping?.older_members_not_loaded?
-        " visible of "+f.automatic_grouping.historical_assigned_documents+" assigned historically":"")+
-      " · "+
-      (Number(f.source_record_count)||0)+" source fragments · "+
-      (f.providers?.length||0)+" issuing provider(s)";
-  const roots=Number(f.information_root_count)||1;
-  return roots+" source information root"+(roots===1?"":"s")+" · independent corroboration not established";
-}
-function appendTopicNoticeGroups(f,item){
-  if(f.kind!=="analytical_topic_family"||!Array.isArray(f.notice_groups))return false;
-  const summary=document.createElement("section");
-  summary.className="topic-family-summary";
-  const heading=document.createElement("h4");
-  heading.textContent="Analytical grouping · NOT one verified event";
-  const line=document.createElement("p");
-  line.textContent=familyEvidenceCountLabel(f)+
-    ". Grouped documents may cover different actual events, places, or dates. "+
-    "Publisher counts are not established independent corroboration.";
-  summary.append(heading,line);
-  item.appendChild(summary);
-  const title=document.createElement("h4");
-  title.textContent=(f.activity==="automatically_discovered_shared_subject"?
-    "Similar source documents (":"Distinct official notices (")+f.notice_count+")";
-  item.appendChild(title);
-  const list=document.createElement("div");list.className="topic-notice-list";
-  for(const notice of f.notice_groups){
-    const block=document.createElement("details");block.className="topic-notice";
-    const sum=document.createElement("summary");
-    const name=document.createElement("strong");
-    name.textContent=notice.title||"Untitled source document";
-    const meta=document.createElement("span");meta.className="topic-notice-meta";
-    meta.textContent=(notice.area_label||"Area unknown")+" · "+
-      (notice.source_record_count||0)+" source fragment(s) · "+
-      (notice.validity_windows?.length||0)+" published validity interval(s)";
-    sum.append(name,meta);block.appendChild(sum);
-    const body=document.createElement("div");body.className="topic-notice-body";
-    const origin=document.createElement("a");
-    origin.textContent=f.activity==="automatically_discovered_shared_subject"?
-      "Open original source document":"Open original source notice";
-    if(safeUrl(notice.source_url)){
-      origin.href=notice.source_url;origin.target="_blank";origin.rel="noopener noreferrer";
-    }
-    body.appendChild(origin);
-    if(f.automatic_grouping&&notice.grouping_explanation){
-      const match=notice.grouping_explanation;
-      const evidence=document.createElement("p");
-      evidence.className="topic-match-explanation";
-      const score=Number(match.score);
-      const info=match.method==="new_analytical_theme"?"Original theme seed":
-        Number.isFinite(score)?"Text/topic similarity "+score.toFixed(2):"Persisted historical membership";
-      const overlap=Array.isArray(match.shared_subject_terms)?
-        match.shared_subject_terms.join(", "):"not available";
-      evidence.textContent="Automatic assignment: "+info+
-        " · matched terms: "+(overlap||"not published")+
-        " · This score is NOT the likelihood of a common event or independent corroboration.";
-      body.appendChild(evidence);
-    }
-    const times=document.createElement("div");times.className="topic-validity-windows";
-    for(const window of notice.validity_windows||[]){
-      const row=document.createElement("p");
-      row.textContent="Published validity: "+(window.from||"start unavailable")+
-        " → "+(window.until||"end unavailable");
-      times.appendChild(row);
-    }
-    if(notice.validity_windows_truncated){
-      const p=document.createElement("p");
-      p.textContent="Additional published validity intervals retained in source archive.";
-      times.appendChild(p);
-    }
-    if(!times.children.length){
-      const p=document.createElement("p");p.textContent="No source-validity interval was provided.";
-      times.appendChild(p);
-    }
-    body.appendChild(times);
-    const sourcesHeading=document.createElement("h5");
-    sourcesHeading.textContent="Original source fragments ("+(notice.source_record_count||0)+")";
-    body.appendChild(sourcesHeading);
-    const ul=document.createElement("ul");ul.className="topic-source-fragments";
-    for(const source of notice.records||[]){
-      const li=document.createElement("li");
-      const sid=document.createElement("code");sid.textContent=source.id||"Unknown source ID";
-      const details=document.createElement("span");
-      details.textContent="First captured: "+(source.first_observed_at||"unknown")+
-        " · Publisher: "+(source.provider||"unknown")+
-        " · Source geometry: "+(source.geography_precision||"not supplied");
-      const valid=document.createElement("small");
-      valid.textContent="Valid: "+(source.scheduled_valid_from||"not provided")+
-        " → "+(source.scheduled_valid_until||"not provided");
-      li.append(sid,details,valid);ul.appendChild(li);
-    }
-    body.appendChild(ul);
-    if(notice.records_truncated){
-      const p=document.createElement("p");p.textContent=
-        "This notice has additional source fragments in the durable archive.";
-      body.appendChild(p);
-    }
-    block.appendChild(body);list.appendChild(block);
-  }
-  item.appendChild(list);
-  if(f.notice_groups_truncated||f.sources_truncated){
-    const note=document.createElement("p");
-    note.className="topic-notice-caveat";
-    note.textContent="The public dashboard is bounded; some archived notices or fragments are not in this preview.";
-    item.appendChild(note);
-  }
-  return true;
-}
-function renderFamiliesList(){
+function updateWatchlist(){
+  if(!state.atlas)return;
   const list=$("watchlist");
-  list.classList.add("behavior-view");
-  list.classList.remove("evaluation-view");
+  list.classList.remove("behavior-view","evaluation-view");
   list.replaceChildren();
-  $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Signals ";
-  $("watchDetailLink").href="behavior/";
-  $("watchDetailLink").textContent="Collector details →";
-  const d=state.atlas?.dynamic_bins;
-  const families=workspaceFamilies();
-  $("watchCount").textContent="("+families.length+")";
-  $("watchFoot").textContent="Alternative indicators first · click to inspect evidence";
-  const expand=document.createElement("button");
-  expand.type="button";expand.className="family-workspace-launch";
-  expand.textContent="↗ Open full indicator family analysis";
-  expand.setAttribute("aria-haspopup","dialog");
-  expand.addEventListener("click",()=>openFamilyWorkspace());
-  list.appendChild(expand);
-  if(!families.length){
-    const p=document.createElement("p");p.className="behavior-caution";
-    p.textContent=d?.registry_status==="unavailable"
-      ?"Registry unavailable (not an all-clear)."
-      :"No candidate families in snapshot.";
-    list.appendChild(p);return;
-  }
-  const controls=document.createElement("div");
-  controls.className="family-controls";
-  const search=document.createElement("input");
-  search.type="search";search.placeholder="Filter families or sources";
-  search.setAttribute("aria-label","Search evidence families");
-  const status=document.createElement("select");
-  status.setAttribute("aria-label","Filter family lifecycle");
-  for(const [value,label] of [["all","All states"],["emerging","Emerging"],["monitoring","Monitoring"],["quiet","Quiet"],["unavailable","Unavailable"]]){
-    const option=document.createElement("option");option.value=value;option.textContent=label;status.appendChild(option);
-  }
-  controls.append(search,status);list.appendChild(controls);
-  const note=document.createElement("p");note.className="behavior-empty";list.appendChild(note);
-  const results=document.createElement("div");results.className="family-results";list.appendChild(results);
-  let visibleLimit=80;
-  function display(){
-    const query=search.value.toLowerCase().trim();
-    const rows=families.filter(f=>
-      (status.value==="all"||f.state===status.value)&&
-      (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
-         ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query))
-    );
-    if(state.watchSort==="newest"||state.watchSort==="oldest"){
-      rows.sort((a,b)=>{
-        const ta=sortTimestamp(a.last_observed_at||a.first_observed_at);
-        const tb=sortTimestamp(b.last_observed_at||b.first_observed_at);
-        if(ta===null&&tb===null)return 0;
-        if(ta===null)return 1;if(tb===null)return -1;
-        return state.watchSort==="newest"?tb-ta:ta-tb;
-      });
-    }
-    note.textContent=rows.length+" of "+d.candidate_count_total+" families";
-    results.replaceChildren();
-    for(const item of rows.slice(0,visibleLimit)){
-      const b=document.createElement("button");b.type="button";
-      b.className="family-card family-"+safe(item.state);
-      b.innerHTML='<div class="family-card-head"><strong>'+safe(item.title||"Untitled source")+'</strong>'+
-       '<span class="family-state">'+safe(item.kind==="descriptive_measurement_series"?"Measurement":item.state||"pending")+'</span></div>'+
-       '<div class="family-meta"><strong>'+safe(item.kind==="descriptive_measurement_series"?"Measured series":familyEvidenceRole(item))+'</strong> · '+
-       safe((item.source_families||[]).map(humanTag).join(" · ")||"source")+
-       (item.kind==="descriptive_measurement_series"?"":" · "+safe(familyEvidenceCountLabel(item)))+'</div>';
-      b.insertAdjacentHTML("beforeend",(item.kind==="descriptive_measurement_series"?"":familyGaugeHtml(item.anomaly_metric))+
-        descriptiveFamilyGaugeHtml(item.descriptive_metric)+descriptiveChangeHtml(item.descriptive_change)+familyFacetHtml(item.evidence_facets));
-      b.addEventListener("click",()=>openFamilyWorkspace(item));
-      results.appendChild(b);
-    }
-    if(rows.length>visibleLimit){
-      const more=document.createElement("button");more.type="button";
-      more.className="family-more";
-      more.textContent="Show next "+Math.min(80,rows.length-visibleLimit)+" families";
-      more.addEventListener("click",()=>{visibleLimit+=80;display();});
-      results.appendChild(more);
-    }
-  }
-  status.addEventListener("change",()=>{visibleLimit=80;display();});
-  search.addEventListener("input",()=>{visibleLimit=80;display();});
-  display();
-}
-function humanTag(raw){
-  const key=String(raw||"").trim().toLowerCase().replace(/ /g,"_");
-  const labels={
-    gnss_interference:"Flight tracking",gpsjam:"GPSJam",
-    information_controls:"Internet blocking",ooni:"OONI",
-    internet_reachability:"Network outages",ioda:"IODA",
-    internet_routing:"Network routing",ris_bgp:"RIPE RIS",
-    censorship_index_ooni_derived:"Blocking index",voidly_censorship:"Voidly",
-    currency_stress:"Currency moves",fx_stress:"ECB rates",
-    airspace_restriction:"Airspace notice",live_airspace:"FAA airspace",phantom_airspace:"Airspace crossing",
-    maritime_restriction:"Maritime notice",live_maritime:"Danish NIORD",nga:"NGA notices",amsa:"AMSA notices",
-    protective_notice:"Travel advisory",official:"Official advisory",
-    commercial_media:"Trade press",commercial:"Trade press",
-    market_expectation:"Prediction market",watchlist:"Markets",
-    public_attention:"Public attention",wiki_chokepoint_revs:"Wikipedia edits",wiki_edits:"Wikipedia edits",
-    environmental_context:"Natural hazard",gdacs:"GDACS",usgs:"USGS",eonet:"NASA EONET",nws:"NWS marine",swpc:"Space weather",
-    port_throughput:"Port throughput",sg_mpa:"Singapore MPA",
-    grid_load:"Grid load",ons_br:"Brazil ONS",tw_power:"Taiwan Power",
-    waterway_restriction:"Waterways",usace:"USACE",
-    port_conditions:"Port gauges",coops:"NOAA",
-    border_transport_delay:"Border waits",cbp_wait:"CBP",
-    public_procurement:"Public tenders",uk_tenders:"UK tenders",
-    matched_cohort_sensor:"Baseline telemetry",
-    multi_source_activity:"Multiple indicators",
-  };
-  return labels[key]||String(raw||"Signal").replace(/_/g," ");
-}
-function eventSubtitle(ev){
-  const titleLow=String(ev?.title||"").toLowerCase();
-  const prov=String(ev?.provider||"").trim();
-  const cat=String(ev?.category||"").trim();
-  const provLow=prov.toLowerCase();
-  const hCat=humanTag(cat);
-  const hProv=humanTag(prov);
-  if(provLow==="gpsjam"||cat.toLowerCase().includes("gnss")){
-    return titleLow.includes("gps")?"Flight tracking":"Flight GPS interference";
-  }
-  const parts=[];
-  if(hCat&&!titleLow.includes(hCat.toLowerCase()))parts.push(hCat);
-  if(hProv&&hProv.toLowerCase()!==hCat.toLowerCase()&&!titleLow.includes(hProv.toLowerCase()))parts.push(hProv);
-  return parts.join(" · ")||hProv||hCat||"Live signal";
-}
-function selectFamily(f){
-  const modal=$("familyWorkspace");
-  const panel=modal.open?$("familyWorkspaceDetail"):$("selectedDetail");
-  if(modal.open) state.familyWorkspaceSelected=f.id;
-  panel.hidden=false;
-  const item=document.createElement("div");
-  item.className="family-detail";
-  item.innerHTML='<div class="detail-top"><div><h3>'+safe(f.title||"Investigatory evidence family")+'</h3>'+
-    '<span class="behavior-status">'+safe(f.state||"unreviewed")+'</span></div>'+
-    '<button class="detail-close" type="button" aria-label="Close family detail">×</button></div>'+
-    '<p>'+safe(f.reason||"Source provenance review required.")+'</p>'+
-    '<p><b>Normality:</b> '+safe(f.kind==="descriptive_measurement_series"?
-      (f.state==="unavailable"?"Comparison unavailable.":"Matched historical cohort; robust median/MAD units.") :f.anomaly_metric?.status==="calibrated_metric"?
-      "Qualified source measurement.":
-      "Not calibrated.")+
-    ' · <b>Corroboration:</b> '+safe(f.kind==="analytical_topic_family"?
-       "Shared reporting topic. "+familyEvidenceCountLabel(f):
-       "Unreviewed; "+familyEvidenceCountLabel(f))+'</p>';
-  item.insertAdjacentHTML("beforeend",(f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric,true))+
-    descriptiveFamilyGaugeHtml(f.descriptive_metric)+familyTrendSvgHtml(f)+familyAttributionHtml(f)+descriptiveChangeHtml(f.descriptive_change,true)+familyFacetHtml(f.evidence_facets));
-  const hasTopicNotices=appendTopicNoticeGroups(f,item);
-  if(!hasTopicNotices){
-  const heading=document.createElement("h4");heading.textContent="Underlying sources";item.appendChild(heading);
-  const ul=document.createElement("ul");ul.className="family-sources";
-  for(const src of (f.sources||[])){
-    const li=document.createElement("li");
-    const link=document.createElement("a");
-    link.textContent=src.title||src.source_family||"Original source";
-    if(safeUrl(src.source_url)){
-      link.href=src.source_url;link.target="_blank";link.rel="noopener noreferrer";
-    }else{
-      link.removeAttribute("href");
-    }
-    const meta=document.createElement("small");
-    meta.textContent=[src.provider||"Source unknown",src.source_family||"unknown family"].join(" · ");
-    const drill=document.createElement("details");drill.className="meta-drill";
-    const sum=document.createElement("summary");sum.textContent="Timestamps & metadata";
-    drill.appendChild(sum);
-    const ts=document.createElement("small");
-    ts.textContent="First captured "+(src.first_observed_at||"unknown")+" · Published "+(src.published_at||"undated");
-    drill.appendChild(ts);
-    const raw=src.source_measurement;
-    if(raw && typeof raw==="object" && Number.isFinite(Number(raw.value))){
-      const measure=document.createElement("small");
-      measure.textContent="Observed "+(raw.name||"reading")+": "+Number(raw.value)+" "+(raw.unit||"units");
-      drill.appendChild(measure);
-    }
-    if(src.source_dependency_class){
-      const dependent=document.createElement("small");
-      dependent.textContent="Measurement mechanism: "+src.source_dependency_class;
-      drill.appendChild(dependent);
-    }
-    li.append(link,meta,drill);
-    ul.appendChild(li);
-  }
-  item.appendChild(ul);
-  if(f.sources_truncated){
-    const note=document.createElement("p");note.textContent="Some repeated fragments omitted.";
-    item.appendChild(note);
-  }
-  }
-  const famMeta=document.createElement("details");famMeta.className="meta-drill";
-  famMeta.innerHTML='<summary>Family timestamps &amp; geography metadata</summary>'+
-    '<p><b>First observed:</b> '+safe(f.first_observed_at||"unknown")+
-    ' · <b>Latest:</b> '+safe(f.last_observed_at||"unknown")+
-    ' · <b>Geography:</b> '+safe(f.geography_precision||"unverified")+'</p>';
-  item.appendChild(famMeta);
-  panel.replaceChildren(item);
-  panel.querySelector(".detail-close").addEventListener("click",()=>{
-    if(modal.open)modal.close();else panel.hidden=true;
-  });
-  if(modal.open)renderWorkspaceList();
-}
-/* Native dialog gives the analyst a usable, keyboard-accessible analysis
- * workspace instead of trapping detailed source reporting in a narrow panel. */
-// CAIRN's evidence priority is source ROLE, not the number of repeated stories.
-// Statistical extremes retain priority even when they have one source. Context
-// is kept visible rather than discarded or implicitly counted as confirmation.
-const ALTERNATIVE_FAMILIES=new Set([
-  "maritime_restriction","airspace_restriction","internet_reachability",
-  "aviation_operations","market_expectation","waterway_restriction","port_conditions",
-  "port_throughput","grid_load","internet_routing","border_transport_delay","public_procurement",
-]);
-function familyEvidenceRole(f){
-  const kinds=f.source_families||[];
-  if(kinds.length&&kinds.every(k=>k==="environmental_context"))
-    return "Environmental context / competing explanation";
-  return kinds.some(k=>ALTERNATIVE_FAMILIES.has(k))?
-    "Alternative-source evidence":
-    kinds.some(k=>k==="commercial_media"||k==="protective_notice")?
-      "Reporting and institutional context":"Source role not classified";
-}
-function familyPriority(f){
-  const m=f.anomaly_metric||{};
-  if(m.status==="calibrated_metric"&&Number.isFinite(m.z_score)&&Math.abs(m.z_score)>=2){
-    return 0; // Calibrated anomaly rises even with one observed source.
-  }
-  if(familyEvidenceRole(f)==="Alternative-source evidence")return 1;
-  return 2;
-}
-function orderedIndicatorFamilies(rows){
-  return rows.map((f,i)=>({f,i})).sort((a,b)=>{
-    const rank=familyPriority(a.f)-familyPriority(b.f);
-    if(rank)return rank;
-    const aExtreme=a.f.anomaly_metric?.status==="calibrated_metric"?
-      Math.abs(a.f.anomaly_metric.z_score||0):0;
-    const bExtreme=b.f.anomaly_metric?.status==="calibrated_metric"?
-      Math.abs(b.f.anomaly_metric.z_score||0):0;
-    if(familyPriority(a.f)===0&&aExtreme!==bExtreme)return bExtreme-aExtreme;
-    return a.i-b.i; // Preserve backend chronology inside each class.
-  }).map(x=>x.f);
-}
-function workspaceFamilies(){
-  const d=state.atlas?.dynamic_bins;
-  const series=Array.isArray(d?.descriptive_series?.series)?
-    d.descriptive_series.series.filter(f=>f.kind==="descriptive_measurement_series"&&
-      f.warning_approved===false&&f.map_eligible===false):[];
-  const missing=Array.isArray(d?.aggregate_series_availability?.series)?
-    d.aggregate_series_availability.series.filter(f=>f.kind==="descriptive_measurement_series"&&
-      f.state==="unavailable"&&f.warning_approved===false&&f.map_eligible===false):[];
-  const liveIds=new Set(series.map(f=>f.id));
-  return [...series,...missing.filter(f=>!liveIds.has(f.id)),...orderedIndicatorFamilies(Array.isArray(d?.families)?d.families:[])];
-}
-function renderWorkspaceList(){
-  const rows=workspaceFamilies();
-  const input=$("familyWorkspaceSearch"),status=$("familyWorkspaceState"),
-        source=$("familyWorkspaceSource"),target=$("familyWorkspaceList");
-  const query=input.value.toLowerCase().trim();
-  const filtered=rows.filter(f=>
-    (status.value==="all"||f.state===status.value)&&
-    (source.value==="all"||(f.source_families||[]).includes(source.value))&&
-    (!query||[f.title,...(f.source_families||[]),...(f.providers||[]),
-      ...(f.case_hints||[]),...(f.sources||[]).map(x=>x.title)].join(" ").toLowerCase().includes(query)));
-  const seriesCount=rows.filter(f=>f.kind==="descriptive_measurement_series").length;
-  $("familyWorkspaceCount").textContent=filtered.length+" of "+rows.length+
-    " entries · "+seriesCount+" measured series · "+(rows.length-seriesCount)+
-    " signal groups"+(state.atlas?.dynamic_bins?.truncated?" · display capped":"");
-  target.replaceChildren();
-  const limit=state.familyWorkspaceLimit||100;
-  for(const f of filtered.slice(0,limit)){
-    const entry=document.createElement("button");
-    entry.type="button";entry.className="family-workspace-row family-"+safe(f.state);
-    entry.setAttribute("aria-current",String(state.familyWorkspaceSelected===f.id));
-    entry.innerHTML='<strong>'+safe(f.title||"Unnamed source")+'</strong>'+
-      '<small>'+safe(f.kind==="descriptive_measurement_series"?(f.state==="unavailable"?"Aggregate series · comparison unavailable":"Aggregate series · descriptive only"):f.state+" · "+familyEvidenceCountLabel(f))+'</small>'+
-      (f.kind==="descriptive_measurement_series"?"":familyGaugeHtml(f.anomaly_metric))+
-      descriptiveFamilyGaugeHtml(f.descriptive_metric)+descriptiveChangeHtml(f.descriptive_change)+familyFacetHtml(f.evidence_facets);
-    entry.addEventListener("click",()=>selectFamily(f));
-    target.appendChild(entry);
-  }
-  if(filtered.length>limit){
-    const more=document.createElement("button");more.type="button";
-    more.className="family-more";more.textContent="Load next "+Math.min(100,filtered.length-limit)+" families";
-    more.addEventListener("click",()=>{state.familyWorkspaceLimit+=100;renderWorkspaceList();});
-    target.appendChild(more);
-  }
-  if(filtered.length===0){
-    const message=document.createElement("p");message.className="behavior-caution";
-    message.textContent="No matching families in this published snapshot; source coverage may be incomplete.";
-    target.appendChild(message);
-  }
-}
-function openFamilyWorkspace(selected){
-  const dialog=$("familyWorkspace");
-  const rows=workspaceFamilies();
-  if(!dialog.open){
-    state.familyWorkspaceOpener=document.activeElement;
-    state.familyWorkspaceLimit=100;
-    const source=$("familyWorkspaceSource");
-    source.replaceChildren();
-    const all=document.createElement("option");all.value="all";all.textContent="All sources";source.appendChild(all);
-    const classes=[...new Set(rows.flatMap(f=>f.source_families||[]))].sort();
-    for(const c of classes){
-      const option=document.createElement("option");option.value=c;option.textContent=c.replace(/_/g," ");
-      source.appendChild(option);
-    }
-    dialog.showModal();
-  }
-  const current=selected||rows.find(f=>f.id===state.familyWorkspaceSelected)||rows[0];
-  if(current)selectFamily(current);
-  else {
-    state.familyWorkspaceSelected=null;
-    $("familyWorkspaceDetail").textContent="No evidence families in the current published snapshot.";
-    renderWorkspaceList();
-  }
-}
-function bindFamilyWorkspace(){
-  const dialog=$("familyWorkspace");
-  // A focused search input may consume Escape to clear its value instead of
-  // dismissing the native dialog. Give the modal consistent keyboard behavior.
-  dialog.addEventListener("keydown",event=>{
-    if(event.key==="Escape"&&dialog.open){
-      event.preventDefault();
-      event.stopPropagation();
-      dialog.close();
-    }
-  },true);
-  $("familyWorkspaceClose").addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("click",event=>{
-    if(event.target===dialog)dialog.close();
-  });
-  dialog.addEventListener("close",()=>{
-    const opener=state.familyWorkspaceOpener;
-    if(opener?.isConnected&&typeof opener.focus==="function")opener.focus();
-  });
-  for(const id of ["familyWorkspaceSearch","familyWorkspaceState","familyWorkspaceSource"]){
-    $(id).addEventListener(id==="familyWorkspaceSearch"?"input":"change",()=>{
-      state.familyWorkspaceLimit=100;renderWorkspaceList();
-    });
-  }
-}
-/* Public source-review queue: accepted source evidence, not verified incidents.
- * Unassigned reports remain visible without fabricating source geography. */
-function renderQueueList(){
-  const list=$("watchlist");list.classList.add("behavior-view");list.classList.remove("evaluation-view");list.replaceChildren();
-  $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Source review queue ";
-  $("watchDetailLink").href="behavior/";
-  $("watchDetailLink").textContent="Other behavioral evidence →";
-  const rows=Array.isArray(state.atlas?.intake_queue)?state.atlas.intake_queue:[];
-  $("watchCount").textContent="("+rows.length+")";
-  $("watchFoot").textContent="Accepted public reports · unverified.";
-  const note=document.createElement("p");note.className="behavior-empty";
-  note.textContent="UNREVIEWED SOURCE EVIDENCE · not verified warnings.";
-  list.appendChild(note);
-  const filters=document.createElement("div");filters.className="queue-toolbar";
-  const search=document.createElement("input");
-  search.type="search";search.placeholder="Find source, event, or case";search.setAttribute("aria-label","Search source queue");
-  const scope=document.createElement("select");
-  scope.setAttribute("aria-label","Filter case association");
-  for(const [value,name] of [["all","All reports"],["new","New to review"],["unassigned","Unassigned"],["assigned","Known theaters"]]){
-    const option=document.createElement("option");option.value=value;option.textContent=name;scope.appendChild(option);
-  }
-  filters.append(search,scope);list.appendChild(filters);
-  const counter=document.createElement("p");counter.className="behavior-empty";list.appendChild(counter);
-  const results=document.createElement("div");results.className="queue-results";list.appendChild(results);
-  function render(){
-    const q=search.value.trim().toLowerCase();
-    const filtered=rows.filter(r=>{
-      if(scope.value==="new"&&!r.recent_new)return false;
-      if(scope.value==="unassigned"&&r.case_association!=="unassigned")return false;
-      if(scope.value==="assigned"&&r.case_association!=="standing_case")return false;
-      if(q&&!([r.title,r.publisher,r.summary,r.case_id,r.original_case_hint,r.source_family].join(" ").toLowerCase().includes(q)))return false;
-      return true;
-    });
-    if(state.watchSort==="newest"||state.watchSort==="oldest"){
-      filtered.sort((a,b)=>{
-        const ta=sortTimestamp(a.first_observed_at||a.published_at);
-        const tb=sortTimestamp(b.first_observed_at||b.published_at);
-        if(ta===null&&tb===null)return 0;
-        if(ta===null)return 1;if(tb===null)return -1;
-        return state.watchSort==="newest"?tb-ta:ta-tb;
-      });
-    }
-    counter.textContent=filtered.length+" of "+rows.length+" source records · day-only publication stamps are not event-onset times.";
-    results.replaceChildren();
-    if(!filtered.length){const p=document.createElement("p");p.className="behavior-empty";p.textContent="No reports match this view; this does not imply no activity.";results.appendChild(p);}
-    for(const row of filtered.slice(0,120)){
-      const b=document.createElement("button");b.type="button";b.className="queue-card";
-      b.innerHTML='<span class="queue-row-head"><strong>'+safe(row.title||"Untitled report")+'</strong>'+
-        '<span class="behavior-status">'+(row.recent_new?"NEW":"ARCHIVED")+'</span></span>'+
-        '<small>'+safe(row.publisher||"Source unknown")+' · '+safe(row.case_association==="standing_case"?(row.case_id||"Theater"):"Unassigned")+'</small>';
-      b.addEventListener("click",()=>selectQueueRecord(row));results.appendChild(b);
-    }
-  }
-  search.addEventListener("input",render);scope.addEventListener("change",render);render();
-}
-function selectQueueRecord(r){
-  const panel=$("selectedDetail");panel.hidden=false;
-  const source=safeUrl(r.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+safe(r.source_url)+'">Open original source</a>':"Original source unavailable";
-  panel.innerHTML='<div class="detail-top"><div><h3>'+safe(r.title||"Source observation")+'</h3>'+
-    '<span class="behavior-status">UNREVIEWED</span></div>'+
-    '<button class="detail-close" type="button" aria-label="Close source detail">×</button></div>'+
-    '<p>'+safe(r.summary||"No abstract supplied")+'</p>'+
-    '<p><b>Association:</b> '+safe(r.case_association==="standing_case"?r.case_id:"Unassigned")+
-    ' · <b>Publisher:</b> '+safe(r.publisher||"unknown")+'</p>'+source+
-    '<details class="meta-drill"><summary>Timestamps &amp; provenance metadata</summary>'+
-    '<p><b>Published:</b> '+safe(r.published_at||"unavailable")+' · <b>Captured:</b> '+safe(r.first_observed_at||"not retained")+'</p>'+
-    '<p><b>Source family:</b> '+safe(r.source_family||"unknown")+' · <b>Root:</b> '+safe(r.information_root||"unavailable")+'</p>'+
-    '<p><b>Gates:</b> '+safe((r.visibility_reasons||[]).join(", ").replace(/_/g," "))+'</p></details>';
-  panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;state.selected=null;});
-}
-function renderPipelineList(){
-  const list=$("watchlist");list.classList.add("behavior-view");list.classList.remove("evaluation-view");list.replaceChildren();
-  $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Evidence visibility audit ";
-  $("watchCount").textContent="";
-  $("watchFoot").textContent="Collection success does not establish global coverage or warning accuracy.";
-  $("watchDetailLink").href="behavior/";$("watchDetailLink").textContent="Source coverage details →";
-  const f=state.atlas?.visibility_funnel;
-  if(!f||f.schema!=="aiba.atlas-visibility-funnel.v1"){
-    const e=document.createElement("p");e.className="behavior-caution";
-    e.textContent="No validated visibility audit in this published build. Missing is not zero.";
-    list.appendChild(e);return;
-  }
-  const note=document.createElement("p");note.className="behavior-empty";
-  note.textContent="COUNTS DESCRIBE DIFFERENT FUNNELS · No counts are verified threats.";
-  list.appendChild(note);
-  const metrics=[
-    ["Accepted analyst reports",f.analyst_intake_accepted],
-    ["New reports to review",f.new_source_reports_for_review],
-    ["Queue entries without standing case association",f.source_queue_unassigned],
-    ["Queue entries without publication day",f.source_queue_undated],
-    ["Queue entries with dated theater-map context",f.source_queue_map_context],
-    ["Dated map reporting points (all inputs)",f.dated_map_reports_total],
-    ["Reviewed standing-case changes",f.reviewed_case_changes],
-    ["Distinct behavioral observations over 72h",f.behavioral_recent_72h],
-    ["Behavioral observations lacking comparable geography",f.behavioral_missing_geo_72h],
-    ["Shared exact geographic overlap keys",f.behavioral_exact_geo_overlaps],
-  ];
-  const box=document.createElement("div");box.className="pipeline-metrics";
-  for(const [label,value] of metrics){
-    const row=document.createElement("div");row.className="pipeline-metric";
-    row.innerHTML="<span>"+safe(label)+"</span><strong>"+safe(value===null||value===undefined?"Not measured":value)+"</strong>";
-    box.appendChild(row);
-  }
-  list.appendChild(box);
-  const head=document.createElement("h3");head.className="behavior-section-title";head.textContent="Collector health";list.appendChild(head);
-  const cover=document.createElement("div");cover.className="pipeline-coverage";
-  const providers=Array.isArray(f.provider_health)?f.provider_health:[];
-  if(!providers.length)cover.textContent="No source family health details in this snapshot.";
-  for(const row of providers){
-    const item=document.createElement("div");item.className="pipeline-feed";
-    item.innerHTML='<strong>'+safe(row.name||"unknown")+'</strong><span>'+safe(row.status||"unverified")+'</span>'+
-      '<small>'+safe(row.scope||"Coverage unavailable")+'</small><small>Sample '+safe(row.asof||"not measured")+'</small>';
-    cover.appendChild(item);
-  }
-  list.appendChild(cover);
-  const guide=document.createElement("details");guide.className="meta-drill";
-  guide.innerHTML='<summary>Pipeline rules &amp; funnel notes ('+f.source_queue_displayed+' of '+f.source_queue_total_before_cap+')</summary>'+
-    '<p><b>Intake:</b> duplicates collapse to original root. <b>Time:</b> undated reports stay searchable off timeline.</p>'+
-    '<p><b>Geography:</b> unlocated reports stay out of map coords. <b>Assessment:</b> unreviewed leads stay investigatory.</p></details>';
-  list.appendChild(guide);
-}
-function renderQueueBanner(){
-  const count=Number(state.atlas?.intake_queue_new_count)||0;
-  const banner=$("queueBanner");banner.hidden=!(count>0&&(state.watchTab==="all"||state.watchTab==="new"));
-  $("queueBannerCount").textContent=count+" new source report"+(count===1?"":"s")+" to review";
-  $("queueTabCount").textContent=count>0?"("+count+" new)":"";
-}
-function renderGlobeEventsList(){
-  const list=$("watchlist");list.classList.remove("behavior-view","evaluation-view");list.replaceChildren();
-  $("frictionBriefing").hidden=true;
-  $("watchPanelTitle").firstChild.textContent="Live events ";
-  $("watchDetailLink").href="behavior/";
-  $("watchDetailLink").textContent="Behavioral signals →";
-  const evs=selectedGlobeEvents().slice();
+  const titleEl=$("watchPanelTitle");
+  if(titleEl?.firstChild)titleEl.firstChild.textContent="Events ";
+  const showGlobal=$("layerGlobalSignals")?.checked!==false;
+  const showHotspots=Boolean($("layerHotspots")?.checked);
   const rank={critical:0,active:1,high:2,watch:3,low:4};
+  const combined=[];
+  if(showGlobal){
+    for(const ev of selectedGlobeEvents()){
+      combined.push({
+        kind:"globe_event",
+        id:ev.id,
+        severity:ev.severity||"low",
+        tier_label:ev.tier_label||"Other signals",
+        title:ev.title||"Signal",
+        sub:eventSubtitle(ev),
+        ts:sortTimestamp(ev.observed_at),
+        emergent:String(ev.id||"").startsWith("emergent:"),
+        record:ev,
+      });
+    }
+  }
+  if(showHotspots){
+    for(const h of selectedHotspots()){
+      const f=frictionCase(h.id);
+      const review=frictionIsReview(h.id);
+      combined.push({
+        kind:"hotspot",
+        id:h.id,
+        severity:h.severity||"watch",
+        tier_label:h.state||"Watch",
+        title:h.name,
+        sub:review?f.so_what:(h.what_changed||h.description||h.scenario),
+        ts:sortTimestamp(h.baseline_asof),
+        emergent:Boolean(h.new_evidence||review),
+        record:h,
+      });
+    }
+  }
   if(state.watchSort==="newest"||state.watchSort==="oldest"){
-    evs.sort((a,b)=>{
-      const ta=sortTimestamp(a.observed_at);
-      const tb=sortTimestamp(b.observed_at);
-      if(ta===null&&tb===null)return (rank[a.severity]??4)-(rank[b.severity]??4);
-      if(ta===null)return 1;if(tb===null)return -1;
-      return state.watchSort==="newest"?tb-ta:ta-tb;
+    combined.sort((a,b)=>{
+      if(a.ts===null&&b.ts===null)return (rank[a.severity]??4)-(rank[b.severity]??4);
+      if(a.ts===null)return 1;if(b.ts===null)return -1;
+      return state.watchSort==="newest"?b.ts-a.ts:a.ts-b.ts;
     });
   }else{
-    evs.sort((a,b)=>(rank[a.severity]??4)-(rank[b.severity]??4)||(sortTimestamp(b.observed_at)??0)-(sortTimestamp(a.observed_at)??0));
+    combined.sort((a,b)=>(rank[a.severity]??4)-(rank[b.severity]??4)||
+      ((a.emergent?0:1)-(b.emergent?0:1))||
+      ((b.ts??0)-(a.ts??0)));
   }
-  $("watchCount").textContent="("+evs.length+")";
-  $("watchFoot").textContent=evs.length+" plotted signal"+(evs.length===1?"":"s");
+  if($("watchCount"))$("watchCount").textContent="("+combined.length+")";
+  if($("watchFoot")){
+    $("watchFoot").textContent=(!showGlobal&&!showHotspots)
+      ?"No event layers enabled on left"
+      :combined.length+" matching event"+(combined.length===1?"":"s");
+  }
   const aor=activeAor();
   if(aor){
-    const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,evs.length);
+    const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,combined.length);
     if(ban.firstElementChild)list.appendChild(ban.firstElementChild);
     list.querySelector("#clearAtlasAorBtn")?.addEventListener("click",()=>{void window.CAIRN_PROFILE?.setActiveAor?.(null);});
   }
-  if(!evs.length){
+  if(!combined.length){
     const emptyMsg=document.createElement("p");emptyMsg.className="empty";
-    emptyMsg.textContent=aor?"No plotted signals match your active AOR filter.":"No plotted global signals match the active severity filter.";
+    emptyMsg.textContent=(!showGlobal&&!showHotspots)
+      ?"Enable Live global signals or Legacy example theaters on the left to list events."
+      :aor?"No events match the active AOR and left-side filters."
+      :"No events match the active left-side filters and time window.";
     list.appendChild(emptyMsg);
     return;
   }
-  for(const ev of evs.slice(0,120)){
+  for(const item of combined.slice(0,150)){
     const b=document.createElement("button");b.type="button";
-    b.className="watch-card"+(state.selected===ev.id&&state.selectionType==="globe_event"?" selected":"");
-    b.setAttribute("aria-pressed",String(state.selected===ev.id&&state.selectionType==="globe_event"));
-    b.innerHTML='<div class="watch-card-head"><strong>'+safe(ev.title)+'</strong>'+
-      '<span class="severity-tag '+safe(ev.severity||"low")+'">'+safe(ev.tier_label||"Other signals")+'</span></div>'+
-      '<div class="watch-sub">'+safe(eventSubtitle(ev))+'</div>';
+    const isSel=state.selected===item.id&&state.selectionType===item.kind;
+    b.className="watch-card"+(isSel?" selected":"");
+    if(item.kind==="hotspot")b.dataset.caseId=item.id;
+    b.setAttribute("aria-pressed",String(isSel));
+    b.innerHTML='<div class="watch-card-head"><strong>'+safe(item.title)+'</strong>'+
+      '<span class="severity-tag '+safe(item.severity)+'">'+safe(item.tier_label)+'</span></div>'+
+      '<div class="watch-sub">'+safe(item.sub||"")+'</div>';
     b.addEventListener("click",()=>{
-      centerOnPosition(ev.lon,ev.lat);
-      select(ev,"globe_event");
+      if(item.kind==="globe_event"){
+        centerOnPosition(item.record.lon,item.record.lat);
+        select(item.record,"globe_event");
+      }else{
+        select(item.record);
+      }
       updateWatchlist();
     });
     list.appendChild(b);
-  }
-}
-function updateWatchlist(){
-  if(!state.atlas)return;
-  renderQueueBanner();
-  if(state.watchTab==="families"){renderFamiliesList();return;}
-  if(state.watchTab==="globe_events"){renderGlobeEventsList();return;}
-  if(state.watchTab==="queue"){renderQueueList();return;}
-  if(state.watchTab==="pipeline"){renderPipelineList();return;}
-  if(state.watchTab==="behavior"){renderBehaviorList();return;}
-  if(state.watchTab==="evaluation"){renderEvaluationList();return;}
-  const list=$("watchlist");list.classList.remove("behavior-view","evaluation-view");list.replaceChildren();
-  $("watchPanelTitle").firstChild.textContent="Watchlist ";
-  $("watchDetailLink").href="ops/";
-  $("watchDetailLink").textContent="Full analysis →";
-  $("frictionBriefing").hidden=false;
-  const hs=selectedHotspots().filter(h=>state.watchTab==="all"||h.new_evidence||frictionIsReview(h.id));
-  const rank={critical:0,active:1,high:2,watch:3,low:4};
-  if(state.watchSort==="newest"||state.watchSort==="oldest"){
-    hs.sort((a,b)=>{
-      const ta=sortTimestamp(a.baseline_asof);
-      const tb=sortTimestamp(b.baseline_asof);
-      if(ta===null&&tb===null)return 0;
-      if(ta===null)return 1;if(tb===null)return -1;
-      return state.watchSort==="newest"?tb-ta:ta-tb;
-    });
-  }else{
-    hs.sort((a,b)=>Number(b.new_evidence||frictionIsReview(b.id))-Number(a.new_evidence||frictionIsReview(a.id))||(rank[a.severity]??4)-(rank[b.severity]??4)||a.name.localeCompare(b.name));
-  }
-  $("watchCount").textContent="("+hs.length+")";
-  $("watchFoot").textContent=state.atlas.algorithmic_unlocated_count+" GDELT + "+(state.atlas.unlocated_analyst_leads||[]).length+" analyst unlocated leads";
-  const aor=activeAor();
-  if(aor){
-    const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,hs.length);
-    if(ban.firstElementChild)list.appendChild(ban.firstElementChild);
-    list.querySelector("#clearAtlasAorBtn")?.addEventListener("click",()=>{void window.CAIRN_PROFILE?.setActiveAor?.(null);});
-  }
-  if(!hs.length){
-    if(state.watchTab==="new"){
-      const box=document.createElement("div");box.className="behavior-funnel";
-      box.innerHTML='<p class="behavior-empty">No reviewed updates in this snapshot.</p>';
-      const open=document.createElement("button");open.type="button";
-      open.className="outline-btn";open.textContent="Inspect source signals";
-      open.addEventListener("click",()=>{state.watchTab="behavior";updateTabs();});
-      box.appendChild(open);list.appendChild(box);
-    }else list.innerHTML='<p class="empty">No watch areas match these filters.</p>';
-    return;
-  }
-  for(const h of hs){
-    const b=document.createElement("button");b.type="button";
-    b.className="watch-card"+(state.selected===h.id&&state.selectionType==="hotspot"?" selected":"");
-    b.dataset.caseId=h.id;
-    b.setAttribute("aria-pressed",String(state.selected===h.id&&state.selectionType==="hotspot"));
-    const f=frictionCase(h.id);
-    const review=frictionIsReview(h.id);
-    b.innerHTML='<div class="watch-card-head"><strong>'+safe(h.name)+'</strong>'+
-      '<span class="severity-tag '+safe(h.severity)+'">'+safe(h.state)+'</span></div>'+
-      '<p>'+safe(review?f.so_what:(h.what_changed||h.description||h.scenario))+'</p>';
-    b.addEventListener("click",()=>select(h));list.appendChild(b);
   }
 }
 function canvasPick(clientX,clientY){
@@ -2249,14 +1344,10 @@ function bindControls(){
       setDiscoveryDrawer(false);$("discoveryToggle").focus();
     }
   });
-  $("frictionExpand").addEventListener("click",()=>{
-    state.frictionShowAll=!state.frictionShowAll;
-    renderFriction();
-  });
   for(const id of ["layerGlobalSignals","layerHotspots","layerReports","layerCommands","changedOnly"]){
     $(id)?.addEventListener("change",()=>{state.staticValid=false;updateWatchlist();});
   }
-  $("autoRotate").addEventListener("change",()=>{});
+  $("autoRotate")?.addEventListener("change",()=>{});
   document.querySelectorAll("#severityControls [data-severity]").forEach(button=>{
     button.addEventListener("click",()=>{
       state.severity=button.dataset.severity;
@@ -2269,25 +1360,7 @@ function bindControls(){
   bindTimeRange();
   $("stepBack").addEventListener("click",()=>shiftWindow(-1));
   $("stepForward").addEventListener("click",()=>shiftWindow(1));
-  $("tabAll").addEventListener("click",()=>{state.watchTab="all";updateTabs();});
-  $("tabNew").addEventListener("click",()=>{state.watchTab="new";updateTabs();});
-  $("tabFamilies").addEventListener("click",()=>{state.watchTab="families";updateTabs();});
-  $("tabGlobalSignals")?.addEventListener("click",()=>{state.watchTab="globe_events";updateTabs();});
-  $("tabQueue").addEventListener("click",()=>{state.watchTab="queue";updateTabs();});
-  $("tabPipeline").addEventListener("click",()=>{state.watchTab="pipeline";updateTabs();});
-  $("openPipeline").addEventListener("click",()=>{state.watchTab="pipeline";updateTabs();});
-  $("openQueue").addEventListener("click",()=>{state.watchTab="queue";updateTabs();});
-  $("tabBehavior").addEventListener("click",()=>{state.watchTab="behavior";updateTabs();});
-  $("tabEvaluation").addEventListener("click",()=>{state.watchTab="evaluation";updateTabs();});
   $("watchSort")?.addEventListener("change",e=>{state.watchSort=e.target.value||"criticality";updateWatchlist();});
-  $("openEvaluation").addEventListener("click",()=>{
-    state.watchTab="evaluation";updateTabs();
-    if(window.innerWidth<=1050)document.querySelector(".watch-panel").scrollIntoView({block:"nearest",behavior:"smooth"});
-  });
-  $("openBehavior").addEventListener("click",()=>{
-    state.watchTab="behavior";updateTabs();
-    if(window.innerWidth<=1050)document.querySelector(".watch-panel").scrollIntoView({block:"nearest",behavior:"smooth"});
-  });
   const reset=()=>{state.lon=52;state.lat=20;state.zoom=1;resize();};
   $("resetView").addEventListener("click",reset);
   $("northView").addEventListener("click",reset);
@@ -2310,24 +1383,57 @@ function bindControls(){
     }
   });
 }
-function updateTabs(){
-  for(const [id,tab] of [["tabFamilies","families"],["tabGlobalSignals","globe_events"],["tabAll","all"],["tabNew","new"],["tabQueue","queue"],["tabPipeline","pipeline"],["tabBehavior","behavior"],["tabEvaluation","evaluation"]]){
-    const el=$(id);
-    if(!el)continue;
-    const active=state.watchTab===tab;
-    el.classList.toggle("active",active);
-    el.setAttribute("aria-pressed",String(active));
+function humanTag(raw){
+  const key=String(raw||"").trim().toLowerCase().replace(/ /g,"_");
+  const labels={
+    gnss_interference:"Flight tracking",gpsjam:"GPSJam",
+    information_controls:"Internet blocking",ooni:"OONI",
+    internet_reachability:"Network outages",ioda:"IODA",
+    internet_routing:"Network routing",ris_bgp:"RIPE RIS",
+    censorship_index_ooni_derived:"Blocking index",voidly_censorship:"Voidly",
+    currency_stress:"Currency moves",fx_stress:"ECB rates",
+    airspace_restriction:"Airspace notice",live_airspace:"FAA airspace",phantom_airspace:"Airspace crossing",
+    maritime_restriction:"Maritime notice",live_maritime:"Danish NIORD",nga:"NGA notices",amsa:"AMSA notices",
+    protective_notice:"Travel advisory",official:"Official advisory",
+    commercial_media:"Trade press",commercial:"Trade press",
+    market_expectation:"Prediction market",watchlist:"Markets",
+    public_attention:"Public attention",wiki_chokepoint_revs:"Wikipedia edits",wiki_edits:"Wikipedia edits",
+    environmental_context:"Natural hazard",gdacs:"GDACS",usgs:"USGS",eonet:"NASA EONET",nws:"NWS marine",swpc:"Space weather",
+    port_throughput:"Port throughput",sg_mpa:"Singapore MPA",
+    grid_load:"Grid load",ons_br:"Brazil ONS",tw_power:"Taiwan Power",
+    waterway_restriction:"Waterways",usace:"USACE",
+    port_conditions:"Port gauges",coops:"NOAA",
+    border_transport_delay:"Border waits",cbp_wait:"CBP",
+    public_procurement:"Public tenders",uk_tenders:"UK tenders",
+    matched_cohort_sensor:"Baseline telemetry",
+    multi_source_activity:"Multiple indicators",
+  };
+  return labels[key]||String(raw||"Signal").replace(/_/g," ");
+}
+function eventSubtitle(ev){
+  const titleLow=String(ev?.title||"").toLowerCase();
+  const prov=String(ev?.provider||"").trim();
+  const cat=String(ev?.category||"").trim();
+  const provLow=prov.toLowerCase();
+  const hCat=humanTag(cat);
+  const hProv=humanTag(prov);
+  if(provLow==="gpsjam"||cat.toLowerCase().includes("gnss")){
+    return titleLow.includes("gps")?"Flight tracking":"Flight GPS interference";
   }
-  updateWatchlist();
+  const parts=[];
+  if(hCat&&!titleLow.includes(hCat.toLowerCase()))parts.push(hCat);
+  if(hProv&&hProv.toLowerCase()!==hCat.toLowerCase()&&!titleLow.includes(hProv.toLowerCase()))parts.push(hProv);
+  return parts.join(" · ")||hProv||hCat||"Live signal";
 }
 function renderEvidenceIntake(){
   const a=state.atlas;
   const discoveries=$("discoveryLeads");
+  if(!discoveries)return;
   const candidate=[...(a.unlocated_analyst_leads||[]).map(x=>({title:x.title,summary:x.summary,
     source_url:x.source_url,kind:"Analyst intake · unreviewed"})),
     ...(a.discovery_leads||[]).map(x=>({title:x.title,summary:x.summary,
     kind:"GDELT · unlocated media-coded lead"}))];
-  $("discoveryCount").textContent=String(candidate.length);
+  if($("discoveryCount"))$("discoveryCount").textContent=String(candidate.length);
   discoveries.innerHTML=candidate.length?candidate.slice(0,35).map(x=>
     '<div class="intake-discovery"><strong>'+safe(x.title)+'</strong>'+
     '<span class="sub">'+safe(x.kind)+'</span>'+
@@ -2337,10 +1443,6 @@ function renderEvidenceIntake(){
 }
 function updateKpis(){
   const a=state.atlas;
-  const familyCount=Number(a.dynamic_bins?.emerging_count)||0;
-  $("familyTabCount").textContent=familyCount?"("+familyCount+" new)":"";
-  const geCount=Array.isArray(a.globe_events)?a.globe_events.length:0;
-  if($("globalSignalsTabCount"))$("globalSignalsTabCount").textContent=geCount?"("+geCount+")":"";
   $("dataNotice").textContent=a.geographic_notice+" "+a.algorithmic_caveat;
   if(a.dynamic_bins?.registry_status==="available")$("dataNotice").textContent+=" Standing theater pins are historical context; dimming indicates no recent linked source in current coverage, not confirmed calm."
   if(a.algorithmic_unlocated_count) $("dataNotice").textContent+=" ("+a.algorithmic_unlocated_count+" unlocated GDELT leads).";
@@ -2381,7 +1483,6 @@ function renderExecutiveBrief(){
     btn.addEventListener("click",()=>{
       const ev=topEvents[Number(btn.dataset.execIdx)];
       if(!ev)return;
-      state.watchTab="globe_events";updateTabs();
       centerOnPosition(ev.lon,ev.lat);
       select(ev,"globe_event");
       updateWatchlist();
@@ -2415,7 +1516,6 @@ function renderAggregateCoverage(data){
 }
 async function init(){
   bindControls();
-  bindFamilyWorkspace();
   attachCanvas();
   try{
     const [data,geo]=await Promise.all([
@@ -2425,11 +1525,8 @@ async function init(){
     if(!Array.isArray(data.hotspots)||!Array.isArray(data.reports)||!Array.isArray(geo.features))throw Error("Unexpected feed schema");
     state.atlas=data;state.countries=geo;
     renderAggregateCoverage(data);
-    if(Array.isArray(data.dynamic_bins?.families)&&data.dynamic_bins.families.length){state.watchTab="families";}
-    else if(Array.isArray(data.globe_events)&&data.globe_events.length){state.watchTab="globe_events";}
     state.friction=validFriction(data.friction_briefs)?data.friction_briefs:null;
     state.behavior=validBehavior(data.behavioral_discovery)?data.behavioral_discovery:null;
-    updateBehaviorTabCount();
     void refreshBehavior();
     setInterval(refreshBehavior,300000);
     renderFriction();
@@ -2437,15 +1534,15 @@ async function init(){
     setInterval(refreshFriction,300000);
     window.AtlasLayers.init(data.layer_feed,()=>{state.staticValid=false;},focusRestriction);
     updateKpis();updateDates();resize();
-    if(location.hash==="#tabFamilies")state.watchTab="families";
-    window.addEventListener("hashchange",()=>{if(location.hash==="#tabFamilies"){state.watchTab="families";updateTabs();}});
-    updateTabs(); // Keep ARIA state synchronized with the evidence-first default.
+    updateWatchlist();
     const prior=rememberedCase();
     if(prior){
       const match=data.hotspots.find(h=>h.id===prior);
       if(match){
         state.priorCaseNotice="";
-        state.watchTab="all";updateTabs();select(match);
+        if($("layerHotspots"))$("layerHotspots").checked=true;
+        state.staticValid=false;
+        select(match);
       }else{
         state.priorCaseNotice=" · Prior case selection has no matching published Atlas entry.";
         $("dataNotice").textContent+=state.priorCaseNotice;

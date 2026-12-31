@@ -5,6 +5,7 @@ const assert=require("node:assert/strict");
 const pages=[
   {url:"/", key:"atlas"},
   {url:"/hypotheses.html", key:"hypotheses"},
+  {url:"/families.html", key:"families"},
   {url:"/sources.html", key:"sources"},
   {url:"/coverage.html", key:"coverage"}
 ];
@@ -28,8 +29,8 @@ const origin="http://127.0.0.1:8765";
         const domReadyMs=Math.round(performance.now()-started);
         // Time basic rendered-content availability, not the quality of any
         // assessment or a human's ability to interpret it. Local fixture only.
-        const readySelector={atlas:"#watchlist button",hypotheses:".case-tile",
-          sources:"#sourceRows tr[data-source-mode]",coverage:".source-card"}[target.key];
+        const readySelector={atlas:"#watchlist button, #watchlist .empty",hypotheses:".case-tile",
+          families:"#familyWorkspaceList",sources:"#sourceRows tr[data-source-mode]",coverage:".source-card"}[target.key];
         await page.locator(readySelector).first().waitFor({state:"attached",timeout:15000});
         const contentReadyMs=Math.round(performance.now()-started);
         console.log("CAIRN offline UX timing "+JSON.stringify({

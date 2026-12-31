@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1420">
+  <title>CAIRN | Indicator families</title>
+  <link rel="stylesheet" href="dashboard/hypotheses.css">
+  <link rel="stylesheet" href="dashboard/families.css">
+  <link rel="stylesheet" href="dashboard/cairn-nav.css">
+  <link rel="stylesheet" href="dashboard/cairn_profile.css">
+  <script defer src="dashboard/cairn-nav.js"></script>
+  <script defer src="dashboard/cairn_telemetry.js"></script>
+  <script defer src="dashboard/cairn_profile.js"></script>
+</head>
+<body>
+<a class="cairn-skip-link" href="#cairn-main">Skip to main content</a>
+<header class="topbar cairn-topbar">
+  <a class="brand cairn-brand" href="./" aria-label="CAIRN Atlas home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 30" width="26" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 25.4c0-2.1 4.2-3.4 11.5-3.4s11.5 1.3 11.5 3.4c0 1.9-3.9 2.9-11.5 2.9S2.5 27.3 2.5 25.4Z" fill="#7fb5d9"/><path d="M5.2 19.1c.1-1.9 3.6-2.9 8.9-2.8 5.2.1 8.7 1.1 8.6 3-.1 1.7-3.6 2.3-8.8 2.2-5.3-.1-8.8-.8-8.7-2.4Z" fill="#b4d6ec"/><path d="M7.9 13c0-1.7 2.6-2.7 6.1-2.7 3.5 0 6.1 1 6.1 2.7 0 1.5-2.5 2.5-6.1 2.5S7.9 14.5 7.9 13Z" fill="#8dc4e6"/><path d="M10.7 6.9c0-1.9 1.4-3.2 3.3-3.2 1.9 0 3.3 1.3 3.3 3.2 0 1.6-1.4 2.6-3.3 2.6-1.9 0-3.3-1-3.3-2.6Z" fill="#e5f3fc"/></svg></span><span>CAIRN</span></a>
+  <div class="header-title cairn-header-title"><strong>Corroborated Alternative Indicators for Risk Navigation</strong></div>
+  <nav class="cairn-nav" aria-label="Primary navigation">
+    <a href="./" data-nav="atlas">Atlas</a>
+    <details class="cairn-nav-group" data-nav-group="analysis" data-active="true">
+      <summary>Analysis ▾</summary>
+      <div class="cairn-dropdown">
+        <a href="hypotheses.html" class="hypothesis-link" data-nav="hypotheses">Hypotheses</a>
+        <a href="families.html" data-nav="families" aria-current="page">Indicator families</a>
+      </div>
+    </details>
+    <details class="cairn-nav-group" data-nav-group="health">
+      <summary>Data health ▾</summary>
+      <div class="cairn-dropdown">
+        <a href="sources.html" class="source-health-link" data-nav="sources">Sources &amp; status</a>
+        <a href="coverage.html" class="coverage-link" data-nav="coverage">Coverage &amp; gaps</a>
+      </div>
+    </details>
+    <details class="cairn-nav-group" data-nav-group="briefings">
+      <summary>Log-In ▾</summary>
+      <div class="cairn-dropdown">
+        <a href="rollup.html">Weekly Roll-Up</a>
+        <button type="button" class="cairn-nav-action" data-cairn-open="rollup">Email Digest</button>
+        <button type="button" class="cairn-nav-action" data-cairn-open="profile">Alert Profile</button>
+        <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main id="cairn-main" tabindex="-1" class="shell">
+  <div class="hero">
+    <div>
+      <h1>Indicator families</h1>
+      <div id="aggregateCoverageReceipt" class="aggregate-coverage-receipt" role="status">
+        <span>Baselines: checking…</span>
+        <a href="coverage.html">Coverage &amp; gaps →</a>
+        <small id="aggregateChangeSummary"></small>
+      </div>
+    </div>
+    <div id="familyWorkspaceCount" class="summary" aria-live="polite">Loading indicator families…</div>
+  </div>
+  <div class="layout families-layout" id="familyWorkspace">
+    <aside class="case-list-pane" aria-label="Indicator family filters">
+      <div class="case-toolbar">
+        <label for="familyWorkspaceSearch">Find</label>
+        <input id="familyWorkspaceSearch" type="search" placeholder="Country, topic, or source" autocomplete="off">
+        <label for="familyWorkspaceState">Activity</label>
+        <select id="familyWorkspaceState">
+          <option value="all">All states</option>
+          <option value="emerging">Active</option>
+          <option value="monitoring">Monitoring</option>
+          <option value="quiet">Quiet</option>
+          <option value="unavailable">No baseline</option>
+        </select>
+        <label for="familyWorkspaceSource">Source class</label>
+        <select id="familyWorkspaceSource">
+          <option value="all">All sources</option>
+        </select>
+        <label for="familyWorkspaceSort">Order</label>
+        <select id="familyWorkspaceSort">
+          <option value="priority">Priority &amp; deviation</option>
+          <option value="newest">Most recent</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+      <div id="familyWorkspaceList" class="family-workspace-list" aria-live="polite">
+        <p class="muted" style="padding:14px">Loading indicator families…</p>
+      </div>
+    </aside>
+    <article id="familyWorkspaceDetail" class="case-detail family-workspace-detail" aria-label="Selected family analysis" aria-live="polite">
+      Select an indicator family to inspect its measurements and underlying sources.
+    </article>
+  </div>
+  <p class="families-foot muted">Evidence may be uncorroborated or unlocated. Missing collector coverage is not a normal measurement. Original links and first-capture dates remain visible.</p>
+</main>
+<script defer src="dashboard/families.js"></script>
+</body>
+</html>

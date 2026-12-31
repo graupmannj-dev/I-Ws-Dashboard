@@ -161,11 +161,9 @@ const assert = require("node:assert/strict");
       await route.fulfill({ response, json: data });
     });
     await atlasPage.route("**/aiba-feed-data/**", (route) => route.fulfill({ status: 503, body: "offline test" }));
-    await atlasPage.goto("http://127.0.0.1:8765/", { waitUntil: "domcontentloaded", timeout: 30000 });
-    const tabFamilies = await atlasPage.$("#tabFamilies");
-    if (tabFamilies) await tabFamilies.click();
-    await atlasPage.waitForSelector(".family-card", { timeout: 15000 });
-    await atlasPage.locator(".family-card", { hasText: "Synthetic maritime shipping divergence" }).first().click();
+    await atlasPage.goto("http://127.0.0.1:8765/families.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await atlasPage.waitForSelector(".family-workspace-row", { timeout: 15000 });
+    await atlasPage.locator(".family-workspace-row", { hasText: "Synthetic maritime shipping divergence" }).first().click();
     await atlasPage.waitForSelector(".attr-drill");
     await atlasPage.waitForSelector(".atlas-trend-svg");
 

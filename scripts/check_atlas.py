@@ -15,12 +15,12 @@ assert "id=\"globe\"" in html and 'id="timeStart"' in html and 'id="timeEnd"' in
 assert 'id="timeSelection"' in html and 'id="discoveryDrawer"' in html
 assert 'id="discoveryToggle"' in html and 'id="zoomLevel"' in html
 assert 'id="layerCommands"' in html and 'id="severityControls"' in html
+assert 'id="layerGlobalSignals"' in html and 'id="layerHotspots"' in html
 assert 'id="layerReports"' in html
-assert 'id="frictionBriefing"' in html and 'id="frictionSummary"' in html
-assert 'id="frictionExpand"' in html
-assert 'id="tabBehavior"' in html and 'id="openBehavior"' in html
-assert 'id="tabEvaluation"' in html and 'id="openEvaluation"' in html
+assert 'id="watchlist"' in html and 'id="watchSort"' in html
 assert 'id="watchDetailLink"' in html
+assert (site/"families.html").exists(), "Standalone Indicator families page missing"
+assert (site/"dashboard"/"families.js").exists(), "Standalone Indicator families script missing"
 assert "warning_evaluation" in atlas, "No embedded warning review status"
 evaluation=atlas["warning_evaluation"]
 assert evaluation["schema"]=="aiba.atlas-public-evaluation-readiness.v1"
