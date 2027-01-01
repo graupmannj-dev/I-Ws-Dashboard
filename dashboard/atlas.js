@@ -1039,6 +1039,30 @@ function openReportRelationship(group){
     'Standing watch severity and issued warning counts are unchanged.</p>';
   panel.querySelector(".detail-close").addEventListener("click",()=>{panel.hidden=true;});
 }
+function restrictionAnchor(row){
+  if(Number.isFinite(row?.lon)&&Number.isFinite(row?.lat))return [row.lon,row.lat];
+  const g=row?.geometry;
+  if(!g)return null;
+  if(g.type==="Circle"&&Array.isArray(g.center))return g.center;
+  const pts=[];
+  (function walk(p){
+    if(!Array.isArray(p))return;
+    if(p.length===2&&typeof p[0]==="number"&&typeof p[1]==="number")pts.push(p);
+    else for(const c of p)walk(c);
+  })(g.coordinates);
+  return pts.length?geographicCenter(pts):null;
+}
+function layerSeverity(key,row){
+  if(key==="airspace")return {severity:"high",tier:"Airspace"};
+  if(key==="maritime")return {severity:"high",tier:"Maritime"};
+  if(key==="embassies")return {severity:"active",tier:"Embassy"};
+  if(key==="advisories"){
+    const lvl=Number(row?.level)||1;
+    const sev=lvl===4?"critical":lvl===3?"high":lvl===2?"watch":"low";
+    return {severity:sev,tier:"Level "+lvl};
+  }
+  return {severity:"low",tier:"Notice"};
+}
 function updateWatchlist(){
   if(!state.atlas)return;
   const list=$("watchlist");
@@ -1047,7 +1071,9 @@ function updateWatchlist(){
   const titleEl=$("watchPanelTitle");
   if(titleEl?.firstChild)titleEl.firstChild.textContent="Events ";
   const showGlobal=$("layerGlobalSignals")?.checked!==false;
-  const rank={critical:0,active:1,high:2,watch:3,low:4};
+  const showReports=Boolean($("layerReports")?.checked);
+  const aor=activeAor();
+  const rank={critical:0,active:1,high:2,watch:3,low:4,report:5};
   const combined=[];
   if(showGlobal){
     for(const ev of selectedGlobeEvents()){
@@ -1064,39 +1090,88 @@ function updateWatchlist(){
       });
     }
   }
+  if(showReports){
+    for(const r of currentReports()){
+      if(state.severity!=="all")continue;
+      combined.push({
+        kind:"report",
+        id:r.id,
+        severity:"report",
+        tier_label:"Report",
+        title:r.title||"Report",
+        sub:[r.source||r.category,r.date].filter(Boolean).join(" · "),
+        ts:sortTimestamp(r.date),
+        emergent:false,
+        record:r,
+      });
+    }
+  }
+  const layerSummary=window.AtlasLayers?.statusSummary?.()||{layers:[]};
+  const activeLayerItems=window.AtlasLayers?.activeItems?.()||[];
+  const recentCut=Date.now()-48*3600*1000;
+  for(const entry of activeLayerItems){
+    const row=entry.row;
+    const {severity,tier}=layerSeverity(entry.key,row);
+    if(state.severity!=="all"&&severity!==state.severity)continue;
+    const anchor=restrictionAnchor(row);
+    if(!aorAllows(aor,{
+      text:[row.title,row.country,row.source,row.detail].join(" "),
+      lon:anchor?.[0],lat:anchor?.[1],severity,mode:entry.key
+    }))continue;
+    const ts=sortTimestamp(row.valid_from||row.observed_at||row.date||entry.checked_at);
+    if($("changedOnly")?.checked&&entry.key!=="advisories"&&ts!==null&&ts<recentCut)continue;
+    combined.push({
+      kind:"layer_item",
+      layerKey:entry.key,
+      id:entry.key+":"+(row.id||row.country||row.title),
+      severity,
+      tier_label:tier,
+      title:row.title||row.country||entry.layerTitle,
+      sub:[row.source,(row.valid_from||row.observed_at||row.date||"").slice(0,10)].filter(Boolean).join(" · "),
+      ts,
+      emergent:entry.key==="airspace"||entry.key==="maritime"||entry.key==="embassies",
+      record:row,
+    });
+  }
   if(state.watchSort==="newest"||state.watchSort==="oldest"){
     combined.sort((a,b)=>{
-      if(a.ts===null&&b.ts===null)return (rank[a.severity]??4)-(rank[b.severity]??4);
+      if(a.ts===null&&b.ts===null)return (rank[a.severity]??5)-(rank[b.severity]??5);
       if(a.ts===null)return 1;if(b.ts===null)return -1;
       return state.watchSort==="newest"?b.ts-a.ts:a.ts-b.ts;
     });
   }else{
-    combined.sort((a,b)=>(rank[a.severity]??4)-(rank[b.severity]??4)||
+    combined.sort((a,b)=>(rank[a.severity]??5)-(rank[b.severity]??5)||
       ((a.emergent?0:1)-(b.emergent?0:1))||
       ((b.ts??0)-(a.ts??0)));
   }
   if($("watchCount"))$("watchCount").textContent="("+combined.length+")";
+  const hasAnyLayer=showGlobal||showReports||layerSummary.layers.length>0;
   if($("watchFoot")){
-    $("watchFoot").textContent=(!showGlobal)
-      ?"Live global signals layer disabled on left"
-      :combined.length+" matching event"+(combined.length===1?"":"s");
+    $("watchFoot").textContent=(!hasAnyLayer)
+      ?"No event layers enabled on left"
+      :combined.length+" matching item"+(combined.length===1?"":"s");
   }
-  const aor=activeAor();
   if(aor){
     const ban=document.createElement("div");ban.innerHTML=aorBannerHtml(aor,combined.length);
     if(ban.firstElementChild)list.appendChild(ban.firstElementChild);
     list.querySelector("#clearAtlasAorBtn")?.addEventListener("click",()=>{void window.CAIRN_PROFILE?.setActiveAor?.(null);});
   }
+  const unavailableLayers=(layerSummary.layers||[]).filter(l=>l.failed||l.status==="unavailable"||String(l.status).startsWith("Stale"));
+  if(unavailableLayers.length){
+    const note=document.createElement("div");note.className="layer-notice-banner";
+    note.textContent=unavailableLayers.map(l=>l.title+": "+l.status).join(" · ");
+    list.appendChild(note);
+  }
   if(!combined.length){
     const emptyMsg=document.createElement("p");emptyMsg.className="empty";
-    emptyMsg.textContent=(!showGlobal)
-      ?"Enable Live global signals on the left to list events."
-      :aor?"No events match the active AOR and left-side filters."
-      :"No events match the active left-side filters and time window.";
+    emptyMsg.textContent=(!hasAnyLayer)
+      ?"Enable a layer on the left to list events."
+      :aor?"No items match the active AOR and left-side filters."
+      :"No items match the active left-side filters and time window.";
     list.appendChild(emptyMsg);
     return;
   }
-  for(const item of combined.slice(0,150)){
+  for(const item of combined.slice(0,250)){
     const b=document.createElement("button");b.type="button";
     const isSel=state.selected===item.id&&state.selectionType===item.kind;
     b.className="watch-card"+(isSel?" selected":"");
@@ -1109,6 +1184,13 @@ function updateWatchlist(){
       if(item.kind==="globe_event"){
         centerOnPosition(item.record.lon,item.record.lat);
         select(item.record,"globe_event");
+      }else if(item.kind==="report"){
+        centerOnPosition(item.record.lon,item.record.lat);
+        select(item.record,"report");
+      }else if(item.kind==="layer_item"){
+        focusRestriction(item.record);
+        window.AtlasLayers.show(item.record,item.layerKey);
+        state.selected=item.id;state.selectionType="layer_item";
       }else{
         select(item.record);
       }
@@ -1416,7 +1498,7 @@ async function init(){
     renderFriction();
     void refreshFriction();
     setInterval(refreshFriction,300000);
-    window.AtlasLayers.init(data.layer_feed,()=>{state.staticValid=false;},focusRestriction);
+    window.AtlasLayers.init(data.layer_feed,()=>{state.staticValid=false;updateWatchlist();},focusRestriction);
     updateKpis();updateDates();resize();
     updateWatchlist();
     const prior=rememberedCase();

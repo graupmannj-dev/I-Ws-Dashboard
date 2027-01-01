@@ -55,6 +55,12 @@ const assert = require("node:assert/strict");
     const res=await route.fetch();
     const json=await res.json();
     if(!Array.isArray(json.globe_events)||!json.globe_events.length)json.globe_events=sampleSignals;
+    const todayIso=sampleNow.slice(0,10);
+    json.reports=[...(Array.isArray(json.reports)?json.reports:[]),
+      {id:'rep:test:1',hotspot_id:'taiwan',lon:121.5,lat:24.0,date:todayIso,
+       category:'Official',title:'Synthetic dated report 1',assessment:'Reported',
+       detail:'Test report.',source:'Synthetic source',url:'https://example.org/rep1',
+       location_precision:'Test anchor'}];
     await route.fulfill({json});
   });
   page.on("pageerror",err=>errors.push(err.message));
@@ -67,13 +73,19 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator(".panel-more-tabs").count(),0,"Right panel has no extra tabs");
   assert.equal(await page.locator("#frictionBriefing").count(),0,"Right panel shows only filtered events");
   assert.equal(await page.locator("#executiveBrief, #layerHotspots, #layerCommands").count(),0,"Removed top brief bar, legacy example theaters, and combatant commands");
-  await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length===10,{timeout:15000});
-  await page.locator("#watchSort").selectOption("newest");
-  await page.locator("#watchSort").selectOption("criticality");
+  await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length>=11,{timeout:15000});
+  const withReports=await page.locator(".watch-card").count();
+  await page.locator("#layerReports").uncheck();
+  assert.equal(await page.locator(".watch-card").count(),10,"Unchecking reporting points removes report cards from right panel");
   await page.locator("#layerGlobalSignals").uncheck();
   assert.equal(await page.locator(".watch-card").count(),0,"Unchecking layer clears its events from right panel");
+  await page.locator("#layerReports").check();
+  assert.equal(await page.locator(".watch-card").count(),withReports-10,"Checking reporting points adds report items to right panel");
+  await page.locator("#layerReports").uncheck();
   await page.locator("#layerGlobalSignals").check();
   assert.equal(await page.locator(".watch-card").count(),10);
+  await page.locator("#watchSort").selectOption("newest");
+  await page.locator("#watchSort").selectOption("criticality");
   const pixels=await page.locator("#globe").evaluate(canvas=>{
     const context=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
     const samples=[[w/2,h/2],[w/2+40,h/2],[w/2-60,h/2],[w/2,h/2-45]];
@@ -223,19 +235,20 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator('#layer-aircraft, #layer-ships').count(),0);
   assert.equal(await page.locator('#measuredLayerControls input').count(),4);
   for(const key of ['advisories','airspace','maritime','embassies'])await page.locator('#layer-'+key).check();
-  const statuses=await page.locator('#layerStatus').innerText();
-  assert(!statuses.includes('Fresh aircraft')&&!statuses.includes('AIS vessels'));
-  assert(!statuses.includes('Stale aircraft'));
-  assert.match(statuses,/Active closure/);
-  assert.match(statuses,/Source-defined circle closure/);
-  await page.getByRole("button",{name:"Source-defined circle closure",exact:true}).click();
+  assert.equal(await page.locator('#layerStatus .feed-notice').count(),0,'Restrictions must appear in right toolbar instead of left sidebar box');
+  const watchText=await page.locator('#watchlist').innerText();
+  assert(!watchText.includes('Fresh aircraft')&&!watchText.includes('AIS vessels'));
+  assert(!watchText.includes('Stale aircraft'));
+  assert.match(watchText,/Active closure/);
+  assert.match(watchText,/Source-defined circle closure/);
+  await page.locator('#watchlist .watch-card').filter({hasText:'Source-defined circle closure'}).click();
   await page.locator("#selectedDetail .focus-restriction").click();
   const fitted=parseFloat(await page.locator("#zoomLevel").innerText());
   assert(fitted>5.5&&fitted<=40,"Focusing an official 250 km radius must zoom to legible area");
   assert(await page.locator("#selectedDetail").isHidden());
   await page.locator("#northView").click();
-  assert.match(statuses,/Source-defined box closure/);
-  assert(!statuses.includes("Invalid geometry"));
+  assert.match(watchText,/Source-defined box closure/);
+  assert(!watchText.includes("Invalid geometry"));
   const areaTest=await page.evaluate(()=>{
     const layers=window.AtlasLayers;
     const circle=layers.drawableGeometry({type:"Circle",center:[52,20],radius_km:250});
@@ -254,18 +267,19 @@ const assert = require("node:assert/strict");
   const rect=await page.locator("#globe").boundingBox();
   await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
   assert.match(await page.locator("#selectedDetail").innerText(),/Airspace restrictions|closure/i);
-  await page.getByRole("button",{name:"Small FAA TFR perimeter",exact:true}).click();
+  await page.locator('#watchlist .watch-card').filter({hasText:'Small FAA TFR perimeter'}).click();
   await page.locator("#selectedDetail .focus-restriction").click();
   await page.waitForTimeout(150);
   await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
   assert.match(await page.locator("#selectedDetail").innerText(),/Small FAA TFR perimeter/i);
-  assert(!statuses.includes('Expired closure')&&!statuses.includes('Scheduled closure'));
-  assert.match(statuses,/partial/);
-  assert.equal(await page.locator('#layerStatus img').count(),0,'Feed titles must remain escaped');
+  assert(!watchText.includes('Expired closure')&&!watchText.includes('Scheduled closure'));
+  const summary=await page.evaluate(()=>window.AtlasLayers.statusSummary());
+  assert(summary.layers.some(l=>l.key==='airspace'&&l.status==='partial'));
+  assert.equal(await page.locator('#watchlist img').count(),0,'Feed titles must remain escaped');
   assert.equal(await page.evaluate(()=>window.AtlasLayers.countryFill('Iran')),'#ef879b99');
   await page.locator('#layer-embassies').uncheck();
   assert.equal(await page.evaluate(()=>window.AtlasLayers.countryFill('Iran')),'#f0657099');
-  await page.getByRole('button',{name:'Iran advisory',exact:true}).click();
+  await page.locator('#watchlist .watch-card').filter({hasText:'Iran advisory'}).click();
   assert.match(await page.locator('#selectedDetail').innerText(),/State Department Level 4/);
   // Simulate a new source-dated snapshot from GitHub between Pages builds.
   const update={version:1,kind:"aiba_restriction_snapshot",
@@ -281,7 +295,7 @@ const assert = require("node:assert/strict");
   await page.route('**/aiba-feed-data/observations/latest/live_layers.json',
     route=>route.fulfill({json:update}));
   await page.evaluate(()=>window.AtlasLayers.refresh());
-  const stateText=await page.locator("#layerStatus").innerText();
+  const stateText=await page.locator("#watchlist").innerText();
   assert.match(stateText,/A NEW official sourced boundary/);
   assert(!stateText.includes("Source-defined circle closure"),
     "A newer source snapshot should replace the older static layer");
@@ -294,7 +308,7 @@ const assert = require("node:assert/strict");
   await page.route('**/layers.json',route=>route.fulfill({status:503,body:'Unavailable'}));
   await page.reload({waitUntil:'networkidle'});
   await page.locator('#layer-airspace').check();
-  assert.match(await page.locator('#layerStatus').innerText(),/Feed unavailable/);
+  assert.match(await page.locator('#watchlist').innerText(),/Feed unavailable/);
   // The deliberate network failure is expected; JS runtime errors still fail.
   const unexpected=errors.filter(e=>!e.includes('503'));
   assert.equal(unexpected.length,0,"Console or page errors: "+unexpected.join(" | "));

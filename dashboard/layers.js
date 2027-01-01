@@ -175,13 +175,42 @@ window.AtlasLayers = (() => {
     const locate=panel.querySelector('.focus-restriction');
     if(locate)locate.onclick=()=>{focus(row);panel.hidden=true;};
   }
+  function activeItems() {
+    const items=[];
+    for(const [key,[title,color]] of Object.entries(definitions)) {
+      if(hiddenLayers.has(key)||!enabled(key))continue;
+      const layer=payload.layers[key];
+      const rows=records(key);
+      for(const row of rows) {
+        items.push({key,layerTitle:title,color,row,status:layer?.status||'not_configured',
+          checked_at:layer?.checked_at||null,message:layer?.message||''});
+      }
+    }
+    return items;
+  }
+  function statusSummary() {
+    const list=[];
+    for(const [key,[title,color]] of Object.entries(definitions)) {
+      if(hiddenLayers.has(key)||!enabled(key))continue;
+      const layer=payload.layers[key];
+      const fresh=layer&&recent(layer.checked_at,key==='aircraft'||key==='ships'?600:172800);
+      const status=failed?'Feed unavailable':!layer?'Not connected':!fresh&&layer.checked_at?'Stale — measurements hidden':String(layer.status).replaceAll('_',' ');
+      list.push({key,title,color,failed,status,checked_at:layer?.checked_at||null,
+        message:layer?.message||'Source not connected',count:records(key).length});
+    }
+    return {failed,sourceStatus,layers:list};
+  }
   function renderStatus() {
     const freshness=$('restrictionLiveStatus');
     if(freshness)freshness.textContent=sourceStatus;
-    const container=$('layerStatus');container.replaceChildren();
+    const container=$('layerStatus');if(!container)return;
+    container.replaceChildren();
     updateAircraftFilterControls();
     for(const [key,[title,color]] of Object.entries(definitions)) {
       if(!enabled(key))continue;
+      // Show only opt-in streaming aircraft/ship diagnostics under left controls;
+      // airspace, maritime, advisory and embassy notices appear in the right bar.
+      if(key!=='aircraft'&&key!=='ships')continue;
       const layer=payload.layers[key], allRows=records(key);
       const selection=key==='aircraft'?aircraftFilterSnapshot(allRows):null;
       const rows=selection?selection.displayed:allRows;
@@ -189,25 +218,14 @@ window.AtlasLayers = (() => {
       const fresh=layer&&recent(layer.checked_at,key==='aircraft'||key==='ships'?600:172800);
       const status=failed?'Feed unavailable':!layer?'Not connected':!fresh&&layer.checked_at?'Stale — measurements hidden':String(layer.status).replaceAll('_',' ');
       const heading=document.createElement('strong');heading.style.color=color;
-      const shapes=rows.filter(r=>r.geometry&&validGeometry(r.geometry)).length;
-      const pointOnly=rows.filter(r=>!r.geometry&&validPoint(r)).length;
       heading.textContent=key==='aircraft'?
         title+' · '+rows.length+' plotted / '+selection.matching+' matching / '+selection.total+' valid':
-        title+' · '+rows.length+' active · '+shapes+' shapes · '+pointOnly+' points';
+        title+' · '+rows.length+' active';
       block.append(heading);
       const text=document.createElement('p');text.textContent=status+(layer?.checked_at?' · checked '+new Date(layer.checked_at).toLocaleString():'')+'. '+(layer?.message||'Source not connected');block.append(text);
-      if(key==='embassies'){const p=document.createElement('p');p.textContent='Pink countries have departure/operations notices. Automated notices require source review; they do not establish a full evacuation.';block.append(p);}
-      if(key==='advisories') {const legend=document.createElement('p');legend.textContent='1 Normal precautions · 2 Increased caution · 3 Reconsider travel · 4 Do not travel. Uncolored = no matched current record.';block.append(legend);}
       for(const row of rows.slice(0,key==='aircraft'?12:200)) {
         const button=document.createElement('button');button.type='button';button.className='feed-notice';
         button.textContent=row.title||row.id;button.onclick=()=>show(row,key);block.append(button);
-      }
-      if(rows.length>(key==='aircraft'?12:200)){
-        const p=document.createElement('p');
-        p.textContent=key==='aircraft'?
-          'Showing 12 aircraft in the sidebar. Use affiliation, category and marker cap filters to control the globe.':
-          'First 200 listed; all valid records remain on the globe.';
-        block.append(p);
       }
       if(key==='aircraft' && isAdsbAircraft()){
         const p=document.createElement('p');
@@ -351,5 +369,5 @@ window.AtlasLayers = (() => {
     setInterval(()=>{renderStatus();invalidate();},60000);
   }
   return {init,draw,countryFill,show,validGeometry,drawableGeometry,refresh,
-          aircraftFilterSnapshot};
+          aircraftFilterSnapshot,activeItems,statusSummary};
 })();
