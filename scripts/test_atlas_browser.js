@@ -220,6 +220,7 @@ const assert = require("node:assert/strict");
   // Deterministic feed QA: traffic stays hidden even when the feed contains tracks.
   const now=new Date().toISOString(), future=new Date(Date.now()+3600000).toISOString();
   const past=new Date(Date.now()-3600000).toISOString();
+  const oldTenDays=new Date(Date.now()-10*86400000).toISOString();
   const fixture={version:1,layers:{
     aircraft:{status:'snapshot',checked_at:now,records:[
       {id:'fresh',title:'Fresh aircraft',lon:52,lat:20,observed_at:now,heading:90},
@@ -240,6 +241,9 @@ const assert = require("node:assert/strict");
       {id:'small-tfr',title:'Small FAA TFR perimeter',source:'Synthetic FAA source',
         url:'https://example.org/small-tfr',valid_from:past,valid_until:future,
         geometry:{type:'Polygon',coordinates:[[[-97.5,31.4],[-97.45,31.4],[-97.45,31.45],[-97.5,31.45],[-97.5,31.4]]]}},
+      {id:'older-ongoing',title:'Older ongoing closure',source:'Synthetic FAA source',
+        url:'https://example.org/older',valid_from:oldTenDays,valid_until:future,
+        geometry:{type:'Circle',center:[40,30],radius_km:80}},
       {id:'bad-circle',title:'Invalid geometry',valid_from:past,valid_until:future,
         geometry:{type:'Circle',center:[180,90],radius_km:-12}},
       {id:'unsafe',title:'<img src=x onerror=alert(1)>',valid_from:past,valid_until:future},
@@ -259,6 +263,16 @@ const assert = require("node:assert/strict");
   assert(!watchText.includes('Stale aircraft'));
   assert.match(watchText,/Active closure/);
   assert.match(watchText,/Source-defined circle closure/);
+  assert.equal(await page.locator('#watchlist .watch-card.ongoing-dim').filter({hasText:'Older ongoing closure'}).count(),1,'Older still-active closure must render muted');
+  assert.equal(await page.locator('#watchlist .watch-card:not(.ongoing-dim)').filter({hasText:'Active closure'}).count(),1,'New closure must stand out brightly');
+  await page.locator('#timeWindows [data-days="1"]').click();
+  await page.locator('#stepBack').click();
+  await page.locator('#stepBack').click();
+  assert.equal(await page.locator('#watchlist .watch-card').filter({hasText:'Active closure'}).count(),0,'Future closure relative to scrubbed window must stay hidden');
+  assert.equal(await page.locator('#watchlist .watch-card.ongoing-dim').filter({hasText:'Older ongoing closure'}).count(),1,'Older active closure remains visible while dimmed');
+  await page.locator('#stepForward').click();
+  await page.locator('#stepForward').click();
+  await page.locator('#timeWindows [data-days="7"]').click();
   await page.locator('#watchlist .watch-card').filter({hasText:'Source-defined circle closure'}).click();
   await page.locator("#selectedDetail .focus-restriction").click();
   const fitted=parseFloat(await page.locator("#zoomLevel").innerText());

@@ -16,7 +16,8 @@ window.AtlasLayers = (() => {
   let payload = {layers:{}}, invalidate = () => {}, focus = () => {}, 
       endpoint = 'layers.json', liveEndpoint = null, failed = false,
       fallbackPayload=null, streamPayload=null, lastFallbackFetch=0,
-      sourceStatus="Waiting for restriction observations";
+      sourceStatus="Waiting for restriction observations",
+      timeRange=null;
   const histories = new Map();
   const shapeCache = new WeakMap();
   const $ = id => document.getElementById(id);
@@ -89,12 +90,38 @@ window.AtlasLayers = (() => {
     shapeCache.set(source,converted);
     return converted;
   }
+  function setTimeWindow(win) {
+    if(!win || !Number.isFinite(win.startDay) || !Number.isFinite(win.endDay)) {
+      timeRange=null; return;
+    }
+    timeRange={
+      startDay:win.startDay,
+      endDay:win.endDay,
+      maxDay:Number.isFinite(win.maxDay)?win.maxDay:win.endDay,
+    };
+  }
+  function restrictionTemporal(key, row) {
+    if(!row || typeof row!=='object' || !validGeometry(row.geometry))return 'hidden';
+    if (key==='aircraft' || key==='ships') return (recent(row.observed_at, 600) && validPoint(row)) ? 'new' : 'hidden';
+    if (key==='advisories') return ([1,2,3,4].includes(row.level) && typeof row.country==='string') ? 'new' : 'hidden';
+    if(key==='embassies' && row.notice_only)return 'new';
+    const fromMs=Date.parse(row.valid_from);
+    const untilMs=Date.parse(row.valid_until);
+    if(!Number.isFinite(fromMs))return 'hidden';
+    if(!Number.isFinite(untilMs) && row.in_force!==true)return 'hidden';
+    if(!timeRange || !['airspace','maritime'].includes(key)) {
+      return (fromMs<=Date.now() && (untilMs>Date.now() || (!row.valid_until && row.in_force===true))) ? 'new' : 'hidden';
+    }
+    const startMs=timeRange.startDay*86400000;
+    const rawEndMs=(timeRange.endDay+1)*86400000-1;
+    const isLiveEnd=timeRange.endDay>=timeRange.maxDay;
+    const effectiveEndMs=isLiveEnd?Math.min(rawEndMs,Date.now()):rawEndMs;
+    if(fromMs>effectiveEndMs)return 'hidden';
+    if(Number.isFinite(untilMs) && (isLiveEnd ? untilMs<=Date.now() : untilMs<startMs))return 'hidden';
+    return fromMs>=startMs ? 'new' : 'ongoing';
+  }
   function active(key, row) {
-    if(!row || typeof row!=='object' || !validGeometry(row.geometry))return false;
-    if (key==='aircraft' || key==='ships') return recent(row.observed_at, 600) && validPoint(row);
-    if (key==='advisories') return [1,2,3,4].includes(row.level) && typeof row.country==='string';
-    if(key==='embassies' && row.notice_only)return true;
-    return Date.parse(row.valid_from)<=Date.now() && (Date.parse(row.valid_until)>Date.now() || (!row.valid_until && row.in_force===true));
+    return restrictionTemporal(key, row)!=='hidden';
   }
   function records(key) {
     const layer=payload.layers[key];
@@ -183,6 +210,7 @@ window.AtlasLayers = (() => {
       const rows=records(key);
       for(const row of rows) {
         items.push({key,layerTitle:title,color,row,status:layer?.status||'not_configured',
+          temporal:restrictionTemporal(key,row),
           checked_at:layer?.checked_at||null,message:layer?.message||''});
       }
     }
@@ -242,15 +270,18 @@ window.AtlasLayers = (() => {
       const input=records(key);
       const layerRows=key==='aircraft'?aircraftFilterSnapshot(input).displayed:input;
       for(const row of layerRows) {
+        const temporal=restrictionTemporal(key,row);
+        const muted=temporal==='ongoing'&&['airspace','maritime'].includes(key);
         if(row.geometry && ['airspace','maritime'].includes(key)){
           const shape=drawableGeometry(row.geometry);
-          if(shape)geometry(ctx,{geometry:shape},color+'54',color,key,row,hits);
+          if(shape)geometry(ctx,{geometry:shape},color+(muted?'1f':'68'),color,key,row,hits,{muted});
         }
         const history=histories.get(key+':'+row.id)||[];
         if(history.length>1)line(ctx,history.map(r=>[r.lon,r.lat]),color+'90',1);
         if(!validPoint(row))continue;
         const p=visible(row.lon,row.lat);if(!p)continue;
-        ctx.save();ctx.translate(p.x,p.y);ctx.rotate((Number.isFinite(row.heading)?row.heading:0)*Math.PI/180);
+        ctx.save();if(muted)ctx.globalAlpha=0.38;
+        ctx.translate(p.x,p.y);ctx.rotate((Number.isFinite(row.heading)?row.heading:0)*Math.PI/180);
         ctx.fillStyle=key==='aircraft'&&isAdsbAircraft()?
           (aircraftColors[aircraftGroups.has(row.affiliation)?row.affiliation:'unknown']||color):color;
         ctx.strokeStyle='#091a28';ctx.lineWidth=1;
@@ -369,5 +400,5 @@ window.AtlasLayers = (() => {
     setInterval(()=>{renderStatus();invalidate();},60000);
   }
   return {init,draw,countryFill,show,validGeometry,drawableGeometry,refresh,
-          aircraftFilterSnapshot,activeItems,statusSummary};
+          aircraftFilterSnapshot,activeItems,statusSummary,setTimeWindow};
 })();

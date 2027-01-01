@@ -118,15 +118,17 @@ function landGeometry(ctx,feature,fill=null,stroke=null){
     }
   }
 }
-function drawSourceGeometry(ctx,feature,fill,stroke,key,row,hits){
+function drawSourceGeometry(ctx,feature,fill,stroke,key,row,hits,opts={}){
   // Separate sourced restriction geometry from the standing country layer.
   // Native GeoJSON polygons, MultiPolygons and open LineStrings are supported;
   // explicit source radius/bounding boxes are normalized in layers.js.
   const geometry=feature.geometry;if(!geometry)return;
+  const muted=Boolean(opts?.muted);
   ctx.save();
-  ctx.lineWidth=2.1;ctx.strokeStyle=stroke;ctx.fillStyle=fill;
+  if(muted)ctx.globalAlpha=0.40;
+  ctx.lineWidth=muted?1.35:2.4;ctx.strokeStyle=stroke;ctx.fillStyle=fill;
   if(geometry.type==="LineString"){
-    lineOfGeography(ctx,geometry.coordinates,stroke,2.4,[6,3]);
+    lineOfGeography(ctx,geometry.coordinates,stroke,muted?1.5:2.6,[6,3]);
     const points=geometry.coordinates.map(v=>proj(v[0],v[1]));
     let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,visCount=0,sx=0,sy=0,firstPt=null;
     for(let i=0;i<points.length;i++){
@@ -282,27 +284,36 @@ function aorBannerHtml(aor, count){
   if(!aor)return "";
   return '<div class="cairn-active-aor-banner" id="atlasAorBanner"><span>AOR: <strong>'+safe(aor.name)+'</strong> ('+count+' shown)</span><button type="button" id="clearAtlasAorBtn">Show Global</button></div>';
 }
-function currentReports(){
+function temporalBucket(dayVal){
+  if(dayVal===null||!(state.maxDay>0&&state.maxDay>=state.minDay))return "current";
   const {start,end}=dayWindow();
+  if(dayVal>end)return "future";
+  if(dayVal<start)return "past";
+  return "current";
+}
+function currentReports(){
   const aor=activeAor();
   return state.atlas.reports.filter(r=>{
     const d=dayNum(r.date);
-    if(d===null||d<start||d>end)return false;
+    if(d===null||temporalBucket(d)!=="current")return false;
     return aorAllows(aor,{text:[r.title,r.place,r.source,r.case_hint].join(" "),lon:r.lon,lat:r.lat,severity:r.severity||"low",mode:r.source_mode||r.source||""});
   });
 }
-function selectedGlobeEvents(){
+function pastReports(){
+  const aor=activeAor();
+  return state.atlas.reports.filter(r=>{
+    const d=dayNum(r.date);
+    if(d===null||temporalBucket(d)!=="past")return false;
+    return aorAllows(aor,{text:[r.title,r.place,r.source,r.case_hint].join(" "),lon:r.lon,lat:r.lat,severity:r.severity||"low",mode:r.source_mode||r.source||""});
+  });
+}
+function selectedGlobeEvents(bucket="current"){
   const list=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
-  const {start,end}=dayWindow();
-  const hasRange=state.maxDay>0&&state.maxDay>=state.minDay;
   const aor=activeAor();
   return list.filter(e=>{
     if(state.severity!=="all"&&e.severity!==state.severity)return false;
     if($("changedOnly").checked&&!(e.fresh||e.severity==="high"||e.severity==="active"||e.severity==="critical"))return false;
-    if(hasRange){
-      const d=eventDayNum(e);
-      if(d!==null&&(d<start||d>end))return false;
-    }
+    if(temporalBucket(eventDayNum(e))!==bucket)return false;
     return aorAllows(aor,{text:[e.title,e.category,e.provider,e.detail].join(" "),lon:e.lon,lat:e.lat,severity:e.severity||"low",mode:e.provider||e.category||""});
   });
 }
@@ -319,7 +330,18 @@ function drawFrame(timestamp){
   c.clearRect(0,0,d.w,d.h);c.drawImage(state.staticCanvas,0,0,d.w,d.h);
   const hits=[];
   window.AtlasLayers.draw(c,visible,lineOfGeography,hits,drawSourceGeometry);
+  const fadedHits=[];
   if($("layerReports").checked){
+    for(const report of pastReports()){
+      const p=visible(report.lon,report.lat);
+      if(!p)continue;
+      const j=pointJitter(report.id),x=p.x+j.x,y=p.y+j.y;
+      c.save();c.globalAlpha=.30;
+      c.fillStyle="#9fb1c3";c.strokeStyle="#cad7e380";c.lineWidth=.7;
+      c.beginPath();c.arc(x,y,2.7,0,2*Math.PI);c.fill();c.stroke();
+      c.restore();
+      fadedHits.push({type:"report",x,y,r:6,record:report});
+    }
     for(const report of currentReports()){
       const p=visible(report.lon,report.lat);
       if(!p)continue;
@@ -331,8 +353,20 @@ function drawFrame(timestamp){
   }
   const occupied=[];
   if($("layerGlobalSignals")?.checked){
+    // Pre-window events fade into small light-grey reporting dots; future ones stay hidden.
+    for(const ev of selectedGlobeEvents("past")){
+      const p=visible(ev.lon,ev.lat);if(!p)continue;
+      const j=pointJitter(ev.id);
+      const x=p.x+(ev.coordinate_precision?.includes("centroid")?j.x*0.14:0);
+      const y=p.y+(ev.coordinate_precision?.includes("centroid")?j.y*0.14:0);
+      c.save();c.globalAlpha=.32;
+      c.fillStyle="#9eb0c2";c.strokeStyle="#d2e0ed88";c.lineWidth=.8;
+      c.beginPath();c.arc(x,y,2.9,0,2*Math.PI);c.fill();c.stroke();
+      c.restore();
+      fadedHits.push({type:"globe_event",x,y,r:6.5,record:ev});
+    }
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    for(const ev of selectedGlobeEvents()){
+    for(const ev of selectedGlobeEvents("current")){
       const p=visible(ev.lon,ev.lat);if(!p)continue;
       const col=colors[ev.severity]||colors.low;
       const sel=state.selected===ev.id&&state.selectionType==="globe_event";
@@ -380,7 +414,7 @@ function drawFrame(timestamp){
   }
   // Hit-test live global signals before grey report dots.
   state.hitTargets=hits.filter(h=>h.type==="globe_event").concat(
-    hits.filter(h=>h.type==="report"),hits.filter(h=>h.type==="layer"),
+    hits.filter(h=>h.type==="report"),fadedHits,hits.filter(h=>h.type==="layer"),
     hits.filter(h=>h.type==="region"));
   state.animationId=requestAnimationFrame(drawFrame);
 }
@@ -442,6 +476,7 @@ function updateTimeline(){
   for(const b of document.querySelectorAll("#timeWindows button"))
     b.classList.toggle("active",b.dataset.days===String(state.windowDays));
   state.staticValid=false;
+  window.AtlasLayers?.setTimeWindow?.({startDay:w.start,endDay:w.end,maxDay:state.maxDay});
   updateWatchlist();
 }
 function setWindow(w){
@@ -1126,10 +1161,11 @@ function updateWatchlist(){
       id:entry.key+":"+(row.id||row.country||row.title),
       severity,
       tier_label:tier,
+      ongoing:entry.temporal==="ongoing",
       title:row.title||row.country||entry.layerTitle,
-      sub:[row.source,(row.valid_from||row.observed_at||row.date||"").slice(0,10)].filter(Boolean).join(" · "),
+      sub:[row.source,(row.valid_from||row.observed_at||row.date||"").slice(0,10),entry.temporal==="ongoing"?"Ongoing (active)":""].filter(Boolean).join(" · "),
       ts,
-      emergent:entry.key==="airspace"||entry.key==="maritime"||entry.key==="embassies",
+      emergent:(entry.key==="airspace"||entry.key==="maritime"||entry.key==="embassies")&&entry.temporal!=="ongoing",
       record:row,
     });
   }
@@ -1142,6 +1178,7 @@ function updateWatchlist(){
   }else{
     combined.sort((a,b)=>(rank[a.severity]??5)-(rank[b.severity]??5)||
       ((a.emergent?0:1)-(b.emergent?0:1))||
+      ((a.ongoing?1:0)-(b.ongoing?1:0))||
       ((b.ts??0)-(a.ts??0)));
   }
   if($("watchCount"))$("watchCount").textContent="("+combined.length+")";
@@ -1174,7 +1211,7 @@ function updateWatchlist(){
   for(const item of combined.slice(0,250)){
     const b=document.createElement("button");b.type="button";
     const isSel=state.selected===item.id&&state.selectionType===item.kind;
-    b.className="watch-card"+(isSel?" selected":"");
+    b.className="watch-card"+(item.ongoing?" ongoing-dim":"")+(isSel?" selected":"");
     if(item.kind==="hotspot")b.dataset.caseId=item.id;
     b.setAttribute("aria-pressed",String(isSel));
     b.innerHTML='<div class="watch-card-head"><strong>'+safe(item.title)+'</strong>'+
@@ -1500,6 +1537,7 @@ async function init(){
     setInterval(refreshFriction,300000);
     window.AtlasLayers.init(data.layer_feed,()=>{state.staticValid=false;updateWatchlist();},focusRestriction);
     updateKpis();updateDates();resize();
+    window.AtlasLayers?.setTimeWindow?.({startDay:dayWindow().start,endDay:dayWindow().end,maxDay:state.maxDay});
     updateWatchlist();
     const prior=rememberedCase();
     if(prior){
