@@ -935,7 +935,7 @@ jobs:
             --max-cases 40 --max-age-hours 24
       - name: Run Tier 1 Gemini batch interpretation (falling back to local Phi)
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 15
         shell: bash
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
