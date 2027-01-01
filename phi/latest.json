@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "phi-4-mini-instruct-q4km-local",
-  "generated_at": "2027-01-01T07:07:38.213319Z",
-  "source_build_generated_at": "2027-01-01T07:01:40+00:00",
+  "generated_at": "2027-01-01T07:35:17.912557Z",
+  "source_build_generated_at": "2027-01-01T07:20:13+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -170,24 +170,441 @@
       "cache_status": "reused_exact_input"
     },
     "horn_ethiopia_sudan": {
-      "status": "model_or_validation_failed",
-      "error_code": "invalid_evidence_key",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "The ongoing fighting between Ethiopian federal government forces and opposition forces, coupled with high tensions between Eritrea and Ethiopia, suggests a potential for spillover and interstate escalation.",
+          "discriminator": "Monitor for sudden changes in flight schedules or cancellations in northern Ethiopia and Eritrea as an observable independent verification step."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "The inability of the British Embassy staff to offer support in areas advised against travel by FCDO may indicate diplomatic retaliation and information campaigns amidst internal conflicts, rather than a decision for interstate war.",
+          "discriminator": "Investigate the nature of diplomatic communications and any public statements made by the British Embassy regarding travel advisories."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:ec4bb8e54fbc0c34fd93a4964165",
+          "observation": "Public attention on Wiki edits related to Port Sudan, which may be linked to the case but lacks direct evidence of its relevance to the hypotheses.",
+          "verification_step": "Cross-reference Wiki edits with official travel advisories and diplomatic statements to assess relevance.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:126e71c214b5b73731b76651a60b",
+          "observation": "Sudan's Level 4 travel advisory suggests a protective notice, which could be related to the hypotheses if there is a connection to the ongoing conflict in Ethiopia.",
+          "verification_step": "Examine Sudan's travel advisory for any mention of the conflict in Ethiopia or Eritrea to determine if there is a link to the hypotheses.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "observation": "Ethiopia's travel advisory level 3 suggests reconsideration of travel, which may be indicative of the hypotheses if there is a connection to interstate tensions or diplomatic actions.",
+          "verification_step": "Analyze the content of Ethiopia's travel advisory for any references to interstate tensions or diplomatic actions that could support the hypotheses.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "195bfa114106f222461227a35ce7f877891a5ed3f8be35eb3bce88dcfb33be1d",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:839d260ba55ede052dcd377d",
+          "family_title": "Reciprocal consular closures",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/africa/ethiopia-expels-sudanese-diplomats-after-fresh-allegations-support-rsf-2026-11-04/",
+              "title": "Reciprocal consular closures",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-04"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:07ef2400009e244b5b965566",
+          "family_title": "Accusations about drone support",
+          "family_mechanism": "Diplomatic",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.reuters.com/world/africa/ethiopia-expels-sudanese-diplomats-after-fresh-allegations-support-rsf-2026-11-04/",
+              "title": "Accusations about drone support",
+              "provider": "Reuters",
+              "first_observed_at": "2026-11-04"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0d85ef857f0f719e8af36aefa2eb",
+          "family_title": "Ethiopia - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
+              "title": "Ethiopia - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:126e71c214b5b73731b76651a60b",
+          "family_title": "Sudan - Level 4: Do Not Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html",
+              "title": "Sudan - Level 4: Do Not Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3b9159c9a60db0db93089ef2dc1d",
+          "family_title": "Ethiopia",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
+              "title": "Ethiopia",
+              "provider": "official",
+              "first_observed_at": "2026-11-23T23:55:57Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:ec4bb8e54fbc0c34fd93a4964165",
+          "family_title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
+              "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:dc65a7d9402cdf6c0d0a",
+          "family_title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Port_Sudan",
+              "title": "Wiki edits (Port Sudan): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "974cc6d0be7256bd40b4a9629e9f99be8cac02a864ca86c4e87e8a01344c89db",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "afpak": {
-      "status": "model_or_validation_failed",
-      "error_code": "invalid_evidence_key",
-      "interpretations": [],
+      "status": "provisional_complete",
+      "interpretations": [
+        {
+          "hypothesis_index": 0,
+          "meaning": "The FCDO's travel advisories against all travel within 10 miles of the Pakistan-Afghanistan border suggest a heightened security concern, possibly due to an ongoing conflict or insurgency activities.",
+          "discriminator": "An observable independent verification step would be to monitor the actual travel advisories issued by FCDO over time to see if there is a consistent pattern of advisories against travel near the border, which would support the hypothesis of an ongoing conflict."
+        },
+        {
+          "hypothesis_index": 1,
+          "meaning": "The FCDO's travel advisories against all but essential travel within 5 miles of the Pakistan-India border, with exceptions for specific routes, indicate a targeted counterinsurgency effort that does not escalate into a full-scale conventional interstate war.",
+          "discriminator": "An observable independent verification step would be to analyze the frequency and nature of cross-border incidents, such as mortar and drone strikes, to determine if there is a correlation with the FCDO's travel advisories, which would support the hypothesis of targeted counterinsurgency actions."
+        }
+      ],
       "evaluations": [],
+      "evidence_notes": [
+        {
+          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
+          "observation": "Travel advisories issued by FCDO against travel near the Afghanistan-Pakistan border could indicate a security concern related to an ongoing conflict or insurgency activities, supporting the hypothesis of a new expansion of an existing cross-border war.",
+          "verification_step": "Monitor FCDO's travel advisories over time for consistency in advisories against travel near the border.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
+          "observation": "Accusations of border mortar and drone strikes could be indicative of cross-border actions that are part of a counterinsurgency effort, supporting the hypothesis of counterinsurgency-driven cross-border actions that do not develop into sustained conventional interstate war.",
+          "verification_step": "Analyze the frequency and nature of cross-border incidents to determine if there is a correlation with the FCDO's travel advisories.",
+          "status": "unverified_source_title_lead"
+        }
+      ],
+      "grounding_mode": "ephemeral_original_source",
+      "grounding_passages_inspected": 2,
+      "model_family": "phi-4-mini-instruct-q4km-local",
+      "interpretation_only": true,
+      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "input_sha256": "0f586ebbb4aa31602a31ddf353ffa908e6c31992bb33e5a188fd9f018b0cc4f5",
-      "model_generated_at": null,
-      "cache_status": "unavailable"
+      "attempts": 1,
+      "format_retry_succeeded": false,
+      "source_references": [
+        {
+          "evidence_key": "dossier:192f055e2e8a68cfd5f4c0d6",
+          "family_title": "Border mortar and drone strike accusations",
+          "family_mechanism": "Conventional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
+              "title": "Border mortar and drone strike accusations",
+              "provider": "CFR Global Conflict Tracker",
+              "first_observed_at": "2026-10-29"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "dossier:ad91751fcec87bbd7b0bea0d",
+          "family_title": "Emergency rule in Khyber Pakhtunkhwa",
+          "family_mechanism": "Institutional",
+          "source_health": "historical_reference_not_live",
+          "sources": [
+            {
+              "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
+              "title": "Emergency rule in Khyber Pakhtunkhwa",
+              "provider": "CFR Global Conflict Tracker",
+              "first_observed_at": "2026-10-11"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:911030c42c2d6394f0f039649176",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.2% of flights affected (54 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-31",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.2% of flights affected (54 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:b0b8a48ae2ed4a00420e6a65150d",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.3% of flights affected (57 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-30",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.3% of flights affected (57 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-31T06:51:07Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:a8f0d9eb3ae233589c0342fb2c6d",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4661",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4661&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4661",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f1d43ec18706ecf3f8d94256340c",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4615",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4615&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4615",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:1d8eeb20a44e526dc909cc77a602",
+          "family_title": "Afghanistan - Level 4: Do Not Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.afg.html",
+              "title": "Afghanistan - Level 4: Do Not Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:3ef0335aa391a59c3ad47c1f55f9",
+          "family_title": "Pakistan",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gov.uk/foreign-travel-advice/pakistan",
+              "title": "Pakistan",
+              "provider": "official",
+              "first_observed_at": "2026-11-18T20:34:35Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f484cbeac74a33ff4c3f2c3b25ac",
+          "family_title": "Pakistan - Level 3: Reconsider Travel",
+          "family_mechanism": "protective_notice",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pak.html",
+              "title": "Pakistan - Level 3: Reconsider Travel",
+              "provider": "official",
+              "first_observed_at": "2026-11-11T02:48:00Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:31865f15ac307d4fef8c",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4615",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4615&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4615",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b2b8e991c7ecb7eebfdc",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4661",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4661&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4661",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:8a1523c79fa6151a621b",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.2% of flights affected (54 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-31",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.2% of flights affected (54 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:da9b1652b1c1c19ae258",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.3% of flights affected (57 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-30",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.3% of flights affected (57 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-31T06:51:07Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:b7d94feb9c985aef27c8",
+          "family_title": "IODA detected connectivity anomaly: country AF",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://ioda.inetintel.cc.gatech.edu/",
+              "title": "IODA detected connectivity anomaly: country AF",
+              "provider": "ioda",
+              "first_observed_at": "2026-12-30T18:42:18Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:41703b6bcc06b2984537",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.3% of flights affected (56 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-29",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.3% of flights affected (56 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-30T17:11:53Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:a8be20eb9d02f619f0f8",
+          "family_title": "Afghanistan-Pakistan border corridor: GPS interference — 7.8% of flights affected (55 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-28",
+              "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.8% of flights affected (55 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2026-12-29T07:26:10Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        }
+      ],
+      "input_sha256": "2320cb67ef70c624687d79a8946b34913a403ac9b6f9a9dc3aa490c4b632a137",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -351,51 +768,51 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The conflict between Thailand and Cambodia has escalated due to a breakdown in the ceasefire agreement, leading to renewed border combat.",
-          "discriminator": "Observation of increased military activity along the border between Thailand and Cambodia."
+          "meaning": "Ceasefire failure and renewed border combat",
+          "discriminator": "Evidence of increased military activity or incidents along the border would support this hypothesis."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The apparent conflict is a result of domestic political maneuvers within each country, with negotiations continuing under the guise of a ceasefire that remains technically in place.",
-          "discriminator": "Evidence of ongoing diplomatic talks or negotiations between Thailand and Cambodia, despite the reported conflict."
+          "meaning": "Domestic political posturing and difficult negotiations inside a still-functioning ceasefire.",
+          "discriminator": "Evidence of ongoing diplomatic talks or public statements indicating political maneuvering would support this hypothesis."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "dossier:6af632f2ae7e6a37b61da7da",
-          "observation": "Bilateral military implementation talks indicate ongoing diplomatic efforts to resolve the conflict, suggesting that the situation may not be as dire as it appears on the surface.",
-          "verification_step": "Monitor the progress and outcomes of the bilateral military implementation talks.",
+          "observation": "Bilateral military implementation talks indicate diplomatic efforts to manage border tensions, which could suggest a functioning ceasefire despite political posturing.",
+          "verification_step": "Monitor for any changes in the frequency or tone of these talks, as well as any shifts in military activity along the border.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:41ecd9ec387fd2cff47f92d72bec",
-          "observation": "Cambodia - Level 2: Exercise Increased Caution suggests a heightened state of alert, which could be indicative of a perceived threat rather than active conflict.",
-          "verification_step": "Assess the level of military readiness and compare it with the actual incidents of border combat.",
+          "observation": "Cambodia - Level 2: Exercise Increased Caution suggests a heightened state of alert, which could be related to border tensions or internal political dynamics.",
+          "verification_step": "Assess whether the increased caution is a response to specific incidents or broader political developments.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:1583ff41aa42b0f23e2a",
-          "observation": "RIPE RIS sampled BGP announcements: AS7712 indicates that there are no disruptions in the Border Gateway Protocol (BGP) routing, which could imply that the conflict has not significantly impacted internet infrastructure.",
-          "verification_step": "Examine the stability and performance of internet routing between Thailand and Cambodia.",
+          "observation": "RIPE RIS sampled BGP announcements: AS7712 indicates a case-linked history, which may not directly relate to the hypotheses but could provide context for regional tensions.",
+          "verification_step": "Investigate the context of AS7712's BGP announcements to see if they correlate with the hypotheses.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:dab9db24018276159c68",
-          "observation": "RIPE RIS sampled BGP announcements: AS9900 also shows no disruptions in BGP routing, supporting the idea that the conflict may not be as severe as reported.",
-          "verification_step": "Compare the BGP routing stability between Thailand and Cambodia with other neighboring countries.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
-          "observation": "Continuing disputes over temple and maritime claims suggest that there are underlying tensions that could be contributing to the conflict, indicating that it may not be solely due to a ceasefire failure.",
-          "verification_step": "Investigate the history and current status of disputes over temple and maritime claims between Thailand and Cambodia.",
+          "observation": "RIPE RIS sampled BGP announcements: AS9900 also indicates a case-linked history, which may not directly relate to the hypotheses but could provide context for regional tensions.",
+          "verification_step": "Investigate the context of AS9900's BGP announcements to see if they correlate with the hypotheses.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:dea1657c781bde105b362cb30ae0",
-          "observation": "Thailand - Level 1: Exercise Normal Precautions indicates that Thailand is maintaining a standard level of military readiness, which could suggest that the situation is not escalating to the point of renewed border combat.",
-          "verification_step": "Evaluate the frequency and intensity of military exercises in Thailand compared to the reported incidents of border combat.",
+          "observation": "Thailand - Level 1: Exercise Normal Precautions suggests a stable situation, which could indicate a functioning ceasefire despite political posturing.",
+          "verification_step": "Monitor for any changes in the level of precautions, as well as any shifts in military activity along the border.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:a7b5a2c46e34db16d2fc3a26",
+          "observation": "Continuing disputes over temple and maritime claims indicate ongoing diplomatic efforts, which could suggest a functioning ceasefire despite political posturing.",
+          "verification_step": "Assess whether the disputes are escalating or if diplomatic efforts are leading to a resolution.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -439,7 +856,22 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:cf4422918cc48c255967099d6b24",
+          "evidence_key": "beh:55be2f4c6ad8b62ea50bfe686e99",
+          "family_title": "RIPE RIS sampled BGP announcements: AS9900",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9900&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS9900",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:d9a0bbfe3925a9a53332f3f9f4a2",
           "family_title": "RIPE RIS sampled BGP announcements: AS7712",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -448,7 +880,7 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7712&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS7712",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -493,7 +925,7 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7712&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS7712",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -508,15 +940,15 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9900&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS9900",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-30T23:49:56Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "0f5075a3558b94d0acf55368af2ed9c409af7e412bb19fbfd42127506efe3825",
-      "model_generated_at": "2026-12-31T23:52:52.868876Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "46e7b1f5573cb72972eb31753958e89ae3d0f4468a594ca2f664dd4b95ca9822",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "russia_nato": {
       "status": "provisional_complete",
@@ -611,6 +1043,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "beh:a30a9b801b541fd6b572e5361114",
+          "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
+          "family_mechanism": "gnss_interference",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-31",
+              "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "beh:c24166a751d9a2f84e6a9fd85b97",
           "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.6% of flights affected (121 areas)",
           "family_mechanism": "gnss_interference",
@@ -626,22 +1073,7 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:f4f476d71aeb065e52a451d66ed8",
-          "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.9% of flights affected (123 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-29",
-              "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.9% of flights affected (123 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-30T17:11:53Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:00a5f743e8f1f32830272d03b4b5",
+          "evidence_key": "beh:780cc8e32baf9ee7dbf123edd3bc",
           "family_title": "RIPE RIS sampled BGP announcements: AS2585",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -650,13 +1082,13 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2585&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS2585",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:4f0fd523e53536bc709090bf52e7",
+          "evidence_key": "beh:e57f2e52f20c0aac9d71ae35eb61",
           "family_title": "RIPE RIS sampled BGP announcements: AS2148",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -665,7 +1097,7 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS2148",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -791,22 +1223,7 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:8984d390c5040411e88bd3028dca",
-          "family_title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
-              "title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:a0d520d51cf9e259b9d23e101c52",
+          "evidence_key": "beh:28fd373df17522cb66482e93ea45",
           "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
           "source_health": "current_partial",
@@ -815,13 +1232,13 @@
               "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
               "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:cb3f82e8c814ed35ea68a71d055c",
+          "evidence_key": "beh:5c23b6da9a634b2a139950979d3a",
           "family_title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
           "source_health": "current_partial",
@@ -830,7 +1247,37 @@
               "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
               "title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f31b45ca0cdb0342fc59f600b445",
+          "family_title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
+              "title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:d8d323338b3251dd6633",
+          "family_title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
+              "title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -845,7 +1292,22 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS2148",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:c133cae7224020539299",
+          "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-31",
+              "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -860,7 +1322,7 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2585&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS2585",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -875,7 +1337,22 @@
               "url": "https://en.wikipedia.org/wiki/Kerch_Strait",
               "title": "Wiki edits (Kerch Strait): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:cc1422917ffa0316605c",
+          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
+              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -894,56 +1371,11 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:cc1422917ffa0316605c",
-          "family_title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Suwa%C5%82ki_Gap",
-              "title": "Wiki edits (Suwałki Gap): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:d8d323338b3251dd6633",
-          "family_title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kaliningrad",
-              "title": "Wiki edits (Kaliningrad): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:e528c07e90ced5035b21",
-          "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.9% of flights affected (123 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-29",
-              "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 10.9% of flights affected (123 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-30T17:11:53Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "4c9e0564903050294b58303b78b9c7314e58a139dea5c8a6f2515954da60da9c",
-      "model_generated_at": "2026-12-31T23:52:52.868876Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "2768e3d5334ccdf7a70547ba389b6dbcc2ea93d447bbf6bee1cfad9f1992e79f",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "iran_gulf": {
       "status": "provisional_complete",
@@ -968,9 +1400,33 @@
           "status": "unverified_source_title_lead"
         },
         {
+          "evidence_key": "beh:72939194fb455b52cf65aa39d414",
+          "observation": "An increase in targeted military actions or reinforcement without a significant expansion of the conflict area could indicate deterrent reinforcement or localized strikes.",
+          "verification_step": "Monitor and record any increase in targeted military actions or reinforcement without a significant expansion of the conflict area.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:85592a5c12636fdebae9d6e03242",
+          "observation": "An increase in targeted military actions or reinforcement without a significant expansion of the conflict area could indicate deterrent reinforcement or localized strikes.",
+          "verification_step": "Monitor and record any increase in targeted military actions or reinforcement without a significant expansion of the conflict area.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:214afd8c24cbfdc65630",
+          "observation": "An increase in targeted military actions or reinforcement without a significant expansion of the conflict area could indicate deterrent reinforcement or localized strikes.",
+          "verification_step": "Monitor and record any increase in targeted military actions or reinforcement without a significant expansion of the conflict area.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:6c80fc24f13612a7623f",
+          "observation": "An increase in targeted military actions or reinforcement without a significant expansion of the conflict area could indicate deterrent reinforcement or localized strikes.",
+          "verification_step": "Monitor and record any increase in targeted military actions or reinforcement without a significant expansion of the conflict area.",
+          "status": "unverified_source_title_lead"
+        },
+        {
           "evidence_key": "beh:190b60d25f3f517e7e423e350d67",
-          "observation": "Evidence of targeted military actions or reinforcement without a significant expansion of the conflict area could indicate deterrent reinforcement or localized strikes.",
-          "verification_step": "Monitor and record any targeted military actions or reinforcement without a significant expansion of the conflict area.",
+          "observation": "An increase in targeted military actions or reinforcement without a significant expansion of the conflict area could indicate deterrent reinforcement or localized strikes.",
+          "verification_step": "Monitor and record any increase in targeted military actions or reinforcement without a significant expansion of the conflict area.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1014,6 +1470,21 @@
           "reviewed_direction": "not_assessed"
         },
         {
+          "evidence_key": "family:ff88b466df34d70222fc",
+          "family_title": "Wiki edits (Strait of Hormuz): 2 in 24h (2 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+              "title": "Wiki edits (Strait of Hormuz): 2 in 24h (2 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
           "evidence_key": "family:c056f71fee477bd851de",
           "family_title": "ECB FX USD/ILS +1.66% on 2026-12-31 (+2.39σ) — Israel",
           "family_mechanism": "currency_stress",
@@ -1044,21 +1515,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:12f09555438b4339328c1b51c8d7",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 2.2% of flights affected (9 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-29",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 2.2% of flights affected (9 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-30T17:11:53Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:233a28dd44cf4c78f5c379a869e8",
           "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.3% of flights affected (26 areas)",
           "family_mechanism": "gnss_interference",
@@ -1074,22 +1530,22 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:6de95fc4408d6de602462e91e2ce",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
-          "family_mechanism": "internet_routing",
+          "evidence_key": "beh:4172998929fd4bc207dc2334e96b",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.6% of flights affected (27 areas)",
+          "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3263",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-31",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.6% of flights affected (27 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:c102a8a0ff3528651af1a89d6828",
+          "evidence_key": "beh:72939194fb455b52cf65aa39d414",
           "family_title": "RIPE RIS sampled BGP announcements: AS1756",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -1098,7 +1554,22 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS1756",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:85592a5c12636fdebae9d6e03242",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3263",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3263",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1164,16 +1635,16 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:214afd8c24cbfdc65630",
-          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
+          "evidence_key": "history:642142630ad92385a4d3",
+          "family_title": "Wiki edits (Strait of Hormuz): 2 in 24h (2 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS1756",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+              "title": "Wiki edits (Strait of Hormuz): 2 in 24h (2 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1188,22 +1659,37 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3263&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS3263",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:642142630ad92385a4d3",
-          "family_title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
+          "evidence_key": "history:214afd8c24cbfdc65630",
+          "family_title": "RIPE RIS sampled BGP announcements: AS1756",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
-              "title": "Wiki edits (Strait of Hormuz): 0 in 24h (0 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS1756",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:46912944b4c7ff871fa3",
+          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.6% of flights affected (27 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-31",
+              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.6% of flights affected (27 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1237,77 +1723,62 @@
             }
           ],
           "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:06e6c63a8527cb796ee3",
-          "family_title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.1% of flights affected (32 areas)",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-28",
-              "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.1% of flights affected (32 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-29T07:26:10Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "ca106bdf3cd963e77fbfa3b04ab3f8bbb3f2bfb2dff9cbff9c62784712fbc726",
-      "model_generated_at": "2026-12-31T23:52:52.868876Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "89cdd0669746f67d40340983cfa80bfea75fcc66b24bee7251c99dfcecd192e5",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "taiwan": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Taiwan is preparing for a potential blockade, quarantine, or major armed attack by exercising normal precautions.",
-          "discriminator": "Observe if Taiwan's protective measures increase significantly beyond normal levels."
+          "meaning": "The first hypothesis suggests that Taiwan is facing a blockade, quarantine, or a major armed attack. This implies a significant threat that could lead to severe restrictions on movement and potential conflict.",
+          "discriminator": "An observable independent verification step would be to monitor international shipping routes and airspace for unusual activity or restrictions that could indicate a blockade or quarantine."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade.",
-          "discriminator": "Monitor for a consistent increase in coercive activities without corresponding protective measures."
+          "meaning": "The second hypothesis posits that Taiwan is experiencing persistent coercive activity without a decision to initiate a blockade. This implies ongoing pressure or interference that does not necessarily involve a formal blockade but could still significantly impact Taiwan's autonomy or security.",
+          "discriminator": "An observable independent verification step would be to analyze communications and diplomatic exchanges for evidence of coercive activities, such as threats or demands, without a formal blockade being declared."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "beh:8ab6a902e8a52b825e7a76ae6616",
-          "observation": "Taiwan - Level 1: Exercise Normal Precautions",
-          "verification_step": "Compare Taiwan's current protective measures with historical data to determine if there is a significant increase.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "history:78d5020eeb43e1cf06c7",
-          "observation": "Taipower nationwide publicly reported current electricity load",
-          "verification_step": "Analyze electricity load patterns for unusual spikes or drops that could indicate preparation for a blockade or coercive activity.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
-          "observation": "Coast guard incursions increase",
-          "verification_step": "Investigate the frequency and nature of coast guard incursions to see if they correlate with protective measures or coercive activities.",
+          "observation": "Taiwan - Level 1: Exercise Normal Precautions. This indicates that Taiwan is taking normal precautions, which could be interpreted as a response to a perceived threat but not necessarily confirming a blockade or quarantine.",
+          "verification_step": "Monitor Taiwan's official communications for any mention of a blockade or quarantine to confirm if the precautions are in response to such an event.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:3216f31140c56805b60a",
-          "observation": "RIPE RIS sampled BGP announcements: AS4134",
-          "verification_step": "Examine BGP announcements for unusual patterns that could indicate cyber activities related to coercive measures.",
+          "observation": "RIPE RIS sampled BGP announcements: AS4134. This is a technical observation related to Border Gateway Protocol announcements and does not directly relate to the hypotheses.",
+          "verification_step": "Review BGP announcements for any anomalies that could suggest disruptions in Taiwan's network infrastructure, potentially indicating a blockade or coercive activity.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:cfd5d9903b4a281ffffa",
-          "observation": "RIPE RIS sampled BGP announcements: AS3717",
-          "verification_step": "Analyze BGP announcements for unusual patterns that could indicate cyber activities related to coercive measures.",
+          "observation": "RIPE RIS sampled BGP announcements: AS3717. Similar to the previous note, this is a technical observation and does not directly relate to the hypotheses.",
+          "verification_step": "Examine BGP announcements for unusual patterns that could indicate a blockade or coercive activity affecting Taiwan's network.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "history:d0524209af1232ad029c",
-          "observation": "RIPE RIS sampled BGP announcements: AS3460",
-          "verification_step": "Analyze BGP announcements for unusual patterns that could indicate cyber activities related to coercive measures.",
+          "observation": "RIPE RIS sampled BGP announcements: AS3460. Again, this is a technical observation and does not directly relate to the hypotheses.",
+          "verification_step": "Investigate BGP announcements for any signs of disruption that could be linked to a blockade or coercive activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "dossier:fcb9ba6b7f3d1e6d25b8d2a2",
+          "observation": "Coast guard incursions increase. This could be related to the first hypothesis if the incursions are part of a blockade or coercive activity.",
+          "verification_step": "Track the frequency and locations of coast guard incursions to determine if there is a pattern that could suggest a blockade or coercive activity.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:ed556ebc735247a9e242",
+          "observation": "Wiki edits (Kinmen): 0 in 24h (0 in 72h). This indicates no recent edits to the Kinmen Wikipedia page, which could suggest a lack of recent activity or interest in the area.",
+          "verification_step": "Compare the frequency of Wiki edits for Kinmen and Taiwan Strait to see if there is a significant difference that could indicate a focus on Kinmen due to a blockade or coercive activity.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1346,6 +1817,21 @@
               "title": "Coast guard incursions increase",
               "provider": "Taiwan Security Monitor",
               "first_observed_at": "2026-10-31"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "family:c3effafb0c44999e69ca",
+          "family_title": "Voidly Censorship Index: China (CN) score 50/100 (medium; Web Access, Signal, Telegram, Tor, WhatsApp)",
+          "family_mechanism": "information_controls",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://voidly.ai/censorship-index#CN",
+              "title": "Voidly Censorship Index: China (CN) score 50/100 (medium; Web Access, Signal, Telegram, Tor, WhatsApp)",
+              "provider": "voidly_censorship",
+              "first_observed_at": "2027-01-01T07:17:11+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1396,21 +1882,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "family:a130f04d85394b28c1cb",
-          "family_title": "Taipower nationwide publicly reported current electricity load",
-          "family_mechanism": "grid_load",
-          "source_health": "stale_or_unavailable",
-          "sources": [
-            {
-              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
-              "title": "Taipower nationwide publicly reported current electricity load",
-              "provider": "tw_power",
-              "first_observed_at": "2026-12-30T23:49:56+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:0b99da6835671c3ae72ee943f4d9",
           "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
           "family_mechanism": "gnss_interference",
@@ -1426,37 +1897,22 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:6bba0635d4ef459d315df3afe62c",
+          "evidence_key": "beh:607bdb45c263b62c380be50939c7",
           "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
           "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-29",
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-31",
               "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
               "provider": "gpsjam",
-              "first_observed_at": "2026-12-30T17:11:53Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:37b47c1b11f147d17798f3623aac",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
-          "family_mechanism": "internet_routing",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4134",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:522b8140452a16114e4ad0873d46",
+          "evidence_key": "beh:5af27daf6219c4cd367a5b286d1c",
           "family_title": "RIPE RIS sampled BGP announcements: AS3460",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -1465,13 +1921,13 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS3460",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:7ad2c9bf53eae2e759cdc20ec451",
+          "evidence_key": "beh:d139e281b364bc367d9cb0360c33",
           "family_title": "RIPE RIS sampled BGP announcements: AS3717",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -1480,7 +1936,22 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS3717",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:f7fdba03e226d66193f58467ac4f",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4134",
+          "family_mechanism": "internet_routing",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4134",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1546,7 +2017,22 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:733512f1f2aa00787b6cf2de21bb",
+          "evidence_key": "beh:043690a0adffac28b3274f955252",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+          "family_mechanism": "public_attention",
+          "source_health": "current_partial",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "beh:0c16596738b52ea0ed3d1ad477d5",
           "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (2 in 72h)",
           "family_mechanism": "public_attention",
           "source_health": "current_partial",
@@ -1555,52 +2041,7 @@
               "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
               "title": "Wiki edits (Taiwan Strait): 0 in 24h (2 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "beh:b4abb2d10127748bb01f8c4d8933",
-          "family_title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-          "family_mechanism": "public_attention",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://en.wikipedia.org/wiki/Kinmen",
-              "title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:cfd5d9903b4a281ffffa",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3717",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3717",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:d0524209af1232ad029c",
-          "family_title": "RIPE RIS sampled BGP announcements: AS3460",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS3460",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1615,108 +2056,135 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS4134",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:78d5020eeb43e1cf06c7",
-          "family_title": "Taipower nationwide publicly reported current electricity load",
+          "evidence_key": "history:cfd5d9903b4a281ffffa",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3717",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://service.taipower.com.tw/data/opendata/apply/file/d006020/001.json",
-              "title": "Taipower nationwide publicly reported current electricity load",
-              "provider": "tw_power",
-              "first_observed_at": "2026-12-31T17:23:44Z"
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3717&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3717",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:ed556ebc735247a9e242",
-          "family_title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
+          "evidence_key": "history:e2cf27ee27b985d9ce12",
+          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://en.wikipedia.org/wiki/Kinmen",
-              "title": "Wiki edits (Kinmen): 0 in 24h (1 in 72h)",
-              "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-31",
+              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:d0524209af1232ad029c",
+          "family_title": "RIPE RIS sampled BGP announcements: AS3460",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS3460",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
           "evidence_key": "history:df1ecd89dff714b2c447",
-          "family_title": "Wiki edits (Taiwan Strait): 2 in 24h (2 in 72h)",
+          "family_title": "Wiki edits (Taiwan Strait): 0 in 24h (2 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
               "url": "https://en.wikipedia.org/wiki/Taiwan_Strait",
-              "title": "Wiki edits (Taiwan Strait): 2 in 24h (2 in 72h)",
+              "title": "Wiki edits (Taiwan Strait): 0 in 24h (2 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "history:fbb1a998a00410d579f1",
-          "family_title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "evidence_key": "history:ed556ebc735247a9e242",
+          "family_title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
           "family_mechanism": "Case-linked history; provisional association only",
           "source_health": "not_event_verified",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=24.0&lon=120.2&z=4&date=2026-12-30",
-              "title": "Taiwan Strait / Bashi Channel corridor: GPS interference — 0.1% of flights affected (0 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "url": "https://en.wikipedia.org/wiki/Kinmen",
+              "title": "Wiki edits (Kinmen): 0 in 24h (0 in 72h)",
+              "provider": "wiki_chokepoint_revs",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "835e5aa9d43713bc50eb8ce1212ae443cd338beaf60dc619c235f37f27e4e6a0",
-      "model_generated_at": "2026-12-31T23:52:52.868876Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "b6ab5e632c2d43c1f2a7493c8d7d20e6dd19652bf26f673bd792a56d40286f2b",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "korea": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The border clash or major inter-Korean escalation hypothesis suggests that there was a significant conflict between North and South Korea, possibly involving military engagement or aggressive actions. This hypothesis would be supported by evidence of increased military activity, casualties, or escalations in tensions between the two countries.",
-          "discriminator": "Observation of increased military activity or casualties in the region."
+          "meaning": "The border clash or major inter-Korean escalation hypothesis suggests that there was a significant military confrontation between North and South Korea. An observable independent verification step would be to monitor and record any unusual military activity or troop movements along the border, particularly in the DMZ area.",
+          "discriminator": "Unusual military activity or troop movements along the border, particularly in the DMZ area."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The testing and political coercion rather than attack execution hypothesis posits that the observed GPS interference was part of a testing or coercive strategy by North Korea, rather than an execution of an attack. This hypothesis would be supported by evidence indicating that the interference was a deliberate action with political motives, possibly as a form of protest or demonstration of power.",
-          "discriminator": "Observation of a deliberate pattern in GPS interference linked to political events or statements."
+          "meaning": "The testing and political coercion rather than attack execution hypothesis posits that the observed GPS interference was not an attack but rather a test of capabilities or a form of political coercion. An observable independent verification step would be to analyze the pattern and frequency of GPS interference incidents to determine if they align more with testing or coercion rather than an attack",
+          "discriminator": "Pattern and frequency of GPS interference incidents."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "beh:489fc61838b9bd253d5bdcc1abfa",
-          "observation": "No significant increase in GPS interference affecting flights in the DMZ corridor, suggesting no immediate escalation or conflict-related activity in this area.",
-          "verification_step": "Monitor GPS interference levels in the DMZ corridor over time to detect any sudden increase that could indicate a border clash.",
+          "evidence_key": "history:813c6dac95aa091beee8",
+          "observation": "Korean Peninsula / DMZ corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "verification_step": "Monitor and record any unusual military activity or troop movements along the border, particularly in the DMZ area.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:59ae6f233d953ac5cf3166d71475",
-          "observation": "A slight increase in GPS interference affecting flights in the DMZ corridor, but still minimal, indicating no major escalation.",
-          "verification_step": "Compare GPS interference data with historical patterns to determine if the increase is consistent with testing or political coercion.",
+          "observation": "Korean Peninsula / DMZ corridor: GPS interference — 0.1% of flights affected (0 areas)",
+          "verification_step": "Analyze the pattern and frequency of GPS interference incidents to determine if they align more with testing or coercion rather than an attack.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "beh:823a61c29cc6cd385d46ce0c3af2",
+          "observation": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
+          "verification_step": "Monitor and record any unusual military activity or troop movements along the border, particularly in the DMZ area.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "beh:099584c782d6318a83638d3767c7",
-          "observation": "Significant GPS interference affecting flights in North Korea, which could be indicative of a testing or coercive action rather than an attack.",
-          "verification_step": "Investigate the timing and context of the GPS interference to see if it correlates with political events or statements from North Korea.",
+          "observation": "South Korea - Level 1: Exercise Normal Precautions",
+          "verification_step": "Analyze the pattern and frequency of GPS interference incidents to determine if they align more with testing or coercion rather than an attack.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "history:79d1bf72509472b73138",
+          "observation": "North Korea (42.0, 128.9): GPS interference — 34.5% of flights affected (5 areas)",
+          "verification_step": "Monitor and record any unusual military activity or troop movements along the border, particularly in the DMZ area.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -1745,21 +2213,6 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:489fc61838b9bd253d5bdcc1abfa",
-          "family_title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
-          "family_mechanism": "gnss_interference",
-          "source_health": "current_partial",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-29",
-              "title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
-              "provider": "gpsjam",
-              "first_observed_at": "2026-12-30T17:11:53Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
           "evidence_key": "beh:59ae6f233d953ac5cf3166d71475",
           "family_title": "Korean Peninsula / DMZ corridor: GPS interference — 0.1% of flights affected (0 areas)",
           "family_mechanism": "gnss_interference",
@@ -1775,22 +2228,22 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:d285b6a3e38efc05ff88fba1fe8d",
-          "family_title": "North Korea (42.0, 128.9): GPS interference — 34.5% of flights affected (5 areas)",
+          "evidence_key": "beh:823a61c29cc6cd385d46ce0c3af2",
+          "family_title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
           "family_mechanism": "gnss_interference",
           "source_health": "current_partial",
           "sources": [
             {
-              "url": "https://gpsjam.org/?lat=41.96&lon=128.86&z=5&date=2026-12-29",
-              "title": "North Korea (42.0, 128.9): GPS interference — 34.5% of flights affected (5 areas)",
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-31",
+              "title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
               "provider": "gpsjam",
-              "first_observed_at": "2026-12-30T17:11:53Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:a49e3b1378d62225ab7d61d3dd76",
+          "evidence_key": "beh:7b85c4f1ec903df223f6020df490",
           "family_title": "RIPE RIS sampled BGP announcements: AS4766",
           "family_mechanism": "internet_routing",
           "source_health": "current_partial",
@@ -1799,7 +2252,7 @@
               "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
               "title": "RIPE RIS sampled BGP announcements: AS4766",
               "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1835,7 +2288,7 @@
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "beh:e5fe9ac32919bea353d2d07cf5a8",
+          "evidence_key": "beh:cb03b477f27569164a74a2e46179",
           "family_title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
           "family_mechanism": "public_attention",
           "source_health": "current_partial",
@@ -1844,22 +2297,7 @@
               "url": "https://en.wikipedia.org/wiki/Panmunjom",
               "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "history:f410465482cce65e1736",
-          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
-          "family_mechanism": "Case-linked history; provisional association only",
-          "source_health": "not_event_verified",
-          "sources": [
-            {
-              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
-              "title": "RIPE RIS sampled BGP announcements: AS4766",
-              "provider": "ris_bgp",
-              "first_observed_at": "2026-12-31T23:48:16Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1874,7 +2312,37 @@
               "url": "https://en.wikipedia.org/wiki/Panmunjom",
               "title": "Wiki edits (Panmunjom): 0 in 24h (0 in 72h)",
               "provider": "wiki_chokepoint_revs",
-              "first_observed_at": "2026-12-31T06:51:07Z"
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:1c52ecc1ec5b86f65f44",
+          "family_title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://gpsjam.org/?lat=38.0&lon=127.1&z=4&date=2026-12-31",
+              "title": "Korean Peninsula / DMZ corridor: GPS interference — 0.0% of flights affected (0 areas)",
+              "provider": "gpsjam",
+              "first_observed_at": "2027-01-01T07:17:11Z"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "history:f410465482cce65e1736",
+          "family_title": "RIPE RIS sampled BGP announcements: AS4766",
+          "family_mechanism": "Case-linked history; provisional association only",
+          "source_health": "not_event_verified",
+          "sources": [
+            {
+              "url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4766&num_hours=6&max_samples=24&hide_empty_samples=false",
+              "title": "RIPE RIS sampled BGP announcements: AS4766",
+              "provider": "ris_bgp",
+              "first_observed_at": "2027-01-01T07:17:11Z"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -1925,9 +2393,9 @@
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "3133d061f1a9199df9987568c42ea8c180664a8bd3dbb9229493cf65450d6a51",
-      "model_generated_at": "2026-12-31T23:52:52.868876Z",
-      "cache_status": "reused_exact_input"
+      "input_sha256": "954907fe812c8c920de03378f3faf3079450958b3365c5ea0ddd6cdc904e3f84",
+      "model_generated_at": "2027-01-01T07:21:17.256462Z",
+      "cache_status": "fresh_inference"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "model_or_validation_failed",
@@ -1942,8 +2410,8 @@
   },
   "summary": {
     "cases": 10,
-    "reused": 7,
-    "new_provisional": 0,
-    "failed": 3
+    "reused": 2,
+    "new_provisional": 7,
+    "failed": 1
   }
 }
