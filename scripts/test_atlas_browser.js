@@ -191,6 +191,9 @@ const assert = require("node:assert/strict");
       {id:'bbox',title:'Source-defined box closure',source:'Synthetic authority',
         url:'https://example.org/box',valid_from:past,valid_until:future,
         geometry:{type:'BBox',coordinates:[[51,18],[54,22]]}},
+      {id:'small-tfr',title:'Small FAA TFR perimeter',source:'Synthetic FAA source',
+        url:'https://example.org/small-tfr',valid_from:past,valid_until:future,
+        geometry:{type:'Polygon',coordinates:[[[-97.5,31.4],[-97.45,31.4],[-97.45,31.45],[-97.5,31.45],[-97.5,31.4]]]}},
       {id:'bad-circle',title:'Invalid geometry',valid_from:past,valid_until:future,
         geometry:{type:'Circle',center:[180,90],radius_km:-12}},
       {id:'unsafe',title:'<img src=x onerror=alert(1)>',valid_from:past,valid_until:future},
@@ -235,6 +238,11 @@ const assert = require("node:assert/strict");
   const rect=await page.locator("#globe").boundingBox();
   await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
   assert.match(await page.locator("#selectedDetail").innerText(),/Airspace restrictions|closure/i);
+  await page.getByRole("button",{name:"Small FAA TFR perimeter",exact:true}).click();
+  await page.locator("#selectedDetail .focus-restriction").click();
+  await page.waitForTimeout(150);
+  await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
+  assert.match(await page.locator("#selectedDetail").innerText(),/Small FAA TFR perimeter/i);
   assert(!statuses.includes('Expired closure')&&!statuses.includes('Scheduled closure'));
   assert.match(statuses,/partial/);
   assert.equal(await page.locator('#layerStatus img').count(),0,'Feed titles must remain escaped');

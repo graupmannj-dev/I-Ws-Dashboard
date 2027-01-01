@@ -226,7 +226,7 @@ window.AtlasLayers = (() => {
       for(const row of layerRows) {
         if(row.geometry && ['airspace','maritime'].includes(key)){
           const shape=drawableGeometry(row.geometry);
-          if(shape)geometry(ctx,{geometry:shape},color+'3b',color,key,row,hits);
+          if(shape)geometry(ctx,{geometry:shape},color+'54',color,key,row,hits);
         }
         const history=histories.get(key+':'+row.id)||[];
         if(history.length>1)line(ctx,history.map(r=>[r.lon,r.lat]),color+'90',1);
@@ -258,7 +258,7 @@ window.AtlasLayers = (() => {
   function mergeSnapshots(){
     const stamp=asOf(streamPayload?.generated_at);
     const liveAge=stamp===null?Infinity:(Date.now()-stamp)/60000;
-    const liveValid=liveAge>=-2&&liveAge<=90;
+    const liveValid=liveAge>=-2&&liveAge<=240;
     if(!fallbackPayload&&!liveValid){
       streamPayload=null;
       payload={layers:{}};failed=true;

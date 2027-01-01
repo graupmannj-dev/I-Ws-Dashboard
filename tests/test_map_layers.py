@@ -2,7 +2,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from dashboard.collect_layers import aircraft, advisories, coord, notices, tfr_detail, maritime, embassy_mentions, Collector
+from dashboard.collect_layers import (
+    aircraft, advisories, amsa_maritime, coord, embassy_mentions,
+    extract_faa_text_geometry, extract_nautical_geometry, maritime,
+    nga_maritime, notices, tfr_detail, Collector,
+)
 
 class MapLayersTest(unittest.TestCase):
     def test_aircraft_uses_position_time_and_rejects_missing_coordinates(self):
@@ -102,3 +106,62 @@ class MapLayersTest(unittest.TestCase):
         self.assertTrue(rows[0]['in_force'])
         self.assertEqual(maritime([{**base,'status':'CANCELLED'}]), [])
         self.assertEqual(maritime([{**base,'descs':[{'lang':'en','title':'Light buoy unlit'}]}]), [])
+
+    def test_faa_text_fallback_polygons_lines_and_circles(self):
+        poly_xml = b'''<root><Not><codeTimeZone>UTC</codeTimeZone><dateEffective>2026-11-07T10:00:00</dateEffective>
+        <dateExpire>2026-11-07T12:00:00</dateExpire><TFRAreaGroup>
+        <txtDescrUSNS>AREA BOUNDED BY 312451N0972859W TO 312458N0972850W TO 312350N0972850W TO 312451N0972859W</txtDescrUSNS>
+        </TFRAreaGroup></Not></root>'''
+        poly_row = tfr_detail(poly_xml, {'notam_id':'6/0543'})[0]
+        self.assertEqual(poly_row['geometry']['type'], 'Polygon')
+        self.assertEqual(poly_row['geometry']['coordinates'][0][0], poly_row['geometry']['coordinates'][0][-1])
+        self.assertEqual(len(poly_row['geometry']['coordinates'][0]), 4)
+
+        line_xml = poly_xml.replace(
+            b'AREA BOUNDED BY 312451N0972859W TO 312458N0972850W TO 312350N0972850W TO 312451N0972859W',
+            b'294543N1023336W TO 255737N0970833W',
+        )
+        line_row = tfr_detail(line_xml, {'notam_id':'6/1207'})[0]
+        self.assertEqual(line_row['geometry']['type'], 'LineString')
+        self.assertEqual(len(line_row['geometry']['coordinates']), 2)
+
+        circle_geo, pt = extract_faa_text_geometry('5 NM RADIUS OF 312451N0972859W')
+        self.assertIsNone(pt)
+        self.assertEqual(circle_geo['type'], 'Circle')
+        self.assertAlmostEqual(circle_geo['radius_km'], 9.26, places=2)
+
+    def test_nautical_closure_geometry_from_nga_and_amsa(self):
+        geo, pt = extract_nautical_geometry(
+            'GUNNERY EXERCISES IN AREA BOUNDED BY 26-10.0N 056-10.0E, '
+            '26-25.0N 056-30.0E, 25-55.0N 056-35.0E.'
+        )
+        self.assertIsNone(pt)
+        self.assertEqual(geo['type'], 'Polygon')
+        self.assertEqual(geo['coordinates'][0][0], geo['coordinates'][0][-1])
+
+        nga = nga_maritime([{
+            'navArea': 'NAVAREA IX', 'msgNumber': '42', 'msgYear': '26',
+            'subject': 'RED SEA HAZARDOUS OPERATIONS',
+            'issueDate': '2026-12-30T12:00:00Z',
+            'text': 'PROHIBITED AREA WITHIN 12 NM OF 13-15.0N 042-50.0E.',
+        }])
+        self.assertEqual(len(nga), 1)
+        self.assertEqual(nga[0]['geometry']['type'], 'Circle')
+        self.assertAlmostEqual(nga[0]['geometry']['radius_km'], 22.224, places=2)
+        self.assertTrue(nga[0]['in_force'])
+
+        html_doc = '''<html><body>
+        <p>SECURITE<br>NAVAREA X 088/26<br>301200Z DEC 26<br>
+        LIVE FIRING IN AREA BOUNDED BY 20-00.0S 150-00.0E, 20-30.0S 150-00.0E,
+        20-30.0S 150-30.0E, 20-00.0S 150-00.0E.<br>NNNN</p>
+        <p>SECURITE<br>AUSCOAST WARNING 120/26<br>291651Z MAR 26<br>
+        UNDERWATER OPERATIONS IN AN AREA BOUNDED BY 12-54.90S TO 12-59.90S AND 124-25.10E TO 124-35.10E
+        2.5NM CLEARANCE REQUESTED.<br>NNNN</p>
+        <p>SECURITE<br>AUSCOAST WARNING 347/26<br>020821Z NOV 26<br>
+        FROM 20-15.96` S 114-53.96` E TO 20-41.38` S 115-24.69` E CLEARANCE REQUESTED.<br>NNNN</p>
+        </body></html>'''
+        amsa = amsa_maritime(html_doc)
+        self.assertEqual(len(amsa), 3)
+        self.assertEqual(amsa[0]['geometry']['type'], 'Polygon')
+        self.assertEqual(amsa[1]['geometry']['type'], 'BBox')
+        self.assertEqual(amsa[2]['geometry']['type'], 'LineString')
