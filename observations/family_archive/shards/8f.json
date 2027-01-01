@@ -727,6 +727,45 @@
         }
       }
     },
+    "8f163fa376fde6c427149343f5e8fdb0fc8037b0ff46b7a26cecdd0476179b0e": {
+      "information_root": "inmet_br:inmet_br:004732b5c5433b9648f35b1c5df4",
+      "members": {
+        "beh:d38ae1027fd4fe7ee32f7e04b167": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T10:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:d38ae1027fd4fe7ee32f7e04b167",
+          "information_root": "inmet_br:inmet_br:004732b5c5433b9648f35b1c5df4",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2027-01-01T10:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56948",
+          "title": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial"
+        }
+      }
+    },
     "8f19d5b4b488560661b5d80e87eaac3af831fd5489f3b16d1253a25dc8590aef": {
       "information_root": "cbp_wait:cbp_wait:240215:2026-12-29:16:36:21",
       "members": {
@@ -2145,6 +2184,85 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-20T19%3A27%3A40&updatedTo=2026-12-22T19%3A27%3A40",
           "title": "T183- Supply and Delivery of Hydrated Lime for Potable Water Treatment · NI Water and its subsidiaries"
+        }
+      }
+    },
+    "8f68f775c50e9334eba6046aa41db71814e4b8a9fcd64afc0acf977800e39915": {
+      "information_root": "nws:287d2b24c8bd3ef44fb9e4e7",
+      "members": {
+        "beh:5a41d238164ac9abc2c60bbebad4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T13:34:00Z",
+          "first_observed_at": "2027-01-01T13:34:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:5a41d238164ac9abc2c60bbebad4",
+          "information_root": "nws:287d2b24c8bd3ef44fb9e4e7",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2027-01-01T13:34:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4c88bf29193fb1c62900dda169dbbf914229ecbd.001.1",
+          "title": "Flood Warning - Hamilton, FL; Suwannee, FL"
+        }
+      }
+    },
+    "8f6aaa76d14fb4751ba385d55f474a258fe486f9b901b5f70ece40b16f0b30f7": {
+      "information_root": "ris_bgp:ris_bgp:AS37141:20270101T11",
+      "members": {
+        "beh:a1a12e94b22e05e085c298b3cb20": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "asn:37141",
+          "geography_label": "AS37141",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:a1a12e94b22e05e085c298b3cb20",
+          "information_root": "ris_bgp:ris_bgp:AS37141:20270101T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "GN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T11:00:00Z",
+            "target_asn": "AS37141",
+            "unit": "announcements",
+            "value": 26,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS37141&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS37141"
         }
       }
     },

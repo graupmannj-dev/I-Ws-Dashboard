@@ -444,6 +444,52 @@
         }
       }
     },
+    "be190c6693691aa0fd3355110f011d3c3de0603f6430e51b1f175357021ab46e": {
+      "information_root": "ris_bgp:ris_bgp:AS8697:20270101T11",
+      "members": {
+        "beh:8ebff188d52a2f04ea712cc5438c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "asn:8697",
+          "geography_label": "AS8697",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:8ebff188d52a2f04ea712cc5438c",
+          "information_root": "ris_bgp:ris_bgp:AS8697:20270101T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "JO",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T11:00:00Z",
+            "target_asn": "AS8697",
+            "unit": "announcements",
+            "value": 1511,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS8697&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS8697"
+        }
+      }
+    },
     "be1b8c5f3408ee03c1aac08000f63f3a87007766687e9e41a033cef7cdcdd97d": {
       "information_root": "coops:8638610:20261217T2206Z",
       "members": {
@@ -2504,6 +2550,50 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uepy",
           "title": "M 4.6 - 58 km NE of Camiña, Chile"
+        }
+      }
+    },
+    "be99aa0eaf8805efc4117f6c4459b950343fc33bf7edb8cd8b4002477c9dbf48": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:R-2503B:372:traversed_between_samples:2027-01-01T15:34:45",
+      "members": {
+        "beh:280dce214d4736936ba66b2c3ae2": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T17:35:21Z",
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2503b:372",
+          "geography_label": "R-2503B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:280dce214d4736936ba66b2c3ae2",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:R-2503B:372:traversed_between_samples:2027-01-01T15:34:45",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T17:35:21Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2503B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM250L in R-2503B (Special use airspace)"
         }
       }
     },

@@ -1810,6 +1810,45 @@
         }
       }
     },
+    "54889b1d8c1dfb7be93fd4596b165b373734c30450eb789a8efdd6ccd39b6b34": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:35d5f56ac56010fcad9480228550",
+      "members": {
+        "beh:a2258341eb692bd593c359d76d9e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T16:55:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:a2258341eb692bd593c359d76d9e",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:35d5f56ac56010fcad9480228550",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-01T16:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSG20270101006_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Tengah"
+        }
+      }
+    },
     "548ef8da3942e9daa780df9fc21fd346cf35ae6fad92cf387dc908d1f501e0a0": {
       "information_root": "ioda:d81abe599761fea1841ce584",
       "members": {
@@ -2234,6 +2273,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-21T19%3A07%3A29&updatedTo=2026-12-23T19%3A07%3A29",
           "title": "Works to historic landfill site - Dunsdale · Redcar and Cleveland Borough Council"
+        }
+      }
+    },
+    "54a556f3df9f876de083afbcf72dfb8490477683c78f5d47a31edd03b2d3b99e": {
+      "information_root": "ris_bgp:ris_bgp:AS4615:20270101T11",
+      "members": {
+        "beh:3a7124beab1ac09a30fc63180f7f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "asn:4615",
+          "geography_label": "AS4615",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:3a7124beab1ac09a30fc63180f7f",
+          "information_root": "ris_bgp:ris_bgp:AS4615:20270101T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "PK",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T11:00:00Z",
+            "target_asn": "AS4615",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4615&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4615"
         }
       }
     },

@@ -1633,6 +1633,50 @@
         }
       }
     },
+    "7c51abf61aa8a696052fd26ba063400758e1e9cce4d5928bfb7fc93f8f7ffbbc": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:BRISTOL MOA:47:traversed_between_samples:2027-01-01T15:04:44",
+      "members": {
+        "beh:a078644abae3128a655c0097ac22": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T17:35:21Z",
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:bristol moa:47",
+          "geography_label": "BRISTOL MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a078644abae3128a655c0097ac22",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:BRISTOL MOA:47:traversed_between_samples:2027-01-01T15:04:44",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T17:35:21Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "BRISTOL MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM250L in BRISTOL MOA (Special use airspace)"
+        }
+      }
+    },
     "7c54e4bd50c3b3ef3bc4fc9d48057bd68ba7bdb2bbc6275000433283e9d1361b": {
       "information_root": "nws:838bbd88862eb19f751a8a57",
       "members": {
@@ -1955,6 +1999,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Andrade"
+        }
+      }
+    },
+    "7c6af6cab73145170e4afc46546c9d9c30bbfb384f0c840044fa217a045a0029": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:59cc9971efe994ba8431f94a5135",
+      "members": {
+        "beh:0df007e7ea1462b79c02575dff27": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T14:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0df007e7ea1462b79c02575dff27",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:59cc9971efe994ba8431f94a5135",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-01T14:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKB20270101005_alert.xml",
+          "title": "Thunderstorm Tonight in Kalimantan Barat"
         }
       }
     },

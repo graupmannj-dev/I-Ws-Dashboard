@@ -2293,6 +2293,52 @@
         }
       }
     },
+    "0d89e87c2181c5db5f92bcc3fd2398f432e09b78c133b07be46e3b13ca4fe0dd": {
+      "information_root": "ris_bgp:ris_bgp:AS3178:20270101T11",
+      "members": {
+        "beh:c055a7feaa8b2dd715ebfccd4b17": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "asn:3178",
+          "geography_label": "AS3178",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:c055a7feaa8b2dd715ebfccd4b17",
+          "information_root": "ris_bgp:ris_bgp:AS3178:20270101T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IQ",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T11:00:00Z",
+            "target_asn": "AS3178",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3178&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3178"
+        }
+      }
+    },
     "0d8d421d583c08f51807bf3ffde5b57538e41d44ad3b22a39c9a0de2a88fd617": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-02e5cb:119948-2026",
       "members": {
@@ -2931,6 +2977,45 @@
           "source_updated_at": null,
           "source_url": "https://gpsjam.org/?lat=58.02&lon=59.48&z=5&date=2026-12-27",
           "title": "Russia (58.0, 59.5): GPS interference — 25.0% of flights affected (14 areas)"
+        }
+      }
+    },
+    "0dbff7c00445877f01e0ca90445f3e4e814c2b01964470b1b2b2c9cfbb280835": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:d87c6bb3fd2bdf8a964e887a64a7",
+      "members": {
+        "beh:39c7b6550996562bf0e839033830": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T15:30:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:39c7b6550996562bf0e839033830",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:d87c6bb3fd2bdf8a964e887a64a7",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-01T15:30:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CSL20270101011_alert.xml",
+          "title": "Thunderstorm Tonight in Sulawesi Selatan"
         }
       }
     },

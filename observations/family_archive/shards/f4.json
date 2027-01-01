@@ -626,6 +626,52 @@
         }
       }
     },
+    "f42658d191e8989b97e709bd629bc18b2f18ef2dfe62ec98b7b67e9315c80169": {
+      "information_root": "ris_bgp:ris_bgp:AS3460:20270101T11",
+      "members": {
+        "beh:340a5aa07be3204ef1a96285e26a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "asn:3460",
+          "geography_label": "AS3460",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:340a5aa07be3204ef1a96285e26a",
+          "information_root": "ris_bgp:ris_bgp:AS3460:20270101T11",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T11:00:00Z",
+            "target_asn": "AS3460",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3460"
+        }
+      }
+    },
     "f426bb299d077da02fc116818a159afb0c2fdeeab6d6da1ff6ccb1122686ae5a": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:TWO BUTTES LOW MOA:286:traversed_between_samples:2026-12-27T19:12:43",
       "members": {
@@ -2859,6 +2905,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — San Ysidro / PedWest"
+        }
+      }
+    },
+    "f4a4ee388f73b450a02e322f8ce5c0ab88cc6fd5d336a7e42932721235e4565e": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:aa1918dc388f1add4b2ad5d9ac79",
+      "members": {
+        "beh:1c1519bf28d7233a4105e4da8c05": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:1c1519bf28d7233a4105e4da8c05",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:aa1918dc388f1add4b2ad5d9ac79",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-01T17:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CNB20270101008_alert.xml",
+          "title": "Thunderstorm Tonight in Nusa Tenggara Barat"
         }
       }
     },

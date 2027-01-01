@@ -1068,6 +1068,53 @@
         }
       }
     },
+    "652aacbddd530a4c1e25ade27b6d38811ec13a8a3876bff83d9bef21cfad2eed": {
+      "information_root": "cbp_wait:cbp_wait:230201:2027-01-01:11:31:56",
+      "members": {
+        "beh:70261248acf22cccb8087a1b1de0": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "us-border-port:230201",
+          "geography_label": "Del Rio",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:70261248acf22cccb8087a1b1de0",
+          "information_root": "cbp_wait:cbp_wait:230201:2027-01-01:11:31:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "11:31:56",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Del Rio"
+        }
+      }
+    },
     "652afbf0539e2a391970949d036f19b5bd80cf38edcc05520e65d8be84825ed4": {
       "information_root": "ioda:7b57c6239cc0c06aff4e6e10",
       "members": {
@@ -1909,6 +1956,44 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "657339776b4f33d7cebe761e0aeb023a700dbcc175dd5b1ea0a71c421256ab0e": {
+      "information_root": "usgs:us7000u9qy",
+      "members": {
+        "beh:e969de3f32d7c9e4533d3d169b8b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "usgs",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T08:21:52Z",
+          "first_observed_at": "2027-01-01T08:21:52+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "source_supplied_point_only",
+          "id": "beh:e969de3f32d7c9e4533d3d169b8b",
+          "information_root": "usgs:us7000u9qy",
+          "origin": "behavioral_registry",
+          "provider": "usgs",
+          "published_at": "2027-01-01T08:37:45Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "measured_earthquake_context",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "name": "earthquake_magnitude",
+            "unit": "reported_magnitude",
+            "value": 4.6
+          },
+          "source_scope": "USGS M4.5+ earthquakes worldwide, rolling past day; source thresholds apply",
+          "source_updated_at": null,
+          "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9qy",
+          "title": "M 4.6 - 257 km WNW of Houma, Tonga"
         }
       }
     },

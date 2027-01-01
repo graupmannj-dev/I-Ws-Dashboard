@@ -2160,6 +2160,50 @@
         }
       }
     },
+    "0e7d6ef51abd443d3e2315e86d5de4374f01a042085d3b24610f1a0d79c8d8f2": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:R-2503C:373:traversed_between_samples:2027-01-01T15:34:45",
+      "members": {
+        "beh:c19cb24bcd807b2753b4c32b2c0a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T17:35:21Z",
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:r-2503c:373",
+          "geography_label": "R-2503C",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:c19cb24bcd807b2753b4c32b2c0a",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:R-2503C:373:traversed_between_samples:2027-01-01T15:34:45",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T17:35:21Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "R-2503C",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM250L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM250L in R-2503C (Special use airspace)"
+        }
+      }
+    },
     "0e81455c401dd62109345873fb096d6cea362a9e57f6358f41af66c9b0eacc84": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:c94a3de03e00f9ac950f97553791",
       "members": {
@@ -3452,6 +3496,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-22T10%3A39%3A43&updatedTo=2026-12-24T10%3A39%3A43",
           "title": "Post Office Branch - Calne · Post Office Limited"
+        }
+      }
+    },
+    "0ecf30c20a66d59a67c0854f0a756db4fea79ad6325ea57866a596ac1449e52d": {
+      "information_root": "cbp_wait:cbp_wait:380001:2027-01-01:12:31:56",
+      "members": {
+        "beh:0356db6e121bea07cd8a5c5b351e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "us-border-port:380001",
+          "geography_label": "Detroit",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:0356db6e121bea07cd8a5c5b351e",
+          "information_root": "cbp_wait:cbp_wait:380001:2027-01-01:12:31:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 3,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Noon EST",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "12:31:56",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Detroit / Ambassador Bridge"
         }
       }
     },

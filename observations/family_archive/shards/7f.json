@@ -1207,6 +1207,53 @@
         }
       }
     },
+    "7f5686ebc949938984faa755d321afa7289c9b39163e0d1d30f182ffdd8f7544": {
+      "information_root": "cbp_wait:cbp_wait:070401:2027-01-01:12:31:56",
+      "members": {
+        "beh:fb6141d4dc320bfa2a41a66b56ef": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T17:39:47+00:00",
+          "geography_key": "us-border-port:070401",
+          "geography_label": "Massena",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fb6141d4dc320bfa2a41a66b56ef",
+          "information_root": "cbp_wait:cbp_wait:070401:2027-01-01:12:31:56",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 1:00 pm EST",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "12:31:56",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Massena"
+        }
+      }
+    },
     "7f575da9e5a13fbd9fe7906a8b0cf48831494abd1ccfc5fca08761e21a4da95a": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:a18253c41fa1e5f86ca71a8b033e",
       "members": {
@@ -3078,6 +3125,45 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Champlain"
+        }
+      }
+    },
+    "7fc817893429e03614ac1bb86c4533adf69227daacdfae4527cbf683e647378d": {
+      "information_root": "inmet_br:inmet_br:00e5c1f39ead038e5f437327f49b",
+      "members": {
+        "beh:ea05067f356707e281c139ac5700": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T08:55:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:ea05067f356707e281c139ac5700",
+          "information_root": "inmet_br:inmet_br:00e5c1f39ead038e5f437327f49b",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2027-01-01T08:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56951",
+          "title": "Aviso de Chuvas Intensas. Severidade Grau: Perigo Potencial"
         }
       }
     },
