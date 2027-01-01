@@ -178,11 +178,11 @@ const assert = require("node:assert/strict");
   assert.equal(movedEnd-movedStart,dragEnd-dragStart);
   assert(movedStart<=dragStart);
   assert(await page.locator("#timelineCaption").innerText());
-  // Preset Full History and single-day handles should remain valid.
+  // Preset 90d max window and single-day handles should remain valid.
   await page.locator('#timeWindows [data-days="all"]').click();
   const [allStart,allEnd]=await values();
   assert.equal(allStart,0);
-  assert(allEnd>=0);
+  assert(allEnd>=0&&allEnd<=89,"Timeline scrubber must be capped at 90 days");
   await page.locator('#timeWindows [data-days="1"]').click();
   const [oneStart,oneEnd]=await values();
   assert.equal(oneStart,oneEnd);

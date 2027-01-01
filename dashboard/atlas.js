@@ -420,11 +420,12 @@ function drawFrame(timestamp){
 }
 function updateDates(){
   const today=Math.max(dayNum(state.atlas.asof)||0,dayNum(state.atlas.generated_at)||0)||Math.floor(Date.now()/86400000);
-  const reportDates=state.atlas.reports.map(x=>dayNum(x.date)).filter(x=>x!==null&&x<=today);
+  const floorDay=today-89;
+  const reportDates=state.atlas.reports.map(x=>dayNum(x.date)).filter(x=>x!==null&&x<=today&&x>=floorDay);
   const eventDates=(Array.isArray(state.atlas.globe_events)?state.atlas.globe_events:[])
-    .map(eventDayNum).filter(x=>x!==null&&x<=today);
+    .map(eventDayNum).filter(x=>x!==null&&x<=today&&x>=floorDay);
   const evidence=[...reportDates,...eventDates];
-  state.minDay=Math.min(today,...evidence);
+  state.minDay=Math.max(floorDay,Math.min(today,...evidence));
   state.maxDay=today;
   state.endDay=today;
   state.startDay=Math.max(state.minDay,today-6);
@@ -467,7 +468,7 @@ function updateTimeline(){
   $("timelineCaption").textContent=shortDay(w.start)+" — "+shortDay(w.end)+" (UTC source dates)";
   const days=w.end-w.start+1;
   $("windowLabel").textContent=days+" calendar day"+(days===1?"":"s")+
-    (state.windowDays==="custom"?" · Custom selection":" · "+(state.windowDays==="all"?"Full history":"Preset window"))+
+    (state.windowDays==="custom"?" · Custom selection":" · "+(state.windowDays==="all"?"90d max window":"Preset window"))+
     " · Drag the blue bar to move it";
   const n=currentReports().length;
   const sigN=selectedGlobeEvents().length;
