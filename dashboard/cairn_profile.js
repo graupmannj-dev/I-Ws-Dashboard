@@ -1780,6 +1780,32 @@
     sessionReady = true;
   }
 
+  async function analyzeCustomHypothesisWithAi(payload) {
+    await ensureDataLoaded();
+    const cfg = sbConfig();
+    if (!cfg) return null;
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+    try {
+      const resp = await fetch(`${cfg.url}/functions/v1/cairn-hypothesis-ai`, {
+        method: "POST",
+        headers: {
+          apikey: cfg.key,
+          "Content-Type": "application/json",
+        },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify(payload || {}),
+      });
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      return data && data.ok ? data : null;
+    } catch {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
   window.CAIRN_PROFILE = {
     getUser: () => loadSession()?.user || null,
     isReady: () => sessionReady,
@@ -1791,6 +1817,7 @@
     listUserHypotheses,
     saveUserHypothesis,
     deleteUserHypothesis,
+    analyzeCustomHypothesisWithAi,
     openModal,
   };
 

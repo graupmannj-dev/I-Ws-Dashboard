@@ -19,8 +19,16 @@ from scripts.cairn_phi_local import MODEL
 
 SCHEMA = "cairn.phi-sidecar.v1"
 SOURCE_SCHEMA = "cairn.hypothesis-evidence.v1"
-MAX_CASES = 10
+MAX_CASES = 40
 DEFAULT_MAX_AGE_HOURS = 24
+ALLOWED_MODELS = {
+    MODEL,
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-2.5-flash",
+}
 
 
 def _clock(now=None):
@@ -66,7 +74,7 @@ def _valid_provisional(row, case, expected, now, *, max_age_hours, for_cache=Tru
     """Validate every cache hit independently; source content is not trusted."""
     if not isinstance(row, dict) or row.get("status") != "provisional_complete":
         return False
-    if row.get("input_sha256") != expected or row.get("model_family") != MODEL:
+    if row.get("input_sha256") != expected or row.get("model_family") not in ALLOWED_MODELS:
         return False
     # Ephemerally inspected original texts can change without changing
     # source titles. Until original-body hashes are independently refreshed
@@ -138,7 +146,7 @@ def prepare(source, prior, work, *, now=None, max_cases=MAX_CASES,
             max_age_hours=DEFAULT_MAX_AGE_HOURS):
     now = _clock(now)
     cases = _source_cases(source, max_cases)
-    old = prior.get("cases", {}) if isinstance(prior, dict) and prior.get("schema") == SCHEMA and prior.get("model") == MODEL else {}
+    old = prior.get("cases", {}) if isinstance(prior, dict) and prior.get("schema") == SCHEMA and prior.get("model") in ALLOWED_MODELS else {}
     if not isinstance(old, dict):
         old = {}
     changed, reused, keys = [], [], {}
@@ -178,15 +186,16 @@ def assemble(source, prior, work, *, now=None, max_cases=MAX_CASES,
     hashes = {c["id"]: digest(evidence_packet(c)) for c in cases}
     if manifest.get("input_sha256") != hashes:
         raise ValueError("Source changed during Phi inference; abort stale publication")
-    prior_rows = prior.get("cases", {}) if isinstance(prior, dict) and prior.get("schema") == SCHEMA and prior.get("model") == MODEL else {}
+    prior_rows = prior.get("cases", {}) if isinstance(prior, dict) and prior.get("schema") == SCHEMA and prior.get("model") in ALLOWED_MODELS else {}
     if not isinstance(prior_rows, dict):
         prior_rows = {}
     generated = _load(work / "semantic_ach.json")
     fresh = (generated.get("cases", {}) if generated.get("schema") == "cairn.semantic-ach.v1"
-             and generated.get("model") == MODEL else {})
+             and generated.get("model") in ALLOWED_MODELS else {})
     if not isinstance(fresh, dict):
         fresh = {}
     rows, reused, produced, failed = {}, 0, 0, 0
+    seen_models = set()
     for c in cases:
         cid = c["id"]
         key = hashes[cid]
@@ -194,6 +203,7 @@ def assemble(source, prior, work, *, now=None, max_cases=MAX_CASES,
         if cid in manifest["reused"] and _valid_provisional(old, c, key, now, max_age_hours=max_age_hours):
             row = copy.deepcopy(old)
             row["cache_status"] = "reused_exact_input"
+            seen_models.add(row.get("model_family") or MODEL)
             reused += 1
         else:
             row = copy.deepcopy(fresh.get(cid, {}))
@@ -202,6 +212,7 @@ def assemble(source, prior, work, *, now=None, max_cases=MAX_CASES,
             if _valid_provisional(row, c, key, now, max_age_hours=max_age_hours,
                                   for_cache=False):
                 row["cache_status"] = "fresh_inference"
+                seen_models.add(row.get("model_family") or MODEL)
                 produced += 1
             else:
                 code = row.get("error_code")
@@ -213,7 +224,9 @@ def assemble(source, prior, work, *, now=None, max_cases=MAX_CASES,
                        "model_generated_at": None, "cache_status": "unavailable"}
                 failed += 1
         rows[cid] = row
-    return {"schema": SCHEMA, "model": MODEL,
+    top_model = (generated.get("model") if generated.get("model") in ALLOWED_MODELS
+                 else next((m for m in sorted(seen_models) if m.startswith("gemini-")), MODEL))
+    return {"schema": SCHEMA, "model": top_model,
             "generated_at": now.isoformat().replace("+00:00", "Z"),
             "source_build_generated_at": source.get("generated_at"),
             "provisional_only": True, "signed_evidence_modified": False,

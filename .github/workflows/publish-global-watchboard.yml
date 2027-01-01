@@ -932,7 +932,31 @@ jobs:
             --source "$RUNNER_TEMP/cairn-published/hypotheses.json" \
             --prior phi-state/phi/latest.json \
             --work "$RUNNER_TEMP/cairn-phi-work" \
-            --max-cases 10 --max-age-hours 24
+            --max-cases 40 --max-age-hours 24
+      - name: Run Tier 1 Gemini batch interpretation (falling back to local Phi)
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CAIRN_PHI_INSPECT_ORIGINALS: '1'
+        run: |
+          set -euo pipefail
+          count=$(python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"cairn-phi-work/phi_manifest.json").read_text())
+          print(len(d["changed"]))
+          PY
+          )
+          if [ "$count" -eq 0 ]; then
+            echo "No changed or expired packets; skipping Gemini batch."
+          else
+            python -m scripts.cairn_gemini_batch \
+              --site "$RUNNER_TEMP/cairn-phi-work" \
+              --fallback-site "$RUNNER_TEMP/cairn-phi-fallback" \
+              --fallback-cap 10
+          fi
       - name: Restore pinned local-model binaries (never server logs)
         uses: actions/cache@v4
         with:
@@ -950,19 +974,27 @@ jobs:
           CAIRN_PHI_INSPECT_ORIGINALS: '1'
         run: |
           set -euo pipefail
-          count=$(python - <<'PY'
+          fb_file="$RUNNER_TEMP/cairn-phi-fallback/hypotheses.json"
+          if [ -f "$fb_file" ]; then
+            count=$(python - <<'PY'
           import json,os
           from pathlib import Path
-          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"cairn-phi-work/phi_manifest.json").read_text())
-          print(len(d["changed"]))
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"cairn-phi-fallback/hypotheses.json").read_text())
+          print(len(d.get("hypotheses") or []))
           PY
           )
+          else
+            count=0
+          fi
           if [ "$count" -eq 0 ]; then
             echo "No changed or expired packets; no model process will be started."
           else
-            echo "Running bounded Phi for $count changed source packets only."
+            echo "Running bounded Phi fallback for $count remaining source packets only."
             timeout --signal=TERM --kill-after=15s 32m \
-              bash scripts/run_cairn_phi.sh --site "$RUNNER_TEMP/cairn-phi-work" --max-cases 10
+              bash scripts/run_cairn_phi.sh --site "$RUNNER_TEMP/cairn-phi-fallback" --max-cases 10
+            python -m scripts.cairn_gemini_batch --merge \
+              --site "$RUNNER_TEMP/cairn-phi-work" \
+              --fallback-site "$RUNNER_TEMP/cairn-phi-fallback"
           fi
       - name: Assemble fail-closed, versioned public Phi sidecar
         shell: bash
@@ -974,7 +1006,7 @@ jobs:
             --prior phi-state/phi/latest.json \
             --work "$RUNNER_TEMP/cairn-phi-work" \
             --output "$RUNNER_TEMP/cairn-phi-result/latest.json" \
-            --max-cases 10 --max-age-hours 24
+            --max-cases 40 --max-age-hours 24
           python - <<'PY'
           import json,os
           from pathlib import Path
