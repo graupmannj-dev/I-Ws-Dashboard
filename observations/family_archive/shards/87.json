@@ -1247,6 +1247,45 @@
         }
       }
     },
+    "8757b5d2042f091f59af1ff1d0356c23e32731ca78c35e9f540133a7add4394f": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:d246790fa3d6e3fc3e1a6c798df8",
+      "members": {
+        "beh:d863a4573cb110bce8fc5961754e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T06:50:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:d863a4573cb110bce8fc5961754e",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:d246790fa3d6e3fc3e1a6c798df8",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-01T06:50:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20270101002_alert.xml",
+          "title": "Thunderstorm This Evening in Sulawesi Tenggara"
+        }
+      }
+    },
     "875b31ddcd7c16040cb76f237af5e3b27e698800d2c0b58733c90e36f753c504": {
       "information_root": "niord:2ec55cdc-b79c-4f61-afbc-78780bfb370d:0:2:0",
       "members": {
@@ -2600,6 +2639,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Blaine / Point Roberts"
+        }
+      }
+    },
+    "87ccf30f6d24727c7c5e25b6779d67791150c23db86521cadfdde6f5025fb7ea": {
+      "information_root": "ris_bgp:ris_bgp:AS2148:20270101T03",
+      "members": {
+        "beh:e57f2e52f20c0aac9d71ae35eb61": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "asn:2148",
+          "geography_label": "AS2148",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:e57f2e52f20c0aac9d71ae35eb61",
+          "information_root": "ris_bgp:ris_bgp:AS2148:20270101T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T03:00:00Z",
+            "target_asn": "AS2148",
+            "unit": "announcements",
+            "value": 17,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2148&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2148"
         }
       }
     },

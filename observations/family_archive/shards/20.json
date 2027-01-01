@@ -610,6 +610,50 @@
         }
       }
     },
+    "20207286561fd196cf249c9d315584442894195c95918fda56a0f3ce0ec3fdda": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:SILVER NORTH MOA:1277:traversed_between_samples:2027-01-01T01:09:05",
+      "members": {
+        "beh:0c3172b6f3acf771cf2a8f116c57": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T07:13:14Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:silver north moa:1277",
+          "geography_label": "SILVER NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0c3172b6f3acf771cf2a8f116c57",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:010288:faa_special_use_airspace:SILVER NORTH MOA:1277:traversed_between_samples:2027-01-01T01:09:05",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T07:13:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "SILVER NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "MSR984",
+            "icao24": "010288",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: MSR984 in SILVER NORTH MOA (Special use airspace)"
+        }
+      }
+    },
     "20225b99cb17b3e958353ab382fe301404721884934aa2fb63a3d3dc11618bd2": {
       "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:W-506:753:exited:2026-12-24T02:29:11",
       "members": {
@@ -651,6 +695,53 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: RAM201N in W-506 (Special use airspace)"
+        }
+      }
+    },
+    "202636516e5f67d4eb2a66902c5f89b134b412e86e84954e35495d13bb1d918d": {
+      "information_root": "cbp_wait:cbp_wait:090102:2027-01-01:02:06:44",
+      "members": {
+        "beh:79652ff900645e4e694192043a1e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:090102",
+          "geography_label": "Buffalo/Niagara Falls",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:79652ff900645e4e694192043a1e",
+          "information_root": "cbp_wait:cbp_wait:090102:2027-01-01:02:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "02:06:44",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Rainbow Bridge"
         }
       }
     },

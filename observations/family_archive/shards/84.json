@@ -876,6 +876,52 @@
         }
       }
     },
+    "8436fcb179e70b46dc859d6e82afb9c2b711fe935aa31ee42df34aeb210fec08": {
+      "information_root": "ris_bgp:ris_bgp:AS2585:20270101T03",
+      "members": {
+        "beh:780cc8e32baf9ee7dbf123edd3bc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "asn:2585",
+          "geography_label": "AS2585",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:780cc8e32baf9ee7dbf123edd3bc",
+          "information_root": "ris_bgp:ris_bgp:AS2585:20270101T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "RU",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T03:00:00Z",
+            "target_asn": "AS2585",
+            "unit": "announcements",
+            "value": 14,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS2585&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS2585"
+        }
+      }
+    },
     "843cafacdcc5d41250b1042e436ae7af458a18d16e535ad09fb3de0d29be49c5": {
       "information_root": "niord:224b3cd2-940b-4f17-8924-8ae613c80e8b:0:0:0",
       "members": {
@@ -3525,6 +3571,81 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace traversed_between_sa: RAM219W in W-103 (Special use airspace)"
+        }
+      }
+    },
+    "84ed7320272fcb4c9118d9fcc302b7731c94001d7b0e0345fc18a0cdcc41780d": {
+      "information_root": "wiki_edits:wiki_edits:ja:20270101T07",
+      "members": {
+        "beh:978ccb800b7b7ab0e4c0b43c6a66": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T07:13:14Z",
+          "first_observed_at": "2027-01-01T07:13:14+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:978ccb800b7b7ab0e4c0b43c6a66",
+          "information_root": "wiki_edits:wiki_edits:ja:20270101T07",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2027-01-01T07:13:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 422,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 6,
+                "title": "近畿大学応援部"
+              },
+              {
+                "count": 5,
+                "title": "アッバース朝"
+              },
+              {
+                "count": 4,
+                "title": "大島依提亜"
+              },
+              {
+                "count": 4,
+                "title": "細井和喜蔵"
+              },
+              {
+                "count": 3,
+                "title": "HIKARUnooto"
+              },
+              {
+                "count": 3,
+                "title": "JFNニュース"
+              },
+              {
+                "count": 3,
+                "title": "STスタジオ"
+              },
+              {
+                "count": 3,
+                "title": "クソ野郎と美しき世界"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
         }
       }
     },

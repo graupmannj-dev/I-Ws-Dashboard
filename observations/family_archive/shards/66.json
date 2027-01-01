@@ -698,6 +698,45 @@
         }
       }
     },
+    "663438100873717d901a0024a3f375287c42abf1e06256557934cb8cbeeb695d": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:6b9d8dfc9d1971487e8938536bab",
+      "members": {
+        "beh:0e4f8620683b3f14969ea6a91d90": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T06:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0e4f8620683b3f14969ea6a91d90",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:6b9d8dfc9d1971487e8938536bab",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-01T06:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CPB20270101001_alert.xml",
+          "title": "Thunderstorm This Evening in Papua Barat"
+        }
+      }
+    },
     "6636aaa288858479c12bc5a1ea37d22656e0e87e0595042debeea6029bfe5495": {
       "information_root": "cbp_wait:cbp_wait:250609:2026-11-23:05:06:48",
       "members": {
@@ -4162,6 +4201,50 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calexico / West"
+        }
+      }
+    },
+    "66ed40d7cef402dd5a7170dd58e1c7a633f5592038fc4dd7830573b3c5fcb765": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-106B:674:exited:2027-01-01T01:34:03",
+      "members": {
+        "beh:1ead33d7cfd7356c9d5a83345337": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T07:13:14Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-106b:674",
+          "geography_label": "W-106B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:1ead33d7cfd7356c9d5a83345337",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-106B:674:exited:2027-01-01T01:34:03",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T07:13:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-106B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM201N in W-106B (Special use airspace)"
         }
       }
     },

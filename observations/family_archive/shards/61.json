@@ -1,5 +1,52 @@
 {
   "roots": {
+    "610442edd2f8ba3b846ce99a96a45f265c2759f66e40db2490d85c973fda74ab": {
+      "information_root": "cbp_wait:cbp_wait:230401:2027-01-01:01:06:44",
+      "members": {
+        "beh:d6c530719f7e8f8a41276446fac5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:230401",
+          "geography_label": "Laredo",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:d6c530719f7e8f8a41276446fac5",
+          "information_root": "cbp_wait:cbp_wait:230401:2027-01-01:01:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "01:06:44",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Laredo / Bridge I"
+        }
+      }
+    },
     "610967f4fd6be3e2f27a4092a27b967992e0cfc44aca9a774ac321c4c5459de7": {
       "information_root": "wiki_edits:wiki_edits:ar:20261221T21",
       "members": {
@@ -335,6 +382,51 @@
           "source_updated_at": "2026-11-19T00:21:56Z",
           "source_url": "https://niord.dma.dk/#/message/eff10748-1ca2-458c-b65b-24378a47074d",
           "title": "Denmark. The North Sea. EK R 53 Juvre. Firing exercises. Warning."
+        }
+      }
+    },
+    "61112899fb8919718a234d44430acccf83f2195c57edbb20651d95b60e0b9226": {
+      "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-31",
+      "members": {
+        "beh:a30a9b801b541fd6b572e5361114": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:59:00Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "corridor:baltic_kaliningrad",
+          "geography_label": "Baltic / Kaliningrad / Suwalki corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:a30a9b801b541fd6b572e5361114",
+          "information_root": "gpsjam:gpsjam:corridor:baltic_kaliningrad:2026-12-31",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-31T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 366,
+            "bad_aircraft": 856,
+            "baseline_status": "not_calibrated",
+            "case_id": "russia_nato",
+            "corridor_id": "baltic_kaliningrad",
+            "jam_hexes": 105,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-31",
+            "total_aircraft": 9757,
+            "unit": "percent",
+            "value": 8.77
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-31",
+          "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)"
         }
       }
     },
@@ -1571,6 +1663,51 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T17%3A57%3A27&updatedTo=2026-12-17T17%3A57%3A27",
           "title": "Wooten Road - Urgent Children's Home Repairs · Bristol City Council"
+        }
+      }
+    },
+    "614dde1707b3086f0582efc0773f8d330c9d12de4c28d5f58d991ab9f2cba7db": {
+      "information_root": "gpsjam:gpsjam:corridor:levant_eastern_med:2026-12-31",
+      "members": {
+        "beh:bb4547b94247bf1505c1aebb4d5c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:59:00Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "corridor:levant_eastern_med",
+          "geography_label": "Eastern Mediterranean / Levant corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:bb4547b94247bf1505c1aebb4d5c",
+          "information_root": "gpsjam:gpsjam:corridor:levant_eastern_med:2026-12-31",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-31T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 185,
+            "bad_aircraft": 460,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "levant_eastern_med",
+            "jam_hexes": 13,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-31",
+            "total_aircraft": 14037,
+            "unit": "percent",
+            "value": 3.28
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=34.0&lon=35.0&z=4&date=2026-12-31",
+          "title": "Eastern Mediterranean / Levant corridor: GPS interference — 3.3% of flights affected (13 areas)"
         }
       }
     },

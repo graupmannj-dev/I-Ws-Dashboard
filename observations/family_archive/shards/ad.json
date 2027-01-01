@@ -596,6 +596,53 @@
         }
       }
     },
+    "ad297181b072353d935d0792122bf9660f0e217741d9716a3ee4c45d4d8b8a3a": {
+      "information_root": "cbp_wait:cbp_wait:250501:2026-12-31:23:06:44",
+      "members": {
+        "beh:8f7079879cc76d7e68ab8245f730": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:250501",
+          "geography_label": "Tecate",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:8f7079879cc76d7e68ab8245f730",
+          "information_root": "cbp_wait:cbp_wait:250501:2026-12-31:23:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "23:06:44",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Tecate"
+        }
+      }
+    },
     "ad2be53688ae7656d7ff5371090f932b234f0c9743267dd3f732957e332af9f6": {
       "information_root": "ioda:ae3195093a4b70159d095543",
       "members": {
@@ -1079,6 +1126,81 @@
           "source_updated_at": null,
           "source_url": "https://pt.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia pt public article-edit activity (sampled)"
+        }
+      }
+    },
+    "ad3c2ed38874a274431c0ec77e154a233589e924c6180ef1c3687bdeeddc464d": {
+      "information_root": "wiki_edits:wiki_edits:fr:20270101T07",
+      "members": {
+        "beh:886f359262e8cab0abeff8456aa6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T07:13:10Z",
+          "first_observed_at": "2027-01-01T07:13:10+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:886f359262e8cab0abeff8456aa6",
+          "information_root": "wiki_edits:wiki_edits:fr:20270101T07",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2027-01-01T07:13:10Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 434,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 11,
+                "title": "Ligne P82 : Ascq-Orchies"
+              },
+              {
+                "count": 10,
+                "title": "Pont George-V (Orléans)"
+              },
+              {
+                "count": 9,
+                "title": "Mézières-sur-Couesnon"
+              },
+              {
+                "count": 8,
+                "title": "Centre international d'art contemporain"
+              },
+              {
+                "count": 8,
+                "title": "Économie des Philippines"
+              },
+              {
+                "count": 5,
+                "title": "Pablo Pérez (footballeur, né en 1985)"
+              },
+              {
+                "count": 3,
+                "title": "Dan Grigore"
+              },
+              {
+                "count": 3,
+                "title": "Liste des joueurs de l'USM Alger"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia fr public article-edit activity (sampled)"
         }
       }
     },
@@ -3904,6 +4026,53 @@
           "source_updated_at": null,
           "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bbcfcb45bf41d60d08ab691da036519dd598db9a.001.1",
           "title": "Flood Warning - Lake, FL; Volusia, FL"
+        }
+      }
+    },
+    "add6bd5ffb5685af8e73dd2fcb04bf241a34802bcb072bf6650a2d858d92f026": {
+      "information_root": "cbp_wait:cbp_wait:011501:2027-01-01:02:06:44",
+      "members": {
+        "beh:6dbd0d4c5db8a4da4cef0763310c": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:011501",
+          "geography_label": "Calais",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:6dbd0d4c5db8a4da4cef0763310c",
+          "information_root": "cbp_wait:cbp_wait:011501:2027-01-01:02:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "02:06:44",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Calais / Ferry Point"
         }
       }
     },

@@ -1422,6 +1422,50 @@
         }
       }
     },
+    "c7648c9a3742ec2a09655613b26ad0a8087f25cfda0ae8af1ef446747b621a48": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-105A:671:exited:2027-01-01T01:44:01",
+      "members": {
+        "beh:0cae81f02207ffbe9a6162a65999": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T07:13:14Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-105a:671",
+          "geography_label": "W-105A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:0cae81f02207ffbe9a6162a65999",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013c:faa_special_use_airspace:W-105A:671:exited:2027-01-01T01:44:01",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T07:13:14Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-105A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM201N",
+            "icao24": "02013c",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM201N in W-105A (Special use airspace)"
+        }
+      }
+    },
     "c7693b0b4011459d3af91817d1284999660855d3ef44610d835a51f9b38063ec": {
       "information_root": "nws:06241312ae1348442a363dd6",
       "members": {
@@ -2539,6 +2583,47 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Nogales / Morley Gate"
+        }
+      }
+    },
+    "c7a64dd7135b01700d98585682c5ff0c221d7234ef533030e3cbdc95081dd811": {
+      "information_root": "gpsjam:gpsjam:manifest:2026-12-31",
+      "members": {
+        "beh:62ac4d065a6d5cd4e965cc7b0ae3": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:59:00Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "global:gpsjam",
+          "geography_label": "Global GNSS index",
+          "geography_precision": "global_summary_not_location",
+          "id": "beh:62ac4d065a6d5cd4e965cc7b0ae3",
+          "information_root": "gpsjam:gpsjam:manifest:2026-12-31",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-31T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_global_manifest_aggregate",
+          "source_measurement": {
+            "baseline_status": "trailing_28d_robust_z",
+            "name": "gpsjam_global_bad_hexes",
+            "period": "2026-12-31",
+            "robust_z_vs_28d": -1.76,
+            "suspect_flag": false,
+            "unit": "h3_res4_hexes",
+            "value": 453
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/data/manifest.csv",
+          "title": "GPSJam global manifest 2026-12-31: 453 bad-aircraft hexes"
         }
       }
     },

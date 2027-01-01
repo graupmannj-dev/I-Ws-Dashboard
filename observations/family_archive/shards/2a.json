@@ -1054,6 +1054,39 @@
         }
       }
     },
+    "2a34541a5692a671ce0579b9058a5313af41988ffa2f323db65cb4c2356c3aa4": {
+      "information_root": "nws:adc03bdd79ac0d0f84771426",
+      "members": {
+        "beh:fa873ad74570429dbc570b7f873e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T01:56:00Z",
+          "first_observed_at": "2027-01-01T01:56:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:fa873ad74570429dbc570b7f873e",
+          "information_root": "nws:adc03bdd79ac0d0f84771426",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2027-01-01T01:56:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3ce7da1ba8946e798dfaf4aa382316e6862a9898.002.1",
+          "title": "Flood Warning - Walton, FL; Washington, FL"
+        }
+      }
+    },
     "2a360e9c5278b064b4ea82eea3cc444fdc63f33aac1852f9119c53de0268aa1c": {
       "information_root": "cbp_wait:cbp_wait:230301:2026-12-30:17:43:56",
       "members": {
@@ -3098,6 +3131,53 @@
           "source_updated_at": null,
           "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=8724580",
           "title": "Key West, FL observed water level (no anomaly classification)"
+        }
+      }
+    },
+    "2abf911573e6680a912e5399505c69602f107a50da801833d8ee786f7f1185d1": {
+      "information_root": "cbp_wait:cbp_wait:240601:2027-01-01:00:06:44",
+      "members": {
+        "beh:b29c22a871e810110e4a7c30bbec": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:240601",
+          "geography_label": "Columbus",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:b29c22a871e810110e4a7c30bbec",
+          "information_root": "cbp_wait:cbp_wait:240601:2027-01-01:00:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "00:06:44",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Columbus"
         }
       }
     },

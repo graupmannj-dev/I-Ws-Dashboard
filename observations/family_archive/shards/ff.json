@@ -1440,6 +1440,53 @@
         }
       }
     },
+    "ff6b645436a48a13a2a8d8f6642af278ba8444eac141f4c9119bd4dc986331b5": {
+      "information_root": "cbp_wait:cbp_wait:300901:2026-12-31:23:06:44",
+      "members": {
+        "beh:a17a1fa8f3714a5d93dd3c2fed72": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:300901",
+          "geography_label": "Sumas",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a17a1fa8f3714a5d93dd3c2fed72",
+          "information_root": "cbp_wait:cbp_wait:300901:2026-12-31:23:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 pm PST",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "23:06:44",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sumas"
+        }
+      }
+    },
     "ff6b9453a2db99ec5aad9596c51d227364cc087a81244ef0675363734c4c6ff5": {
       "information_root": "cbp_wait:cbp_wait:090102:2026-12-29:12:24:18",
       "members": {
@@ -1818,6 +1865,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T17%3A57%3A27&updatedTo=2026-12-17T17%3A57%3A27",
           "title": "External Communication Channel Review · Housing Ombudsman Service"
+        }
+      }
+    },
+    "ff8f248fac2527b67038b43bce92329c80a5e0f998d475a573ed738a29b7a1be": {
+      "information_root": "ris_bgp:ris_bgp:AS8376:20270101T03",
+      "members": {
+        "beh:1e07485afa160d73334d3c37da65": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "asn:8376",
+          "geography_label": "AS8376",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:1e07485afa160d73334d3c37da65",
+          "information_root": "ris_bgp:ris_bgp:AS8376:20270101T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "JO",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T03:00:00Z",
+            "target_asn": "AS8376",
+            "unit": "announcements",
+            "value": 42441,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS8376&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS8376"
         }
       }
     },
@@ -2306,6 +2399,53 @@
           "source_updated_at": null,
           "source_url": "https://ioda.inetintel.cc.gatech.edu/",
           "title": "IODA detected connectivity anomaly: country IR"
+        }
+      }
+    },
+    "ffba303fe38af6976966a6c9cad7d5ec63182958e3896e0065a84eb83fc41c26": {
+      "information_root": "cbp_wait:cbp_wait:240207:2027-01-01:00:06:44",
+      "members": {
+        "beh:f87f65fb6fa55227995c30073f7b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:240207",
+          "geography_label": "Bridge of the Americas Port of Entry",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f87f65fb6fa55227995c30073f7b",
+          "information_root": "cbp_wait:cbp_wait:240207:2027-01-01:00:06:44",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "00:06:44",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Bridge of the Americas Port of Entry"
         }
       }
     },

@@ -649,6 +649,98 @@
         }
       }
     },
+    "b230ed795a9d5292b4acf82a630ead86cba712812c3ef0b04311fb8c72fb4b25": {
+      "information_root": "cbp_wait:cbp_wait:300402:2026-12-31:23:06:43",
+      "members": {
+        "beh:2b3ae983f5b75712370de4c16f53": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "us-border-port:300402",
+          "geography_label": "Blaine",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:2b3ae983f5b75712370de4c16f53",
+          "information_root": "cbp_wait:cbp_wait:300402:2026-12-31:23:06:43",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "N/A",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "12/31/2026",
+            "reported_local_time": "23:06:43",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Blaine / Peace Arch"
+        }
+      }
+    },
+    "b2324589c0890378f118f439009d9a4b81861b5f8e6caea9204fb881589f31d6": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-31",
+      "members": {
+        "beh:d199bc07d78d155fcd9c98aabe22": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2026-12-31T23:59:00Z",
+          "first_observed_at": "2027-01-01T07:17:11+00:00",
+          "geography_key": "h3res1:8108fffffffffff",
+          "geography_label": "Finland (66.5, 23.8)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:d199bc07d78d155fcd9c98aabe22",
+          "information_root": "gpsjam:gpsjam:dyn_res1:8108fffffffffff:2026-12-31",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2026-12-31T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 15,
+            "bad_aircraft": 58,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "finland",
+            "h3_res1": "8108fffffffffff",
+            "jam_hexes": 15,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2026-12-31",
+            "total_aircraft": 239,
+            "unit": "percent",
+            "value": 24.27
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=66.47&lon=23.79&z=5&date=2026-12-31",
+          "title": "Finland (66.5, 23.8): GPS interference — 24.3% of flights affected (15 areas)"
+        }
+      }
+    },
     "b234db4632a3741f4777117276d44dcab429c62479df1fbedb5a3af9cf4f0cdb": {
       "information_root": "cbp_wait:cbp_wait:240207:2026-12-28:15:40:02",
       "members": {
