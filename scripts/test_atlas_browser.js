@@ -72,7 +72,7 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator("#familyWorkspace").count(),0,"Indicator families dialog removed from Atlas");
   assert.equal(await page.locator(".panel-more-tabs").count(),0,"Right panel has no extra tabs");
   assert.equal(await page.locator("#frictionBriefing").count(),0,"Right panel shows only filtered events");
-  assert.equal(await page.locator("#executiveBrief, #layerHotspots, #layerCommands").count(),0,"Removed top brief bar, legacy example theaters, and combatant commands");
+  assert.equal(await page.locator("#executiveBrief, #layerHotspots, #layerCommands, #restrictionLiveStatus, .cairn-map-method").count(),0,"Removed top brief bar, legacy example theaters, combatant commands, status pill, and map notes popup");
   await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length>=11,{timeout:15000});
   const withReports=await page.locator(".watch-card").count();
   await page.locator("#layerReports").uncheck();
@@ -331,7 +331,7 @@ const assert = require("node:assert/strict");
   assert.match(stateText,/A NEW official sourced boundary/);
   assert(!stateText.includes("Source-defined circle closure"),
     "A newer source snapshot should replace the older static layer");
-  assert.match(await page.locator("#restrictionLiveStatus").innerText(),
+  assert.match(await page.evaluate(()=>window.AtlasLayers.statusSummary().sourceStatus),
                /Periodic GitHub snapshot/);
   // Simulate an unresponsive source and ensure the client exposes missingness,
   // not stale static data rebranded as a live provider.

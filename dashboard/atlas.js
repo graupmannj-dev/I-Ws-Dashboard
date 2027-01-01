@@ -1494,31 +1494,6 @@ function updateKpis(){
   if(state.priorCaseNotice) $("dataNotice").textContent+=state.priorCaseNotice;
   renderEvidenceIntake();
 }
-/* Publication receipt only: aggregate comparisons are not plotted or
- * interpreted as incidents, regional coverage, risk or warning changes. */
-function renderAggregateCoverage(data){
-  const host=$("aggregateCoverageReceipt");
-  if(!host)return;
-  const label=host.querySelector("span");
-  const summary=$("aggregateChangeSummary");
-  const receipt=data?.dynamic_bins?.aggregate_comparison_summary;
-  if(summary) summary.textContent=receipt?.schema==="cairn.aggregate-comparison-summary.v1"&&receipt.warnings_approved===0&&typeof receipt.summary==="string"?receipt.summary:"Comparison history: unknown";
-  const d=data?.dynamic_bins, current=d?.descriptive_series,
-        missing=d?.aggregate_series_availability;
-  const count=n=>Number.isSafeInteger(n)&&n>=0;
-  if(!current||!missing||!count(current.count_total)||
-     !count(missing.unavailable_count)||missing.warnings_approved!==0){
-    label.textContent="Aggregate comparison availability: unknown";
-    return;
-  }
-  const available=current.count_total, unavailable=missing.unavailable_count;
-  if(available+unavailable===0){
-    label.textContent="No known aggregate series in this publication; coverage unknown";
-    return;
-  }
-  label.textContent="Baselines: "+available+" active · "+
-    unavailable+" pending"+((current.truncated||missing.truncated)?" · display limited":"");
-}
 async function init(){
   bindControls();
   attachCanvas();
@@ -1529,7 +1504,6 @@ async function init(){
     ]);
     if(!Array.isArray(data.hotspots)||!Array.isArray(data.reports)||!Array.isArray(geo.features))throw Error("Unexpected feed schema");
     state.atlas=data;state.countries=geo;
-    renderAggregateCoverage(data);
     state.friction=validFriction(data.friction_briefs)?data.friction_briefs:null;
     state.behavior=validBehavior(data.behavioral_discovery)?data.behavioral_discovery:null;
     void refreshBehavior();
