@@ -502,7 +502,7 @@ function unifiedBalanceSection(c){
   const summaryLine=assessed?
     (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting (analyst review)'):
     (pb&&pbScale10!==null&&iw.manual===0)?
-    (fmt10(pbScale10)+' · Scored from live monitors'):
+    (fmt10(pbScale10)+' · Auto-scored from collected signals'):
     iw.rated>0?
     ((iw.manual>0?'Working score: ':'Auto-scored: ')+fmt10(iw.scale10)+' (+'+iw.sup+' / −'+iw.ctr+')'):
     'No signals scored yet';
