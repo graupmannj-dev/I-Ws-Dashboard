@@ -205,30 +205,30 @@ class GlobeBuildTests(unittest.TestCase):
             state = Path(tmp) / "observations"
             hist = state / "history" / "behavioral_registry"
             hist.mkdir(parents=True)
-            # Older in-window delta (15 days ago) + noisy current-day delta (100 events).
-            (hist / "20261217T120000Z-old.json").write_text(json.dumps({
+            # Older in-window delta (45 days ago -> included inside 90d window) + noisy current-day delta.
+            (hist / "20261117T120000Z-old.json").write_text(json.dumps({
                 "new_records": [
                     {
-                        "id": "beh:gpsjam:17a", "collection_mode": "gpsjam", "source_family": "gnss_interference",
-                        "provider": "gpsjam", "title": "GPSJam corridor older day",
-                        "observed_at": "2026-12-17T12:00:00Z",
+                        "id": "beh:gpsjam:nov17a", "collection_mode": "gpsjam", "source_family": "gnss_interference",
+                        "provider": "gpsjam", "title": "GPSJam corridor 45d ago",
+                        "observed_at": "2026-11-17T12:00:00Z",
                         "geography": {"latitude": 44.0, "longitude": 34.0},
                         "source_measurement": {"corridor_id": "black_sea", "value": 9.0, "bad_aircraft": 300},
                     },
                     {
-                        "id": "beh:gpsjam:17b", "collection_mode": "gpsjam", "source_family": "gnss_interference",
-                        "provider": "gpsjam", "title": "GPSJam corridor older duplicate same day",
-                        "observed_at": "2026-12-17T18:00:00Z",
+                        "id": "beh:gpsjam:nov17b", "collection_mode": "gpsjam", "source_family": "gnss_interference",
+                        "provider": "gpsjam", "title": "GPSJam corridor 45d duplicate same day",
+                        "observed_at": "2026-11-17T18:00:00Z",
                         "geography": {"latitude": 44.0, "longitude": 34.0},
                         "source_measurement": {"corridor_id": "black_sea", "value": 8.0, "bad_aircraft": 260},
                     },
                 ]
             }))
-            # Outside 31-day window: must be skipped.
-            (hist / "20261101T120000Z-stale.json").write_text(json.dumps({
+            # Outside 90-day window: must be skipped.
+            (hist / "20260915T120000Z-stale.json").write_text(json.dumps({
                 "new_records": [{
                     "id": "beh:stale", "collection_mode": "usgs", "source_family": "environmental_context",
-                    "provider": "usgs", "title": "Too old quake", "observed_at": "2026-11-01T12:00:00Z",
+                    "provider": "usgs", "title": "Too old quake", "observed_at": "2026-09-15T12:00:00Z",
                     "geography": {"latitude": 10.0, "longitude": 20.0},
                 }]
             }))
@@ -245,11 +245,11 @@ class GlobeBuildTests(unittest.TestCase):
                 country_centers=centers, render_time=render_time,
             )
             days = {e["observed_at"][:10] for e in events if e.get("observed_at")}
-            self.assertIn("2026-12-17", days)
+            self.assertIn("2026-11-17", days)
             self.assertIn("2027-01-01", days)
-            self.assertNotIn("2026-11-01", days)
-            dec17 = [e for e in events if str(e.get("observed_at", "")).startswith("2026-12-17")]
-            self.assertEqual(len(dec17), 1)
+            self.assertNotIn("2026-09-15", days)
+            nov17 = [e for e in events if str(e.get("observed_at", "")).startswith("2026-11-17")]
+            self.assertEqual(len(nov17), 1)
             self.assertLessEqual(len([e for e in events if str(e.get("observed_at", "")).startswith("2027-01-01")]), 75)
 
 if __name__=="__main__":

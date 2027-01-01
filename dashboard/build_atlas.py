@@ -497,7 +497,7 @@ def generate(site, generated=None, state_dir=None):
         read(state_dir / "latest" / "watchlist.json", {})
         if state_dir else {})
     country_centers = _country_centroids()
-    globe_registry = _merge_registry_with_30d_history(registry, state_dir, render_time)
+    globe_registry = _merge_registry_with_history(registry, state_dir, render_time, days=90)
     globe_events = _build_globe_events(
         registry=globe_registry,
         descriptive_series=dynamic_families.get("descriptive_series"),
@@ -587,7 +587,7 @@ def generate(site, generated=None, state_dir=None):
             "coordinate_precision": str(eh.get("coordinate_precision") or "Source-declared country centroid; NOT incident GPS"),
             "fresh": True,
         })
-    globe_events = _select_30d_globe_events(globe_events, render_time)
+    globe_events = _select_90d_globe_events(globe_events, render_time)
     (site / "pre_news_synthesis.json").write_text(
         json.dumps(synthesis, ensure_ascii=False, indent=2), encoding="utf-8")
     attach_provisional_balance(
@@ -809,8 +809,8 @@ def _country_centroids():
     return centers
 
 
-def _merge_registry_with_30d_history(registry, state_dir, render_time, days=31):
-    """Combine current registry with trailing 31-day behavioral history deltas for the globe."""
+def _merge_registry_with_history(registry, state_dir, render_time, days=90):
+    """Combine current registry with trailing N-day behavioral history deltas for the globe."""
     base_records = list((registry or {}).get("records") or []) if isinstance(registry, dict) else []
     if not state_dir:
         return registry
@@ -840,10 +840,14 @@ def _merge_registry_with_30d_history(registry, state_dir, render_time, days=31):
     return out
 
 
-def _select_30d_globe_events(events, render_time, max_per_day=38, recent_cap=75, max_total=1250):
-    """Keep balanced per-day coverage over the trailing 31 UTC days instead of letting one day starve history."""
+_merge_registry_with_30d_history = _merge_registry_with_history
+
+
+def _select_90d_globe_events(events, render_time, max_per_day=28, mid_cap=38, recent_cap=75, max_total=3200):
+    """Keep balanced per-day coverage over the trailing 90 UTC days without letting spikes starve history."""
     tier_rank = {"critical": 0, "active": 1, "high": 2, "watch": 3, "low": 4}
-    cutoff_iso = (render_time - dt.timedelta(days=31)).date().isoformat()
+    cutoff_iso = (render_time - dt.timedelta(days=90)).date().isoformat()
+    mid_iso = (render_time - dt.timedelta(days=30)).date().isoformat()
     recent_iso = (render_time - dt.timedelta(days=1)).date().isoformat()
     in_window = [
         e for e in events
@@ -863,7 +867,11 @@ def _select_30d_globe_events(events, render_time, max_per_day=38, recent_cap=75,
             0 if str(e.get("id") or "").startswith("emergent:") else 1,
             0 if e.get("fresh") else 1,
         ))
-        cap = recent_cap if (day != "undated" and day >= recent_iso) else max_per_day
+        cap = (
+            recent_cap if (day != "undated" and day >= recent_iso)
+            else mid_cap if (day != "undated" and day >= mid_iso)
+            else max_per_day
+        )
         selected.extend(bucket[:cap])
     selected.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
     selected.sort(key=lambda e: (
@@ -1063,7 +1071,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                     "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
                     "fresh": True,
                 })
-    return _select_30d_globe_events(events, render_time)
+    return _select_90d_globe_events(events, render_time)
 
 
 def main():
