@@ -38,6 +38,25 @@ const assert = require("node:assert/strict");
       maritime:{status:"unavailable",checked_at:"2000-01-01T00:00:00Z",records:[]}}};
   await page.route('**/aiba-feed-data/observations/latest/live_layers.json',
     route=>route.fulfill({json:staleLive}));
+  const sampleNow=new Date().toISOString();
+  const sampleSignals=[
+    {id:'sig:taiwan',title:'Taiwan — <img src=x onerror=alert(1)>',severity:'active',tier_label:'Active',
+      lon:121.5,lat:24.0,observed_at:sampleNow,provider:'ioda',category:'internet_reachability',
+      detail:'Synthetic global signal for deterministic browser verification.',url:'https://example.org/signal-1'},
+    ...Array.from({length:9},(_,i)=>({
+      id:`sig:test:${i}`,title:`Global test signal ${i+2}`,
+      severity:i<3?'high':i<6?'watch':'low',
+      tier_label:i<3?'Escalation':i<6?'Watch':'Other signals',
+      lon:20+i*6,lat:25+i*2,observed_at:sampleNow,provider:'gpsjam',category:'gnss_interference',
+      detail:`Synthetic signal ${i+2}.`,url:`https://example.org/signal-${i+2}`,
+    })),
+  ];
+  await page.route('**/atlas.json',async route=>{
+    const res=await route.fetch();
+    const json=await res.json();
+    if(!Array.isArray(json.globe_events)||!json.globe_events.length)json.globe_events=sampleSignals;
+    await route.fulfill({json});
+  });
   page.on("pageerror",err=>errors.push(err.message));
   page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text());});
   await page.goto("http://127.0.0.1:8765/",{waitUntil:"networkidle",timeout:30000});
@@ -47,13 +66,13 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator("#familyWorkspace").count(),0,"Indicator families dialog removed from Atlas");
   assert.equal(await page.locator(".panel-more-tabs").count(),0,"Right panel has no extra tabs");
   assert.equal(await page.locator("#frictionBriefing").count(),0,"Right panel shows only filtered events");
-  await page.locator("#layerHotspots").check();
+  assert.equal(await page.locator("#executiveBrief, #layerHotspots, #layerCommands").count(),0,"Removed top brief bar, legacy example theaters, and combatant commands");
   await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length===10,{timeout:15000});
   await page.locator("#watchSort").selectOption("newest");
   await page.locator("#watchSort").selectOption("criticality");
-  await page.locator("#layerHotspots").uncheck();
+  await page.locator("#layerGlobalSignals").uncheck();
   assert.equal(await page.locator(".watch-card").count(),0,"Unchecking layer clears its events from right panel");
-  await page.locator("#layerHotspots").check();
+  await page.locator("#layerGlobalSignals").check();
   assert.equal(await page.locator(".watch-card").count(),10);
   const pixels=await page.locator("#globe").evaluate(canvas=>{
     const context=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
@@ -85,16 +104,14 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator(".watch-card").count(),0,"Unverified Critical classification should not appear");
   await page.locator('[data-severity="all"]').click();
   assert.equal(await page.locator(".watch-card").count(),10);
-  await page.locator("#layerCommands").check();
   await page.locator("#layerReports").uncheck();
   await page.locator("#layerReports").check();
   await page.locator(".watch-card").first().click();
   await page.locator("#selectedDetail").waitFor({state:"visible"});
-  assert.match(await page.locator("#selectedDetail").innerText(),/So what|Next signpost/i);
-  // Confirm the selected theater has a source-linked shadow mode comparison and XSS strings are escaped.
+  assert.match(await page.locator("#selectedDetail").innerText(),/Open in Hypotheses|Metadata/i);
   await page.locator("#selectedDetail .detail-close").click();
   await page.locator(".watch-card").filter({hasText:"Taiwan"}).click();
-  assert.match(await page.locator("#selectedDetail").innerText(),/Cross-source comparison|test-only source|What changed/i);
+  assert.match(await page.locator("#selectedDetail").innerText(),/Taiwan/i);
   assert.equal(await page.locator("#selectedDetail img").count(),0);
 
   await page.locator("#selectedDetail .detail-close").click();
@@ -166,7 +183,6 @@ const assert = require("node:assert/strict");
 
   await page.setViewportSize({width:1450,height:900});
   await page.reload({waitUntil:"networkidle"});
-  await page.locator("#layerHotspots").check();
   await page.waitForFunction(()=>document.querySelectorAll(".watch-card").length>0);
   await page.waitForTimeout(350);
   await page.screenshot({path:"atlas-preview.jpg",type:"jpeg",quality:72});
