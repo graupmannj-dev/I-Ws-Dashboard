@@ -497,8 +497,9 @@ def generate(site, generated=None, state_dir=None):
         read(state_dir / "latest" / "watchlist.json", {})
         if state_dir else {})
     country_centers = _country_centroids()
+    globe_registry = _merge_registry_with_30d_history(registry, state_dir, render_time)
     globe_events = _build_globe_events(
-        registry=registry,
+        registry=globe_registry,
         descriptive_series=dynamic_families.get("descriptive_series"),
         friction=friction,
         country_centers=country_centers,
@@ -586,9 +587,7 @@ def generate(site, generated=None, state_dir=None):
             "coordinate_precision": str(eh.get("coordinate_precision") or "Source-declared country centroid; NOT incident GPS"),
             "fresh": True,
         })
-    globe_events.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
-    globe_events.sort(key=lambda e: (tier_rank_map.get(e.get("severity"), 4), 0 if str(e.get("id") or "").startswith("emergent:") else 1, 0 if e.get("fresh") else 1))
-    globe_events = globe_events[:250]
+    globe_events = _select_30d_globe_events(globe_events, render_time)
     (site / "pre_news_synthesis.json").write_text(
         json.dumps(synthesis, ensure_ascii=False, indent=2), encoding="utf-8")
     attach_provisional_balance(
@@ -810,6 +809,71 @@ def _country_centroids():
     return centers
 
 
+def _merge_registry_with_30d_history(registry, state_dir, render_time, days=31):
+    """Combine current registry with trailing 31-day behavioral history deltas for the globe."""
+    base_records = list((registry or {}).get("records") or []) if isinstance(registry, dict) else []
+    if not state_dir:
+        return registry
+    hist_dir = Path(state_dir) / "history" / "behavioral_registry"
+    if not hist_dir.is_dir():
+        return registry
+    cutoff_compact = (render_time - dt.timedelta(days=days)).strftime("%Y%m%d")
+    seen_ids = {str(r.get("id") or "") for r in base_records if isinstance(r, dict) and r.get("id")}
+    extra = []
+    for path in sorted(hist_dir.glob("*.json"), key=lambda p: p.name, reverse=True):
+        if len(path.name) >= 8 and path.name[:8].isdigit() and path.name[:8] < cutoff_compact:
+            continue
+        payload = read(path, {})
+        if not isinstance(payload, dict):
+            continue
+        for row in (payload.get("new_records") or payload.get("records") or []):
+            if not isinstance(row, dict):
+                continue
+            rid = str(row.get("id") or "")
+            if rid and rid in seen_ids:
+                continue
+            if rid:
+                seen_ids.add(rid)
+            extra.append(row)
+    out = dict(registry) if isinstance(registry, dict) else {}
+    out["records"] = base_records + extra
+    return out
+
+
+def _select_30d_globe_events(events, render_time, max_per_day=38, recent_cap=75, max_total=1250):
+    """Keep balanced per-day coverage over the trailing 31 UTC days instead of letting one day starve history."""
+    tier_rank = {"critical": 0, "active": 1, "high": 2, "watch": 3, "low": 4}
+    cutoff_iso = (render_time - dt.timedelta(days=31)).date().isoformat()
+    recent_iso = (render_time - dt.timedelta(days=1)).date().isoformat()
+    in_window = [
+        e for e in events
+        if not str(e.get("observed_at") or "")[:10]
+        or str(e.get("observed_at") or "")[:10] >= cutoff_iso
+    ]
+    pool = in_window if in_window else list(events)
+    by_day = {}
+    for ev in pool:
+        day = str(ev.get("observed_at") or "")[:10] or "undated"
+        by_day.setdefault(day, []).append(ev)
+    selected = []
+    for day, bucket in by_day.items():
+        bucket.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
+        bucket.sort(key=lambda e: (
+            tier_rank.get(e.get("severity"), 4),
+            0 if str(e.get("id") or "").startswith("emergent:") else 1,
+            0 if e.get("fresh") else 1,
+        ))
+        cap = recent_cap if (day != "undated" and day >= recent_iso) else max_per_day
+        selected.extend(bucket[:cap])
+    selected.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
+    selected.sort(key=lambda e: (
+        tier_rank.get(e.get("severity"), 4),
+        0 if str(e.get("id") or "").startswith("emergent:") else 1,
+        0 if e.get("fresh") else 1,
+    ))
+    return selected[:max_total]
+
+
 def _build_globe_events(*, registry, descriptive_series, friction, country_centers, render_time):
     events = []
     seen = set()
@@ -931,16 +995,17 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 sev = "high" if score >= 60 else "watch" if score >= 40 else "low"
         elif mode == "phantom_airspace":
             sev = "watch"
+        obs = row.get("first_observed_at") or row.get("observed_at")
+        obs_date = str(obs or "")[:10]
+        corridor_id = (row.get("source_measurement") or {}).get("corridor_id") if mode == "gpsjam" else None
         rid = (
-            f"gpsjam:corridor:{(row.get('source_measurement') or {}).get('corridor_id')}"
-            if mode == "gpsjam" and (row.get("source_measurement") or {}).get("corridor_id")
+            f"gpsjam:corridor:{corridor_id}:{obs_date}" if corridor_id and obs_date
+            else f"gpsjam:corridor:{corridor_id}" if corridor_id
             else str(row.get("id") or f"{mode}:{title[:40]}")
         )
         if rid in seen:
             continue
         seen.add(rid)
-        obs = row.get("first_observed_at") or row.get("observed_at")
-        obs_date = str(obs or "")[:10]
         is_bulk_baseline_official = (mode == "official" and obs_date in bulk_official_dates)
         fresh = False
         try:
@@ -998,9 +1063,7 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                     "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
                     "fresh": True,
                 })
-    events.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
-    events.sort(key=lambda e: (tier_rank.get(e["severity"], 4), 0 if e.get("fresh") else 1))
-    return events[:250]
+    return _select_30d_globe_events(events, render_time)
 
 
 def main():

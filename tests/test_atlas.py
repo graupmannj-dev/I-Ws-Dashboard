@@ -193,5 +193,64 @@ class GlobeBuildTests(unittest.TestCase):
         self.assertEqual(by_id["usgs-m7"]["severity"], "critical")
         self.assertEqual(by_id["usgs-m7"]["tier_label"], "Critical")
 
+    def test_30d_history_merge_preserves_multiday_corridors_and_balanced_budget(self):
+        import datetime as dt
+        from dashboard.build_atlas import (
+            _build_globe_events, _country_centroids, _merge_registry_with_30d_history,
+        )
+
+        render_time = dt.datetime(2027, 1, 1, 12, 0, tzinfo=dt.timezone.utc)
+        centers = _country_centroids()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / "observations"
+            hist = state / "history" / "behavioral_registry"
+            hist.mkdir(parents=True)
+            # Older in-window delta (15 days ago) + noisy current-day delta (100 events).
+            (hist / "20261217T120000Z-old.json").write_text(json.dumps({
+                "new_records": [
+                    {
+                        "id": "beh:gpsjam:17a", "collection_mode": "gpsjam", "source_family": "gnss_interference",
+                        "provider": "gpsjam", "title": "GPSJam corridor older day",
+                        "observed_at": "2026-12-17T12:00:00Z",
+                        "geography": {"latitude": 44.0, "longitude": 34.0},
+                        "source_measurement": {"corridor_id": "black_sea", "value": 9.0, "bad_aircraft": 300},
+                    },
+                    {
+                        "id": "beh:gpsjam:17b", "collection_mode": "gpsjam", "source_family": "gnss_interference",
+                        "provider": "gpsjam", "title": "GPSJam corridor older duplicate same day",
+                        "observed_at": "2026-12-17T18:00:00Z",
+                        "geography": {"latitude": 44.0, "longitude": 34.0},
+                        "source_measurement": {"corridor_id": "black_sea", "value": 8.0, "bad_aircraft": 260},
+                    },
+                ]
+            }))
+            # Outside 31-day window: must be skipped.
+            (hist / "20261101T120000Z-stale.json").write_text(json.dumps({
+                "new_records": [{
+                    "id": "beh:stale", "collection_mode": "usgs", "source_family": "environmental_context",
+                    "provider": "usgs", "title": "Too old quake", "observed_at": "2026-11-01T12:00:00Z",
+                    "geography": {"latitude": 10.0, "longitude": 20.0},
+                }]
+            }))
+            latest_records = [{
+                "id": f"beh:gpsjam:today:{i}", "collection_mode": "gpsjam", "source_family": "gnss_interference",
+                "provider": "gpsjam", "title": f"Today corridor {i}",
+                "observed_at": "2027-01-01T11:00:00Z",
+                "geography": {"latitude": 20.0 + i * 0.1, "longitude": 40.0 + i * 0.1},
+                "source_measurement": {"corridor_id": "black_sea" if i == 0 else f"cor_{i}", "value": 5.0, "bad_aircraft": 80},
+            } for i in range(90)]
+            merged = _merge_registry_with_30d_history({"records": latest_records}, state, render_time)
+            events = _build_globe_events(
+                registry=merged, descriptive_series={}, friction={},
+                country_centers=centers, render_time=render_time,
+            )
+            days = {e["observed_at"][:10] for e in events if e.get("observed_at")}
+            self.assertIn("2026-12-17", days)
+            self.assertIn("2027-01-01", days)
+            self.assertNotIn("2026-11-01", days)
+            dec17 = [e for e in events if str(e.get("observed_at", "")).startswith("2026-12-17")]
+            self.assertEqual(len(dec17), 1)
+            self.assertLessEqual(len([e for e in events if str(e.get("observed_at", "")).startswith("2027-01-01")]), 75)
+
 if __name__=="__main__":
     unittest.main()

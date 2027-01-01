@@ -434,12 +434,13 @@ function updateDates(){
   }
   const counts={};
   for(const d of evidence){counts[d]=(counts[d]||0)+1;}
+  const maxDayCount=Math.max(1,...Object.values(counts));
   const hist=$("eventDensity");hist.replaceChildren();
   const range=Math.max(1,state.maxDay-state.minDay);
   for(const [day,n] of Object.entries(counts)){
     const bar=document.createElement("span");
     bar.style.left=((Number(day)-state.minDay)/range*100)+"%";
-    bar.style.height=clamp(3+n*1.5,4,12)+"px";
+    bar.style.height=clamp(3+Math.round((n/maxDayCount)*9),3,12)+"px";
     hist.appendChild(bar);
   }
   $("timelineStart").textContent=shortDay(state.minDay);
