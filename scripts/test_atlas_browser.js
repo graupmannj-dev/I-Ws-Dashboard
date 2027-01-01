@@ -187,7 +187,25 @@ const assert = require("node:assert/strict");
   const [oneStart,oneEnd]=await values();
   assert.equal(oneStart,oneEnd);
 
+  await page.setViewportSize({width:900,height:850});
+  const tabletBoxes=await Promise.all([
+    page.locator(".map-area").boundingBox(),
+    page.locator(".timeline").boundingBox(),
+    page.locator(".watch-panel").boundingBox(),
+  ]);
+  assert(tabletBoxes[1].y>=tabletBoxes[0].y+tabletBoxes[0].height-2 &&
+    tabletBoxes[2].y>=tabletBoxes[1].y+tabletBoxes[1].height-2,
+    "At shrunk widths, Time analysis must sit directly below map and above Events");
+
   await page.setViewportSize({width:390,height:820});
+  const mobileBoxes=await Promise.all([
+    page.locator(".map-area").boundingBox(),
+    page.locator(".timeline").boundingBox(),
+    page.locator(".watch-panel").boundingBox(),
+  ]);
+  assert(mobileBoxes[1].y>=mobileBoxes[0].y+mobileBoxes[0].height-2 &&
+    mobileBoxes[2].y>=mobileBoxes[1].y+mobileBoxes[1].height-2,
+    "On mobile, Time analysis must sit directly below map and above Events");
   await page.locator("#openControls").click();
   assert(await page.locator("#sidebar").evaluate(node=>node.classList.contains("mobile-open")));
   await page.locator("#openControls").click();
