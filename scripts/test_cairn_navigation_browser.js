@@ -113,20 +113,12 @@ const origin="http://127.0.0.1:8765";
     await page.locator(".case-tile").first().waitFor();
     await page.locator('.case-tile[data-case-id='+JSON.stringify(id)+']').click();
     await page.locator(".cairn-nav [data-nav='atlas']").click();
-    await page.waitForFunction(id=>Array.from(document.querySelectorAll(".watch-card.selected")).some(x=>x.dataset.caseId===id),id);
+    await page.locator("#selectedDetail").waitFor({state:"visible"});
     assert.equal(await page.locator("#selectedDetail").isVisible(),true);
+    assert.ok((await page.locator("#selectedDetail .detail-hyp-link").getAttribute("href")).includes(id));
     await page.locator(".cairn-nav [data-nav-group='analysis'] summary").click();
     await page.locator(".cairn-nav [data-nav='hypotheses']").click();
     await page.waitForFunction(id=>Array.from(document.querySelectorAll(".case-tile[aria-pressed=true]")).some(x=>x.dataset.caseId===id),id);
-    await page.locator(".cairn-nav [data-nav='atlas']").click();
-    await page.waitForFunction(id=>Array.from(document.querySelectorAll(".watch-card.selected")).some(x=>x.dataset.caseId===id),id);
-    const other=atlas.hotspots.find(h=>h.id!==id&&shared.some(c=>c.id===h.id));
-    if(other){
-      await page.locator('.watch-card[data-case-id='+JSON.stringify(other.id)+']').click();
-      await page.locator(".cairn-nav [data-nav-group='analysis'] summary").click();
-      await page.locator(".cairn-nav [data-nav='hypotheses']").click();
-      await page.waitForFunction(id=>Array.from(document.querySelectorAll(".case-tile[aria-pressed=true]")).some(x=>x.dataset.caseId===id),other.id);
-    }
     await page.evaluate(()=>sessionStorage.setItem("cairn.selected-case.v1","synthetic-nonmatching-case"));
     await page.locator(".cairn-nav [data-nav='atlas']").click();
     await page.waitForFunction(()=>document.querySelector("#dataNotice").textContent.includes("no matching published Atlas entry"));

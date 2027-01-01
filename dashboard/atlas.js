@@ -20,15 +20,6 @@ const colors = {
   critical:"#f06570", active:"#ef6b52", high:"#f3a348", watch:"#edc852",
   low:"#57c99b", report:"#aab9cb"
 };
-const commandAreas = [
-  {name:"USNORTHCOM",lat:49,lon:-104,west:-164,east:-50,south:16,north:72,color:"#659fd6"},
-  {name:"USSOUTHCOM",lat:-16,lon:-62,west:-110,east:-31,south:-57,north:18,color:"#54c6a8"},
-  {name:"USEUCOM",lat:52,lon:15,west:-15,east:49,south:31,north:74,color:"#ad97e2"},
-  {name:"USAFRICOM",lat:-1,lon:16,west:-25,east:53,south:-36,north:37,color:"#e4c46e"},
-  {name:"USCENTCOM",lat:28,lon:57,west:33,east:85,south:10,north:48,color:"#e7a97b"},
-  {name:"USINDOPACOM",lat:19,lon:135,west:85,east:178,south:-51,north:62,color:"#71cad4"}
-];
-// Command boxes are schematic orientation only, not actual AOR borders.
 const state = {
   atlas:null,countries:null,selected:null,selectionType:"hotspot",
   severity:"all",watchTab:"all",watchSort:"criticality",windowDays:7,
@@ -246,21 +237,6 @@ function label(ctx,text,p,color){
   ctx.beginPath();ctx.roundRect(p.x-w/2,p.y-11,w,20,5);ctx.fill();ctx.stroke();
   ctx.fillStyle=color;ctx.fillText(text,p.x,p.y+3);ctx.restore();
 }
-function commandBoxes(ctx){
-  if(!$("layerCommands").checked)return;
-  for(const c of commandAreas){
-    const corners=[];
-    for(let lon=c.west;lon<=c.east;lon+=2)corners.push([lon,c.south]);
-    corners.push([c.east,c.south]);
-    for(let lat=c.south;lat<=c.north;lat+=2)corners.push([c.east,lat]);
-    corners.push([c.east,c.north]);
-    for(let lon=c.east;lon>=c.west;lon-=2)corners.push([lon,c.north]);
-    corners.push([c.west,c.north]);
-    for(let lat=c.north;lat>=c.south;lat-=2)corners.push([c.west,lat]);
-    lineOfGeography(ctx,corners,c.color+"a8",1.1,[5,4]);
-    label(ctx,c.name,visible(c.lon,c.lat),c.color);
-  }
-}
 function paintStatic(){
   const d=state.dimensions, off=state.staticCanvas,c=off.getContext("2d");
   c.setTransform(d.dpr,0,0,d.dpr,0,0);c.clearRect(0,0,d.w,d.h);
@@ -276,7 +252,6 @@ function paintStatic(){
   for(let lat=-60;lat<=60;lat+=30){const path=[];for(let lon=-180;lon<=180;lon+=2)path.push([lon,lat]);lineOfGeography(c,path,"#7b9bb123",.6);}
   for(let lon=-180;lon<=180;lon+=30){const path=[];for(let lat=-90;lat<=90;lat+=2)path.push([lon,lat]);lineOfGeography(c,path,"#7b9bb120",.6);}
   if(state.countries)for(const feature of state.countries.features)landGeometry(c,feature);
-  commandBoxes(c);
   // Slight shadow on right edge supplies slate/3D curvature.
   const shade=c.createLinearGradient(d.cx-r,d.cy,d.cx+r,d.cy);
   shade.addColorStop(0,"#07111c10");shade.addColorStop(.51,"#06122104");shade.addColorStop(1,"#050c18ad");
@@ -315,13 +290,6 @@ function currentReports(){
     if(d===null||d<start||d>end)return false;
     return aorAllows(aor,{text:[r.title,r.place,r.source,r.case_hint].join(" "),lon:r.lon,lat:r.lat,severity:r.severity||"low",mode:r.source_mode||r.source||""});
   });
-}
-function selectedHotspots(){
-  const a=state.atlas?.hotspots||[];
-  const aor=activeAor();
-  return a.filter(h=>(state.severity==="all"||h.severity===state.severity)
-                   &&(!$("changedOnly").checked||h.new_evidence||frictionIsReview(h.id))
-                   &&aorAllows(aor,{text:[h.name,h.country,h.summary,h.id].join(" "),lon:h.lon,lat:h.lat,severity:h.severity||"watch"}));
 }
 function selectedGlobeEvents(){
   const list=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
@@ -410,70 +378,8 @@ function drawFrame(timestamp){
       hits.push({type:"globe_event",x,y,r:Math.max(9,r+4),record:ev});
     }
   }
-  if($("layerHotspots").checked){
-    const hs=selectedHotspots();
-    for(const h of hs){
-      const p=visible(h.lon,h.lat);if(!p)continue;
-      const col=colors[h.severity]||colors.watch;
-      const sel=state.selected===h.id&&state.selectionType==="hotspot";
-      const reportCount=state.atlas.reports.some(r=>r.hotspot_id===h.id&&dayNum(r.date)>=dayWindow().start&&dayNum(r.date)<=dayWindow().end);
-      const historical=state.endDay!==state.maxDay;
-      // Legacy fixed-theater anchors are background context when the global
-      // evidence-family index is present. They are not the active search space.
-      // Fading is an interface recency cue, NOT a claim that the region is safe.
-      const dynamic=state.atlas?.dynamic_bins;
-      const hasIndex=dynamic?.registry_status==="available" &&
-        Array.isArray(dynamic.families) && dynamic.families.length>0;
-      const recentLinked=hasIndex && dynamic.families.some(x=>
-        x.state!=="quiet" && Array.isArray(x.case_hints) && x.case_hints.includes(h.id));
-      const archivalOpacity=hasIndex && !recentLinked && !h.new_evidence &&
-        !h.new_analyst_lead && !frictionIsReview(h.id) ? .30 : 1;
-      const alpha=sel?1:((historical&&!reportCount)?.55:1)*archivalOpacity;
-      c.save();c.globalAlpha=alpha;
-      if((h.new_evidence||frictionIsReview(h.id))&&!historical&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-        for(let i=0;i<2;i++){
-          const phase=((timestamp/1800+i*.5)%1);
-          c.beginPath();c.arc(p.x,p.y,12+phase*24,0,2*Math.PI);
-          c.strokeStyle=col;c.globalAlpha=.57*(1-phase)*alpha;c.lineWidth=1.6;c.stroke();
-        }
-        c.globalAlpha=alpha;
-      }
-      c.shadowBlur=sel?18:11;c.shadowColor=col;
-      c.fillStyle="#101c2b";c.strokeStyle=col;c.lineWidth=sel?3:2;
-      c.beginPath();c.arc(p.x,p.y,sel?12:10,0,Math.PI*2);c.fill();c.stroke();
-      c.fillStyle=col;c.beginPath();c.arc(p.x,p.y,sel?6:5.2,0,2*Math.PI);c.fill();
-      c.shadowBlur=0;
-      if(false){
-        const txt=(h.name||"").split(" / ")[0];
-        c.font="600 11px Segoe UI, system-ui";
-        c.textAlign="left";const w=c.measureText(txt).width+12;
-        const right=p.x+w+27<d.w;
-        const x=right?p.x+17:p.x-w-17;
-        const offsets=[0,-21,21,-42,42,-63,63];
-        let placement=null;
-        for(const dy of offsets){
-          const y=p.y-11+dy, rect={x,y,w,h:20};
-          const overlap=occupied.some(q=>!(rect.x>q.x+q.w+4||rect.x+rect.w+4<q.x||rect.y>q.y+q.h+4||rect.y+rect.h+4<q.y));
-          if(!overlap&&y>=6&&y+20<=d.h-8){placement=rect;break;}
-        }
-        if(placement){
-          if(Math.abs(placement.y-(p.y-11))>12){
-            c.strokeStyle=col+"ad";c.lineWidth=.75;c.beginPath();c.moveTo(p.x,p.y);
-            c.lineTo(right?placement.x:placement.x+placement.w,placement.y+10);c.stroke();
-          }
-          occupied.push(placement);
-          c.fillStyle="#0b1d2beb";c.strokeStyle="#45647dc0";c.lineWidth=.65;
-          c.beginPath();c.roundRect(placement.x,placement.y,w,20,4);c.fill();c.stroke();
-          c.fillStyle="#e5f0f9";c.fillText(txt,placement.x+6,placement.y+14);
-        }
-      }
-      c.restore();
-      hits.push({type:"hotspot",x:p.x,y:p.y,r:16,record:h});
-    }
-  }
-  // Hit-test hotspots and live global signals before grey report dots.
-  state.hitTargets=hits.filter(h=>h.type==="hotspot").concat(
-    hits.filter(h=>h.type==="globe_event"),
+  // Hit-test live global signals before grey report dots.
+  state.hitTargets=hits.filter(h=>h.type==="globe_event").concat(
     hits.filter(h=>h.type==="report"),hits.filter(h=>h.type==="layer"),
     hits.filter(h=>h.type==="region"));
   state.animationId=requestAnimationFrame(drawFrame);
@@ -1141,7 +1047,6 @@ function updateWatchlist(){
   const titleEl=$("watchPanelTitle");
   if(titleEl?.firstChild)titleEl.firstChild.textContent="Events ";
   const showGlobal=$("layerGlobalSignals")?.checked!==false;
-  const showHotspots=Boolean($("layerHotspots")?.checked);
   const rank={critical:0,active:1,high:2,watch:3,low:4};
   const combined=[];
   if(showGlobal){
@@ -1159,23 +1064,6 @@ function updateWatchlist(){
       });
     }
   }
-  if(showHotspots){
-    for(const h of selectedHotspots()){
-      const f=frictionCase(h.id);
-      const review=frictionIsReview(h.id);
-      combined.push({
-        kind:"hotspot",
-        id:h.id,
-        severity:h.severity||"watch",
-        tier_label:h.state||"Watch",
-        title:h.name,
-        sub:review?f.so_what:(h.what_changed||h.description||h.scenario),
-        ts:sortTimestamp(h.baseline_asof),
-        emergent:Boolean(h.new_evidence||review),
-        record:h,
-      });
-    }
-  }
   if(state.watchSort==="newest"||state.watchSort==="oldest"){
     combined.sort((a,b)=>{
       if(a.ts===null&&b.ts===null)return (rank[a.severity]??4)-(rank[b.severity]??4);
@@ -1189,8 +1077,8 @@ function updateWatchlist(){
   }
   if($("watchCount"))$("watchCount").textContent="("+combined.length+")";
   if($("watchFoot")){
-    $("watchFoot").textContent=(!showGlobal&&!showHotspots)
-      ?"No event layers enabled on left"
+    $("watchFoot").textContent=(!showGlobal)
+      ?"Live global signals layer disabled on left"
       :combined.length+" matching event"+(combined.length===1?"":"s");
   }
   const aor=activeAor();
@@ -1201,8 +1089,8 @@ function updateWatchlist(){
   }
   if(!combined.length){
     const emptyMsg=document.createElement("p");emptyMsg.className="empty";
-    emptyMsg.textContent=(!showGlobal&&!showHotspots)
-      ?"Enable Live global signals or Legacy example theaters on the left to list events."
+    emptyMsg.textContent=(!showGlobal)
+      ?"Enable Live global signals on the left to list events."
       :aor?"No events match the active AOR and left-side filters."
       :"No events match the active left-side filters and time window.";
     list.appendChild(emptyMsg);
@@ -1381,7 +1269,7 @@ function bindControls(){
       setDiscoveryDrawer(false);$("discoveryToggle").focus();
     }
   });
-  for(const id of ["layerGlobalSignals","layerHotspots","layerReports","layerCommands","changedOnly"]){
+  for(const id of ["layerGlobalSignals","layerReports","changedOnly"]){
     $(id)?.addEventListener("change",()=>{state.staticValid=false;updateWatchlist();});
   }
   $("autoRotate")?.addEventListener("change",()=>{});
@@ -1481,50 +1369,9 @@ function renderEvidenceIntake(){
 function updateKpis(){
   const a=state.atlas;
   $("dataNotice").textContent=a.geographic_notice+" "+a.algorithmic_caveat;
-  if(a.dynamic_bins?.registry_status==="available")$("dataNotice").textContent+=" Standing theater pins are historical context; dimming indicates no recent linked source in current coverage, not confirmed calm."
   if(a.algorithmic_unlocated_count) $("dataNotice").textContent+=" ("+a.algorithmic_unlocated_count+" unlocated GDELT leads).";
   if(state.priorCaseNotice) $("dataNotice").textContent+=state.priorCaseNotice;
   renderEvidenceIntake();
-  renderExecutiveBrief();
-}
-function renderExecutiveBrief(){
-  const host=$("executiveBrief");
-  if(!host)return;
-  const ge=Array.isArray(state.atlas?.globe_events)?state.atlas.globe_events:[];
-  const syn=state.atlas?.pre_news_synthesis||{};
-  const sum=syn.summary||{};
-  const rankMap={critical:0,active:1,high:2};
-  const topEvents=ge.filter(e=>e.severity==="critical"||e.severity==="active"||e.severity==="high")
-    .slice().sort((a,b)=>(rankMap[a.severity]??3)-(rankMap[b.severity]??3) ||
-      ((String(a.id||"").startsWith("emergent:")?0:1)-(String(b.id||"").startsWith("emergent:")?0:1)));
-  if(!topEvents.length&&!(sum.emergent_hypotheses_count||0)&&!(sum.gdelt_claims_checked||0)){
-    host.hidden=true;return;
-  }
-  const criticalCount=ge.filter(e=>e.severity==="critical").length;
-  const activeCount=ge.filter(e=>e.severity==="active").length;
-  const escCount=ge.filter(e=>e.severity==="high").length;
-  const preCount=sum.pre_news_divergences_count||0;
-  const gdeltCount=sum.gdelt_claims_checked||0;
-  host.hidden=false;
-  const pills=topEvents.slice(0,5).map((ev,i)=>
-    '<button type="button" class="exec-pill '+(ev.severity==="active"||ev.severity==="critical"?"active-tier":"")+'" data-exec-idx="'+i+'">'+
-    '<i class="dot '+safe(ev.severity)+'"></i>'+safe(ev.title.split(":")[0].split(" - ")[0].slice(0,22))+'</button>'
-  ).join("");
-  host.innerHTML='<div class="exec-brief-stats"><strong>Active:</strong> '+
-    (criticalCount?'<span>'+criticalCount+' Critical</span> · ':'')+
-    '<span>'+activeCount+' Active</span> · <span>'+escCount+' Elevated</span>'+
-    (preCount?' · <span>'+preCount+' Early leads</span>':'')+
-    (sum.osint_clusters_count?' · <span>'+sum.osint_clusters_count+' OSINT</span>':'')+
-    '</div><div class="exec-brief-pills">'+pills+'<a class="exec-brief-link" href="hypotheses.html?view=radar">Live signals &amp; news checks →</a></div>';
-  host.querySelectorAll("[data-exec-idx]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const ev=topEvents[Number(btn.dataset.execIdx)];
-      if(!ev)return;
-      centerOnPosition(ev.lon,ev.lat);
-      select(ev,"globe_event");
-      updateWatchlist();
-    });
-  });
 }
 /* Publication receipt only: aggregate comparisons are not plotted or
  * interpreted as incidents, regional coverage, risk or warning changes. */
@@ -1577,7 +1424,6 @@ async function init(){
       const match=data.hotspots.find(h=>h.id===prior);
       if(match){
         state.priorCaseNotice="";
-        if($("layerHotspots"))$("layerHotspots").checked=true;
         state.staticValid=false;
         select(match);
       }else{
@@ -1593,11 +1439,9 @@ async function init(){
       state.staticValid=false;
       updateKpis();
       updateWatchlist();
-      renderExecutiveBrief();
       if(aor){
         const evs=selectedGlobeEvents();
-        const hs=selectedHotspots();
-        const pts=[...evs,...hs].filter(x=>Number.isFinite(x?.lon)&&Number.isFinite(x?.lat)).map(x=>[x.lon,x.lat]);
+        const pts=evs.filter(x=>Number.isFinite(x?.lon)&&Number.isFinite(x?.lat)).map(x=>[x.lon,x.lat]);
         if(pts.length){
           const ctr=geographicCenter(pts);
           if(ctr)centerOnPosition(ctr[0],ctr[1],Math.max(state.zoom,2.1));
