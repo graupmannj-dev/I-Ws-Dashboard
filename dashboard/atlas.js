@@ -133,14 +133,35 @@ function drawSourceGeometry(ctx,feature,fill,stroke,key,row,hits){
   // explicit source radius/bounding boxes are normalized in layers.js.
   const geometry=feature.geometry;if(!geometry)return;
   ctx.save();
-  ctx.lineWidth=1.8;ctx.strokeStyle=stroke;ctx.fillStyle=fill;
+  ctx.lineWidth=2.1;ctx.strokeStyle=stroke;ctx.fillStyle=fill;
   if(geometry.type==="LineString"){
-    lineOfGeography(ctx,geometry.coordinates,stroke,2.2,[5,3]);
+    lineOfGeography(ctx,geometry.coordinates,stroke,2.4,[6,3]);
     const points=geometry.coordinates.map(v=>proj(v[0],v[1]));
-    for(let i=1;i<points.length;i++){
-      if(points[i-1].z<0||points[i].z<0)continue;
-      hits.push({type:"region",key,segment:[xy(points[i-1]),xy(points[i])],
-        record:{...row,layerKey:key}});
+    let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,visCount=0,sx=0,sy=0,firstPt=null;
+    for(let i=0;i<points.length;i++){
+      if(points[i].z>0){
+        const pt=xy(points[i]);
+        if(!firstPt)firstPt=pt;
+        minX=Math.min(minX,pt.x);maxX=Math.max(maxX,pt.x);
+        minY=Math.min(minY,pt.y);maxY=Math.max(maxY,pt.y);
+        sx+=pt.x;sy+=pt.y;visCount++;
+      }
+      if(i>0&&points[i-1].z>0&&points[i].z>0){
+        hits.push({type:"region",key,segment:[xy(points[i-1]),xy(points[i])],
+          record:{...row,layerKey:key}});
+      }
+    }
+    if(visCount>0){
+      if(Math.max(maxX-minX,maxY-minY)<14){
+        const cx=sx/visCount,cy=sy/visCount;
+        ctx.beginPath();ctx.arc(cx,cy,8.5,0,Math.PI*2);
+        ctx.fill();ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+        hits.push({type:"region",key,center:{x:cx,y:cy},radius:12,
+          record:{...row,layerKey:key}});
+      }else if(firstPt){
+        ctx.beginPath();ctx.arc(firstPt.x,firstPt.y,3,0,Math.PI*2);
+        ctx.fillStyle=stroke;ctx.fill();
+      }
     }
   }else{
     const polygons=geometry.type==="Polygon"?[geometry.coordinates]:
@@ -157,9 +178,23 @@ function drawSourceGeometry(ctx,feature,fill,stroke,key,row,hits){
         ctx.closePath();
       }
       ctx.fill("evenodd");
-      ctx.setLineDash([5,3]);ctx.stroke();ctx.setLineDash([]);
-      hits.push({type:"region",key,polygon:projected[0],holes:projected.slice(1),
-        record:{...row,layerKey:key}});
+      ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);
+      let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+      for(const pt of projected[0]){
+        if(pt.x<minX)minX=pt.x;if(pt.x>maxX)maxX=pt.x;
+        if(pt.y<minY)minY=pt.y;if(pt.y>maxY)maxY=pt.y;
+      }
+      const hit={type:"region",key,polygon:projected[0],holes:projected.slice(1),
+        record:{...row,layerKey:key}};
+      if(Number.isFinite(minX)&&Number.isFinite(minY)&&Math.max(maxX-minX,maxY-minY)<14){
+        const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+        ctx.beginPath();ctx.arc(cx,cy,8.5,0,Math.PI*2);
+        ctx.fill();ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+        ctx.beginPath();ctx.arc(cx,cy,2.3,0,Math.PI*2);
+        ctx.save();ctx.fillStyle=stroke;ctx.fill();ctx.restore();
+        hit.center={x:cx,y:cy};hit.radius=12;
+      }
+      hits.push(hit);
     }
   }
   ctx.restore();
@@ -175,6 +210,8 @@ function inScreenRing(point,ring){
   return inside;
 }
 function regionHit(item,x,y){
+  if(item.center&&Number.isFinite(item.radius)&&
+     Math.hypot(item.center.x-x,item.center.y-y)<=item.radius)return true;
   if(item.polygon)
     return inScreenRing({x,y},item.polygon)&&
       !(item.holes||[]).some(ring=>inScreenRing({x,y},ring));
@@ -182,7 +219,7 @@ function regionHit(item,x,y){
     const [a,b]=item.segment,dx=b.x-a.x,dy=b.y-a.y;
     const span=dx*dx+dy*dy;
     const t=span?clamp(((x-a.x)*dx+(y-a.y)*dy)/span,0,1):0;
-    return Math.hypot(a.x+t*dx-x,a.y+t*dy-y)<=7;
+    return Math.hypot(a.x+t*dx-x,a.y+t*dy-y)<=8;
   }
   return false;
 }

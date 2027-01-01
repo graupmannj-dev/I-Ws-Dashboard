@@ -150,6 +150,51 @@ def faa_coordinate(text):
         raise ValueError('Unsupported FAA coordinate')
     return float(match[1]) * (-1 if match[2] in 'SW' else 1)
 
+def faa_dms_point(lat_token, lon_token):
+    la = re.fullmatch(r'(\d{2})(\d{2})(\d{2}(?:\.\d+)?)([NS])', (lat_token or '').strip().upper())
+    lo = re.fullmatch(r'(\d{3})(\d{2})(\d{2}(?:\.\d+)?)([EW])', (lon_token or '').strip().upper())
+    if not la or not lo:
+        return None
+    l_deg, l_min, l_sec, l_hem = int(la[1]), int(la[2]), float(la[3]), la[4]
+    o_deg, o_min, o_sec, o_hem = int(lo[1]), int(lo[2]), float(lo[3]), lo[4]
+    if l_deg > 90 or o_deg > 180 or l_min >= 60 or o_min >= 60 or l_sec >= 60 or o_sec >= 60:
+        return None
+    lat = (l_deg + l_min / 60 + l_sec / 3600) * (-1 if l_hem == 'S' else 1)
+    lon = (o_deg + o_min / 60 + o_sec / 3600) * (-1 if o_hem == 'W' else 1)
+    if not coord(lon, lat):
+        return None
+    return [round(lon, 6), round(lat, 6)]
+
+def extract_faa_text_geometry(text):
+    if not text or not isinstance(text, str):
+        return None, None
+    circle = re.search(
+        r'(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL\s+MILES?)\s+RADIUS\s+(?:OF|AROUND|CENT(?:ER|RE)D\s+(?:AT|ON))\s+'
+        r'(\d{6}(?:\.\d+)?[NS])\s*[/\s]*(\d{7}(?:\.\d+)?[EW])',
+        text, re.I,
+    )
+    pts = []
+    for lat_tok, lon_tok in re.findall(
+        r'(\d{6}(?:\.\d+)?[NS])\s*[/\s]*(\d{7}(?:\.\d+)?[EW])', text, re.I
+    ):
+        pt = faa_dms_point(lat_tok, lon_tok)
+        if pt and (not pts or pts[-1] != pt):
+            pts.append(pt)
+    if circle and len(pts) <= 2:
+        radius_km = round(float(circle[1]) * 1.852, 3)
+        center = faa_dms_point(circle[2], circle[3])
+        if center and 0 < radius_km <= 3500:
+            return {'type': 'Circle', 'center': center, 'radius_km': radius_km}, None
+    unique_pts = pts[:-1] if len(pts) >= 4 and pts[0] == pts[-1] else pts
+    if len(unique_pts) >= 3:
+        ring = list(unique_pts) + [unique_pts[0]]
+        return {'type': 'Polygon', 'coordinates': [ring]}, None
+    if len(unique_pts) == 2:
+        return {'type': 'LineString', 'coordinates': unique_pts}, None
+    if len(unique_pts) == 1:
+        return None, unique_pts[0]
+    return None, None
+
 def tfr_detail(xml, entry):
     root = ET.fromstring(xml)
     notam = root.find('.//Not')
@@ -181,6 +226,15 @@ def tfr_detail(xml, entry):
                 if ring[0] != ring[-1]:
                     ring.append(ring[0])
                 rings.append([ring])
+        fallback_geo, fallback_pt = (None, None)
+        if not rings:
+            text_desc = (
+                area.findtext('./txtDescrUSNS')
+                or notam.findtext('.//txtDescrUSNS')
+                or area.findtext('./txtDescrTraditional')
+                or notam.findtext('.//txtDescrTraditional')
+            )
+            fallback_geo, fallback_pt = extract_faa_text_geometry(text_desc)
         for slot, schedule in enumerate(schedules or [notam]):
             start = schedule.findtext('dateEffective') or notam.findtext('dateEffective')
             end = schedule.findtext('dateExpire') or notam.findtext('dateExpire')
@@ -195,6 +249,10 @@ def tfr_detail(xml, entry):
                 'detail': 'US temporary flight restriction; not worldwide NOTAM coverage. Read the original for altitude, exceptions and full schedule. ' + entry.get('type', '')}
             if rings:
                 row['geometry'] = {'type': 'MultiPolygon', 'coordinates': rings}
+            elif fallback_geo:
+                row['geometry'] = fallback_geo
+            elif fallback_pt:
+                row['lon'], row['lat'] = fallback_pt
             rows.append(row)
     return rows
 
@@ -221,6 +279,112 @@ def collect_tfr():
 
 
 NIORD = 'https://niord.dma.dk/rest/public/v1/messages?domain=niord-nw&domain=niord-fe'
+NGA_MSI = 'https://msi.nga.mil/api/publications/broadcast-warn?status=active&output=json'
+AMSA_MSI = 'https://www.operations.amsa.gov.au/AMSA.Web.MSIPublication/'
+
+MARITIME_RESTRICTION_RE = re.compile(
+    r'\b(closed|closure|prohibited|restricted|exclusion|safety\s+zone|danger\s+area|'
+    r'keep\s+(?:well\s+)?clear|clearance\s+requested|wide\s+berth\s+requested|'
+    r'firing(?:\s+exercise[s]?)?|gunnery|live.?fire|'
+    r'military(?:\s+exercise[s]?)?|naval\s+exercise[s]?|missile|rocket|space\s+debris|'
+    r'hazardous(?:\s+operations?)?|hazard\s+area|ordnance|mine[s]?|submarine)\b',
+    re.I,
+)
+
+_NAUT_COORD_RE = re.compile(
+    r'\b(\d{1,2})[-\s](\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?[`°\'\s]*([NS])'
+    r'\s+(\d{1,3})[-\s](\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?[`°\'\s]*([EW])\b',
+    re.I,
+)
+
+def _naut_axis(deg_s, min_s, sec_s, hem, max_deg):
+    deg, mins, sec = int(deg_s), float(min_s), float(sec_s or 0)
+    if deg > max_deg or mins >= 60 or sec >= 60:
+        return None
+    val = (deg + mins / 60 + sec / 3600) * (-1 if hem.upper() in ('S', 'W') else 1)
+    return round(val, 5)
+
+def _naut_point(match):
+    la_d, la_m, la_s, la_h, lo_d, lo_m, lo_s, lo_h = match.groups()
+    lat = _naut_axis(la_d, la_m, la_s, la_h, 90)
+    lon = _naut_axis(lo_d, lo_m, lo_s, lo_h, 180)
+    if lat is None or lon is None or not coord(lon, lat):
+        return None
+    return [lon, lat]
+
+def extract_nautical_geometry(text):
+    """Extract explicit IHO/NGA/AMSA polygons, boxes, lines, circles, or points."""
+    if not text or not isinstance(text, str):
+        return None, None
+    coord_pat = r'\d{1,2}[-\s]\d{2}(?:\.\d+)?(?:-\d{2}(?:\.\d+)?)?[`°\'\s]*[NS]\s+\d{1,3}[-\s]\d{2}(?:\.\d+)?(?:-\d{2}(?:\.\d+)?)?[`°\'\s]*[EW]'
+    circle = re.search(
+        rf'(?:(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL\s+MILES?)\s+(?:RADIUS\s+(?:OF|AROUND|FROM)|OF|AROUND)'
+        rf'|WITHIN\s+(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL\s+MILES?)\s+OF)\s+({coord_pat})',
+        text, re.I,
+    )
+    suffix_circle = re.search(
+        rf'({coord_pat})[^.\n]{{0,24}}?(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL\s+MILES?)\s+(?:RADIUS|CLEARANCE)',
+        text, re.I,
+    )
+    bbox = re.search(
+        r'(\d{1,2})[-\s](\d{2}(?:\.\d+)?)\s*[`°\'\s]*([NS])\s+(?:TO|AND|-)\s+'
+        r'(\d{1,2})[-\s](\d{2}(?:\.\d+)?)\s*[`°\'\s]*([NS])\s+(?:AND|,)?\s*'
+        r'(\d{1,3})[-\s](\d{2}(?:\.\d+)?)\s*[`°\'\s]*([EW])\s+(?:TO|AND|-)\s+'
+        r'(\d{1,3})[-\s](\d{2}(?:\.\d+)?)\s*[`°\'\s]*([EW])',
+        text, re.I,
+    )
+    if bbox:
+        la1 = _naut_axis(bbox[1], bbox[2], None, bbox[3], 90)
+        la2 = _naut_axis(bbox[4], bbox[5], None, bbox[6], 90)
+        lo1 = _naut_axis(bbox[7], bbox[8], None, bbox[9], 180)
+        lo2 = _naut_axis(bbox[10], bbox[11], None, bbox[12], 180)
+        if None not in (la1, la2, lo1, lo2):
+            south, north = min(la1, la2), max(la1, la2)
+            west, east = lo1, lo2
+            if west > east and (east + 360 - west) > 180:
+                west, east = east, west
+            width = east - west if east >= west else east + 360 - west
+            if south < north and 0 < width <= 180 and coord(west, south) and coord(east, north):
+                return {'type': 'BBox', 'coordinates': [[west, south], [east, north]]}, None
+    sections = re.split(r'(?:^|\n)\s*(?:[A-F]\.\s+|\d+\.\s+|AREA\s+BOUNDED\s+BY\b)', text, flags=re.I)
+    rings = []
+    lines = []
+    singles = []
+    is_line_desc = bool(re.search(r'\b(?:CENT(?:RE|ER)\s+LINE|TRACKLINE)\b', text, re.I))
+    for block in sections:
+        pts = []
+        for m in _NAUT_COORD_RE.finditer(block):
+            pt = _naut_point(m)
+            if pt and (not pts or pts[-1] != pt):
+                pts.append(pt)
+        unique_pts = pts[:-1] if len(pts) >= 4 and pts[0] == pts[-1] else pts
+        if len(unique_pts) >= 3 and not (is_line_desc and (len(pts) < 4 or pts[0] != pts[-1])):
+            rings.append([list(unique_pts) + [unique_pts[0]]])
+        elif len(unique_pts) >= 2:
+            lines.append(unique_pts)
+        elif len(unique_pts) == 1:
+            singles.append(unique_pts[0])
+    if (circle or suffix_circle) and not rings and not lines:
+        if circle:
+            nm = float(circle[1] or circle[2])
+            center_txt = circle[3]
+        else:
+            center_txt = suffix_circle[1]
+            nm = float(suffix_circle[2])
+        radius_km = round(nm * 1.852, 3)
+        center_match = _NAUT_COORD_RE.search(center_txt)
+        center = _naut_point(center_match) if center_match else None
+        if center and 0 < radius_km <= 3500:
+            return {'type': 'Circle', 'center': center, 'radius_km': radius_km}, None
+    if len(rings) == 1:
+        return {'type': 'Polygon', 'coordinates': rings[0]}, None
+    if len(rings) > 1:
+        return {'type': 'MultiPolygon', 'coordinates': rings}, None
+    if lines:
+        return {'type': 'LineString', 'coordinates': lines[0]}, None
+    if singles:
+        return None, singles[0]
+    return None, None
 
 def maritime(payload):
     if not isinstance(payload, list):
@@ -232,7 +396,7 @@ def maritime(payload):
         english = next((d for d in message.get('descs', []) if d.get('lang') == 'en'), {})
         title = english.get('title', '')
         # Include only explicit restriction notices, not every buoy outage.
-        if not re.search(r'\b(closed|prohibited|restricted|exclusion|firing exercise[s]?|gunnery|live.?fire|military exercise[s]?)\b', title, re.I):
+        if not MARITIME_RESTRICTION_RE.search(title):
             continue
         for i, part in enumerate(message.get('parts', [])):
             description = next((d for d in part.get('descs', []) if d.get('lang') == 'en'), {})
@@ -258,6 +422,136 @@ def maritime(payload):
                         item['geometry'] = geo
                     rows.append(item)
     return rows
+
+def _nga_issue_iso(raw):
+    if not raw or not isinstance(raw, str):
+        return None
+    text = raw.strip()
+    try:
+        parsed = dt.datetime.fromisoformat(text.replace('Z', '+00:00'))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.astimezone(dt.timezone.utc).isoformat()
+    except ValueError:
+        pass
+    m = re.search(r'(\d{2})(\d{2})(\d{2})Z\s+([A-Z]{3})\s+(\d{2,4})', text, re.I)
+    if m:
+        day, hour, minute, mon, yr = m.groups()
+        year = ('20' + yr) if len(yr) == 2 else yr
+        try:
+            return dt.datetime.strptime(f'{day} {mon.title()} {year} {hour}:{minute}', '%d %b %Y %H:%M').replace(tzinfo=dt.timezone.utc).isoformat()
+        except ValueError:
+            return None
+    return None
+
+def nga_maritime(payload, fallback_iso=None):
+    entries = payload if isinstance(payload, list) else (
+        payload.get('broadcastWarnings') or payload.get('warnings') or payload.get('results') or []
+        if isinstance(payload, dict) else []
+    )
+    if not isinstance(entries, list):
+        raise ValueError('Expected NGA broadcast warnings list')
+    fallback_iso = fallback_iso or now()
+    rows = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        title = str(entry.get('subject') or entry.get('title') or entry.get('heading') or 'NGA Navigational Warning').strip()
+        text = str(entry.get('text') or entry.get('message') or entry.get('warningText') or entry.get('body') or '').strip()
+        combined = title + '\n' + text
+        if 'WARNINGS IN FORCE' in combined.upper() or not MARITIME_RESTRICTION_RE.search(combined):
+            continue
+        geo, pt = extract_nautical_geometry(text or title)
+        if not geo and not pt:
+            continue
+        area = str(entry.get('navArea') or entry.get('area') or 'NAVAREA').strip()
+        number = str(entry.get('msgNumber') or entry.get('messageNumber') or entry.get('id') or len(rows)).strip()
+        year = str(entry.get('msgYear') or entry.get('year') or '').strip()
+        issued = _nga_issue_iso(entry.get('issueDate') or entry.get('issueDateTime') or entry.get('issuedAt') or text) or fallback_iso
+        row = {
+            'id': f'nga:{area}:{year}:{number}'.replace(' ', '_'),
+            'title': f'NGA {area} {number}/{year} · {title}' if year else f'NGA {area} {number} · {title}',
+            'source': 'NGA Maritime Safety Information',
+            'url': 'https://msi.nga.mil/NavWarnings',
+            'date': issued,
+            'valid_from': issued,
+            'in_force': True,
+            'detail': re.sub(r'\s+', ' ', text)[:1800] or title,
+        }
+        if geo:
+            row['geometry'] = geo
+        elif pt:
+            row['lon'], row['lat'] = pt
+        rows.append(row)
+    return rows
+
+def amsa_maritime(source_html, fallback_iso=None):
+    if not isinstance(source_html, str):
+        raise ValueError('Expected AMSA HTML page')
+    clean_text = re.sub(r'<br\s*/?>|</(?:p|div|li|tr|pre)>', '\n', source_html, flags=re.I)
+    clean_text = html.unescape(re.sub(r'<[^>]+>', ' ', clean_text))
+    chunks = re.findall(r'\bSECURITE\b(.*?)\bNNNN\b', clean_text, flags=re.I | re.S)
+    if not chunks:
+        raise ValueError('AMSA page contains no SECURITE/NNNN messages')
+    fallback_iso = fallback_iso or now()
+    rows = []
+    for chunk in chunks[:200]:
+        heading = re.search(r'\b(NAVAREA\s+X|AUSCOAST(?:\s+WARNING)?)\s+(\d{1,4})/(\d{2})\b', chunk, re.I)
+        if not heading:
+            continue
+        scope, number, yr = heading.groups()
+        scope_label = 'NAVAREA X' if 'NAVAREA' in scope.upper() else 'AUSCOAST'
+        slug = 'navarea-x' if scope_label == 'NAVAREA X' else 'auscoast'
+        if 'WARNINGS IN FORCE' in chunk.upper() or not MARITIME_RESTRICTION_RE.search(chunk):
+            continue
+        geo, pt = extract_nautical_geometry(chunk)
+        if not geo and not pt:
+            continue
+        issued = _nga_issue_iso(chunk) or fallback_iso
+        summary = re.sub(r'\s+', ' ', chunk).strip()
+        row = {
+            'id': f'amsa-{slug}:{yr}:{number}',
+            'title': f'{scope_label} {number}/{yr} maritime restriction',
+            'source': f'Australian Maritime Safety Authority ({scope_label})',
+            'url': AMSA_MSI,
+            'date': issued,
+            'valid_from': issued,
+            'in_force': True,
+            'detail': summary[:1800],
+        }
+        if geo:
+            row['geometry'] = geo
+        elif pt:
+            row['lon'], row['lat'] = pt
+        rows.append(row)
+    return rows
+
+def collect_maritime():
+    """Collect active maritime closure/restriction areas across official feeds."""
+    rows = []
+    failed = []
+    sources = (
+        ('NIORD', lambda: maritime(json.loads(request(NIORD)))),
+        ('AMSA', lambda: amsa_maritime(request(AMSA_MSI).decode('utf-8', errors='replace'))),
+        ('NGA', lambda: nga_maritime(json.loads(request(NGA_MSI)))),
+    )
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {name: pool.submit(loader) for name, loader in sources}
+        for name, future in futures.items():
+            try:
+                rows.extend(future.result())
+            except Exception:
+                failed.append(name)
+    if len(failed) == len(sources):
+        raise ValueError('All official maritime restriction sources unavailable')
+    deduped = list({r['id']: r for r in rows}.values())
+    if failed:
+        return {
+            'records': deduped,
+            'skipped': len(failed),
+            'coverage': 'Unavailable maritime feeds: ' + ', '.join(failed),
+        }
+    return deduped
 
 def embassy_mentions(xml):
     rows = []
@@ -336,7 +630,7 @@ class Collector:
     def collect(self):
         self.update('advisories', lambda: advisories(request(RSS)), RSS)
         self.update('airspace', collect_tfr, TFR)
-        self.update('maritime', lambda: maritime(json.loads(request(NIORD))), NIORD)
+        self.update('maritime', collect_maritime, NGA_MSI)
         self.update('embassies', lambda: embassy_mentions(request(RSS)), RSS)
         provider = os.environ.get('AIBA_AIRCRAFT_PROVIDER', '').strip().lower()
         if provider == 'adsb_lol':

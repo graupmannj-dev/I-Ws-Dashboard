@@ -18,12 +18,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 try:
-    from .collect_layers import TFR, NIORD, collect_tfr, maritime, request, coord
+    from .collect_layers import TFR, NIORD, NGA_MSI, collect_tfr, collect_maritime, maritime, request, coord
 except ImportError:
-    from collect_layers import TFR, NIORD, collect_tfr, maritime, request, coord
+    from collect_layers import TFR, NIORD, NGA_MSI, collect_tfr, collect_maritime, maritime, request, coord
 
 SOURCES = ("airspace", "maritime")
-SOURCE_LINKS = {"airspace": TFR, "maritime": NIORD}
+SOURCE_LINKS = {"airspace": TFR, "maritime": NGA_MSI}
 MAX_PER_SOURCE = 1200
 MAX_SOURCE_BYTES = 4_000_000
 MAX_GEOMETRY_POINTS = 15000
@@ -143,7 +143,7 @@ def clean_row(record):
 def source_loaders():
     return {
         "airspace": collect_tfr,
-        "maritime": lambda: maritime(json.loads(request(NIORD))),
+        "maritime": collect_maritime,
     }
 
 
