@@ -1785,7 +1785,7 @@
     const cfg = sbConfig();
     if (!cfg) return null;
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
     try {
       const resp = await fetch(`${cfg.url}/functions/v1/cairn-hypothesis-ai`, {
         method: "POST",

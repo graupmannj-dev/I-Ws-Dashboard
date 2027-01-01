@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 from urllib import error, request
 
 from dashboard.semantic_ach import SCHEMA as SEMANTIC_SCHEMA, digest, evidence_packet
@@ -31,8 +32,8 @@ from scripts.cairn_phi_local import (
 
 GEMINI_MODELS = (
     "gemini-3.8-flash",
-    "gemini-3.5-flash-lite",
     "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
 )
 PRIMARY_MODEL = GEMINI_MODELS[0]
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -138,6 +139,8 @@ def ask_gemini(packet, api_key, *, models=GEMINI_MODELS, transport=None, grounde
                     break  # Try next Gemini model
                 if exc.code == 429:
                     raise PhiValidationError("gemini_rate_limited") from None
+                if exc.code in (401, 402, 403):
+                    raise PhiValidationError(f"gemini_http_{exc.code}") from None
                 last_err = PhiValidationError(f"gemini_http_{exc.code}")
                 break
             except (json.JSONDecodeError, TypeError, KeyError):
@@ -177,6 +180,8 @@ def run_batch(
     fallback_cap=10,
     clock=None,
     runner=None,
+    pace_seconds=None,
+    sleep_fn=None,
 ):
     """Run Tier 1 Gemini batch across all changed packets; route unfinished to fallback_dir."""
     site = Path(site_dir)
@@ -187,35 +192,57 @@ def run_batch(
     cases = payload.get("hypotheses") or []
     at = (clock or dt.datetime.now(dt.timezone.utc)).isoformat().replace("+00:00", "Z")
     key = (api_key if api_key is not None else os.getenv("GEMINI_API_KEY") or "").strip()
+    pace = (4.2 if (runner is None and pace_seconds is None) else float(pace_seconds or 0.0))
+    sleeper = sleep_fn or time.sleep
 
     outputs = {}
     unfinished = []
     used_models = set()
-    rate_limited = False
+    error_counts = {}
+    auth_blocked = False
+    consecutive_429 = 0
 
-    for c in cases:
+    for idx, c in enumerate(cases):
         if not isinstance(c, dict) or not c.get("id"):
             continue
         cid = str(c["id"])
-        if not key or rate_limited:
+        if not key or auth_blocked:
             unfinished.append(c)
             continue
+        if idx > 0 and pace > 0:
+            sleeper(pace)
         packet = evidence_packet(c)
-        try:
-            res = (runner or ask_gemini)(packet, key)
-            used_models.add(res.get("model_family") or PRIMARY_MODEL)
-            outputs[cid] = {
-                "status": "provisional_complete",
-                **res,
-                "source_references": packet["evidence_families"],
-                "input_sha256": digest(packet),
-            }
-        except PhiValidationError as exc:
-            if exc.code == "gemini_rate_limited":
-                rate_limited = True
-            unfinished.append(c)
-        except Exception:
-            unfinished.append(c)
+        for retry_429 in range(2):
+            try:
+                res = (runner or ask_gemini)(packet, key)
+                consecutive_429 = 0
+                used_models.add(res.get("model_family") or PRIMARY_MODEL)
+                outputs[cid] = {
+                    "status": "provisional_complete",
+                    **res,
+                    "source_references": packet["evidence_families"],
+                    "input_sha256": digest(packet),
+                }
+                break
+            except PhiValidationError as exc:
+                if exc.code == "gemini_rate_limited":
+                    consecutive_429 += 1
+                    error_counts[exc.code] = error_counts.get(exc.code, 0) + 1
+                    if retry_429 == 0 and consecutive_429 <= 2:
+                        sleeper(32.0 if runner is None else 0.0)
+                        continue
+                    auth_blocked = True
+                    unfinished.append(c)
+                    break
+                if exc.code in ("gemini_http_401", "gemini_http_402", "gemini_http_403"):
+                    auth_blocked = True
+                error_counts[exc.code] = error_counts.get(exc.code, 0) + 1
+                unfinished.append(c)
+                break
+            except Exception:
+                error_counts["unclassified_error"] = error_counts.get("unclassified_error", 0) + 1
+                unfinished.append(c)
+                break
 
     primary_model = sorted(used_models)[0] if used_models else None
     sem = {
@@ -245,7 +272,7 @@ def run_batch(
         "failed": len(unfinished),
         "fallback": len(fallback_cases),
         "model": primary_model,
-        "rate_limited": rate_limited,
+        "error_counts": error_counts,
     }
 
 

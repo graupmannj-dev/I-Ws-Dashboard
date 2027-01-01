@@ -9,8 +9,8 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const GEMINI_MODELS = [
-  "gemini-3.8-flash",
   "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
   "gemini-2.5-flash",
 ];
 
@@ -118,6 +118,7 @@ Deno.serve(async (req: Request) => {
   };
 
   let lastErr = "gemini_request_failed";
+  let lastDetail = "";
   for (const model of GEMINI_MODELS) {
     try {
       const resp = await fetch(
@@ -133,7 +134,7 @@ Deno.serve(async (req: Request) => {
             contents: [{ role: "user", parts: [{ text: JSON.stringify(userPayload) }] }],
             generationConfig: {
               temperature: 0.1,
-              maxOutputTokens: 1400,
+              maxOutputTokens: 1200,
               responseMimeType: "application/json",
               responseSchema,
             },
@@ -149,6 +150,13 @@ Deno.serve(async (req: Request) => {
       }
       if (!resp.ok) {
         lastErr = `gemini_http_${resp.status}`;
+        try {
+          const errBody = await resp.json();
+          lastDetail = clampText(errBody?.error?.message, 220);
+        } catch {
+          lastDetail = "";
+        }
+        if (resp.status === 402 || resp.status === 403 || resp.status === 401) break;
         continue;
       }
       const data = await resp.json();
@@ -191,5 +199,5 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  return new Response(JSON.stringify({ ok: false, error: lastErr }), { status: 502, headers });
+  return new Response(JSON.stringify({ ok: false, error: lastErr, detail: lastDetail }), { status: 502, headers });
 });

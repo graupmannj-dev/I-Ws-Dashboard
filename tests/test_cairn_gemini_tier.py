@@ -53,7 +53,7 @@ class CairnGeminiTierTests(unittest.TestCase):
                 ]
             }
 
-        res = ask_gemini(pkt, "fake-key", transport=transport)
+        res = ask_gemini(pkt, "fake-key", models=("gemini-3.8-flash", "gemini-3.5-flash-lite"), transport=transport)
         self.assertEqual(seen_models, ["gemini-3.8-flash", "gemini-3.5-flash-lite"])
         self.assertEqual(res["model_family"], "gemini-3.5-flash-lite")
         self.assertEqual(res["evaluations"], [])
