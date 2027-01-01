@@ -1277,6 +1277,9 @@ function semanticSection(c){
       }).join("")+'</ul></details>';
   }).join("");
   const localPhi=d.model_family==="phi-4-mini-instruct-q4km-local";
+  const isGemini=/^gemini-/i.test(String(d.model_family||""));
+  const hasNotes=localPhi||isGemini;
+  const heading=isGemini?"Gemini Flash · hypothesis interpretation":localPhi?"Local Phi · hypothesis interpretation":"AI-assisted hypothesis comparison";
   const notes=(Array.isArray(d.evidence_notes)?d.evidence_notes:[]).slice(0,6);
   const leads=notes.map(n=>{
     const f=refs.get(n.evidence_key)||{};
@@ -1294,13 +1297,12 @@ function semanticSection(c){
       '<p><strong>Verify:</strong> '+escapeHtml(n.verification_step)+'</p>'+
       '<div class="semantic-source-links">'+links+'</div></li>';
   }).join("");
-  return '<section class="semantic-panel semantic-compact"><div class="ach-head"><h3>'+
-    (localPhi?'Local Phi · hypothesis interpretation':'AI-assisted hypothesis comparison')+'</h3>'+
+  return '<section class="semantic-panel semantic-compact"><div class="ach-head"><h3>'+heading+'</h3>'+
     '<span class="pill context">Provisional</span></div>'+
-    '<p class="muted" style="margin:4px 0 8px">'+(localPhi&&d.model_generated_at?
+    '<p class="muted" style="margin:4px 0 8px">'+(hasNotes&&d.model_generated_at?
       'Model generated '+escapeHtml(d.model_generated_at)+' · Source-title screening only; does not change reviewed ACH.':
       'Provisional AI interpretation notes · click a hypothesis to expand; never alters reviewed ACH.')+'</p>'+
-    html+(localPhi?'<details class="semantic-hypothesis"><summary>Source-linked verification leads ('+
+    html+(hasNotes&&notes.length?'<details class="semantic-hypothesis"><summary>Source-linked verification leads ('+
        notes.length+')</summary><ul class="semantic-verdicts">'+leads+'</ul></details>':'')+
     '</section>';
 }
@@ -1527,15 +1529,27 @@ function proposeHypothesis(c){
     if(statement.length<20){$("analystHypText").setCustomValidity("Enter a testable explanation of at least 20 characters.");$("analystHypText").reportValidity();return;}
     $("analystHypText").setCustomValidity("");
     const btn=$("submitAnalystHyp");
-    btn.disabled=true;btn.textContent="Testing…";
-    const evals=evaluateHypothesisAgainstFamilies(statement,c.families||[],c.hypothesis);
+    btn.disabled=true;btn.textContent="Testing with AI…";
+    const fams=(c.families||[]).slice(0,30);
+    let evals=evaluateHypothesisAgainstFamilies(statement,fams,c.hypothesis);
+    const aiRes=await window.CAIRN_PROFILE?.analyzeCustomHypothesisWithAi?.({
+      statement,
+      case_title:c.title||c.id,
+      primary_hypothesis:c.hypothesis||"",
+      families:fams.map(f=>({evidence_key:f.evidence_key,title:f.title||"",mechanism:f.source_mechanism||""}))
+    });
+    if(aiRes&&aiRes.evaluations&&typeof aiRes.evaluations==="object"){
+      for(const [k,v] of Object.entries(aiRes.evaluations)){
+        if(k in evals&&v&&typeof v.weight==="number")evals[k]=v;
+      }
+    }
     const shortTitle=statement.split(/[.!?]/)[0].trim().slice(0,72)||("Alternative: "+(c.title||c.id));
     await window.CAIRN_PROFILE?.saveUserHypothesis?.({
       case_id:c.id,
       title:shortTitle,
       statement,
       scope_type:"case_alternative",
-      countries:caseKeywordsFor(c),
+      countries:Array.isArray(aiRes?.keywords)&&aiRes.keywords.length?aiRes.keywords:caseKeywordsFor(c),
       ach_evaluations:evals
     });
     wrapper.remove();
@@ -1568,7 +1582,21 @@ function openStandaloneHypothesisCreator(){
     const stmt=($("customHypStmt")?.value||"").trim();
     if(stmt.length<20){$("customHypStmt").setCustomValidity("Enter at least 20 characters.");$("customHypStmt").reportValidity();return;}
     $("customHypStmt").setCustomValidity("");
-    const countries=regRaw?regRaw.split(/[,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean):hypTokens(title+" "+stmt).slice(0,6);
+    const btn=$("saveStandaloneHypBtn");
+    if(btn){btn.disabled=true;btn.textContent="Analyzing with AI…";}
+    const tokenList=regRaw?regRaw.split(/[,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean):hypTokens(title+" "+stmt).slice(0,6);
+    const preCandidates=[];
+    for(const r of rows){
+      for(const f of r.families||[]){
+        if(f?.evidence_key&&preCandidates.length<30)preCandidates.push({evidence_key:f.evidence_key,title:f.title||"",mechanism:f.source_mechanism||""});
+      }
+    }
+    const aiRes=await window.CAIRN_PROFILE?.analyzeCustomHypothesisWithAi?.({
+      statement:stmt,
+      title,
+      families:preCandidates
+    });
+    const countries=regRaw?tokenList:(Array.isArray(aiRes?.keywords)&&aiRes.keywords.length?[...new Set([...aiRes.keywords,...tokenList])].slice(0,10):tokenList);
     const seen=new Set(),matched=[];
     for(const r of rows){
       const caseHit=countries.some(k=>[r.title,r.hypothesis,...(CASE_COUNTRIES[r.id]||[])].join(" ").toLowerCase().includes(k));
@@ -1580,13 +1608,18 @@ function openStandaloneHypothesisCreator(){
       }
     }
     const evals=evaluateHypothesisAgainstFamilies(stmt,matched,stmt);
+    if(aiRes&&aiRes.evaluations&&typeof aiRes.evaluations==="object"){
+      for(const [k,v] of Object.entries(aiRes.evaluations)){
+        if(k in evals&&v&&typeof v.weight==="number")evals[k]=v;
+      }
+    }
     const saved=await window.CAIRN_PROFILE?.saveUserHypothesis?.({
       case_id:null,
       title,
       statement:stmt,
       scope_type:"standalone",
       countries,
-      keywords:hypTokens(stmt).slice(0,10),
+      keywords:countries,
       ach_evaluations:evals
     });
     if(saved?.id){rememberCase(saved.id);showCase(saved.id);}
@@ -1600,12 +1633,15 @@ const PHI_SIDECAR_URL="https://raw.githubusercontent.com/graupmannj-dev/I-Ws-Das
 const PHI_SIDECAR_SCHEMA="cairn.phi-sidecar.v1";
 const PHI_MODEL="phi-4-mini-instruct-q4km-local";
 const MAX_PHI_AGE_MS=24*60*60*1000;
+function isAllowedAiModel(m){
+  return m===PHI_MODEL||/^gemini-(?:2\.5|3\.\d)-flash(?:-lite)?$/.test(String(m||""));
+}
 function validPhiSidecarRow(c, row, now=Date.now()){
   if(!c||typeof c.semantic_input_sha256!=="string"||
      !/^[0-9a-f]{64}$/.test(c.semantic_input_sha256)||
      !row||row.status!=="provisional_complete"||
      row.input_sha256!==c.semantic_input_sha256||
-     row.model_family!==PHI_MODEL||row.analyst_approved!==false||
+     !isAllowedAiModel(row.model_family)||row.analyst_approved!==false||
      row.interpretation_only!==true||row.source_truth_not_verified!==true||
      !Array.isArray(row.evaluations)||row.evaluations.length!==0)return false;
   const at=Date.parse(row.model_generated_at);
@@ -1661,7 +1697,7 @@ function validPhiSidecarRow(c, row, now=Date.now()){
 }
 function applyPhiSidecar(payload, sidecar, now=Date.now()){
   const good=sidecar&&sidecar.schema===PHI_SIDECAR_SCHEMA&&
-    sidecar.model===PHI_MODEL&&sidecar.provisional_only===true&&
+    isAllowedAiModel(sidecar.model)&&sidecar.provisional_only===true&&
     sidecar.signed_evidence_modified===false&&
     sidecar.cases&&typeof sidecar.cases==="object"&&!Array.isArray(sidecar.cases);
   return payload.hypotheses.map(c=>{
