@@ -1430,46 +1430,64 @@ function bindControls(){
   });
 }
 function humanTag(raw){
-  const key=String(raw||"").trim().toLowerCase().replace(/ /g,"_");
+  const text=String(raw||"").trim();
+  const key=text.toLowerCase().replace(/ /g,"_");
   const labels={
-    gnss_interference:"Flight tracking",gpsjam:"GPSJam",
-    information_controls:"Internet blocking",ooni:"OONI",
-    internet_reachability:"Network outages",ioda:"IODA",
-    internet_routing:"Network routing",ris_bgp:"RIPE RIS",
-    censorship_index_ooni_derived:"Blocking index",voidly_censorship:"Voidly",
-    currency_stress:"Currency moves",fx_stress:"ECB rates",
-    airspace_restriction:"Airspace notice",live_airspace:"FAA airspace",phantom_airspace:"Airspace crossing",
-    maritime_restriction:"Maritime notice",live_maritime:"Danish NIORD",nga:"NGA notices",amsa:"AMSA notices",
-    protective_notice:"Travel advisory",official:"Official advisory",
-    commercial_media:"Trade press",commercial:"Trade press",
-    market_expectation:"Prediction market",watchlist:"Markets",
-    public_attention:"Public attention",wiki_chokepoint_revs:"Wikipedia edits",wiki_edits:"Wikipedia edits",
-    environmental_context:"Natural hazard",gdacs:"GDACS",usgs:"USGS",eonet:"NASA EONET",nws:"NWS marine",swpc:"Space weather",
-    port_throughput:"Port throughput",sg_mpa:"Singapore MPA",
-    grid_load:"Grid load",ons_br:"Brazil ONS",tw_power:"Taiwan Power",
-    waterway_restriction:"Waterways",usace:"USACE",
-    port_conditions:"Port gauges",coops:"NOAA",
-    border_transport_delay:"Border waits",cbp_wait:"CBP",
-    public_procurement:"Public tenders",uk_tenders:"UK tenders",
-    matched_cohort_sensor:"Baseline telemetry",
-    multi_source_activity:"Multiple indicators",
+    gnss_interference:"Flight GPS interference",gpsjam:"Flight GPS interference",
+    information_controls:"Internet blocking",ooni:"Internet blocking checks",
+    internet_reachability:"Network outages",ioda:"Internet outage monitors",
+    internet_routing:"Internet traffic routing",ris_bgp:"Internet traffic routing",
+    censorship_index_ooni_derived:"App & web blocking",voidly_censorship:"App & web blocking",
+    currency_stress:"Currency exchange rates",fx_stress:"Currency exchange rates",
+    airspace_restriction:"Airspace notice",live_airspace:"Airspace notice",phantom_airspace:"Restricted airspace flights",
+    maritime_restriction:"Maritime notice",live_maritime:"Maritime notice",niord:"Maritime notice",nga:"Maritime notice",amsa:"Maritime notice",
+    protective_notice:"Government travel advisories",official:"Government travel advisories",
+    commercial_media:"Trade & shipping news",commercial:"Trade & shipping news",
+    market_expectation:"Forecast markets",watchlist:"Forecast markets",
+    public_attention:"Wikipedia traffic spikes",wiki_chokepoint_revs:"Wikipedia traffic spikes",wiki_edits:"Wikipedia traffic spikes",
+    environmental_context:"Disaster alerts",gdacs:"Disaster alerts",usgs:"Earthquake monitors",bmkg_quake:"Earthquake monitors",eonet:"Natural hazard monitors",nws:"Marine weather alerts",swpc:"Space weather",
+    port_throughput:"Port shipping arrivals",sg_mpa:"Port shipping arrivals",
+    grid_load:"Power grid usage",ons_br:"Power grid usage",tw_power:"Power grid usage",
+    waterway_restriction:"Waterway notices",usace:"Waterway notices",
+    port_conditions:"Coastal water gauges",coops:"Coastal water gauges",
+    border_transport_delay:"Border crossing waits",cbp_wait:"Border crossing waits",
+    public_procurement:"Government contracts",uk_tenders:"Government contracts",
+    matched_cohort_sensor:"",
+    multi_source_activity:"",
+    multi_signal_escalation:"",
+    synthesized:"",
   };
-  return labels[key]||String(raw||"Signal").replace(/_/g," ");
+  if(key in labels)return labels[key];
+  // Already a comma-separated plain-English signal summary from synthesis: return cleaned.
+  return text.replace(/_/g," ");
 }
 function eventSubtitle(ev){
   const titleLow=String(ev?.title||"").toLowerCase();
   const prov=String(ev?.provider||"").trim();
   const cat=String(ev?.category||"").trim();
   const provLow=prov.toLowerCase();
+  const catLow=cat.toLowerCase();
+  if(provLow.includes(",")||String(ev?.id||"").startsWith("emergent:")){
+    // Synthesized events already carry a plain-English comma list of acting-unusual signals.
+    const clean=prov
+      .replace(/\bOSINT\b/gi,"social media")
+      .replace(/\bGDELT\b/gi,"news coverage")
+      .replace(/\bGNSS\b/gi,"flight GPS");
+    if(clean)return clean;
+  }
   const hCat=humanTag(cat);
   const hProv=humanTag(prov);
-  if(provLow==="gpsjam"||cat.toLowerCase().includes("gnss")){
-    return titleLow.includes("gps")?"Flight tracking":"Flight GPS interference";
+  if(provLow==="gpsjam"||catLow.includes("gnss")){
+    return titleLow.includes("gps")?"Flight navigation GPS":"Flight GPS interference";
   }
   const parts=[];
   if(hCat&&!titleLow.includes(hCat.toLowerCase()))parts.push(hCat);
-  if(hProv&&hProv.toLowerCase()!==hCat.toLowerCase()&&!titleLow.includes(hProv.toLowerCase()))parts.push(hProv);
-  return parts.join(" · ")||hProv||hCat||"Live signal";
+  if(hProv&&hProv.toLowerCase()!==hCat.toLowerCase()&&!titleLow.includes(hProv.toLowerCase())){
+    // Skip broad category when a specific plain-English sensor is present.
+    if(catLow==="environmental_context"||catLow==="environmental context")return hProv;
+    parts.push(hProv);
+  }
+  return parts.join(" · ")||hProv||hCat||"Unusual activity monitor";
 }
 function renderEvidenceIntake(){
   const a=state.atlas;

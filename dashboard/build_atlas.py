@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from collections import defaultdict
@@ -17,9 +18,21 @@ from collections import defaultdict
 try:
     from .analyst_intake import load_history as load_analyst_history
     from .feed_history import source_reports
+    from .pre_news_synthesis import (
+        ISO2_TO_COUNTRY as _ISO2_TO_COUNTRY,
+        _infer_plain_event_topic,
+        _plain_country_label,
+        _plain_signal_list,
+    )
 except ImportError:  # Direct CLI invocation: python dashboard/build_atlas.py
     from analyst_intake import load_history as load_analyst_history
     from feed_history import source_reports
+    from pre_news_synthesis import (
+        ISO2_TO_COUNTRY as _ISO2_TO_COUNTRY,
+        _infer_plain_event_topic,
+        _plain_country_label,
+        _plain_signal_list,
+    )
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "dashboard"
@@ -573,13 +586,13 @@ def generate(site, generated=None, state_dir=None):
             raw_detail = raw_detail[:417].rsplit(" ", 1)[0] + "..."
         globe_events.append({
             "id": eid,
-            "title": str(eh.get("title") or "Developing situation")[:180],
+            "title": str(eh.get("title") or "Regional activity update")[:180],
             "lat": round(float(elat), 3),
             "lon": round(float(elon), 3),
             "severity": sev,
             "tier_label": _TIER_LABELS.get(sev, "Escalation"),
-            "category": "Multi-signal escalation",
-            "provider": str(eh.get("trigger_source") or "Multi-source synthesis")[:80],
+            "category": "",
+            "provider": str(eh.get("trigger_source") or "Unusual multi-source activity")[:90],
             "observed_at": now,
             "url": top_url,
             "related_news": related_news,
@@ -587,6 +600,7 @@ def generate(site, generated=None, state_dir=None):
             "coordinate_precision": str(eh.get("coordinate_precision") or "Source-declared country centroid; NOT incident GPS"),
             "fresh": True,
         })
+    globe_events = _polish_globe_events(globe_events)
     globe_events = _select_90d_globe_events(globe_events, render_time)
     (site / "pre_news_synthesis.json").write_text(
         json.dumps(synthesis, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -787,6 +801,116 @@ _TIER_LABELS = {
     "critical": "Critical", "active": "Active", "high": "Escalation",
     "watch": "Watch", "low": "Other signals",
 }
+
+
+def _polish_globe_event_title(title, provider=""):
+    """Convert raw feed titles into country-first, plain-English event headlines without acronyms."""
+    raw = re.sub(r"\s+", " ", str(title or "")).strip()
+    prov = str(provider or "").strip().lower()
+    if not raw:
+        return "Regional activity update"
+
+    m = re.match(r"^Singapore MPA\s+\d{4}-\d{2}\s+(.+?)(?:\s*\(>?\d+\s*GT\))?$", raw, re.I)
+    if m:
+        metric = m.group(1).strip().lower()
+        return f"Singapore: Unusual {metric}"
+
+    m = re.match(r"^BMKG\s+earthquake\s+M\s*([\d.]+)", raw, re.I)
+    if m:
+        return f"Indonesia: Magnitude {m.group(1)} earthquake"
+
+    m = re.match(r"^M\s*([\d.]+)\s*[-–]\s*(.+)$", raw, re.I)
+    if m:
+        mag, place = m.group(1), m.group(2).strip()
+        if "," in place:
+            sub, tail = [p.strip() for p in place.rsplit(",", 1)]
+            area = f"{_plain_country_label(tail)} ({sub})" if sub else _plain_country_label(tail)
+        else:
+            area = re.sub(r"\s+region$", "", place, flags=re.I).strip() or "Offshore"
+        return f"{area}: Magnitude {mag} earthquake"
+
+    m = re.match(r"^GDACS\s+\w+\s+\w+:\s*(?:Red|Orange|Green)?\s*([A-Za-z\s]+?)\s*(?:\(|in\b)", raw, re.I)
+    if m:
+        hazard = m.group(1).strip().lower()
+        cm = re.search(r"\bin\s+([A-Za-z][A-Za-z\s'-]{1,40}?)(?:\s+\d{2}/\d{2}/\d{4}|,|$)", raw)
+        area = _plain_country_label(cm.group(1).strip()) if cm else "Regional"
+        mag_m = re.search(r"Magnitude\s+([\d.]+)M?", raw, re.I)
+        if "earthquake" in hazard and mag_m:
+            return f"{area}: Magnitude {mag_m.group(1)} earthquake"
+        return f"{area}: {hazard.capitalize()} alert"
+
+    m = re.match(r"^OONI\s+([A-Z]{2})\s+([A-Za-z0-9_-]+)\s+probe anomaly(?:\s+([\d.]+%))?", raw, re.I)
+    if m:
+        iso2, app, pct = m.group(1).upper(), m.group(2), m.group(3)
+        country = _plain_country_label(_ISO2_TO_COUNTRY.get(iso2, iso2).title())
+        app_lbl = "web access" if app.lower() == "web" else f"{app.title()} app"
+        suffix = f" ({pct} disrupted)" if pct else ""
+        return f"{country}: {app_lbl} blocking{suffix}"
+
+    m = re.match(r"^Voidly Censorship Index:\s*(.+?)\s*\([A-Z]{2}\)", raw, re.I)
+    if m:
+        country = _plain_country_label(m.group(1).strip())
+        return f"{country}: Internet & messaging blocking"
+
+    m = re.match(r"^IODA detected connectivity anomaly:\s*country\s+([A-Z]{2})$", raw, re.I)
+    if m:
+        iso2 = m.group(1).upper()
+        country = _plain_country_label(_ISO2_TO_COUNTRY.get(iso2, iso2).title())
+        return f"{country}: Internet outage detected"
+
+    m = re.match(r"^ECB FX\s+\S+\s+([+-][\d.]+%).*?\s+[—–-]\s*(.+)$", raw, re.I)
+    if m:
+        move, country = m.group(1), _plain_country_label(m.group(2).strip())
+        return f"{country}: Unusual currency move ({move})"
+
+    m = re.match(
+        r"^(?:GPSJam\s+)?(.+?)(?:\s*\([-+]?\d+\.\d+,\s*[-+]?\d+\.\d+\))?\s*:\s*GPS interference\s*[—–-]\s*([\d.]+%)\s+of\s+(?:flights|bad aircraft).*$",
+        raw,
+        re.I,
+    )
+    if m:
+        area = re.sub(r"\s+maritime corridor$", " corridor", m.group(1).strip(), flags=re.I)
+        area = _plain_country_label(area) if len(area.split()) <= 4 else area
+        return f"{area}: Flight GPS interference ({m.group(2)} affected)"
+
+    m = re.match(r"^Restricted airspace\s+\S+:\s*(?:\S+\s+in\s+)?([A-Za-z0-9-]+)", raw, re.I)
+    if m:
+        return f"Restricted airspace flight activity ({m.group(1)})"
+
+    m = re.match(r"^Wiki edits\s*\(([^)]+)\)", raw, re.I)
+    if m:
+        return f"{m.group(1).strip()}: Wikipedia attention activity"
+
+    m = re.match(r"^(.+?)\s+observed water level\b", raw, re.I)
+    if m:
+        return f"{m.group(1).strip()}: Coastal water level"
+
+    if raw.lower().startswith("taipower nationwide"):
+        return "Taiwan: National electricity load"
+
+    if prov == "niord" and "firing exercises" in raw.lower():
+        first = raw.split(".", 1)[0].strip()
+        second = raw.split(".", 2)[1].strip() if raw.count(".") >= 2 else ""
+        area = f"{first} ({second})" if second and len(second) < 30 else first
+        return f"{area}: Maritime firing exercise warning"
+
+    if prov == "official" and ":" not in raw and len(raw.split()) <= 4 and "travel" not in raw.lower():
+        return f"{_plain_country_label(raw)}: Government travel advisory"
+
+    return raw
+
+
+def _polish_globe_events(events):
+    out = []
+    for ev in (events or ()):
+        if not isinstance(ev, dict):
+            continue
+        item = dict(ev)
+        item["title"] = _polish_globe_event_title(item.get("title"), provider=item.get("provider"))[:180]
+        if str(item.get("category") or "").strip().lower() == "multi-signal escalation":
+            item["category"] = ""
+        out.append(item)
+    return out
 
 
 def _country_centroids():
@@ -1060,11 +1184,14 @@ def _build_globe_events(*, registry, descriptive_series, friction, country_cente
                 seen.add(cid)
                 events.append({
                     "id": cid,
-                    "title": f"{cname.title()}: Multiple unusual indicators active",
+                    "title": _infer_plain_event_topic(cname.title(), sup_items=[off_row, oth_row]),
                     "lat": round(float(conv["lat"]), 3), "lon": round(float(conv["lon"]), 3),
                     "severity": "active", "tier_label": _TIER_LABELS["active"],
-                    "category": "Multi-source activity",
-                    "provider": f"{off_row.get('provider') or 'official'} + {oth_row.get('provider') or oth_row.get('collection_mode')}",
+                    "category": "",
+                    "provider": _plain_signal_list(extra_modes=[
+                        off_row.get("collection_mode"), off_row.get("provider"),
+                        oth_row.get("collection_mode"), oth_row.get("provider"),
+                    ]),
                     "observed_at": conv["observed_at"],
                     "url": sanitize_url(oth_row.get("source_url") or off_row.get("source_url")),
                     "detail": f"Independent official advisory ({off_row.get('title')}) co-occurs with {oth_row.get('collection_mode')} signal ({oth_row.get('title')}).",
