@@ -206,6 +206,35 @@ def _confidence_and_falsification(supporting, contradicting, hypothesis_alt="", 
     return tier, _clean(falsify, 320)
 
 
+_OFFTOPIC_NOISE_RX = re.compile(
+    r"\b(?:astronauts|space station|tiangong|orbit|rhino horn|leopard skin|tiger claw|"
+    r"hollywood|film festival|movie|box office|soccer|football|monument|museum|concert|"
+    r"celebrity|oscars|grammy)\b",
+    re.I,
+)
+
+
+def _is_offtopic_social_noise(headline):
+    return bool(_OFFTOPIC_NOISE_RX.search(str(headline or "")))
+
+
+def _is_bilateral_linked(text, primary_country, row_countries=None):
+    """Return True only if partner observation actually connects to the primary country."""
+    if not primary_country:
+        return False
+    low = str(text or "").lower()
+    if primary_country in (c.lower() for c in (row_countries or ()) if isinstance(c, str)):
+        return True
+    aliases = [primary_country]
+    if primary_country == "united states of america":
+        aliases.extend(["united states", "u.s.", "us shipping", "us embassy"])
+    elif primary_country == "democratic republic of the congo":
+        aliases.extend(["congo", "drc"])
+    elif primary_country == "united kingdom":
+        aliases.extend(["uk ", "britain", "british"])
+    return any(a in low for a in aliases if len(a) >= 3)
+
+
 def _score_bucket(support_items, contradict_items, country_hint=""):
     return compute_weighted_balance(support_items, contradict_items, country_hint=country_hint)
 
@@ -652,6 +681,7 @@ def build(
         label = _clean(lead.get("name"), 140)
         countries = _extract_countries_from_gdelt_label(label)
         gdelt_surge_countries.update(countries)
+        primary_country = next((c for c in countries if c != "united states of america"), countries[0]) if countries else ""
         metrics = lead.get("metrics") or {}
         ratio = metrics.get("ratio")
         recent_n = metrics.get("recent")
@@ -661,15 +691,22 @@ def build(
         supporting, contradicting, contexts = [], [], []
         seen_urls = set()
         alt_modes = set()
+        partner_linked = False
         for c in countries:
+            is_partner = bool(primary_country and c != primary_country)
             for row in alt_by_country.get(c, []):
+                row_title = _clean(row.get("title"), 180)
+                if is_partner and not _is_bilateral_linked(row_title, primary_country, row_countries=row.get("countries")):
+                    continue
+                if is_partner:
+                    partner_linked = True
                 u = _safe_url(row.get("source_url")) or row.get("id")
                 if u in seen_urls:
                     continue
                 seen_urls.add(u)
                 bucket, reason = _alt_entry_direction(row)
                 item = {
-                    "title": _clean(row.get("title"), 180),
+                    "title": row_title,
                     "source_url": _safe_url(row.get("source_url")),
                     "origin": f"Alternative feed ({row.get('collection_mode') or 'sensor'})",
                     "reason": _clean(reason, 220),
@@ -685,15 +722,25 @@ def build(
                 else:
                     contexts.append(item)
             for hrow in hazards_by_country.get(c, [])[:2]:
+                ht = _clean(hrow.get("title"), 180)
+                if is_partner and not _is_bilateral_linked(ht, primary_country):
+                    continue
                 contradicting.append({
-                    "title": _clean(hrow.get("title"), 180),
+                    "title": ht,
                     "source_url": _safe_url(hrow.get("source_url")),
                     "origin": f"Hazard confounder ({hrow.get('collection_mode')})",
                     "reason": "Natural hazard activity may drive regional attention without conflict escalation.",
                 })
             for sc in social_by_country.get(c, [])[:2]:
+                hl = _clean(sc.get("headline"), 180)
+                if _is_offtopic_social_noise(hl):
+                    continue
+                if is_partner and not _is_bilateral_linked(hl, primary_country, row_countries=sc.get("countries")):
+                    continue
+                if is_partner:
+                    partner_linked = True
                 contexts.append({
-                    "title": _clean(sc.get("headline"), 180),
+                    "title": hl,
                     "source_url": _safe_url(sc.get("lead_url")),
                     "origin": f"Social OSINT ({', '.join(sc.get('platforms') or [])}; {sc.get('independent_claims_count', 1)} claims)",
                     "reason": "Root-deduplicated social/blog chatter (unverified discovery context).",
@@ -1029,10 +1076,18 @@ def build(
         seen_emergent.add(f"ev:{tag}:False")
         extra_sup = []
         seen_titles = {x.get("title") for x in nc["supporting_items"]}
+        partner_linked = False
         for c in countries:
+            is_partner = bool(tag and c != tag)
             for sc_row in social_by_country.get(c, [])[:3]:
                 hl = _clean(sc_row.get("headline"), 170)
-                if hl and hl not in seen_titles and (
+                if not hl or _is_offtopic_social_noise(hl):
+                    continue
+                if is_partner and not _is_bilateral_linked(hl, tag, row_countries=sc_row.get("countries")):
+                    continue
+                if is_partner:
+                    partner_linked = True
+                if hl not in seen_titles and (
                     int(sc_row.get("independent_claims_count") or 1) >= 2
                     or sc_row.get("domain") in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization")
                 ):
@@ -1047,7 +1102,13 @@ def build(
                 cm = str(ctx_row.get("collection_mode") or "")
                 b, r = _alt_entry_direction(ctx_row)
                 ct = _clean(ctx_row.get("title"), 180)
-                if ct and ct not in seen_titles and (b == "supports" or cm in ("wiki_edits", "commercial")):
+                if not ct or ct in seen_titles:
+                    continue
+                if is_partner and not _is_bilateral_linked(ct, tag, row_countries=ctx_row.get("countries")):
+                    continue
+                if is_partner:
+                    partner_linked = True
+                if b == "supports" or cm in ("wiki_edits", "commercial"):
                     seen_titles.add(ct)
                     extra_sup.append({
                         "title": ct,
@@ -1057,7 +1118,13 @@ def build(
                     })
         sample_urls = [u for u in (nc.get("sample_article_urls") or []) if _safe_url(u)]
         seen_urls = {x.get("source_url") for x in (nc["supporting_items"] + extra_sup) if x.get("source_url")}
-        clean_nc_label = "–".join(_plain_country_label(p.strip()) for p in str(nc["label"]).split("–")) if "–" in str(nc["label"]) else _plain_country_label(nc["label"])
+        has_bilateral_link = partner_linked or any(
+            len(countries) > 1 and _is_bilateral_linked(x.get("title"), countries[1])
+            for x in (nc["supporting_items"] + extra_sup)
+        )
+        raw_pair_label = "–".join(_plain_country_label(p.strip()) for p in str(nc["label"]).split("–")) if "–" in str(nc["label"]) else _plain_country_label(nc["label"])
+        primary_plain = _plain_country_label(tag.title() if tag in centers and len(countries) > 1 else nc["label"])
+        clean_nc_label = raw_pair_label if has_bilateral_link else primary_plain
         sample_news = [
             {
                 "title": f"News report: {clean_nc_label}",
@@ -1074,16 +1141,23 @@ def build(
             + sample_news
             + ([{"title": f"News volume spike ({nc.get('media_share_ratio')}× normal)", "source_url": (sample_urls or [None])[0], "origin": "News coverage", "reason": "News reporting above recent 28-day average."}] if nc.get("media_share_ratio") and not sample_news else [])
         )
-        conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "", f"gdelt {nc['label']}")
-        osint_hits = sum(len(social_by_country.get(c, [])) for c in countries)
+        conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "", f"gdelt {clean_nc_label}")
+        osint_hits = sum(
+            1
+            for c in countries
+            for sr in social_by_country.get(c, [])
+            if not _is_offtopic_social_noise(sr.get("headline"))
+            and (c == tag or _is_bilateral_linked(sr.get("headline"), tag, row_countries=sr.get("countries")))
+        )
         primary_area = tag.title() if tag in centers and len(countries) > 1 else nc["label"]
         partner_area = ""
-        if "–" in str(nc.get("label") or ""):
-            parts = [p.strip() for p in str(nc["label"]).split("–", 1)]
-            if len(parts) == 2 and parts[1]:
-                partner_area = parts[1]
-        elif len(countries) > 1:
-            partner_area = countries[1].title()
+        if has_bilateral_link:
+            if "–" in str(nc.get("label") or ""):
+                parts = [p.strip() for p in str(nc["label"]).split("–", 1)]
+                if len(parts) == 2 and parts[1]:
+                    partner_area = parts[1]
+            elif len(countries) > 1:
+                partner_area = countries[1].title()
         em_title = _infer_plain_event_topic(
             primary_area,
             sup_items=gdelt_sup,
@@ -1178,13 +1252,21 @@ def build(
         }
         osint_early_leads.append(lead_entry)
 
+        has_dynamic_sensor = any(
+            m.get("mode") not in ("official", "ooni", "voidly_censorship")
+            for m in sensor_matches
+        )
+        is_crisis_domain = sc.get("domain") in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization")
+        is_offtopic = _is_offtopic_social_noise(sc.get("headline"))
         high_osint = (
             int(sc.get("independent_claims_count") or 1) >= 3
             or len(social_by_country.get(country_norm, [])) >= 2
-        ) and sc.get("domain") in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization")
-        if (cross_verdict == "corroborated_ahead_of_news" and (
-            sc.get("platform_count", 1) >= 2 or sc.get("independent_claims_count", 1) >= 2
-        )) or (high_osint and f"ev:{country_norm}:False" not in seen_emergent):
+        ) and is_crisis_domain
+        if (not is_offtopic and (is_crisis_domain or has_dynamic_sensor)) and (
+            (cross_verdict == "corroborated_ahead_of_news" and (
+                sc.get("platform_count", 1) >= 2 or sc.get("independent_claims_count", 1) >= 2
+            )) or (high_osint and f"ev:{country_norm}:False" not in seen_emergent)
+        ):
             div_key = f"osint:{country_norm}"
             if cross_verdict == "corroborated_ahead_of_news" and div_key not in seen_div:
                 seen_div.add(div_key)
@@ -1216,8 +1298,11 @@ def build(
                     for m in sensor_matches[:4]
                 ]
                 for sc_extra in social_by_country.get(country_norm, [])[:3]:
+                    hl_extra = _clean(sc_extra.get("headline"), 160)
+                    if not hl_extra or _is_offtopic_social_noise(hl_extra):
+                        continue
                     sup_items.append({
-                        "title": _clean(sc_extra.get("headline"), 160),
+                        "title": hl_extra,
                         "source_url": _safe_url(sc_extra.get("lead_url")),
                         "origin": f"Social OSINT ({', '.join(sc_extra.get('platforms') or [])}; {sc_extra.get('independent_claims_count', 1)} claims)",
                         "reason": f"Collapsed from {sc_extra.get('raw_mentions_collapsed', 1)} raw social posts.",
@@ -1274,7 +1359,7 @@ def build(
                     "coordinate_precision": "Source-declared country centroid; NOT incident GPS",
                     "hypothesis_primary": o_primary,
                     "hypothesis_alternative": o_alt,
-                    "event_bluf": f"{o_primary} Meanwhile, unremarkable GDELT media volume leaves {o_alt[0].lower() + o_alt[1:]}",
+                    "event_bluf": f"{o_primary} Meanwhile, broader news coverage remains near normal, leaving {o_alt[0].lower() + o_alt[1:]}",
                     "confidence_tier": conf_tier,
                     "falsification_criteria": falsify,
                     "supporting_items": sup_items[:12],

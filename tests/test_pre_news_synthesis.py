@@ -267,6 +267,118 @@ class PreNewsSynthesisTests(unittest.TestCase):
             self.assertNotIn("OSINT", sup["origin"])
             self.assertNotIn("GDELT", sup["origin"])
 
+    def test_bilateral_gdelt_does_not_collate_unrelated_country_sensors_or_wildlife_fluff(self):
+        collected = {
+            "hotspots": [
+                {
+                    "id": "gdelt_BILAT_CUB_IRN",
+                    "name": "CUB–Iran",
+                    "scope": "Algorithmic lead",
+                    "summary": "Co-mention surge",
+                    "metrics": {"recent": 60, "baseline": 2, "ratio": 30.0},
+                    "sample_article_urls": ["https://example.org/cuba-news"],
+                },
+                {
+                    "id": "gdelt_BILAT_CHN_CUB",
+                    "name": "CHN–Cuba",
+                    "scope": "Algorithmic lead",
+                    "summary": "Co-mention surge",
+                    "metrics": {"recent": 40, "baseline": 2, "ratio": 18.6},
+                    "sample_article_urls": ["https://example.org/china-news"],
+                },
+            ]
+        }
+        registry = {
+            "source_health": {
+                "official": {"status": "current"},
+                "gpsjam": {"status": "current"},
+                "ooni": {"status": "current"},
+                "wiki_chokepoint_revs": {"status": "current"},
+            },
+            "records": [
+                {"id": "o-cu", "collection_mode": "official", "title": "Cuba - Level 3: Reconsider Travel",
+                 "source_url": "https://travel.state.gov/cu"},
+                {"id": "w-cu", "collection_mode": "wiki_chokepoint_revs",
+                 "title": "Wiki global top views (2026 United States attack on Cuba): 53,284 daily views — Cuba",
+                 "source_url": "https://en.wikipedia.org/wiki/Cuba",
+                 "source_measurement": {"name": "wikipedia_daily_top_views", "value": 53284}},
+                {"id": "g-ir", "collection_mode": "gpsjam",
+                 "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.3% of flights affected (30 areas)",
+                 "source_url": "https://gpsjam.org/ir",
+                 "geography": {"latitude": 26.5, "longitude": 56.2},
+                 "source_measurement": {"value": 5.3, "bad_aircraft": 90}},
+                {"id": "oo-ir", "collection_mode": "ooni",
+                 "title": "OONI IR signal probe anomaly 85.1% (1094/1286)",
+                 "source_url": "https://explorer.ooni.org/country/IR",
+                 "geography": {"key": "country:IR", "label": "IR"},
+                 "source_measurement": {"value": 0.851, "measurement_count": 1286}},
+                {"id": "oo-cn", "collection_mode": "ooni",
+                 "title": "OONI CN signal probe anomaly 99.5% (369/371)",
+                 "source_url": "https://explorer.ooni.org/country/CN",
+                 "geography": {"key": "country:CN", "label": "CN"},
+                 "source_measurement": {"value": 0.995, "measurement_count": 371}},
+                {"id": "o-mm", "collection_mode": "official",
+                 "title": "Burma - Level 4: Do Not Travel",
+                 "source_url": "https://travel.state.gov/mm"},
+                {"id": "oo-mm", "collection_mode": "ooni",
+                 "title": "OONI MM whatsapp probe anomaly 86.7% (117/135)",
+                 "source_url": "https://explorer.ooni.org/country/MM",
+                 "geography": {"key": "country:MM", "label": "MM"},
+                 "source_measurement": {"value": 0.867, "measurement_count": 135}},
+            ],
+        }
+        social_clusters = {
+            "clusters": [
+                {
+                    "id": "sc:mm:fluff",
+                    "country": "myanmar",
+                    "domain": "general_geopolitical",
+                    "headline": "Myanmar (general geopolitical): We found rhino horn, leopard skin and tiger claw",
+                    "lead_url": "https://example.com/mm-wildlife",
+                    "platforms": ["rss", "bluesky"],
+                    "independent_claims_count": 2,
+                    "raw_mentions_collapsed": 3,
+                    "platform_count": 2,
+                },
+                {
+                    "id": "sc:cn:space",
+                    "country": "china",
+                    "domain": "general_geopolitical",
+                    "headline": "China (general geopolitical): Chinese astronauts ring in 2027 from orbit",
+                    "lead_url": "https://example.com/cn-space",
+                    "platforms": ["rss", "bluesky"],
+                    "independent_claims_count": 3,
+                    "raw_mentions_collapsed": 5,
+                    "platform_count": 2,
+                },
+            ]
+        }
+        res = build(
+            collected=collected,
+            gdelt_trends={"cases": {}},
+            registry=registry,
+            descriptive_series={},
+            watchlist={},
+            globe_events=[],
+            country_centers={"cuba": (21.5, -79.5), "iran": (32.4, 53.7), "china": (35.8, 104.1), "myanmar": (21.9, 95.9)},
+            social_clusters=social_clusters,
+            generated_at="2027-01-01T18:00:00Z",
+        )
+        em = {e["id"]: e for e in res["emergent_hypotheses"]}
+        cuba = em["emergent:gdelt_BILAT_CUB_IRN"]
+        cuba_blob = " ".join(s.get("title", "") for s in cuba["supporting_items"])
+        self.assertNotIn("Hormuz", cuba_blob)
+        self.assertNotIn("OONI IR", cuba_blob)
+        self.assertNotIn("Iran", cuba["hypothesis_primary"])
+        self.assertIn("Cuba", cuba_blob)
+
+        china = em["emergent:gdelt_BILAT_CHN_CUB"]
+        china_blob = " ".join(s.get("title", "") for s in china["supporting_items"])
+        self.assertNotIn("attack on Cuba", china_blob)
+        self.assertNotIn("astronauts", china_blob)
+        self.assertNotIn("Cuba", china["hypothesis_primary"])
+        self.assertNotIn("emergent:osint:myanmar", em)
+
     def test_multi_signal_gdelt_and_osint_elevates_to_active_and_links_news(self):
         from dashboard.pre_news_synthesis import build
         social_clusters = {
