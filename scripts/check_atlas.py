@@ -18,6 +18,8 @@ assert 'id="severityControls"' in html and 'id="layerGlobalSignals"' in html
 assert 'id="layerReports"' in html
 assert 'id="layerHotspots"' not in html and 'id="layerCommands"' not in html
 assert 'id="executiveBrief"' not in html
+assert 'id="restrictionLiveStatus"' not in html and 'cairn-map-method' not in html
+assert 'Layer timing' not in html
 assert 'id="watchlist"' in html and 'id="watchSort"' in html
 assert 'id="watchDetailLink"' in html
 assert (site/"families.html").exists(), "Standalone Indicator families page missing"
