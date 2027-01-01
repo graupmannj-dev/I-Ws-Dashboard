@@ -254,6 +254,50 @@
         }
       }
     },
+    "ee16d955c9250c2b7ea69f2cfde596560c8f7a152368db61561dffe4da66e87b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b6:faa_special_use_airspace:W-193:716:traversed_between_samples:2027-01-01T22:38:41",
+      "members": {
+        "beh:63ae44b775f953e31dea7e4406da": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-193:716",
+          "geography_label": "W-193",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:63ae44b775f953e31dea7e4406da",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b6:faa_special_use_airspace:W-193:716:traversed_between_samples:2027-01-01T22:38:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-193",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SVI3546",
+            "icao24": "0102b6",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: SVI3546 in W-193 (Special use airspace)"
+        }
+      }
+    },
     "ee1c7348cc39ead2e65e43b61decf657175d2236f7a88f06c10042fdc4791cdd": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:c5cd43cc0ee38b98c242f328c911",
       "members": {
@@ -626,6 +670,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — El Paso / Stanton DCL"
+        }
+      }
+    },
+    "ee3406874c24122694bcfd428f75546022cb275362d25c66e02c8b62f3719823": {
+      "information_root": "ris_bgp:ris_bgp:AS5713:20270101T13",
+      "members": {
+        "beh:74cf5f72a616da2b47e0dd75eeea": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "asn:5713",
+          "geography_label": "AS5713",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:74cf5f72a616da2b47e0dd75eeea",
+          "information_root": "ris_bgp:ris_bgp:AS5713:20270101T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "ZA",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T13:00:00Z",
+            "target_asn": "AS5713",
+            "unit": "announcements",
+            "value": 7662,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS5713&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS5713"
         }
       }
     },

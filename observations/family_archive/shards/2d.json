@@ -1627,6 +1627,52 @@
         }
       }
     },
+    "2d4f24714537a9326da1a6ebba0da61b47593296780bd7a0823fc8c17e1b8ba5": {
+      "information_root": "ris_bgp:ris_bgp:AS7552:20270101T13",
+      "members": {
+        "beh:9bce712d4969097c37e60f7eda8b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "asn:7552",
+          "geography_label": "AS7552",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:9bce712d4969097c37e60f7eda8b",
+          "information_root": "ris_bgp:ris_bgp:AS7552:20270101T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "VN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T13:00:00Z",
+            "target_asn": "AS7552",
+            "unit": "announcements",
+            "value": 1846601,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS7552&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS7552"
+        }
+      }
+    },
     "2d4f4d501cc487684f7d26f291e81ec3a92055aa98ba0561e17d6f167a11b4f4": {
       "information_root": "cbp_wait:cbp_wait:260402:2026-12-07:21:20:16",
       "members": {
@@ -4804,6 +4850,81 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: SUBNC in TIGER SOUTH MOA (Special use airspace)"
+        }
+      }
+    },
+    "2dfc4ec2819176fdcd6e1a8154369fe94147e229b6a48be3fe07726514ff23a2": {
+      "information_root": "wiki_edits:wiki_edits:es:20270101T23",
+      "members": {
+        "beh:8050edd2dfd31ff4b000d94481a1": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:50:32+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:8050edd2dfd31ff4b000d94481a1",
+          "information_root": "wiki_edits:wiki_edits:es:20270101T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 355,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 10,
+                "title": "América de Cali"
+              },
+              {
+                "count": 8,
+                "title": "Campeonatos rioplatenses de fútbol"
+              },
+              {
+                "count": 7,
+                "title": "Xayo"
+              },
+              {
+                "count": 6,
+                "title": "Avenida Urmeneta"
+              },
+              {
+                "count": 6,
+                "title": "Diego Osío"
+              },
+              {
+                "count": 6,
+                "title": "Isiah Brown"
+              },
+              {
+                "count": 5,
+                "title": "Click (canción de Jisoo)"
+              },
+              {
+                "count": 5,
+                "title": "Edward Pakenham"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://es.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia es public article-edit activity (sampled)"
         }
       }
     }

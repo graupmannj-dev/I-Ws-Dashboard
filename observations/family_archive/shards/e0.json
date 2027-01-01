@@ -2043,6 +2043,50 @@
         }
       }
     },
+    "e0682da0ecd28c371593451cf105d297b6b86e38f07bfca8e9eae259521fffa7": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b6:faa_special_use_airspace:W-189A:1429:traversed_between_samples:2027-01-01T22:38:41",
+      "members": {
+        "beh:a991b74fdd3c26085fac168e2a26": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-189a:1429",
+          "geography_label": "W-189A",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:a991b74fdd3c26085fac168e2a26",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b6:faa_special_use_airspace:W-189A:1429:traversed_between_samples:2027-01-01T22:38:41",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-189A",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SVI3546",
+            "icao24": "0102b6",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: SVI3546 in W-189A (Special use airspace)"
+        }
+      }
+    },
     "e0696dfab42e0e125a7b078e2816036d1b65e724a9cb3f993f0bfe9b9c98ad5d": {
       "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Panmunjom:2026-12-22",
       "members": {
@@ -4284,6 +4328,81 @@
           "source_updated_at": null,
           "source_url": "https://phantom.labs.jamessawyer.co.uk/",
           "title": "Restricted airspace exited: RAM205F in W-497B (Special use airspace)"
+        }
+      }
+    },
+    "e0d95c729121b8ffe14c78640cdcb8ca8d3d76ad9987c43a03c91c9cbcaea95a": {
+      "information_root": "wiki_edits:wiki_edits:en:20270101T23",
+      "members": {
+        "beh:e631270235cc5f96eed878723f6b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:50:32+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e631270235cc5f96eed878723f6b",
+          "information_root": "wiki_edits:wiki_edits:en:20270101T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 411,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 5,
+                "title": "Emma (1960 TV series)"
+              },
+              {
+                "count": 4,
+                "title": "2017 Hall of Fame Tennis Championships"
+              },
+              {
+                "count": 4,
+                "title": "2027 Israeli–United States strikes on Iran"
+              },
+              {
+                "count": 4,
+                "title": "2027 in public domain"
+              },
+              {
+                "count": 4,
+                "title": "Medetomidine"
+              },
+              {
+                "count": 3,
+                "title": "18th Shorty Awards"
+              },
+              {
+                "count": 3,
+                "title": "Grybów"
+              },
+              {
+                "count": 3,
+                "title": "Kim Petras"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://en.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia en public article-edit activity (sampled)"
         }
       }
     },

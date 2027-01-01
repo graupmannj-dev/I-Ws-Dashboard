@@ -2601,6 +2601,53 @@
         }
       }
     },
+    "a682dfae8c22c79888fc81c8729323a7951d2d66327c3cc6e5740f13cc0ec897": {
+      "information_root": "cbp_wait:cbp_wait:260101:2027-01-01:15:44:11",
+      "members": {
+        "beh:f7532dddd217a00055f804291fd9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "us-border-port:260101",
+          "geography_label": "Douglas (Raul Hector Castro)",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:f7532dddd217a00055f804291fd9",
+          "information_root": "cbp_wait:cbp_wait:260101:2027-01-01:15:44:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "15:44:11",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Douglas (Raul Hector Castro)"
+        }
+      }
+    },
     "a688c987933a41650d499a1b7deba6ce460243bffd7278fe1d0bcb89091dd9a4": {
       "information_root": "cbp_wait:cbp_wait:250409:2026-12-05:23:47:16",
       "members": {
@@ -4674,6 +4721,50 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-12T19%3A37%3A43&updatedTo=2026-12-14T19%3A37%3A43",
           "title": "UKRI-7547 IUK AI lab for ICURe Programmes · UK Research & Innovation (UKRI)"
+        }
+      }
+    },
+    "a6f0ff5981381472dc5839d98c0f5272ff50a3a93f5d48d461d9270f6af333a5": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:YANKEE 2 MOA:309:entered:2027-01-01T23:09:40",
+      "members": {
+        "beh:6ce52fbb3abadfbdcae28dc5ac94": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:yankee 2 moa:309",
+          "geography_label": "YANKEE 2 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:6ce52fbb3abadfbdcae28dc5ac94",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:YANKEE 2 MOA:309:entered:2027-01-01T23:09:40",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "YANKEE 2 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "entered",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace entered: RAM251L in YANKEE 2 MOA (Special use airspace)"
         }
       }
     },

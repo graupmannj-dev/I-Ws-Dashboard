@@ -313,6 +313,50 @@
         }
       }
     },
+    "d60d45e84c2b089d5b92b93a3e8888f8978e26b7c7d3293dff6c71c263bf199b": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:SILVER NORTH MOA:1277:traversed_between_samples:2027-01-01T19:24:44",
+      "members": {
+        "beh:56e2e0e2cf331e55b19eaf6f9ea8": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:silver north moa:1277",
+          "geography_label": "SILVER NORTH MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:56e2e0e2cf331e55b19eaf6f9ea8",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:SILVER NORTH MOA:1277:traversed_between_samples:2027-01-01T19:24:44",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "SILVER NORTH MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM251L in SILVER NORTH MOA (Special use airspace)"
+        }
+      }
+    },
     "d6123bc43ef5e7a0d32efbf459bb9fd56aaa216225e43bfaf87dac5980f66f4f": {
       "information_root": "uk_tenders:uk_tenders:ocds-h6vhtk-07db22:122388-2026",
       "members": {
@@ -2031,6 +2075,81 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Madawaska"
+        }
+      }
+    },
+    "d67699001eab7a85781097c2b642e8af29470919e59c644866ee32cf7dbd54ff": {
+      "information_root": "wiki_edits:wiki_edits:ja:20270101T23",
+      "members": {
+        "beh:3563d95bc6c95f3a0f20afaf7fc4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T23:50:25Z",
+          "first_observed_at": "2027-01-01T23:50:25+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:3563d95bc6c95f3a0f20afaf7fc4",
+          "information_root": "wiki_edits:wiki_edits:ja:20270101T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2027-01-01T23:50:25Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 420,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 19,
+                "title": "反ユダヤ主義"
+              },
+              {
+                "count": 5,
+                "title": "メルエンプタハ"
+              },
+              {
+                "count": 4,
+                "title": "Sunrise (ラジオ番組)"
+              },
+              {
+                "count": 4,
+                "title": "えちぜん鉄道MC7000形電車"
+              },
+              {
+                "count": 4,
+                "title": "アマレク人"
+              },
+              {
+                "count": 4,
+                "title": "ゲゼル (聖書)"
+              },
+              {
+                "count": 4,
+                "title": "小豆坂の戦い"
+              },
+              {
+                "count": 4,
+                "title": "溝口友作"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": true,
+            "unit": "edits",
+            "value": 500
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://ja.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia ja public article-edit activity (sampled)"
         }
       }
     },

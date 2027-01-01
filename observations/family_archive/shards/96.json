@@ -1,5 +1,49 @@
 {
   "roots": {
+    "9601fea09e3cb138fe37e25181e7d0a8379c0cadf7ed1c3c60da79d1bc77aaad": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:CRANBERRY MOA:91:traversed_between_samples:2027-01-01T23:19:39",
+      "members": {
+        "beh:5c3e11922883f35533b8af0e546f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:cranberry moa:91",
+          "geography_label": "CRANBERRY MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:5c3e11922883f35533b8af0e546f",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0201a3:faa_special_use_airspace:CRANBERRY MOA:91:traversed_between_samples:2027-01-01T23:19:39",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "CRANBERRY MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM210B",
+            "icao24": "0201a3",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: RAM210B in CRANBERRY MOA (Special use airspace)"
+        }
+      }
+    },
     "9602a00951b866bf2d91a7ff2e8f6f76c75d1041db58e0ca73a3487dc4a209e6": {
       "information_root": "ioda:1a479933b5a0b96fc1db6a5d",
       "members": {
@@ -2915,6 +2959,53 @@
           "source_updated_at": null,
           "source_url": "https://zh.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia zh public article-edit activity (sampled)"
+        }
+      }
+    },
+    "9694cb74895d8c3f24f9bb9951e2700b695d3da18cf0a082a5a9a0207243f6c7": {
+      "information_root": "cbp_wait:cbp_wait:300901:2027-01-01:15:44:11",
+      "members": {
+        "beh:fd4df6b1cf168f594ef1366cee21": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "us-border-port:300901",
+          "geography_label": "Sumas",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:fd4df6b1cf168f594ef1366cee21",
+          "information_root": "cbp_wait:cbp_wait:300901:2027-01-01:15:44:11",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 9:00 am PST",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "15:44:11",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sumas"
         }
       }
     },

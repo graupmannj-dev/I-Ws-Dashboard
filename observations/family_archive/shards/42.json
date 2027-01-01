@@ -936,6 +936,50 @@
         }
       }
     },
+    "423b7f82c4c83542424ea90d37c0b0d5b8beb50960c21831ed851ce230b3cd47": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:YANKEE 2 MOA:309:exited:2027-01-01T23:14:43",
+      "members": {
+        "beh:27104b6d2d56683f12f12f04cef6": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:yankee 2 moa:309",
+          "geography_label": "YANKEE 2 MOA",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:27104b6d2d56683f12f12f04cef6",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:02013f:faa_special_use_airspace:YANKEE 2 MOA:309:exited:2027-01-01T23:14:43",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "YANKEE 2 MOA",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "RAM251L",
+            "icao24": "02013f",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "exited",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace exited: RAM251L in YANKEE 2 MOA (Special use airspace)"
+        }
+      }
+    },
     "423df3c036d797f2018febcc29d85f352324a0b9ea3b2edc449bb570fd52afd0": {
       "information_root": "ioda:829cf4f182a3855771451970",
       "members": {
@@ -1224,6 +1268,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Laredo / Bridge II"
+        }
+      }
+    },
+    "4251d4491eb6bf1f95e28a3567f2605a98fd222ac311b575e92ef69a67d2bda1": {
+      "information_root": "ris_bgp:ris_bgp:AS4134:20270101T13",
+      "members": {
+        "beh:cc5f3571a5712545b58d9e5388fc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "asn:4134",
+          "geography_label": "AS4134",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:cc5f3571a5712545b58d9e5388fc",
+          "information_root": "ris_bgp:ris_bgp:AS4134:20270101T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T13:00:00Z",
+            "target_asn": "AS4134",
+            "unit": "announcements",
+            "value": 37097,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS4134&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS4134"
         }
       }
     },
@@ -3183,6 +3273,81 @@
           "source_updated_at": "2026-12-05T00:21:51Z",
           "source_url": "https://niord.dma.dk/#/message/6992c50e-3278-4d81-bd9e-4b89f93dcd51",
           "title": "Denmark. Kattegat. EK R 18 Jaegerspris. Firing exercises. Warning."
+        }
+      }
+    },
+    "42ec10f2d6783bdae4707660c344192a625fb19cf63dffbad80e88471e92b942": {
+      "information_root": "wiki_edits:wiki_edits:tr:20270101T23",
+      "members": {
+        "beh:351dfba9fc37a1f6219c946a45f9": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "wiki_edits",
+          "direct_measurement": false,
+          "event_at": "2027-01-01T23:50:31Z",
+          "first_observed_at": "2027-01-01T23:50:31+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:351dfba9fc37a1f6219c946a45f9",
+          "information_root": "wiki_edits:wiki_edits:tr:20270101T23",
+          "origin": "behavioral_registry",
+          "provider": "wiki_edits",
+          "published_at": "2027-01-01T23:50:31Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "public_encyclopedia_edit_aggregate",
+          "source_family": "public_attention",
+          "source_kind": "bounded_public_edit_count_not_event_verification",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "distinct_articles_in_sample": 269,
+            "maximum_returned_edits": 500,
+            "most_edited_article_counts": [
+              {
+                "count": 12,
+                "title": "Hesiodos"
+              },
+              {
+                "count": 5,
+                "title": "1959-60 sezonunda İngiltere'de futbol"
+              },
+              {
+                "count": 5,
+                "title": "1960-61 Football League Cup"
+              },
+              {
+                "count": 5,
+                "title": "Rahmi Koç"
+              },
+              {
+                "count": 4,
+                "title": "1957 Şampiyon Kulüpler Kupası finali"
+              },
+              {
+                "count": 4,
+                "title": "1959-60 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "1961-62 Copa del Generalísimo"
+              },
+              {
+                "count": 4,
+                "title": "Philip Chetwode"
+              }
+            ],
+            "name": "sampled_edits_last_three_hours",
+            "sample_cap_reached": false,
+            "unit": "edits",
+            "value": 386
+          },
+          "source_scope": "Wikipedia main-namespace edit-count sample, 14 global language editions, three-hour window capped at 500 per wiki; not geographic location",
+          "source_updated_at": null,
+          "source_url": "https://tr.wikipedia.org/wiki/Special:RecentChanges",
+          "title": "Wikipedia tr public article-edit activity (sampled)"
         }
       }
     },

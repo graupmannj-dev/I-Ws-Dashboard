@@ -210,6 +210,52 @@
         }
       }
     },
+    "6a0b228645a2ee39d833218a9eb4af868266129b6a0f2cb5a90f3ef2e0b97215": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20270101T13",
+      "members": {
+        "beh:f697d2c805fa4068404b2fc55a34": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:f697d2c805fa4068404b2fc55a34",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20270101T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T13:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 476300,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "6a112936bf8618a2ad18de63bb8e60f0bea5151fa43d6da5c16a160f19f6a7d1": {
       "information_root": "niord:bbdcd7f3-3353-4f9d-939d-cf5b7d0dba74:0:3:0",
       "members": {
@@ -4569,6 +4615,50 @@
           "source_updated_at": null,
           "source_url": "https://fr.wikipedia.org/wiki/Special:RecentChanges",
           "title": "Wikipedia fr public article-edit activity (sampled)"
+        }
+      }
+    },
+    "6afa3552f21b0716ab8b6a72da41e55462d135bf0ce3d60ce4ba637e1e98ad5d": {
+      "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b6:faa_special_use_airspace:W-189B:1430:traversed_between_samples:2027-01-01T22:44:14",
+      "members": {
+        "beh:49d33f1ade8cf6cf52b04f652340": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "phantom_airspace",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:50:32Z",
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "airspace:faa_special_use_airspace:w-189b:1430",
+          "geography_label": "W-189B",
+          "geography_precision": "transponder_reported_crossing_point",
+          "id": "beh:49d33f1ade8cf6cf52b04f652340",
+          "information_root": "phantom_airspace:phantom_airspace:airspace-crossing:0102b6:faa_special_use_airspace:W-189B:1430:traversed_between_samples:2027-01-01T22:44:14",
+          "origin": "behavioral_registry",
+          "provider": "phantom_airspace",
+          "published_at": "2027-01-01T23:50:32Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "airspace_restriction",
+          "source_kind": "restricted_airspace_crossing_observation_not_military_intent",
+          "source_measurement": {
+            "airspace_name": "W-189B",
+            "attribution": "Phantom Tide (phantom.labs.jamessawyer.co.uk)",
+            "baseline_status": "not_calibrated",
+            "callsign": "SVI3546",
+            "icao24": "0102b6",
+            "name": "restricted_airspace_crossing",
+            "restriction_label": "Special use airspace",
+            "transition": "traversed_between_sa",
+            "unit": "crossing_event",
+            "value": 1
+          },
+          "source_scope": "Phantom Tide public restricted/special-use airspace crossing telemetry (open API, attribution: Phantom Tide / James Sawyer); transponder-dependent, not verified military intent",
+          "source_updated_at": null,
+          "source_url": "https://phantom.labs.jamessawyer.co.uk/",
+          "title": "Restricted airspace traversed_between_sa: SVI3546 in W-189B (Special use airspace)"
         }
       }
     },

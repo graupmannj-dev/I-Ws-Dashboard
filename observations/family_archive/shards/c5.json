@@ -1632,6 +1632,46 @@
         }
       }
     },
+    "c54e66351aee5a1b08b5698c3e834ad111d871a7d22af679db232e77774a9adb": {
+      "information_root": "coops:9414290:20270101T2342Z",
+      "members": {
+        "beh:bd23fe0483ee7f5b851dc7daf74e": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "coops",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:42:00Z",
+          "first_observed_at": "2027-01-01T23:42:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:bd23fe0483ee7f5b851dc7daf74e",
+          "information_root": "coops:9414290:20270101T2342Z",
+          "origin": "behavioral_registry",
+          "provider": "coops",
+          "published_at": "2027-01-01T23:42:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "port_conditions",
+          "source_kind": "selected_port_water_level_measurement",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "metric_comparable_only_same_station_datum_and_sample_window": true,
+            "name": "observed_water_level",
+            "station": "9414290",
+            "unit": "meters_MLLW",
+            "value": 0.945
+          },
+          "source_scope": "NOAA CO-OPS water levels at San Francisco, Key West and Sewells Point; stations only",
+          "source_updated_at": null,
+          "source_url": "https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290",
+          "title": "San Francisco, CA observed water level (no anomaly classification)"
+        }
+      }
+    },
     "c54f50cf15a4762d71518dbac2a83dfad863d62ff4595f33918a6ab57fee9dc0": {
       "information_root": "cbp_wait:cbp_wait:250409:2026-11-23:05:06:48",
       "members": {
@@ -3135,6 +3175,52 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Buffalo/Niagara Falls / Rainbow Bridge"
+        }
+      }
+    },
+    "c5b5accbd09e5772f51f66d6f7b9545e6525c8219112909374a1659100f9ab6d": {
+      "information_root": "ris_bgp:ris_bgp:AS1756:20270101T13",
+      "members": {
+        "beh:ecc6c82cb73684985f497fd7402b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-01T23:53:56+00:00",
+          "geography_key": "asn:1756",
+          "geography_label": "AS1756",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:ecc6c82cb73684985f497fd7402b",
+          "information_root": "ris_bgp:ris_bgp:AS1756:20270101T13",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IR",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-01T13:00:00Z",
+            "target_asn": "AS1756",
+            "unit": "announcements",
+            "value": 118960,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS1756&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS1756"
         }
       }
     },
