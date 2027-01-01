@@ -192,6 +192,74 @@ class PreNewsSynthesisTests(unittest.TestCase):
         self.assertIn("Attack on Cuba", sup_blob)
         self.assertIn("2026 United States attack on Cuba", sup_blob)
 
+    def test_emergent_titles_and_signals_use_plain_english_without_jargon(self):
+        collected = {
+            "hotspots": [
+                {
+                    "id": "gdelt_BILAT_CUB_IRN",
+                    "name": "CUB–Iran",
+                    "scope": "Algorithmic lead",
+                    "summary": "Surge",
+                    "metrics": {"recent": 60, "baseline": 2, "ratio": 30.0},
+                    "sample_article_urls": ["https://example.org/cuba"],
+                },
+                {
+                    "id": "gdelt_DOMESTIC_TCD",
+                    "name": "TCD (domestic activity)",
+                    "scope": "Algorithmic lead",
+                    "summary": "Surge",
+                    "metrics": {"recent": 20, "baseline": 3, "ratio": 6.6},
+                    "sample_article_urls": [],
+                },
+            ]
+        }
+        registry = {
+            "source_health": {"official": {"status": "current"}, "gpsjam": {"status": "current"}},
+            "records": [
+                {"id": "o1", "collection_mode": "official", "title": "Cuba - Level 3: Reconsider Travel",
+                 "source_url": "https://travel.state.gov/cu"},
+                {"id": "o2", "collection_mode": "official", "title": "Chad - Level 4: Do Not Travel",
+                 "source_url": "https://travel.state.gov/td"},
+            ],
+        }
+        social_clusters = {
+            "clusters": [
+                {
+                    "id": "sc:cub:1",
+                    "country": "cuba",
+                    "domain": "kinetic_escalation",
+                    "headline": "Cuba (kinetic): Reports of armed airstrikes on port infrastructure",
+                    "lead_url": "https://example.com/cuba-strikes",
+                    "platforms": ["telegram", "bluesky"],
+                    "independent_claims_count": 3,
+                    "raw_mentions_collapsed": 6,
+                    "platform_count": 2,
+                }
+            ]
+        }
+        res = build(
+            collected=collected,
+            gdelt_trends={"cases": {}},
+            registry=registry,
+            descriptive_series={},
+            watchlist={},
+            globe_events=[],
+            country_centers={"cuba": (21.5, -79.5), "chad": (15.4, 18.7)},
+            social_clusters=social_clusters,
+            generated_at="2027-01-01T12:00:00Z",
+        )
+        em = {e["id"]: e for e in res["emergent_hypotheses"]}
+        cuba = em["emergent:gdelt_BILAT_CUB_IRN"]
+        chad = em["emergent:gdelt_DOMESTIC_TCD"]
+        self.assertTrue(cuba["title"].startswith("Cuba:"))
+        self.assertNotIn("Active crisis signals", cuba["title"])
+        self.assertTrue("strike" in cuba["title"].lower() or "shipping" in cuba["title"].lower())
+        self.assertNotIn("OSINT", cuba["trigger_source"])
+        self.assertNotIn("GDELT", cuba["trigger_source"])
+        self.assertTrue(chad["title"].startswith("Chad:"))
+        self.assertNotIn("TCD", chad["title"])
+        self.assertNotIn("News coverage spike", chad["title"])
+
     def test_multi_signal_gdelt_and_osint_elevates_to_active_and_links_news(self):
         from dashboard.pre_news_synthesis import build
         social_clusters = {

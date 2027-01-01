@@ -212,6 +212,224 @@ def _score_bucket(support_items, contradict_items, country_hint=""):
     return compute_weighted_balance(support_items, contradict_items, country_hint=country_hint)
 
 
+_ISO3_PLAIN_NAMES = {
+    "AFG": "Afghanistan", "ALB": "Albania", "DZA": "Algeria", "AGO": "Angola", "ARG": "Argentina",
+    "ARM": "Armenia", "AUS": "Australia", "AUT": "Austria", "AZE": "Azerbaijan", "BHR": "Bahrain",
+    "BGD": "Bangladesh", "BLR": "Belarus", "BEL": "Belgium", "BOL": "Bolivia", "BIH": "Bosnia & Herzegovina",
+    "BRA": "Brazil", "BGR": "Bulgaria", "BFA": "Burkina Faso", "BDI": "Burundi", "KHM": "Cambodia",
+    "CMR": "Cameroon", "CAN": "Canada", "CAF": "Central African Republic", "TCD": "Chad", "CHL": "Chile",
+    "CHN": "China", "COL": "Colombia", "COD": "DR Congo", "COG": "Congo", "CRI": "Costa Rica",
+    "HRV": "Croatia", "CUB": "Cuba", "CYP": "Cyprus", "CZE": "Czechia", "DNK": "Denmark",
+    "DJI": "Djibouti", "DOM": "Dominican Republic", "ECU": "Ecuador", "EGY": "Egypt", "SLV": "El Salvador",
+    "ERI": "Eritrea", "EST": "Estonia", "ETH": "Ethiopia", "FIN": "Finland", "FRA": "France",
+    "GAB": "Gabon", "GEO": "Georgia", "DEU": "Germany", "GHA": "Ghana", "GRC": "Greece",
+    "GTM": "Guatemala", "GIN": "Guinea", "HTI": "Haiti", "HND": "Honduras", "HUN": "Hungary",
+    "IND": "India", "IDN": "Indonesia", "IRN": "Iran", "IRQ": "Iraq", "IRL": "Ireland",
+    "ISR": "Israel", "ITA": "Italy", "JPN": "Japan", "JOR": "Jordan", "KAZ": "Kazakhstan",
+    "KEN": "Kenya", "PRK": "North Korea", "KOR": "South Korea", "KWT": "Kuwait", "KGZ": "Kyrgyzstan",
+    "LAO": "Laos", "LVA": "Latvia", "LBN": "Lebanon", "LBY": "Libya", "LTU": "Lithuania",
+    "MDG": "Madagascar", "MYS": "Malaysia", "MLI": "Mali", "MRT": "Mauritania", "MEX": "Mexico",
+    "MDA": "Moldova", "MNG": "Mongolia", "MAR": "Morocco", "MOZ": "Mozambique", "MMR": "Myanmar",
+    "NAM": "Namibia", "NPL": "Nepal", "NLD": "Netherlands", "NZL": "New Zealand", "NIC": "Nicaragua",
+    "NER": "Niger", "NGA": "Nigeria", "NOR": "Norway", "OMN": "Oman", "PAK": "Pakistan",
+    "PSE": "Palestine", "PAN": "Panama", "PNG": "Papua New Guinea", "PRY": "Paraguay", "PER": "Peru",
+    "PHL": "Philippines", "POL": "Poland", "PRT": "Portugal", "QAT": "Qatar", "ROU": "Romania",
+    "RUS": "Russia", "RWA": "Rwanda", "SAU": "Saudi Arabia", "SEN": "Senegal", "SRB": "Serbia",
+    "SLE": "Sierra Leone", "SGP": "Singapore", "SVK": "Slovakia", "SOM": "Somalia", "ZAF": "South Africa",
+    "SSD": "South Sudan", "ESP": "Spain", "LKA": "Sri Lanka", "SDN": "Sudan", "SWE": "Sweden",
+    "CHE": "Switzerland", "SYR": "Syria", "TWN": "Taiwan", "TJK": "Tajikistan", "TZA": "Tanzania",
+    "THA": "Thailand", "TUN": "Tunisia", "TUR": "Turkey", "TKM": "Turkmenistan", "UGA": "Uganda",
+    "UKR": "Ukraine", "ARE": "United Arab Emirates", "GBR": "United Kingdom", "USA": "United States",
+    "URY": "Uruguay", "UZB": "Uzbekistan", "VEN": "Venezuela", "VNM": "Vietnam", "YEM": "Yemen",
+    "ZMB": "Zambia", "ZWE": "Zimbabwe",
+}
+
+_PLAIN_SIGNAL_MAP = (
+    ("gdelt", "News coverage"),
+    ("social", "Social media"),
+    ("gpsjam", "Flight GPS"),
+    ("gnss", "Flight GPS"),
+    ("ooni", "Internet blocking"),
+    ("voidly", "Internet blocking"),
+    ("ioda", "Internet outages"),
+    ("ris_bgp", "Internet routing"),
+    ("official", "Travel advisories"),
+    ("wiki", "Wikipedia traffic spikes"),
+    ("fx_stress", "Currency rates"),
+    ("sg_mpa", "Port shipping arrivals"),
+    ("port_throughput", "Port shipping arrivals"),
+    ("niord", "Maritime notices"),
+    ("nga", "Maritime notices"),
+    ("amsa", "Maritime notices"),
+    ("phantom_airspace", "Restricted airspace flights"),
+    ("live_airspace", "Airspace notices"),
+    ("coops", "Coastal water gauges"),
+    ("usace", "Waterway notices"),
+    ("tw_power", "Power grid usage"),
+    ("ons_br", "Power grid usage"),
+    ("commercial", "Trade & shipping news"),
+    ("watchlist", "Forecast markets"),
+    ("page_diff", "Official bulletins"),
+    ("usgs", "Earthquake monitors"),
+    ("bmkg", "Earthquake monitors"),
+    ("gdacs", "Disaster alerts"),
+    ("eonet", "Natural hazards"),
+    ("nws", "Marine weather"),
+    ("swpc", "Space weather"),
+)
+
+
+def _plain_country_label(raw_label, countries=None):
+    txt = _clean(raw_label, 120)
+    txt = re.sub(r"\s*\(domestic activity\)\s*$", "", txt, flags=re.I).strip()
+    if txt.upper() in _ISO3_PLAIN_NAMES:
+        txt = _ISO3_PLAIN_NAMES[txt.upper()]
+    elif countries:
+        for c in countries:
+            if c and len(c) > 3:
+                txt = c.title()
+                break
+    low = txt.lower()
+    if low == "united states of america":
+        return "United States"
+    if low == "democratic republic of the congo":
+        return "DR Congo"
+    if low == "russian federation":
+        return "Russia"
+    return txt or "Regional"
+
+
+def _plain_signal_list(sup_items=None, has_gdelt=False, extra_modes=None, limit=4):
+    """Build a short, jargon- and acronym-free list of active signal sources."""
+    labels = []
+    if has_gdelt:
+        labels.append("News coverage")
+    candidates = []
+    for m in (extra_modes or ()):
+        if m:
+            candidates.append(str(m).lower())
+    for item in (sup_items or ()):
+        if isinstance(item, dict):
+            candidates.append(f"{item.get('origin') or ''} {item.get('title') or ''}".lower())
+    for blob in candidates:
+        matched = False
+        for key, label in _PLAIN_SIGNAL_MAP:
+            if key in blob:
+                if label not in labels:
+                    labels.append(label)
+                matched = True
+                break
+        if not matched and "gdelt" in blob and "News coverage" not in labels:
+            labels.append("News coverage")
+    return ", ".join(labels[:limit]) or "Unusual multi-source activity"
+
+
+def _infer_plain_event_topic(
+    area_label,
+    sup_items=None,
+    domains=None,
+    social_headlines=None,
+    extra_hints="",
+    has_gdelt=False,
+    bilateral_partner="",
+):
+    """Summarize what is happening in plain English without acronyms or status words."""
+    area = _plain_country_label(area_label)
+    area_low = area.lower()
+
+    # Prioritize headlines/evidence anchored to the primary country over bilateral spillovers.
+    country_texts = []
+    other_texts = []
+    for h in (social_headlines or ()):
+        ht = _clean(h, 220)
+        if not ht:
+            continue
+        if area_low in ht.lower():
+            country_texts.append(ht)
+        else:
+            other_texts.append(ht)
+    for item in (sup_items or ()):
+        if not isinstance(item, dict):
+            continue
+        t = _clean(item.get("title"), 220)
+        if not t or t.lower().startswith("news report:"):
+            continue
+        t_clean = re.sub(r"\s*\((?:general geopolitical|kinetic escalation|maritime naval|gnss aviation|comms blackout|border mobilization)\)\s*:", ":", t, flags=re.I)
+        # Only place evidence anchored to the primary country into primary_blob so bilateral partner
+        # posts (e.g. a Russian cargo ship under Finland–Russia) do not hijack the headline.
+        target = country_texts if area_low in t_clean.lower() else other_texts
+        target.append(t_clean)
+
+    primary_blob = " ".join(country_texts).lower()
+    all_blob = f"{primary_blob} {' '.join(other_texts)} {extra_hints}".lower()
+    dom_set = {str(d or "").lower() for d in (domains or ())}
+
+    def _pick(blob, dset):
+        if any(k in blob for k in ("famine", "starvation", "malnutrition", "food shortage", "hunger")):
+            return "Famine & humanitarian crisis"
+        if any(k in blob for k in ("disease outbreak", "cholera", "ebola", "mpox", "epidemic")):
+            return "Disease outbreak & public strain"
+        if any(k in blob for k in ("earthquake", "tsunami")):
+            return "Major earthquake activity"
+        if any(k in blob for k in ("flood", "cyclone", "typhoon", "hurricane", "avalanche", "wildfire")):
+            return "Severe weather & disaster impact"
+        if any(k in blob for k in ("embassy", "pulled out", "evacuat")):
+            return "Embassy & security tensions"
+        if any(k in blob for k in ("eastern border", "border attack", "border clash", "across our", "exploiting sudan war")):
+            return "Cross-border conflict & security tensions"
+        if any(k in blob for k in ("airstrike", "attack", "missile", "bombing", "shelling", "drone", "struck", "precision bombs")):
+            if any(k in blob for k in ("shipping", "vessel", "tanker", "strait", "hormuz", "naval blockade", "havana port")):
+                return "Military strikes & shipping risk"
+            return "Armed strikes & security risk"
+        if any(k in blob for k in ("peacekeeper", "withdraw", "troops", "mobiliz", "incursion")) or "border_mobilization" in dset:
+            return "Troop & border tensions"
+        if any(k in blob for k in ("accuse", "sovereignty", "fighting", "clashes", "ceasefire", "armed", "militia")) or "kinetic_escalation" in dset:
+            return "Conflict & security escalation"
+        if any(k in blob for k in ("protest", "unrest", "riot", "coup", "martial law", "labour dispute", "crackdown")):
+            return "Protests & civil unrest"
+        if any(k in blob for k in ("refugee", "displaced", "humanitarian")):
+            return "Humanitarian & displacement strain"
+        if any(k in blob for k in ("vessel arrivals", "sg_mpa", "tug ", "barges", "freighter", "port traffic")):
+            return "Unusual port vessel arrivals"
+        if ("gps interference" in blob or "flights affected" in blob) and (
+            "blocking" in blob or "probe anomaly" in blob or "connectivity anomaly" in blob
+        ):
+            return "Flight GPS & internet disruption"
+        if any(k in blob for k in ("shipping", "blockade", "tanker", "firing exercises", "naval", "seized ships")):
+            return "Shipping & naval disruption"
+        if any(k in blob for k in ("probe anomaly", "censorship", "blocking")) or "comms_blackout" in dset:
+            if any(k in blob for k in ("connectivity anomaly", "outage")):
+                return "Internet outages & blocking"
+            return "Internet & messaging blocking"
+        if any(k in blob for k in ("connectivity anomaly", "internet outage", "bgp")):
+            return "Internet outage disruption"
+        if any(k in blob for k in ("gps interference", "flights affected", "gnss")) or "gnss_aviation" in dset:
+            return "Flight GPS interference"
+        if any(k in blob for k in ("currency", "exchange-rate", "fx ", "usd/")):
+            return "Unusual currency pressure"
+        if any(k in blob for k in ("restricted airspace", "special use airspace", "notam")):
+            return "Airspace restriction activity"
+        if any(k in blob for k in ("do not travel", "reconsider travel")):
+            if has_gdelt or bilateral_partner:
+                return "Security & travel warning tensions"
+            return "Elevated travel security risk"
+        return ""
+
+    topic = _pick(primary_blob, dom_set if len(country_texts) > 0 else set()) or _pick(all_blob, set())
+    if not topic:
+        if bilateral_partner:
+            partner = _plain_country_label(bilateral_partner)
+            if partner and partner.lower() != area_low:
+                topic = f"Tensions involving {partner}"
+            else:
+                topic = "Cross-border security tensions"
+        elif has_gdelt:
+            topic = "Developing conflict & security coverage"
+        else:
+            topic = "Unusual regional activity"
+    return f"{area}: {topic}"
+
+
 _WIKI_ARTICLE_CRISIS_RX = re.compile(
     r"\b(?:attack|attaque|strike|war|invasion|blockade|crisis|conflict|coup|sanctions|protest|unrest|clash|missile|bomb)\b",
     re.I,
@@ -698,24 +916,25 @@ def build(
             alt_stmt = "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise."
             bluf_s1 = f"{primary_stmt}"
             bluf_s2 = f"Alternative causes remain plausible ({top_ctr.rstrip('.')}), including {alt_stmt[0].lower() + alt_stmt[1:]}" if top_ctr else f"Competing explanation: {alt_stmt}"
+            area = _plain_country_label(area)
             if is_conv:
-                plain_event = f"{area}: Multiple unusual indicators"
-                trigger_src = "Multiple unusual sources active"
+                plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=title)
+                trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
             elif is_series:
-                plain_event = f"{area}: Unusual infrastructure or port activity"
-                trigger_src = "Telemetry outside historical range"
+                plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=title)
+                trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
             elif prov == "gpsjam":
-                plain_event = f"{area}: Elevated GPS interference"
-                trigger_src = "Aircraft GPS interference"
+                plain_event = f"{area}: Flight GPS interference"
+                trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=["gpsjam"])
             elif prov in ("ooni", "ioda", "voidly_censorship"):
-                plain_event = f"{area}: Network disruption or blocking"
-                trigger_src = "Internet connectivity or censorship alert"
+                plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=f"{prov} {title}")
+                trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
             elif prov == "fx_stress":
-                plain_event = f"{area}: Unusual currency move"
-                trigger_src = "Official exchange-rate move"
+                plain_event = f"{area}: Unusual currency pressure"
+                trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=["fx_stress"])
             else:
-                plain_event = f"{area}: Unusual multi-source activity"
-                trigger_src = "Elevated indicator activity"
+                plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=title)
+                trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
             emergent_hypotheses.append({
                 "id": f"emergent:{country_norm or ev.get('id')}",
                 "title": plain_event,
@@ -819,10 +1038,25 @@ def build(
             "watch"
         )
         tier_lbl = "Critical" if tier_val == "critical" else "Active" if tier_val == "active" else "Escalation" if tier_val == "high" else "Watch"
+        primary_area = tag.title() if tag in centers and len(countries) > 1 else nc["label"]
+        partner_area = ""
+        if "–" in str(nc.get("label") or ""):
+            parts = [p.strip() for p in str(nc["label"]).split("–", 1)]
+            if len(parts) == 2 and parts[1]:
+                partner_area = parts[1]
+        elif len(countries) > 1:
+            partner_area = countries[1].title()
+        em_title = _infer_plain_event_topic(
+            primary_area,
+            sup_items=gdelt_sup,
+            has_gdelt=True,
+            bilateral_partner=partner_area,
+        )
+        em_signals = _plain_signal_list(sup_items=gdelt_sup, has_gdelt=True)
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
-            "title": f"{tag.title() if tag in centers and len(countries) > 1 else nc['label']}: {'Active crisis signals' if osint_hits >= 2 else 'News coverage spike'} ({nc.get('media_share_ratio')}× normal)" if nc.get("media_share_ratio") else f"{nc['label']}: Active news & OSINT signals",
-            "trigger_source": f"News coverage spike ({nc.get('verdict', '').replace('_', ' ')})" + (f" + {osint_hits} OSINT clusters" if osint_hits else ""),
+            "title": em_title,
+            "trigger_source": em_signals,
             "tier": tier_val,
             "tier_label": tier_lbl,
             "lat": lat_lon[0] if lat_lon else nc.get("lat"),
@@ -943,10 +1177,26 @@ def build(
                     else f"Active {dom_label} developments in {country_norm.title()} are generating multi-platform OSINT reporting ({sc.get('independent_claims_count', 1)} independent claims)."
                 )
                 o_alt = "Localized incident amplification or routine non-news baseline fluctuation."
+                osint_domains = [sc.get("domain")] + [
+                    sc_extra.get("domain") for sc_extra in social_by_country.get(country_norm, [])[:3]
+                ]
+                osint_headlines = [sc.get("headline")] + [
+                    sc_extra.get("headline") for sc_extra in social_by_country.get(country_norm, [])[:3]
+                ]
+                osint_title = _infer_plain_event_topic(
+                    country_norm.title(),
+                    sup_items=sup_items,
+                    domains=osint_domains,
+                    social_headlines=osint_headlines,
+                )
+                osint_signals = _plain_signal_list(
+                    sup_items=sup_items,
+                    extra_modes=["social"] + [str(m.get("collection_mode") or "") for m in sensor_matches],
+                )
                 emergent_hypotheses.append({
                     "id": f"emergent:osint:{country_norm}",
-                    "title": f"{country_norm.title()} — {'Pre-Media OSINT & Sensor Cluster' if sensor_matches else 'OSINT Escalation Cluster'}",
-                    "trigger_source": "Multi-platform OSINT + physical sensor" if sensor_matches else "Multi-platform OSINT cluster",
+                    "title": osint_title,
+                    "trigger_source": osint_signals,
                     "tier": "high",
                     "tier_label": "Escalation",
                     "lat": lat_lon[0],
@@ -1025,10 +1275,17 @@ def build(
         f_primary = f"Recent {modes_label} cluster activity around {fam_title} reflects an emerging operational development across {len(provs)} providers."
         f_alt = "Routine seasonal operations, scheduled maintenance, or coincidental multi-feed reporting without strategic intent."
         conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, f_alt, fam_title)
+        clean_fam_title = _infer_plain_event_topic(
+            c_norm.title() if c_norm else fam_title,
+            sup_items=sup_items,
+            domains=sfams,
+            extra_hints=fam_title,
+        )
+        fam_signals = _plain_signal_list(sup_items=sup_items, extra_modes=sfams + provs)
         emergent_hypotheses.append({
             "id": fam_eid,
-            "title": fam_title,
-            "trigger_source": f"Dynamic Indicator Family ({roots_n} roots, {len(provs)} providers)",
+            "title": clean_fam_title,
+            "trigger_source": fam_signals,
             "tier": "active" if (is_extreme or len(sfams) >= 2) else "high",
             "tier_label": "Active" if (is_extreme or len(sfams) >= 2) else "Escalation",
             "lat": lat_lon[0],

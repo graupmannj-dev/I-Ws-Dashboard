@@ -252,5 +252,28 @@ class GlobeBuildTests(unittest.TestCase):
             self.assertEqual(len(nov17), 1)
             self.assertLessEqual(len([e for e in events if str(e.get("observed_at", "")).startswith("2027-01-01")]), 75)
 
+    def test_polish_globe_events_removes_jargon_and_acronyms(self):
+        from dashboard.build_atlas import _polish_globe_events
+
+        sample = [
+            {"id": "1", "title": "Singapore MPA 2026-11 Tug vessel arrivals (>75 GT)", "provider": "sg_mpa", "category": "Matched-cohort sensor"},
+            {"id": "2", "title": "BMKG earthquake M7.2 · 43 km BaratLaut MALUKUBRTDAYA", "provider": "bmkg_quake", "category": "environmental context"},
+            {"id": "3", "title": "OONI RU signal probe anomaly 92.6% (13331/14395)", "provider": "ooni", "category": "information controls"},
+            {"id": "4", "title": "IODA detected connectivity anomaly: country NG", "provider": "ioda", "category": "internet reachability"},
+            {"id": "5", "title": "ECB FX USD/PHP +0.54% on 2026-12-28 (+3.51σ) — Philippines", "provider": "fx_stress", "category": "currency stress"},
+            {"id": "6", "title": "Russia (60.7, 31.3): GPS interference — 29.1% of flights affected (41 areas)", "provider": "gpsjam", "category": "gnss interference"},
+        ]
+        polished = _polish_globe_events(sample)
+        self.assertEqual(polished[0]["title"], "Singapore: Unusual tug vessel arrivals")
+        self.assertEqual(polished[1]["title"], "Indonesia: Magnitude 7.2 earthquake")
+        self.assertEqual(polished[2]["title"], "Russia: Signal app blocking (92.6% disrupted)")
+        self.assertEqual(polished[3]["title"], "Nigeria: Internet outage detected")
+        self.assertEqual(polished[4]["title"], "Philippines: Unusual currency move (+0.54%)")
+        self.assertEqual(polished[5]["title"], "Russia: Flight GPS interference (29.1% affected)")
+        for item in polished:
+            for bad in ("MPA", "BMKG", "OONI", "IODA", "ECB FX", "GPSJam", "Multi-signal escalation"):
+                self.assertNotIn(bad, item["title"])
+                self.assertNotIn(bad, item["category"])
+
 if __name__=="__main__":
     unittest.main()
