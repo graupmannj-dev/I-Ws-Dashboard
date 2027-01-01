@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import defaultdict
 import datetime as dt
 import hashlib
+import re
 from urllib.parse import urlsplit
 
 try:
@@ -738,10 +739,10 @@ def attach_provisional_balance(
                     continue
                 lbl = str(sitem.get("label") or sitem.get("id") or "").lower()
                 if any(cn in lbl for cn in case_countries):
-                    add_item("supports", title=f"Matched-cohort strain: {sitem.get('label') or sitem.get('id')}",
+                    add_item("supports", title=f"{sitem.get('label') or sitem.get('id')}",
                              source_url=sitem.get("source_url"),
-                             origin=f"Live feed ({sitem.get('mode') or 'descriptive_series'})",
-                             reason=sitem.get("summary") or "Quantitative series elevated above baseline.",
+                             origin=f"{sitem.get('mode') or 'Infrastructure traffic'}",
+                             reason=sitem.get("summary") or "Measured traffic is running outside its historical range.",
                              observed_at=sitem.get("latest_date"))
 
         # 5. Friction early-indicator promotion (if active for this case)
@@ -887,12 +888,10 @@ def attach_provisional_balance(
         else:
             conf_tier = f"Single source type ({sup_n} signal{'s' if sup_n != 1 else ''})"
         falsify_msg = (
-            f"Absence of key escalation signposts ({next_sig}) across upcoming collection windows"
+            f"Key escalation signs do not materialize ({next_sig})"
             if next_sig else
-            "Sustained baseline readings across airspace, maritime, connectivity, and diplomatic channels over 72h"
+            "Airspace, maritime, internet, and diplomatic indicators stay normal over 72 hours"
         )
-        if alt_txt:
-            falsify_msg = f"{falsify_msg}, leaving the competing explanation dominant: {alt_txt}"
         case["confidence_and_falsification"] = {
             "confidence_tier": conf_tier,
             "supporting_summary": [x.get("title") for x in supporting[:4] if x.get("title")],
@@ -900,26 +899,34 @@ def attach_provisional_balance(
             "falsification_criteria": clean(falsify_msg, 340),
             "probability_claimed": False,
         }
-        # Synthesize a direct 2-sentence BLUF explaining the ongoing/developing event itself.
+        # Synthesize a direct 2-sentence plain-English summary of what is happening.
+        def _clean_ev_snippet(raw_t):
+            s = clean(raw_t, 95).rstrip(".")
+            s = re.sub(r"\s*\((?:general geopolitical|kinetic escalation|maritime naval|gnss aviation|comms blackout|border mobilization)\)\s*:\s*", ": ", s, flags=re.I)
+            s = re.sub(r"\s*\(>?\d+\s*GT\)", "", s, flags=re.I)
+            s = re.sub(r"\s*\([-+]?\d+\.\d+,\s*[-+]?\d+\.\d+\)", "", s)
+            return s.strip()
+
         title_txt = clean(case.get("title") or case.get("id"), 120)
         hyp_txt = clean(case.get("hypothesis") or "active regional tension", 200).rstrip(".")
-        sup_titles = [clean(x.get("title"), 95).rstrip(".") for x in supporting[:2] if x.get("title")]
-        ctr_titles = [clean(x.get("title"), 95).rstrip(".") for x in contradicting[:1] if x.get("title")]
+        hyp_lower = hyp_txt[0].lower() + hyp_txt[1:] if len(hyp_txt) > 1 and hyp_txt[1:2].islower() else hyp_txt
+        sup_titles = [_clean_ev_snippet(x.get("title")) for x in supporting[:2] if x.get("title")]
+        ctr_titles = [_clean_ev_snippet(x.get("title")) for x in contradicting[:1] if x.get("title")]
         if sup_titles:
-            s1 = f"Current reporting on {title_txt} points to {hyp_txt.lower()}, driven by {sup_titles[0]}"
+            s1 = f"In {title_txt}, reporting points to {hyp_lower}, highlighted by {sup_titles[0]}"
             if len(sup_titles) > 1:
                 s1 += f" and {sup_titles[1]}"
             s1 += "."
         else:
-            s1 = f"In {title_txt}, {hyp_txt.lower()} remains the primary monitored scenario based on prior indicators."
+            s1 = f"In {title_txt}, {hyp_lower} remains the primary scenario under review."
         if ctr_titles and alt_txt:
-            s2 = f"At the same time, {ctr_titles[0]} keeps a competing explanation plausible: {alt_txt.rstrip('.').lower()}."
+            s2 = f"At the same time, {ctr_titles[0]} leaves room for an alternative: {alt_txt.rstrip('.').lower()}."
         elif ctr_titles:
-            s2 = f"However, {ctr_titles[0]} currently offsets escalation indicators."
+            s2 = f"However, {ctr_titles[0]} currently offsets escalation signs."
         elif alt_txt:
-            s2 = f"Alternatively, activity may reflect {alt_txt.rstrip('.').lower()}."
+            s2 = f"Alternatively, this may reflect {alt_txt.rstrip('.').lower()}."
         else:
-            s2 = "No corroborating live physical disruption has confirmed strategic intent beyond baseline activity."
+            s2 = "No independent confirmation of wider intent has emerged yet."
         case["event_bluf"] = f"{s1} {s2}"
     return hypothesis_views
 
@@ -956,7 +963,7 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
                     "source_url": url,
                     "provider": clean(item.get("origin") or "Live collector", 100),
                     "observed_at": generated_at or synthesis.get("generated_at"),
-                    "assessment": "provisional_dynamic_signal",
+                    "assessment": "Live signal",
                     "collection_mode": "dynamic_synthesis",
                 }] if url else [],
                 "source_count": 1 if url else 0,
@@ -968,7 +975,7 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
                     "direction": "supports",
                     "weight": fam_w,
                     "alternative_direction": "contradicts",
-                    "rationale": clean(item.get("reason") or "Triggered automatic emergent cluster", 220),
+                    "rationale": clean(item.get("reason") or "Triggered automatic live grouping", 220),
                     "analyst_approved": False,
                 },
             })
@@ -978,8 +985,8 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
             fam_w = -2 if base_w >= 1.25 else -1
             families.append({
                 "evidence_key": f"{eid}:ctr:{idx}",
-                "title": clean(item.get("title") or "Counter / baseline signal", 240),
-                "source_mechanism": clean(item.get("origin") or "Control check", 120),
+                "title": clean(item.get("title") or "Opposing / baseline check", 240),
+                "source_mechanism": clean(item.get("origin") or "Baseline check", 120),
                 "origin": "dynamic_emergent_signal",
                 "source_root_count": 1,
                 "source_independence_established": False,
@@ -987,9 +994,9 @@ def promote_emergent_hypotheses(hypothesis_views, synthesis, generated_at=None):
                 "sources": [{
                     "title": clean(item.get("title") or "Baseline check", 220),
                     "source_url": url,
-                    "provider": clean(item.get("origin") or "Control check", 100),
+                    "provider": clean(item.get("origin") or "Baseline check", 100),
                     "observed_at": generated_at or synthesis.get("generated_at"),
-                    "assessment": "provisional_dynamic_signal",
+                    "assessment": "Baseline check",
                     "collection_mode": "dynamic_synthesis",
                 }] if url else [],
                 "source_count": 1 if url else 0,

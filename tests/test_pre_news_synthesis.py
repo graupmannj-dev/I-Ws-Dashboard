@@ -256,9 +256,16 @@ class PreNewsSynthesisTests(unittest.TestCase):
         self.assertTrue("strike" in cuba["title"].lower() or "shipping" in cuba["title"].lower())
         self.assertNotIn("OSINT", cuba["trigger_source"])
         self.assertNotIn("GDELT", cuba["trigger_source"])
+        self.assertNotIn("GDELT", cuba["hypothesis_primary"])
+        self.assertNotIn("OSINT", cuba["hypothesis_primary"])
+        self.assertNotIn("Consistent with alternative", cuba["falsification_criteria"])
+        self.assertNotIn("GNSS", cuba["falsification_criteria"])
         self.assertTrue(chad["title"].startswith("Chad:"))
         self.assertNotIn("TCD", chad["title"])
         self.assertNotIn("News coverage spike", chad["title"])
+        for sup in cuba["supporting_items"]:
+            self.assertNotIn("OSINT", sup["origin"])
+            self.assertNotIn("GDELT", sup["origin"])
 
     def test_multi_signal_gdelt_and_osint_elevates_to_active_and_links_news(self):
         from dashboard.pre_news_synthesis import build

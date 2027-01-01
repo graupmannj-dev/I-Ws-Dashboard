@@ -311,10 +311,10 @@ const order = {supports:0,contradicts:1,context:2,not_assessed:3};
 
 function caseLabel(c) {
   const b=c.balance||{};
-  return b.direction==="not_assessed" ? "No reviewed directional evidence (analyst-approved)" :
-    b.direction==="leans_support" ? "Review balance: leans supporting" :
-    b.direction==="leans_contradict" ? "Review balance: leans contradicting" :
-    "Review balance: mixed";
+  return b.direction==="not_assessed" ? "No reviewed directional evidence yet" :
+    b.direction==="leans_support" ? "Analyst review: leans supporting" :
+    b.direction==="leans_contradict" ? "Analyst review: leans contradicting" :
+    "Analyst review: mixed";
 }
 
 function provisionalLabel(pb){
@@ -325,19 +325,44 @@ function provisionalLabel(pb){
     "No signals yet";
 }
 
+function plainFeedLabel(raw){
+  const k=String(raw||"").trim().toLowerCase().replace(/ /g,"_");
+  const map={
+    gpsjam:"Flight GPS",gnss_interference:"Flight GPS",
+    ooni:"Internet blocking",information_controls:"Internet blocking",
+    voidly_censorship:"App & web blocking",censorship_index_ooni_derived:"App & web blocking",
+    ioda:"Internet outages",internet_reachability:"Internet outages",
+    ris_bgp:"Internet routing",internet_routing:"Internet routing",
+    official:"Travel advisories",protective_notice:"Travel advisories",
+    wiki_chokepoint_revs:"Wikipedia spikes",wiki_edits:"Wikipedia edits",public_attention:"Public attention",
+    fx_stress:"Currency rates",currency_stress:"Currency rates",
+    sg_mpa:"Port shipping",port_throughput:"Port shipping",
+    niord:"Maritime notices",live_maritime:"Maritime notices",nga:"Maritime notices",amsa:"Maritime notices",
+    phantom_airspace:"Restricted airspace",live_airspace:"Airspace notices",airspace_restriction:"Airspace notices",
+    usgs:"Earthquake monitor",bmkg_quake:"Earthquake monitor",gdacs:"Disaster alerts",
+    eonet:"Natural hazards",nws:"Marine weather",swpc:"Space weather",
+    coops:"Coastal water gauges",usace:"Waterway notices",
+    tw_power:"Power grid usage",ons_br:"Power grid usage",
+    cbp_wait:"Border wait times",uk_tenders:"Government contracts",
+    commercial:"Trade news",watchlist:"Forecast markets",page_diff:"Official bulletins",
+  };
+  return map[k]||String(raw||"Monitor").replace(/_/g," ");
+}
+function cleanSummaryText(txt){
+  return String(txt||"").replace(/\s*\(Consistent with alternative:[^)]*\)\s*/gi,"").trim();
+}
 function twoSentenceBluf(c){
-  const raw=String(c.event_bluf||c.overview||c.hypothesis||"Assessment not yet available.").replace(/\s+/g," ").trim();
+  const raw=String(c.event_bluf||c.overview||c.hypothesis||"Summary not yet available.").replace(/\s+/g," ").trim();
   const sentences=raw.split(/(?<=[.!?])\s+/).filter(Boolean);
-  if(!sentences.length)return "Assessment not yet available.";
+  if(!sentences.length)return "Summary not yet available.";
   return sentences.slice(0,2).join(" ");
 }
 function situationBlufHtml(c){
   const title=escapeHtml(c.title||c.id||"Situation overview");
   const bluf=escapeHtml(twoSentenceBluf(c));
   return '<header class="ach-bluf situation-hero" id="situationBlufHeader">'+
-    '<span class="eyebrow">SITUATION · '+title+'</span>'+
     '<h2>'+title+'</h2>'+
-    '<p class="situation-bluf-text"><strong>BLUF:</strong> '+bluf+'</p>'+
+    '<p class="situation-bluf-text"><strong>Summary:</strong> '+bluf+'</p>'+
     '</header>';
 }
 function computePerHypothesisBars(c, h1Scale10, h1Assessed, iw){
@@ -384,10 +409,10 @@ function computePerHypothesisBars(c, h1Scale10, h1Assessed, iw){
     const altVal=shrunkScale10(supWeight,ctrWeight);
     out.push({
       key:"H"+(idx+1),
-      role:entry?"Analyst hypothesis":"Alternative hypothesis",
+      role:entry?"Analyst hypothesis":"Alternative explanation",
       statement:altText,
       scale10:altVal,
-      badge:altVal===null?"Unassessed":"Working support ("+(altVal>=0?"+":"")+altVal.toFixed(1)+" / 10)",
+      badge:altVal===null?"Unassessed":"Support ("+(altVal>=0?"+":"")+altVal.toFixed(1)+" / 10)",
       cls:altVal===null?"neutral":altVal>=1.25?"supports":altVal<=-1.25?"contradicts":"mixed",
     });
   });
@@ -406,11 +431,11 @@ function computePerHypothesisBars(c, h1Scale10, h1Assessed, iw){
       const val=shrunkScale10(supWeight,ctrWeight);
       out.push({
         key:"H"+(idx+1),
-        role:"Your hypothesis (ACH)",
+        role:"Your hypothesis",
         statement:uh.statement,
         userHypId:uh.id,
         scale10:val,
-        badge:val===null?"Contextual (0.0 / 10)":"ACH score ("+(val>=0?"+":"")+val.toFixed(1)+" / 10)",
+        badge:val===null?"Neutral (0.0 / 10)":"Support ("+(val>=0?"+":"")+val.toFixed(1)+" / 10)",
         cls:val===null?"neutral":val>=1.25?"supports":val<=-1.25?"contradicts":"mixed"
       });
     });
@@ -470,18 +495,18 @@ function unifiedBalanceSection(c){
   const renderList=(items,emptyText)=>!items.length?'<p class="muted">'+escapeHtml(emptyText)+'</p>':
     '<ul class="provisional-list">'+items.slice(0,10).map(it=>{
       const u=safeUrl(it.source_url);
-      const wBadge=typeof it.weight==="number"?' <span class="muted">(w '+it.weight.toFixed(2)+')</span>':"";
-      return '<li><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
+      return '<li><span class="provisional-origin">'+escapeHtml(plainFeedLabel(it.origin||"Source"))+'</span> '+
         (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
-        wBadge+(it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
+        (it.reason?'<small>'+escapeHtml(it.reason)+'</small>':'')+'</li>';
     }).join("")+'</ul>';
   const summaryLine=assessed?
     (escapeHtml(balance.support_strength||0)+' supporting / '+escapeHtml(balance.contradict_strength||0)+' contradicting (analyst review)'):
     (pb&&pbScale10!==null&&iw.manual===0)?
-    (fmt10(pbScale10)+' · Auto-scored from collected signals'):
+    (fmt10(pbScale10)+' · Scored from live monitors'):
     iw.rated>0?
     ((iw.manual>0?'Working score: ':'Auto-scored: ')+fmt10(iw.scale10)+' (+'+iw.sup+' / −'+iw.ctr+')'):
     'No signals scored yet';
+  const screenedPlain=screenedModes.map(plainFeedLabel).filter((v,i,a)=>a.indexOf(v)===i);
   return '<section class="balance ach-first" id="hypothesisDirectionHost">'+
     '<div class="balance-title"><div><h3>Evidence balance</h3></div>'+
       '<div>'+statusPill+'</div></div>'+
@@ -497,10 +522,10 @@ function unifiedBalanceSection(c){
       (iw.rated>0?'<button type="button" class="btn-ghost-small" id="exportWeightsBtn">Copy JSON</button>':"")+
     '</div>'+
     hypothesesBarsHtml(c, activeScale10, assessed, iw)+
-    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>View collected signals ('+escapeHtml(pb.support_count||0)+' supporting · '+escapeHtml(pb.contradict_count||0)+' opposing'+(screenedModes.length?' · '+escapeHtml(screenedModes.length)+' active feeds':'')+')</summary>'+
-      (screenedModes.length?'<p class="muted" style="margin:6px 0 8px">Active feeds screened: '+escapeHtml(screenedModes.join(", "))+'</p>':'')+
-      '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signposts matched.")+'</div>'+
-      '<div><h4>Contradicting / alternative (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No contradicting or alternative signals matched.")+'</div></div></details>':"")+
+    ((sup.length||ctr.length)?'<details class="provisional-breakdown"><summary>View supporting &amp; opposing signals ('+escapeHtml(pb.support_count||0)+' for · '+escapeHtml(pb.contradict_count||0)+' against)</summary>'+
+      (screenedPlain.length?'<p class="muted" style="margin:6px 0 8px">Active sources checked: '+escapeHtml(screenedPlain.join(", "))+'</p>':'')+
+      '<div class="provisional-columns"><div><h4>Supporting (+'+escapeHtml(pb.support_count||0)+')</h4>'+renderList(sup,"No supporting signals found.")+'</div>'+
+      '<div><h4>Opposing / alternative (−'+escapeHtml(pb.contradict_count||0)+')</h4>'+renderList(ctr,"No opposing signals found.")+'</div></div></details>':"")+
     '</section>';
 }
 
@@ -567,13 +592,13 @@ function confidenceFalsificationHtml(c){
   const ctrArr=Array.isArray(cf.contradicting_items)?cf.contradicting_items:(Array.isArray(cf.contradicting_summary)?cf.contradicting_summary:[]);
   const sup=(supArr.length?supArr.join(" · "):(typeof cf.supporting_summary==="string"?cf.supporting_summary:""))||"None supporting right now.";
   const ctr=(ctrArr.length?ctrArr.join(" · "):(typeof cf.contradicting_summary==="string"?cf.contradicting_summary:""))||"None opposing right now.";
-  const falsify=cf.falsification_criteria||c.next_discriminators||"Sustained return to normal baseline.";
+  const falsify=cleanSummaryText(cf.falsification_criteria||c.next_discriminators||"Indicators return to normal baseline.");
   return '<section class="cf-card cf-compact" aria-label="Evidence basis and what would disprove this hypothesis">'+
     '<div class="cf-head"><h3>Evidence basis</h3>'+
       '<span class="pill context">'+escapeHtml(tier)+'</span></div>'+
     '<div class="cf-falsify"><strong>Disproved if:</strong> '+
       '<span>'+escapeHtml(falsify)+'</span></div>'+
-    '<details class="cf-drill"><summary>Supporting &amp; contradicting summary ('+escapeHtml(supArr.length)+' sup · '+escapeHtml(ctrArr.length)+' ctr)</summary>'+
+    '<details class="cf-drill"><summary>Supporting &amp; opposing breakdown ('+escapeHtml(supArr.length)+' for · '+escapeHtml(ctrArr.length)+' against)</summary>'+
       '<div class="cf-grid">'+
         '<div class="cf-box support"><h4>Supporting indicators</h4><p>'+escapeHtml(sup)+'</p></div>'+
         '<div class="cf-box contradict"><h4>Contradicting / Alternative indicators</h4><p>'+escapeHtml(ctr)+'</p></div>'+
@@ -1020,21 +1045,23 @@ function familyCard(f, caseId, cw, c){
     return u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||"Original source")+'</a>':
       '<span>'+escapeHtml(s.title||"Unlinked source")+'</span>';
   }).join("");
+  const healthLabel=s=>s==="current"?"Live":s==="current_partial"?"Partial coverage":s==="historical_reference_not_live"?"Historical reference":s==="stale"?"Outdated":s==="unavailable"?"Unavailable":String(s||"Unknown").replace(/_/g," ");
+  const assessLabel=a=>a==="provisional_dynamic_signal"?"Live signal":a==="unverified"?"Pending review":String(a||"Pending review").replace(/_/g," ");
   const links=sources.map(s=>{
     const u=safeUrl(s.source_url);
     return '<li>'+ (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+
       escapeHtml(s.title||"Original source")+'</a>':escapeHtml(s.title||"Unlinked source"))+
-      '<span class="source-meta">'+escapeHtml(s.provider||"Unknown publisher")+
-      ' · '+escapeHtml(s.observed_at||"Date not verified")+
-      ' · '+escapeHtml(s.assessment||"No event validation")+'</span></li>';
+      '<span class="source-meta">'+escapeHtml(plainFeedLabel(s.provider||"Source"))+
+      ' · '+escapeHtml(s.observed_at||"Date not recorded")+
+      ' · '+escapeHtml(assessLabel(s.assessment))+'</span></li>';
   }).join("");
   return '<div class="evidence-item-tier2" data-ev-key="'+escapeHtml(f.evidence_key)+'">'+
     '<div class="evidence-item-head"><strong>'+escapeHtml(f.title||f.evidence_key)+'</strong>'+
-    '<div class="evidence-item-pills">'+pill(labels[direction]||"Unassessed","direction "+direction)+
+    '<div class="evidence-item-pills">'+pill(labels[direction]||"Not reviewed","direction "+direction)+
     pill(statusText,statusCls)+
-    pill(health.status||"unknown","health "+(health.status||"unknown"))+'</div></div>'+
-    '<div class="evidence-item-sub">'+escapeHtml(f.source_mechanism||"Observation")+
-    ' · '+escapeHtml(providers.filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Publisher unspecified")+'</div>'+
+    pill(healthLabel(health.status),"health "+(health.status||"unknown"))+'</div></div>'+
+    '<div class="evidence-item-sub">'+escapeHtml(plainFeedLabel(f.source_mechanism||"Observation"))+
+    ' · '+escapeHtml(providers.map(plainFeedLabel).filter((x,i,a)=>a.indexOf(x)===i).join(", ")||"Source link")+'</div>'+
     (tier2Links?'<div class="evidence-item-links">'+tier2Links+'</div>':'')+
     (caseId?rateBarHtml(caseId,f.evidence_key,wVal):"")+
     '<details class="evidence-card"><summary>Metadata &amp; source checks ('+sources.length+')</summary>'+
@@ -1154,7 +1181,7 @@ function achTable(c){
           }
           const uMark=(uSup&&uCtr)?"±":uSup?"+":uCtr?"−":"—";
           const uCls=(uSup&&uCtr)?"has-mixed":uSup?"has-support":uCtr?"has-counter":"";
-          const uLabel=(uSup||uCtr)?("Instant ACH match (+"+uSup+"/−"+uCtr+"): "+(reasons.join(" ")||"Matched against group")):"Contextual / non-diagnostic for your hypothesis";
+          const uLabel=(uSup||uCtr)?("Auto-comparison match (+"+uSup+"/−"+uCtr+"): "+(reasons.join(" ")||"Matched against group")):"Not diagnostic for your hypothesis";
           return '<td><button type="button" class="ach-cell ach-provisional '+uCls+'" data-ach-group="'+i+'" title="'+escapeHtml(uLabel)+'">'+uMark+'</button></td>';
         }
         const rv=families.map(f=>f.ach_reviews?.[String(colIdx)]).filter(Boolean);
@@ -1177,13 +1204,13 @@ function achTable(c){
           machine?(pos&&neg?"±":pos?"+":neg?"−":"—"):hasAny?"—":"?";
         const altCls=rv.length?((sup&&ctr)?"has-mixed":sup?"has-support":ctr?"has-counter":""):
           ((pos&&neg)?"has-mixed":pos?"has-support":neg?"has-counter":"");
-        const altLabel=rv.length?"Reviewed ACH judgments: "+rv.length:
-          machine?"Initial competing analysis; click H1 row to adjust weights":
-          "Contextual / unreviewed for this column";
+        const altLabel=rv.length?"Reviewed judgments: "+rv.length:
+          machine?"Automatic competing estimate; click row to adjust":
+          "Contextual / unreviewed";
         return '<td><button type="button" class="ach-cell '+(machine?"ach-provisional ":"")+altCls+'" data-ach-group="'+i+'" title="'+escapeHtml(altLabel)+'">'+
           altMark+'</button></td>';
       }).join("")+'</tr>'+
-      '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+' — initial analysis &amp; original evidence</h4>'+
+      '<tr class="ach-drill" data-ach-details="'+i+'" hidden><td colspan="'+hypotheses.length+'"><div class="ach-source-list"><h4>'+escapeHtml(name)+'</h4>'+
       families.map(f=>familyCard(f,c.id,cw,c)).join("")+'</div></td></tr>';
   }).join("");
   const pb=c.provisional_balance;
@@ -1213,8 +1240,8 @@ function achTable(c){
   })();
   return '<section class="ach-panel" id="achMatrixPanel"><div class="ach-head"><h3>Analysis of competing hypotheses</h3><div class="ach-head-actions"><select id="evidenceSort" class="evidence-sort-select" aria-label="Sort evidence items"><option value="criticality"'+(evidenceSortOrder==="criticality"?' selected':'')+'>Sort: Priority</option><option value="newest"'+(evidenceSortOrder==="newest"?' selected':'')+'>Sort: Newest</option><option value="oldest"'+(evidenceSortOrder==="oldest"?' selected':'')+'>Sort: Oldest</option></select><button type="button" class="btn-ghost-small" id="toggleAllAchBtn">Expand all evidence ('+escapeHtml((c.families||[]).length)+')</button></div></div>'+
     '<div class="ach-scroll"><table class="ach-table"><thead><tr><th scope="col">Evidence families</th>'+head+'</tr></thead><tbody>'+body+provRow+'</tbody></table></div>'+
-    '<details class="meta-drill"><summary>Legend &amp; propose hypothesis</summary><p class="ach-legend">+ consistent · − inconsistent · ± mixed · dashed border = initial auto-analysis or analyst adjustment (click any row to adjust −2..+2 and move the overall bar).</p></details>'+
-    '<button type="button" class="new-hypothesis" id="addHypothesis">+ Propose an analyst hypothesis</button></section>';
+    '<details class="meta-drill"><summary>Legend &amp; help</summary><p class="ach-legend">+ supports · − opposes · ± mixed · dashed = automatic estimate (click any row to adjust −2 to +2).</p></details>'+
+    '<button type="button" class="new-hypothesis" id="addHypothesis">+ Propose a competing explanation</button></section>';
 }
 function semanticSection(c){
   const d=c.semantic_review||{};
@@ -1348,24 +1375,24 @@ function caseScopedPreNewsSection(c){
   const osint=(Array.isArray(preNewsData.osint_early_leads)?preNewsData.osint_early_leads:[]).filter(ol=>
     kws.includes(String(ol.country||"").toLowerCase())||caseMatchesText(c,ol.headline));
   if(!claims.length&&!divs.length&&!osint.length){
-    return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">0 matching alerts</span></summary>'+
-      '<section class="case-scoped-radar"><header><h3>GDELT &amp; OSINT signals ('+escapeHtml(c.title||c.id)+')</h3>'+
+    return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live news &amp; social matches</strong></span><span class="muted">0 matching alerts</span></summary>'+
+      '<section class="case-scoped-radar"><header><h3>News &amp; social signals ('+escapeHtml(c.title||c.id)+')</h3>'+
       '<button type="button" class="btn-ghost-small" data-open-radar="1">Live signals &amp; news checks →</button></header>'+
-      '<p class="muted">No matching surges or social clusters in this snapshot.</p></section></details>';
+      '<p class="muted">No matching surges or social clusters right now.</p></section></details>';
   }
   const listItems=[
-    ...divs.map(d=>'<li><span class="provisional-origin">Pre-media · '+escapeHtml(d.provider||"sensor")+'</span> '+
+    ...divs.map(d=>'<li><span class="provisional-origin">Early alert · '+escapeHtml(plainFeedLabel(d.provider||"sensor"))+'</span> '+
       (safeUrl(d.source_url)?'<a href="'+escapeHtml(safeUrl(d.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(d.title)+'</a>':escapeHtml(d.title))+
       '<small>'+escapeHtml(d.reason||"")+'</small></li>'),
-    ...osint.map(ol=>'<li><span class="provisional-origin">OSINT ('+escapeHtml((ol.platforms||[]).join(", "))+') · '+escapeHtml(ol.independent_claims_count||1)+' claims</span> '+
+    ...osint.map(ol=>'<li><span class="provisional-origin">Social media · '+escapeHtml(ol.independent_claims_count||1)+' independent reports</span> '+
       (safeUrl(ol.lead_url)?'<a href="'+escapeHtml(safeUrl(ol.lead_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(ol.headline)+'</a>':escapeHtml(ol.headline))+
-      '<small>Status: '+escapeHtml((ol.cross_verdict||"").replace(/_/g," "))+'</small></li>'),
-    ...claims.map(nc=>'<li><span class="provisional-origin">GDELT ('+escapeHtml(nc.media_share_ratio??"—")+'×)</span> '+
+      '<small>'+escapeHtml((ol.cross_verdict||"").replace(/_/g," "))+'</small></li>'),
+    ...claims.map(nc=>'<li><span class="provisional-origin">News coverage ('+escapeHtml(nc.media_share_ratio??"—")+'× normal)</span> '+
       escapeHtml(nc.label)+' — '+escapeHtml((nc.verdict||"").replace(/_/g," "))+
       '<small>'+escapeHtml(nc.summary||"")+'</small></li>')
   ];
-  return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live GDELT &amp; OSINT matches</strong></span><span class="muted">'+escapeHtml(listItems.length)+' matching signal(s)</span></summary>'+
-    '<section class="case-scoped-radar"><header><h3>Live GDELT &amp; OSINT signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
+  return '<details class="cairn-drill" data-drill-id="radar"'+(radarDrillOpen?' open':'')+'><summary class="cairn-drill-summary"><span><strong>Live news &amp; social matches</strong></span><span class="muted">'+escapeHtml(listItems.length)+' matching signal(s)</span></summary>'+
+    '<section class="case-scoped-radar"><header><h3>Live news &amp; social signals matching '+escapeHtml(c.title||c.id)+'</h3>'+
     '<button type="button" class="btn-ghost-small" data-open-radar="1">Live signals &amp; news checks →</button></header>'+
     '<ul class="provisional-list">'+listItems.join("")+'</ul></section></details>';
 }
@@ -1458,7 +1485,7 @@ function showCase(id){
     '<section class="signposts"><h3>What would change this assessment?</h3><p>'+escapeHtml(c.next_discriminators||"No discriminating observations specified.")+'</p></section>'+
     gdeltSection(c)+competingSection(c)+autoSection(c)+evidenceHistory(c)+
     '<p class="muted">Collection coverage and machine nominations are not approved directional judgments. Missing data are not counterevidence.</p></details>';
-  const achCollapsibleHtml='<details class="ach-collapsible" open><summary class="ach-collapsible-summary">Analysis of Competing Hypotheses (ACH) matrix · Click any row to inspect &amp; rate evidence</summary>'+
+  const achCollapsibleHtml='<details class="ach-collapsible" open><summary class="ach-collapsible-summary">Hypothesis comparison matrix · Click a row to inspect &amp; rate evidence</summary>'+
     achTable(c)+'</details>';
   host.innerHTML=
     situationBlufHtml(c)+
@@ -1488,19 +1515,19 @@ function proposeHypothesis(c){
   const wrapper=document.createElement("section");
   wrapper.id="analystProposal";wrapper.className="analyst-proposal";
   const signedIn=Boolean(window.CAIRN_PROFILE?.getUser?.());
-  wrapper.innerHTML='<h3>Propose a competing hypothesis / COA</h3><label for="analystHypText">Hypothesis or course of action</label>'+
-    '<textarea id="analystHypText" maxlength="1200" rows="4" placeholder="State actors, expected observable indicators, and what this hypothesis explains."></textarea>'+
+  wrapper.innerHTML='<h3>Propose a competing explanation</h3><label for="analystHypText">What else could explain these signals?</label>'+
+    '<textarea id="analystHypText" maxlength="1200" rows="4" placeholder="Describe the alternative explanation and what real-world signals would confirm or rule it out."></textarea>'+
     '<p class="muted">'+(signedIn
-      ?'Runs an immediate ACH check against collected evidence families, adds a live H-column and −10/+10 bar, and saves privately to your signed-in account.'
-      :'Runs an immediate ACH check against collected evidence families in this browser. Sign in under Profile to sync custom hypotheses across devices.')+'</p>'+
-    '<button type="button" id="submitAnalystHyp">Run ACH &amp; Save Hypothesis</button>';
+      ?'Immediately checks collected evidence, adds a new comparison column and support bar, and saves to your account.'
+      :'Immediately checks collected evidence and saves in this browser. Sign in to sync across devices.')+'</p>'+
+    '<button type="button" id="submitAnalystHyp">Test &amp; Save Hypothesis</button>';
   $("addHypothesis").after(wrapper);
   $("submitAnalystHyp").addEventListener("click",async()=>{
     const statement=$("analystHypText").value.trim();
     if(statement.length<20){$("analystHypText").setCustomValidity("Enter a testable explanation of at least 20 characters.");$("analystHypText").reportValidity();return;}
     $("analystHypText").setCustomValidity("");
     const btn=$("submitAnalystHyp");
-    btn.disabled=true;btn.textContent="Running ACH…";
+    btn.disabled=true;btn.textContent="Testing…";
     const evals=evaluateHypothesisAgainstFamilies(statement,c.families||[],c.hypothesis);
     const shortTitle=statement.split(/[.!?]/)[0].trim().slice(0,72)||("Alternative: "+(c.title||c.id));
     await window.CAIRN_PROFILE?.saveUserHypothesis?.({
@@ -1520,17 +1547,17 @@ function openStandaloneHypothesisCreator(){
   if(!host)return;
   const signedIn=Boolean(window.CAIRN_PROFILE?.getUser?.());
   host.innerHTML='<section class="custom-hyp-creator" id="customHypCreator">'+
-    '<span class="eyebrow">CUSTOM ANALYTICAL WORKBENCH</span>'+
+    '<span class="eyebrow">CUSTOM HYPOTHESIS</span>'+
     '<h2>Create a custom hypothesis</h2>'+
-    '<p class="muted">CAIRN will immediately screen collected evidence families across all live monitors, build an initial ACH matrix, and calculate a −10 to +10 support score.</p>'+
+    '<p class="muted">CAIRN will immediately screen live monitors, build a comparison matrix, and score support from −10 to +10.</p>'+
     '<label for="customHypTitle">Situation / topic title</label>'+
-    '<input id="customHypTitle" type="text" maxlength="120" placeholder="e.g., Red Sea cable rerouting &amp; naval coercion">'+
+    '<input id="customHypTitle" type="text" maxlength="120" placeholder="e.g., Red Sea shipping &amp; naval coercion">'+
     '<label for="customHypRegions">Regions, countries, or keywords (comma-separated, optional)</label>'+
     '<input id="customHypRegions" type="text" maxlength="200" placeholder="e.g., yemen, hormuz, red sea, cable, disruption">'+
-    '<label for="customHypStmt">Hypothesis / course of action (min 20 characters)</label>'+
-    '<textarea id="customHypStmt" rows="4" maxlength="1200" placeholder="State the explanation, actors involved, and observable indicators that would support or refute it."></textarea>'+
+    '<label for="customHypStmt">Hypothesis (min 20 characters)</label>'+
+    '<textarea id="customHypStmt" rows="4" maxlength="1200" placeholder="State the explanation, actors involved, and what observable signals would confirm or disprove it."></textarea>'+
     '<div class="custom-hyp-creator-actions">'+
-      '<button type="button" class="btn-evidence-jump" id="saveStandaloneHypBtn">Create, Run ACH &amp; Save</button>'+
+      '<button type="button" class="btn-evidence-jump" id="saveStandaloneHypBtn">Create &amp; Test Hypothesis</button>'+
       '<button type="button" class="btn-ghost-small" id="cancelStandaloneHypBtn">Cancel</button>'+
       '<span class="muted" style="font-size:12px">'+(signedIn?'Saved privately to your Supabase account.':'Saved locally in this browser (Sign in under Profile to sync).')+'</span>'+
     '</div></section>';
@@ -1723,86 +1750,89 @@ function renderPreNewsWorkbench(syn){
     const dirCls=activeScale===null?"context":activeScale>=1.25?"supports":activeScale<=-1.25?"contradicts":"context";
     const confTier=eh.confidence_tier||"Early signal (unverified)";
     const supText=(Array.isArray(eh.supporting_signals)&&eh.supporting_signals.length?eh.supporting_signals.join("; "):eh.supporting_summary)||eh.trigger_source||"Multiple unusual signals";
-    const ctrText=(Array.isArray(eh.contradicting_signals)&&eh.contradicting_signals.length?eh.contradicting_signals.join("; "):eh.contradicting_summary)||eh.hypothesis_alternative||"Routine or technical cause remains possible";
-    const falText=eh.falsification_criteria||"Readings return to normal baseline.";
+    const ctrArr=(Array.isArray(eh.contradicting_signals)&&eh.contradicting_signals.length?eh.contradicting_signals:[]);
+    const rawCtr=ctrArr.join("; ")||eh.contradicting_summary||"";
+    const falText=cleanSummaryText(eh.falsification_criteria||"Readings return to normal baseline.");
     return '<article class="emergent-card" data-emergent-id="'+escapeHtml(eh.id)+'"><header><h3>'+escapeHtml(eh.title)+'</h3>'+
       '<span class="pill '+escapeHtml(eh.tier==="active"?"supports":eh.tier==="high"?"contradicts":"context")+'">'+escapeHtml(eh.tier_label||"Watch")+'</span></header>'+
-      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Live detection")+' · <strong>Basis:</strong> '+escapeHtml(confTier)+'</p>'+
-      '<p class="emergent-pair"><strong>H1:</strong> '+escapeHtml(eh.hypothesis_primary)+'</p>'+
-      '<p class="emergent-pair"><strong>H2 (Alternative):</strong> '+escapeHtml(eh.hypothesis_alternative)+'</p>'+
-      '<div class="cf-inline"><p><strong>Supporting:</strong> '+escapeHtml(supText)+'</p><p><strong>Contradicting:</strong> '+escapeHtml(ctrText)+'</p><p><strong>Falsification criteria:</strong> '+escapeHtml(falText)+'</p></div>'+
+      '<p class="emergent-trigger">'+escapeHtml(eh.trigger_source||"Live detection")+' · '+escapeHtml(confTier)+'</p>'+
+      '<p class="emergent-pair"><strong>Main explanation:</strong> '+escapeHtml(eh.hypothesis_primary)+'</p>'+
+      '<p class="emergent-pair"><strong>Alternative:</strong> '+escapeHtml(eh.hypothesis_alternative)+'</p>'+
+      '<div class="cf-inline"><p><strong>Supporting signals:</strong> '+escapeHtml(supText)+'</p>'+
+      (rawCtr&&rawCtr!==eh.hypothesis_alternative?'<p><strong>Opposing:</strong> '+escapeHtml(rawCtr)+'</p>':'')+
+      '<p><strong>Disproved if:</strong> '+escapeHtml(falText)+'</p></div>'+
       '<div class="track provisional-track"><span class="mid"></span>'+
       (pct!==null?'<span class="'+(iw.rated>0?"interactive-balance-marker":"provisional-balance-marker")+' '+dirCls+'" style="left:'+pct.toFixed(1)+'%"></span>':'')+
-      '</div><div class="axis"><span>−10 Favors H2</span><span>0 Mixed'+(activeScale!==null?' ('+(activeScale>=0?"+":"")+activeScale.toFixed(1)+'/10)':'')+'</span><span>+10 Supports H1 ('+
-      (iw.rated>0?("Interactive +"+iw.sup+" vs −"+iw.ctr):escapeHtml(pb.support_count||0)+' vs '+escapeHtml(pb.contradict_count||0))+')</span></div>'+
-      '<details class="emergent-evidence-details"><summary>Inspect &amp; rate evidence ('+escapeHtml(pb.support_count||0)+' supporting · '+escapeHtml(pb.contradict_count||0)+' contradicting)</summary>'+
+      '</div><div class="axis"><span>−10 Favors alternative</span><span>0 Mixed'+(activeScale!==null?' ('+(activeScale>=0?"+":"")+activeScale.toFixed(1)+'/10)':'')+'</span><span>+10 Supports main ('+
+      (iw.rated>0?("Adjusted +"+iw.sup+" vs −"+iw.ctr):escapeHtml(pb.support_count||0)+' vs '+escapeHtml(pb.contradict_count||0))+')</span></div>'+
+      '<details class="emergent-evidence-details"><summary>Inspect &amp; rate evidence ('+escapeHtml(pb.support_count||0)+' for · '+escapeHtml(pb.contradict_count||0)+' against)</summary>'+
       allItems.map((it,idx)=>{
         const ik=idx+":"+(it.title||"").slice(0,40);
         const w=iw.weights[ik];
         const u=safeUrl(it.source_url);
-        return '<div class="emergent-item-box"><span class="provisional-origin">'+escapeHtml(it.origin||"Source")+'</span> '+
+        return '<div class="emergent-item-box"><span class="provisional-origin">'+escapeHtml(plainFeedLabel(it.origin||"Source"))+'</span> '+
           (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(it.title||"Source")+'</a>':escapeHtml(it.title||"Source"))+
           (it.reason?'<small class="muted" style="display:block">'+escapeHtml(it.reason)+'</small>':'')+
           rateBarHtml(eh.id,ik,typeof w==="number"?w:null)+'</div>';
       }).join("")+
       '</details></article>';
-  }).join("")+'</div>':'<p class="muted">No emergent clusters match your current filter.</p>';
+  }).join("")+'</div>':'<p class="muted">No live situations match your filter.</p>';
 
   const verdictLabel={
-    corroborated_by_alternative:["Corroborated by alt feeds","corroborated"],
+    corroborated_by_alternative:["Backed by real-world monitors","corroborated"],
     partially_corroborated:["Partially corroborated","partial"],
-    media_only_uncorroborated:["Media-only / alt quiet","media_only"],
-    pre_media_alternative_lead:["Pre-media alt lead","pre_media"],
+    media_only_uncorroborated:["News only / monitors quiet","media_only"],
+    pre_media_alternative_lead:["Early real-world signal","pre_media"],
   };
-  const claimsHtml=claims.length?'<h3>GDELT major news claims vs. alternative evidence</h3>'+
-    '<p class="muted">Tests circulating news spikes and GDELT case share trends directly against non-news physical, official, connectivity, maritime, and prediction-market indicators.</p>'+
-    '<div class="claim-table-wrap"><table class="claim-table"><thead><tr><th>GDELT claim / trend</th><th>Media share</th><th>Alternative verdict</th><th>Supporting vs. contradicting indicators</th></tr></thead><tbody>'+
+  const claimsHtml=claims.length?'<h3>Major news claims vs. real-world signals</h3>'+
+    '<p class="muted">Compares breaking news surges against independent flight, shipping, internet, travel, and forecast indicators.</p>'+
+    '<div class="claim-table-wrap"><table class="claim-table"><thead><tr><th>News claim / trend</th><th>News volume</th><th>Monitor check</th><th>Supporting vs. opposing signals</th></tr></thead><tbody>'+
     claims.map(nc=>{
       const [vText,vCls]=verdictLabel[nc.verdict]||["Unclassified","partial"];
-      const sup=(nc.supporting_items||[]).slice(0,2).map(x=>escapeHtml(x.origin+": "+x.title)).join("<br>");
-      const ctr=(nc.contradicting_items||[]).slice(0,2).map(x=>escapeHtml(x.origin+": "+x.title)).join("<br>");
+      const sup=(nc.supporting_items||[]).slice(0,2).map(x=>escapeHtml(plainFeedLabel(x.origin)+": "+x.title)).join("<br>");
+      const ctr=(nc.contradicting_items||[]).slice(0,2).map(x=>escapeHtml(plainFeedLabel(x.origin)+": "+x.title)).join("<br>");
       const articles=(nc.sample_article_urls||[]).map((u,i)=>safeUrl(u)?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">News '+(i+1)+'</a>':"").filter(Boolean).join(" · ");
       return '<tr><td><strong>'+escapeHtml(nc.label)+'</strong><br><small class="muted">'+escapeHtml(nc.summary||"")+'</small>'+
         (articles?'<div><small>'+articles+'</small></div>':'')+'</td>'+
-        '<td>'+escapeHtml(nc.media_share_ratio!=null?nc.media_share_ratio+"×":"—")+'<br><small class="muted">'+escapeHtml((nc.recent_count??"—")+" vs "+(nc.baseline_count??"—"))+'</small></td>'+
+        '<td>'+escapeHtml(nc.media_share_ratio!=null?nc.media_share_ratio+"× normal":"—")+'<br><small class="muted">'+escapeHtml((nc.recent_count??"—")+" vs "+(nc.baseline_count??"—"))+'</small></td>'+
         '<td><span class="verdict-pill '+vCls+'">'+escapeHtml(vText)+'</span></td>'+
-        '<td>'+(sup?'<div><strong>Supports:</strong> '+sup+'</div>':'')+(ctr?'<div class="muted"><strong>Counters / gap:</strong> '+ctr+'</div>':'')+'</td></tr>';
+        '<td>'+(sup?'<div><strong>Supports:</strong> '+sup+'</div>':'')+(ctr?'<div class="muted"><strong>Opposes / gap:</strong> '+ctr+'</div>':'')+'</td></tr>';
     }).join("")+'</tbody></table></div>':'';
 
-  const divHtml=divergences.length?'<h3>Pre-media silent divergences (alternative feeds active while news is quiet)</h3>'+
+  const divHtml=divergences.length?'<h3>Early real-world alerts (ahead of major news)</h3>'+
     '<ul class="provisional-list">'+divergences.map(d=>{
       const u=safeUrl(d.source_url);
-      return '<li><span class="provisional-origin">'+escapeHtml(d.tier_label||"Watch")+' · '+escapeHtml(d.provider||"sensor")+'</span> '+
+      return '<li><span class="provisional-origin">'+escapeHtml(d.tier_label||"Watch")+' · '+escapeHtml(plainFeedLabel(d.provider||"monitor"))+'</span> '+
         (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(d.title)+'</a>':escapeHtml(d.title))+
-        '<small>'+escapeHtml(d.reason||"")+' · '+escapeHtml(d.gdelt_status||"")+'</small></li>';
+        '<small>'+escapeHtml(d.reason||"")+'</small></li>';
     }).join("")+'</ul>':'';
 
   const osintVerdict={
-    corroborated_ahead_of_news:["Corroborated ahead of news","corroborated"],
-    corroborated_with_sensors:["Aligned w/ physical sensors","partial"],
-    social_chatter_ahead_of_news:["Chatter ahead of GDELT (awaiting sensor)","pre_media"],
-    social_chatter_with_news:["Social chatter (uncorroborated)","media_only"],
+    corroborated_ahead_of_news:["Confirmed ahead of news","corroborated"],
+    corroborated_with_sensors:["Backed by physical monitors","partial"],
+    social_chatter_ahead_of_news:["Early social reports (unconfirmed)","pre_media"],
+    social_chatter_with_news:["Social reports (unverified)","media_only"],
   };
-  const osintHtml=osintLeads.length?'<h3>Noise-filtered OSINT social radar (Bluesky · Telegram · Mastodon/RSS)</h3>'+
-    '<p class="muted">Circular reposts are collapsed by external link and text overlap within each region/domain cluster, then cross-checked against non-news telemetry and GDELT.</p>'+
-    '<div class="claim-table-wrap"><table class="claim-table"><thead><tr><th>Cluster (theater &amp; domain)</th><th>Root deduplication</th><th>Sensor cross-check</th><th>Matched telemetry</th></tr></thead><tbody>'+
+  const osintHtml=osintLeads.length?'<h3>Filtered social &amp; independent reports</h3>'+
+    '<p class="muted">Duplicate reposts are collapsed into distinct claims, then checked against physical monitors and news volume.</p>'+
+    '<div class="claim-table-wrap"><table class="claim-table"><thead><tr><th>Region &amp; topic</th><th>Unique reports</th><th>Cross-check</th><th>Matched monitors</th></tr></thead><tbody>'+
     osintLeads.map(ol=>{
       const [oText,oCls]=osintVerdict[ol.cross_verdict]||["Unclassified","partial"];
       const plats=(ol.platforms||[]).map(escapeHtml).join(" · ");
-      const sensors=(ol.sensor_matches||[]).slice(0,2).map(m=>escapeHtml((m.mode||"sensor")+": "+m.title)).join("<br>");
+      const sensors=(ol.sensor_matches||[]).slice(0,2).map(m=>escapeHtml(plainFeedLabel(m.mode||"monitor")+": "+m.title)).join("<br>");
       const u=safeUrl(ol.lead_url);
       return '<tr><td><strong>'+escapeHtml((ol.country||"").toUpperCase()+" · "+(ol.domain||"").replace(/_/g," "))+'</strong><br><small>'+
-        (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(ol.headline||"Lead")+'</a>':escapeHtml(ol.headline||"Lead"))+
+        (u?'<a href="'+escapeHtml(u)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(ol.headline||"Report")+'</a>':escapeHtml(ol.headline||"Report"))+
         '</small></td>'+
-        '<td>'+escapeHtml(ol.independent_claims_count||1)+' independent claims<br><small class="muted">'+escapeHtml(plats)+" · collapsed from "+escapeHtml(ol.raw_mentions_collapsed||1)+' posts</small></td>'+
+        '<td>'+escapeHtml(ol.independent_claims_count||1)+' unique reports<br><small class="muted">'+escapeHtml(plats)+" · from "+escapeHtml(ol.raw_mentions_collapsed||1)+' posts</small></td>'+
         '<td><span class="verdict-pill '+oCls+'">'+escapeHtml(oText)+'</span></td>'+
-        '<td>'+(sensors?'<div>'+sensors+'</div>':'<span class="muted">No elevated physical sensor matched yet</span>')+'</td></tr>';
+        '<td>'+(sensors?'<div>'+sensors+'</div>':'<span class="muted">No matching physical alert yet</span>')+'</td></tr>';
     }).join("")+'</tbody></table></div>':'';
 
   const s=syn.summary||{};
   host.innerHTML='<div class="pre-news-head"><div><h2>Live signals &amp; news checks</h2></div>'+
-    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' emergent · '+escapeHtml(s.gdelt_claims_checked||0)+' GDELT tested · '+escapeHtml(s.pre_news_divergences_count||0)+' pre-media · '+escapeHtml(s.osint_clusters_count||0)+' OSINT clusters</span></div>'+
-    '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter radar:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Country, corridor, GDELT or OSINT...">'+
+    '<span class="pill context">'+escapeHtml(s.emergent_hypotheses_count||0)+' live situations · '+escapeHtml(s.gdelt_claims_checked||0)+' news checks · '+escapeHtml(s.pre_news_divergences_count||0)+' early alerts · '+escapeHtml(s.osint_clusters_count||0)+' social clusters</span></div>'+
+    '<div class="radar-filter-row"><label for="radarFilter"><strong>Filter:</strong></label><input id="radarFilter" type="search" value="'+escapeHtml(radarFilterText)+'" placeholder="Country, region, or signal...">'+
     (radarFilterText?'<button type="button" class="btn-ghost-small" id="clearRadarFilterBtn">Clear</button>':"")+'</div>'+
     emergentHtml+claimsHtml+divHtml+osintHtml+globalAnalyticsWorkbenchHtml();
   const rf=$("radarFilter");
