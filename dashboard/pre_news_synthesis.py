@@ -920,10 +920,10 @@ def build(
                 })
             for gh in global_hazards[:1]:
                 contradicting.append({
-                    "title": _clean(gh.get("title"), 180),
+                    "title": "Recent solar storm activity",
                     "source_url": _safe_url(gh.get("source_url")),
-                    "origin": "Environmental confounder (swpc)",
-                    "reason": "Solar/geomagnetic storm may explain HF, GNSS, or routing disruptions non-hostilely.",
+                    "origin": "Space weather",
+                    "reason": "Solar storm activity may cause temporary flight GPS or radio disruptions.",
                 })
             for row in alt_by_country.get(country_norm, [])[:6]:
                 b, r = _alt_entry_direction(row)
@@ -962,19 +962,26 @@ def build(
             else:
                 plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=title)
                 trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
-            topic_phrase = plain_event.split(":", 1)[1].strip().lower() if ":" in plain_event else plain_event.lower()
-            sig_phrase = trigger_src.lower()
+            raw_topic = plain_event.split(":", 1)[1].strip() if ":" in plain_event else plain_event
+            topic_phrase = re.sub(r"\bgps\b", "GPS", raw_topic.lower())
+            sig_parts = [re.sub(r"\bgps\b", "GPS", p.strip().lower()) for p in trigger_src.split(",") if p.strip()]
+            extra_sigs = [p for p in sig_parts if p not in topic_phrase]
             if is_series:
-                primary_stmt = f"{area} is showing {topic_phrase} well outside seasonal norms ({sig_phrase})."
+                primary_stmt = f"{area} is showing {topic_phrase} well outside seasonal norms."
             elif is_conv:
-                primary_stmt = f"Multiple real-world monitors point to {topic_phrase} in {area} ({sig_phrase})."
+                primary_stmt = f"Multiple real-world monitors point to {topic_phrase} in {area}" + (f" ({', '.join(extra_sigs)})." if extra_sigs else ".")
+            elif extra_sigs:
+                primary_stmt = f"{area} is showing {topic_phrase}, alongside {', '.join(extra_sigs)}."
             else:
-                primary_stmt = f"{area} is showing elevated {topic_phrase} across {sig_phrase}."
+                primary_stmt = f"{area} is showing elevated {topic_phrase}."
             alt_stmt = "Routine traffic swings, localized technical glitches, or isolated reporting."
             bluf_s1 = primary_stmt
             real_ctr = next((c for c in contradicting if "news coverage" not in str(c.get("title") or "").lower()), None)
             if real_ctr:
-                bluf_s2 = f"However, {_clean(real_ctr['title'], 90).rstrip('.')} or routine technical issues remain plausible."
+                ctr_clean = re.sub(r"\bgps\b", "GPS", _clean(real_ctr["title"], 90).rstrip("."), flags=re.I)
+                if len(ctr_clean) > 1:
+                    ctr_clean = ctr_clean[0].lower() + ctr_clean[1:]
+                bluf_s2 = f"However, {ctr_clean} or routine technical issues remain plausible."
             else:
                 bluf_s2 = f"Alternatively, this may reflect {alt_stmt[0].lower() + alt_stmt[1:]}"
             for sitem in supporting:
