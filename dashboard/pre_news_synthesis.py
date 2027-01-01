@@ -194,22 +194,61 @@ def _confidence_and_falsification(supporting, contradicting, hypothesis_alt="", 
 
     low = f"{hint_text} {' '.join(str(x.get('origin') or '') + ' ' + str(x.get('title') or '') for x in (supporting or []))}".lower()
     if any(k in low for k in ("gps", "gnss", "airspace", "notam", "flight")):
-        falsify = "Zero GNSS interference (<2% degraded aircraft) and lifted airspace NOTAMs across two consecutive 24h UTC cycles, with normal civil routing."
+        falsify = "Flight GPS interference drops below 2% and airspace restrictions lift over two consecutive days with normal civil flights."
     elif any(k in low for k in ("ooni", "ioda", "bgp", "connectivity", "outage", "censorship")):
-        falsify = "Restored network reachability and normal BGP/OONI traffic over 48h with ISP maintenance confirmation and no official emergency decrees."
+        falsify = "Internet access and messaging apps stay normal for 48 hours with confirmed technical maintenance."
     elif any(k in low for k in ("maritime", "hormuz", "vessel", "port", "shipping")):
-        falsify = "Resumption of normal port throughput and lifted navigational hazard notices over 72h without carrier rerouting."
+        falsify = "Port traffic returns to normal and maritime hazard notices lift for 72 hours without ship rerouting."
     elif any(k in low for k in ("gdelt", "narrative", "media")):
-        falsify = "GDELT coercive share decays back below the 28-day baseline within 72h while official, maritime, airspace, and infrastructure sensors stay normal."
+        falsify = "News coverage returns to baseline within 72 hours while travel, shipping, airspace, and internet monitors stay normal."
     else:
-        falsify = "Observed non-news indicators return to baseline within 72h with no confirming physical, institutional, or independent multi-source corroboration."
-    if hypothesis_alt:
-        falsify = f"{falsify} (Consistent with alternative: {hypothesis_alt[:160]})"
+        falsify = "Unusual real-world signals return to baseline within 72 hours without confirmation from independent sources."
     return tier, _clean(falsify, 320)
 
 
 def _score_bucket(support_items, contradict_items, country_hint=""):
     return compute_weighted_balance(support_items, contradict_items, country_hint=country_hint)
+
+
+def _plain_origin_label(raw_origin):
+    """Map technical collector/origin identifiers to plain English."""
+    txt = str(raw_origin or "").strip()
+    low = txt.lower()
+    if not txt:
+        return "Live monitor"
+    if "social osint" in low or "osint" in low:
+        return "Social media"
+    if "gdelt" in low:
+        return "News coverage"
+    for key, label in _PLAIN_SIGNAL_MAP:
+        if key in low:
+            return label
+    if "matched-cohort" in low:
+        return "Port & infrastructure traffic"
+    if "indicator family" in low:
+        return "Clustered signals"
+    if "environmental confounder" in low:
+        return "Natural hazard check"
+    if "baseline check" in low or "coverage check" in low:
+        return "Baseline comparison"
+    return re.sub(r"^(?:Alternative|Live|Context)\s+feed\s*\(([^)]+)\)", r"\1", txt, flags=re.I)
+
+
+def _plain_evidence_reason(raw_reason):
+    """Rewrite internal detector jargon strings into plain English."""
+    r = _clean(raw_reason, 220)
+    low = r.lower()
+    if not r:
+        return ""
+    if "adsb gnss" in low:
+        return "Flight navigation signal interference above normal levels."
+    if "descriptive cohort deviation" in low:
+        return "Traffic volume is running well outside its historical range."
+    if "cross-source social osint cluster" in low:
+        return "Multiple independent social media reports aligned on the same event."
+    if "collapsed from" in low and "social posts" in low:
+        return "Independent social media reports combined from duplicate posts."
+    return r
 
 
 _ISO3_PLAIN_NAMES = {
@@ -514,58 +553,58 @@ def _alt_entry_direction(row):
     title = _clean(row.get("title"), 200)
     meas = row.get("source_measurement") or {}
     if mode == "ioda":
-        return "supports", f"IODA connectivity outage detected: {title}"
+        return "supports", f"Internet outage detected: {title}"
     if mode == "ooni":
         val = meas.get("value")
         cnt = meas.get("measurement_count") or 0
         if isinstance(val, (int, float)) and val >= 0.40 and cnt >= 25:
-            return "supports", f"OONI messaging censorship surge: {title}"
-        return "context", f"OONI moderate anomalies: {title}"
+            return "supports", f"Messaging app blocking surge: {title}"
+        return "context", f"Partial internet blocking check: {title}"
     if mode == "gpsjam":
         pct = meas.get("value")
         bad = meas.get("bad_aircraft") or 0
         if isinstance(pct, (int, float)) and pct >= 3.5 and bad >= 50:
-            return "supports", f"GNSS interference elevated: {title}"
+            return "supports", f"Flight GPS interference elevated: {title}"
         if isinstance(pct, (int, float)) and pct < 1.0 and (meas.get("total_aircraft") or 0) >= 100:
-            return "contradicts", f"GNSS corridor quiet (baseline flight traffic): {title}"
-        return "context", f"GNSS telemetry: {title}"
+            return "contradicts", f"Flight GPS traffic appears normal: {title}"
+        return "context", f"Flight GPS check: {title}"
     if mode == "fx_stress":
         pct = abs(meas.get("value") or 0)
         rz = abs(meas.get("robust_z") or 0)
         if pct >= 2.0 or rz >= 2.5:
-            return "supports", f"Acute FX market stress: {title}"
-        return "context", f"FX telemetry: {title}"
+            return "supports", f"Unusual currency swing: {title}"
+        return "context", f"Currency exchange check: {title}"
     if mode == "wiki_chokepoint_revs":
         edits = meas.get("edits_24h") or 0
         views = meas.get("value") or 0
         if edits >= 3 or (meas.get("name") == "wikipedia_daily_top_views" and isinstance(views, (int, float)) and views >= 50000):
-            return "supports", f"Chokepoint/crisis Wikipedia surge: {title}"
-        return "context", f"Chokepoint wiki velocity: {title}"
+            return "supports", f"Wikipedia public attention spike: {title}"
+        return "context", f"Wikipedia activity check: {title}"
     if mode == "wiki_edits":
-        return "context", f"Wikipedia live edit surge: {title}"
+        return "context", f"Wikipedia live edit spike: {title}"
     if mode == "voidly_censorship":
         val = meas.get("value")
         lvl = str(meas.get("level") or "").lower()
         if (isinstance(val, (int, float)) and val >= 60) or lvl in ("high", "critical", "severe"):
-            return "supports", f"Voidly Censorship Index elevated (OONI lineage): {title}"
-        return "context", f"Voidly censorship baseline: {title}"
+            return "supports", f"Elevated internet & app blocking: {title}"
+        return "context", f"Internet blocking baseline: {title}"
     if mode == "phantom_airspace":
         if any(k in title.lower() for k in ("prohibited", "restricted", "danger", "military", "moa", "temporary")):
-            return "supports", f"Restricted/special-use airspace crossing telemetry: {title}"
-        return "context", f"Airspace crossing telemetry: {title}"
+            return "supports", f"Restricted airspace flight activity: {title}"
+        return "context", f"Airspace traffic check: {title}"
     if mode == "ris_bgp":
         val = meas.get("value")
         if isinstance(val, (int, float)) and val >= 50000:
-            return "supports", f"RIPE RIS ASN routing update surge: {title}"
-        return "context", f"RIPE RIS BGP telemetry: {title}"
+            return "supports", f"Internet traffic routing spike: {title}"
+        return "context", f"Internet routing check: {title}"
     if mode == "page_diff":
-        return "supports", f"Non-RSS official bulletin modified on monitored page: {title}"
+        return "supports", f"Official bulletin updated: {title}"
     direction, reason = _directional_hint(row)
     if direction == "possible_support":
         return "supports", reason
     if direction == "possible_counter":
         return "contradicts", reason
-    return "context", f"{mode}: {title}"
+    return "context", f"{_plain_origin_label(mode)}: {title}"
 
 
 def build(
@@ -897,26 +936,14 @@ def build(
                     })
             if news_quiet and not contradicting:
                 contradicting.append({
-                    "title": "GDELT mainstream reporting volume remains unremarkable",
+                    "title": "Broader news coverage remains near normal",
                     "source_url": "https://data.gdeltproject.org/events/",
-                    "origin": "GDELT baseline check",
-                    "reason": "Broad news media has not spiked yet; alternative anomaly could be an early lead OR localized technical/administrative change.",
+                    "origin": "News coverage check",
+                    "reason": "Mainstream news has not spiked yet; unusual signals could be an early warning or a routine technical shift.",
                 })
             pb = _score_bucket(supporting, contradicting, country_hint=country_norm)
-            conf_tier, falsify = _confidence_and_falsification(supporting, contradicting, "Localized technical outage, seasonal variance, or single-source noise.", f"{country_norm} {title}")
-            area = country_norm.title() if country_norm else "this corridor"
-            top_sup = _clean(supporting[0]["title"], 120) if supporting else title
-            top_ctr = _clean(contradicting[0]["title"], 110) if contradicting else ""
-            if is_conv:
-                primary_stmt = f"Converging advisories and telemetry in {area} ({top_sup}) indicate active multi-domain disruption."
-            elif is_series:
-                primary_stmt = f"Measured physical/infrastructure readings in {area} ({top_sup}) reflect unusual operational strain beyond baseline variance."
-            else:
-                primary_stmt = f"Recent signals in {area} ({top_sup}) indicate elevated geopolitical, connectivity, or operational friction."
-            alt_stmt = "Localized technical outage, routine advisory carryover, seasonal throughput variance, or isolated single-source noise."
-            bluf_s1 = f"{primary_stmt}"
-            bluf_s2 = f"Alternative causes remain plausible ({top_ctr.rstrip('.')}), including {alt_stmt[0].lower() + alt_stmt[1:]}" if top_ctr else f"Competing explanation: {alt_stmt}"
-            area = _plain_country_label(area)
+            conf_tier, falsify = _confidence_and_falsification(supporting, contradicting, "", f"{country_norm} {title}")
+            area = _plain_country_label(country_norm.title() if country_norm else "this corridor")
             if is_conv:
                 plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=title)
                 trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
@@ -935,6 +962,27 @@ def build(
             else:
                 plain_event = _infer_plain_event_topic(area, sup_items=supporting, extra_hints=title)
                 trigger_src = _plain_signal_list(sup_items=supporting, extra_modes=[prov])
+            topic_phrase = plain_event.split(":", 1)[1].strip().lower() if ":" in plain_event else plain_event.lower()
+            sig_phrase = trigger_src.lower()
+            if is_series:
+                primary_stmt = f"{area} is showing {topic_phrase} well outside seasonal norms ({sig_phrase})."
+            elif is_conv:
+                primary_stmt = f"Multiple real-world monitors point to {topic_phrase} in {area} ({sig_phrase})."
+            else:
+                primary_stmt = f"{area} is showing elevated {topic_phrase} across {sig_phrase}."
+            alt_stmt = "Routine traffic swings, localized technical glitches, or isolated reporting."
+            bluf_s1 = primary_stmt
+            real_ctr = next((c for c in contradicting if "news coverage" not in str(c.get("title") or "").lower()), None)
+            if real_ctr:
+                bluf_s2 = f"However, {_clean(real_ctr['title'], 90).rstrip('.')} or routine technical issues remain plausible."
+            else:
+                bluf_s2 = f"Alternatively, this may reflect {alt_stmt[0].lower() + alt_stmt[1:]}"
+            for sitem in supporting:
+                sitem["origin"] = _plain_origin_label(sitem.get("origin"))
+                sitem["reason"] = _plain_evidence_reason(sitem.get("reason"))
+            for citem in contradicting:
+                citem["origin"] = _plain_origin_label(citem.get("origin"))
+                citem["reason"] = _plain_evidence_reason(citem.get("reason"))
             emergent_hypotheses.append({
                 "id": f"emergent:{country_norm or ev.get('id')}",
                 "title": plain_event,
@@ -1002,12 +1050,13 @@ def build(
                     })
         sample_urls = [u for u in (nc.get("sample_article_urls") or []) if _safe_url(u)]
         seen_urls = {x.get("source_url") for x in (nc["supporting_items"] + extra_sup) if x.get("source_url")}
+        clean_nc_label = "–".join(_plain_country_label(p.strip()) for p in str(nc["label"]).split("–")) if "–" in str(nc["label"]) else _plain_country_label(nc["label"])
         sample_news = [
             {
-                "title": f"News report: {nc['label']}",
+                "title": f"News report: {clean_nc_label}",
                 "source_url": u,
-                "origin": "GDELT reporting",
-                "reason": f"Media-coded coverage ({nc.get('media_share_ratio')}× baseline).",
+                "origin": "News coverage",
+                "reason": f"News volume up ({nc.get('media_share_ratio')}× normal).",
             }
             for u in sample_urls[:3]
             if u not in seen_urls
@@ -1016,28 +1065,10 @@ def build(
             nc["supporting_items"]
             + extra_sup[:6]
             + sample_news
-            + ([{"title": f"GDELT coercive share ratio {nc.get('media_share_ratio')}× ({nc.get('recent_count')} vs {nc.get('baseline_count')})", "source_url": (sample_urls or [None])[0], "origin": "GDELT discovery", "reason": "Media-coded event concentration above 28-day baseline."}] if nc.get("media_share_ratio") and not sample_news else [])
+            + ([{"title": f"News volume spike ({nc.get('media_share_ratio')}× normal)", "source_url": (sample_urls or [None])[0], "origin": "News coverage", "reason": "News reporting above recent 28-day average."}] if nc.get("media_share_ratio") and not sample_news else [])
         )
-        conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "Media syndication wave or non-escalatory cluster.", f"gdelt {nc['label']}")
+        conf_tier, falsify = _confidence_and_falsification(gdelt_sup, nc["contradicting_items"], "", f"gdelt {nc['label']}")
         osint_hits = sum(len(social_by_country.get(c, [])) for c in countries)
-        g_primary = (
-            f"Media-coded escalation in {nc['label']} ({nc.get('media_share_ratio')}× baseline) coincides with corroborating non-news signals."
-            if nc["verdict"] == "corroborated_by_alternative"
-            else f"Multi-source reporting and GDELT coverage spike for {nc['label']} ({nc.get('media_share_ratio')}× baseline; {osint_hits} OSINT cluster(s)) indicate an active breaking development, though physical sensor telemetry remains partial."
-            if extra_sup
-            else f"Rising conflict-related coverage involving {nc['label']} ({nc.get('media_share_ratio')}× baseline) indicates developing tensions, though physical indicators remain mixed."
-        )
-        g_alt = "Media syndication wave, domestic reporting cluster, or non-escalatory attention spike without physical/official disruption."
-        lat_lon = centers.get(tag, (nc.get("lat"), nc.get("lon")))
-        pb_em = _score_bucket(gdelt_sup, nc["contradicting_items"], country_hint=tag) if extra_sup else nc["provisional_balance"]
-        ratio_val = float(nc.get("media_share_ratio") or 0)
-        tier_val = (
-            "critical" if (osint_hits >= 6 and nc["verdict"] == "corroborated_by_alternative" and ratio_val >= 3.0) else
-            "active" if (osint_hits >= 4 and (nc["verdict"] == "corroborated_by_alternative" or ratio_val >= 2.5)) else
-            "high" if (nc["verdict"] == "corroborated_by_alternative" or osint_hits >= 2) else
-            "watch"
-        )
-        tier_lbl = "Critical" if tier_val == "critical" else "Active" if tier_val == "active" else "Escalation" if tier_val == "high" else "Watch"
         primary_area = tag.title() if tag in centers and len(countries) > 1 else nc["label"]
         partner_area = ""
         if "–" in str(nc.get("label") or ""):
@@ -1053,6 +1084,28 @@ def build(
             bilateral_partner=partner_area,
         )
         em_signals = _plain_signal_list(sup_items=gdelt_sup, has_gdelt=True)
+        topic_phrase = em_title.split(":", 1)[1].strip().lower() if ":" in em_title else em_title.lower()
+        g_primary = (
+            f"News reporting on {clean_nc_label} indicates {topic_phrase}, backed by real-world signals ({em_signals.lower()})."
+            if nc["verdict"] == "corroborated_by_alternative"
+            else f"Breaking reporting and social media posts point to {topic_phrase} in {clean_nc_label}, though physical monitors remain partial."
+            if extra_sup
+            else f"Conflict-related news coverage involving {clean_nc_label} has risen sharply ({nc.get('media_share_ratio')}× normal), with limited physical confirmation so far."
+        )
+        g_alt = "A short-lived media cycle or localized dispute without wider escalation."
+        for sitem in gdelt_sup:
+            sitem["origin"] = _plain_origin_label(sitem.get("origin"))
+            sitem["reason"] = _plain_evidence_reason(sitem.get("reason"))
+        lat_lon = centers.get(tag, (nc.get("lat"), nc.get("lon")))
+        pb_em = _score_bucket(gdelt_sup, nc["contradicting_items"], country_hint=tag) if extra_sup else nc["provisional_balance"]
+        ratio_val = float(nc.get("media_share_ratio") or 0)
+        tier_val = (
+            "critical" if (osint_hits >= 6 and nc["verdict"] == "corroborated_by_alternative" and ratio_val >= 3.0) else
+            "active" if (osint_hits >= 4 and (nc["verdict"] == "corroborated_by_alternative" or ratio_val >= 2.5)) else
+            "high" if (nc["verdict"] == "corroborated_by_alternative" or osint_hits >= 2) else
+            "watch"
+        )
+        tier_lbl = "Critical" if tier_val == "critical" else "Active" if tier_val == "active" else "Escalation" if tier_val == "high" else "Watch"
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
             "title": em_title,
@@ -1163,20 +1216,27 @@ def build(
                         "reason": f"Collapsed from {sc_extra.get('raw_mentions_collapsed', 1)} raw social posts.",
                     })
                 ctr_items = [{
-                    "title": "GDELT mainstream discovery share remains below surge threshold" if not in_gdelt else "Independent physical sensor telemetry remains partial",
+                    "title": "Broader news coverage remains near normal" if not in_gdelt else "Physical monitor confirmation remains partial",
                     "source_url": "https://data.gdeltproject.org/events/",
-                    "origin": "GDELT baseline check" if not in_gdelt else "Telemetry coverage check",
-                    "reason": "Pre-media divergence: alternative sensor + social OSINT active ahead of news." if not in_gdelt else "OSINT reporting surged before full physical sensor confirmation.",
+                    "origin": "News coverage check" if not in_gdelt else "Monitor coverage check",
+                    "reason": "Early real-world monitors and social reports appeared before mainstream news." if not in_gdelt else "Social reports surged before full physical confirmation.",
                 }]
                 lat_lon = centers.get(country_norm, (None, None))
-                conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, "Localized incident amplification or routine fluctuation.", f"{country_norm} {sc.get('domain') or ''} {sc.get('headline') or ''}")
-                dom_label = (sc.get("domain") or "security").replace("_", " ")
+                conf_tier, falsify = _confidence_and_falsification(sup_items, ctr_items, "", f"{country_norm} {sc.get('domain') or ''} {sc.get('headline') or ''}")
+                dom_plain = {
+                    "kinetic_escalation": "conflict & security",
+                    "maritime_naval": "shipping & naval",
+                    "comms_blackout": "internet disruption",
+                    "border_mobilization": "border & troop",
+                    "general_geopolitical": "regional security",
+                }.get(str(sc.get("domain") or "").lower(), "security")
+                clean_area = _plain_country_label(country_norm.title())
                 o_primary = (
-                    f"Active {dom_label} developments in {country_norm.title()} are driving synchronized physical telemetry ({_clean(sensor_matches[0]['title'], 90)}) and multi-platform OSINT reporting ahead of mainstream news."
+                    f"{clean_area} is seeing active {dom_plain} developments backed by independent monitors and social reporting ahead of major news."
                     if sensor_matches
-                    else f"Active {dom_label} developments in {country_norm.title()} are generating multi-platform OSINT reporting ({sc.get('independent_claims_count', 1)} independent claims)."
+                    else f"{clean_area} is seeing multiple independent {dom_plain} reports across social channels."
                 )
-                o_alt = "Localized incident amplification or routine non-news baseline fluctuation."
+                o_alt = "Localized incident or routine baseline activity amplified online."
                 osint_domains = [sc.get("domain")] + [
                     sc_extra.get("domain") for sc_extra in social_by_country.get(country_norm, [])[:3]
                 ]
@@ -1193,6 +1253,9 @@ def build(
                     sup_items=sup_items,
                     extra_modes=["social"] + [str(m.get("collection_mode") or "") for m in sensor_matches],
                 )
+                for sitem in sup_items:
+                    sitem["origin"] = _plain_origin_label(sitem.get("origin"))
+                    sitem["reason"] = _plain_evidence_reason(sitem.get("reason"))
                 emergent_hypotheses.append({
                     "id": f"emergent:osint:{country_norm}",
                     "title": osint_title,
