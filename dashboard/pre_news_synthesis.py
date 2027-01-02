@@ -218,21 +218,82 @@ def _is_offtopic_social_noise(headline):
     return bool(_OFFTOPIC_NOISE_RX.search(str(headline or "")))
 
 
-def _is_bilateral_linked(text, primary_country, row_countries=None):
-    """Return True only if partner observation actually connects to the primary country."""
+_LINKED_CORRIDOR_DYADS = frozenset({
+    frozenset({"russia", "ukraine"}),
+    frozenset({"russia", "belarus"}),
+    frozenset({"russia", "poland"}),
+    frozenset({"russia", "estonia"}),
+    frozenset({"russia", "latvia"}),
+    frozenset({"russia", "lithuania"}),
+    frozenset({"russia", "finland"}),
+    frozenset({"iran", "israel"}),
+    frozenset({"iran", "united states of america"}),
+    frozenset({"iran", "oman"}),
+    frozenset({"iran", "united arab emirates"}),
+    frozenset({"iran", "yemen"}),
+    frozenset({"iran", "iraq"}),
+    frozenset({"iran", "saudi arabia"}),
+    frozenset({"israel", "lebanon"}),
+    frozenset({"israel", "syria"}),
+    frozenset({"israel", "palestine"}),
+    frozenset({"israel", "yemen"}),
+    frozenset({"saudi arabia", "yemen"}),
+    frozenset({"yemen", "djibouti"}),
+    frozenset({"yemen", "eritrea"}),
+    frozenset({"ethiopia", "sudan"}),
+    frozenset({"ethiopia", "eritrea"}),
+    frozenset({"ethiopia", "kenya"}),
+    frozenset({"ethiopia", "somalia"}),
+    frozenset({"afghanistan", "pakistan"}),
+    frozenset({"india", "pakistan"}),
+    frozenset({"democratic republic of the congo", "rwanda"}),
+    frozenset({"thailand", "cambodia"}),
+    frozenset({"china", "taiwan"}),
+    frozenset({"china", "philippines"}),
+    frozenset({"china", "japan"}),
+    frozenset({"north korea", "south korea"}),
+    frozenset({"north korea", "japan"}),
+    frozenset({"venezuela", "guyana"}),
+    frozenset({"united states of america", "cuba"}),
+    frozenset({"united states of america", "venezuela"}),
+})
+
+_NON_TRANSITIVE_BASELINE_MODES = frozenset({"official", "ooni", "voidly_censorship", "fx_stress"})
+
+
+def _is_bilateral_linked(
+    text,
+    primary_country,
+    row_countries=None,
+    partner_country=None,
+    collection_mode=None,
+):
+    """Balance cross-country linking: connect shared corridors or explicit mentions, not unrelated domestic baselines."""
     if not primary_country:
         return False
-    low = str(text or "").lower()
-    if primary_country in (c.lower() for c in (row_countries or ()) if isinstance(c, str)):
+    p_low = str(primary_country).strip().lower()
+    if p_low in (c.lower() for c in (row_countries or ()) if isinstance(c, str)):
         return True
-    aliases = [primary_country]
-    if primary_country == "united states of america":
+    matched = match_countries_in_text(text)
+    if p_low in matched:
+        return True
+    low = str(text or "").lower()
+    aliases = [p_low]
+    if p_low == "united states of america":
         aliases.extend(["united states", "u.s.", "us shipping", "us embassy"])
-    elif primary_country == "democratic republic of the congo":
+    elif p_low == "democratic republic of the congo":
         aliases.extend(["congo", "drc"])
-    elif primary_country == "united kingdom":
+    elif p_low == "united kingdom":
         aliases.extend(["uk ", "britain", "british"])
-    return any(a in low for a in aliases if len(a) >= 3)
+    if any(a in low for a in aliases if len(a) >= 3):
+        return True
+    # Physically/strategically coupled neighbors and corridors link for active telemetry/conflict signals,
+    # without exporting generic standing travel advisories or chronic domestic censorship baselines.
+    if partner_country and str(collection_mode or "").lower() not in _NON_TRANSITIVE_BASELINE_MODES:
+        dyad = frozenset({p_low, str(partner_country).strip().lower()})
+        if dyad in _LINKED_CORRIDOR_DYADS:
+            return True
+    return False
 
 
 def _score_bucket(support_items, contradict_items, country_hint=""):
@@ -696,7 +757,14 @@ def build(
             is_partner = bool(primary_country and c != primary_country)
             for row in alt_by_country.get(c, []):
                 row_title = _clean(row.get("title"), 180)
-                if is_partner and not _is_bilateral_linked(row_title, primary_country, row_countries=row.get("countries")):
+                cmode = str(row.get("collection_mode") or "")
+                if is_partner and not _is_bilateral_linked(
+                    row_title,
+                    primary_country,
+                    row_countries=row.get("countries"),
+                    partner_country=c,
+                    collection_mode=cmode,
+                ):
                     continue
                 if is_partner:
                     partner_linked = True
@@ -711,7 +779,6 @@ def build(
                     "origin": f"Alternative feed ({row.get('collection_mode') or 'sensor'})",
                     "reason": _clean(reason, 220),
                 }
-                cmode = str(row.get("collection_mode") or "")
                 if bucket == "supports" and cmode not in ("commercial", "wiki_edits"):
                     supporting.append(item)
                     alt_modes.add(cmode)
@@ -723,7 +790,7 @@ def build(
                     contexts.append(item)
             for hrow in hazards_by_country.get(c, [])[:2]:
                 ht = _clean(hrow.get("title"), 180)
-                if is_partner and not _is_bilateral_linked(ht, primary_country):
+                if is_partner and not _is_bilateral_linked(ht, primary_country, partner_country=c):
                     continue
                 contradicting.append({
                     "title": ht,
@@ -735,7 +802,15 @@ def build(
                 hl = _clean(sc.get("headline"), 180)
                 if _is_offtopic_social_noise(hl):
                     continue
-                if is_partner and not _is_bilateral_linked(hl, primary_country, row_countries=sc.get("countries")):
+                sc_dom = str(sc.get("domain") or "").lower()
+                social_mode = "social" if sc_dom in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization") else "official"
+                if is_partner and not _is_bilateral_linked(
+                    hl,
+                    primary_country,
+                    row_countries=sc.get("countries"),
+                    partner_country=c,
+                    collection_mode=social_mode,
+                ):
                     continue
                 if is_partner:
                     partner_linked = True
@@ -1083,7 +1158,15 @@ def build(
                 hl = _clean(sc_row.get("headline"), 170)
                 if not hl or _is_offtopic_social_noise(hl):
                     continue
-                if is_partner and not _is_bilateral_linked(hl, tag, row_countries=sc_row.get("countries")):
+                sc_dom = str(sc_row.get("domain") or "").lower()
+                social_mode = "social" if sc_dom in ("kinetic_escalation", "maritime_naval", "comms_blackout", "border_mobilization") else "official"
+                if is_partner and not _is_bilateral_linked(
+                    hl,
+                    tag,
+                    row_countries=sc_row.get("countries"),
+                    partner_country=c,
+                    collection_mode=social_mode,
+                ):
                     continue
                 if is_partner:
                     partner_linked = True
@@ -1104,7 +1187,13 @@ def build(
                 ct = _clean(ctx_row.get("title"), 180)
                 if not ct or ct in seen_titles:
                     continue
-                if is_partner and not _is_bilateral_linked(ct, tag, row_countries=ctx_row.get("countries")):
+                if is_partner and not _is_bilateral_linked(
+                    ct,
+                    tag,
+                    row_countries=ctx_row.get("countries"),
+                    partner_country=c,
+                    collection_mode=cm,
+                ):
                     continue
                 if is_partner:
                     partner_linked = True
@@ -1118,8 +1207,10 @@ def build(
                     })
         sample_urls = [u for u in (nc.get("sample_article_urls") or []) if _safe_url(u)]
         seen_urls = {x.get("source_url") for x in (nc["supporting_items"] + extra_sup) if x.get("source_url")}
+        other_countries = [c for c in countries if c != tag]
         has_bilateral_link = partner_linked or any(
-            len(countries) > 1 and _is_bilateral_linked(x.get("title"), countries[1])
+            _is_bilateral_linked(x.get("title"), oc, partner_country=tag, collection_mode="gdelt")
+            for oc in other_countries
             for x in (nc["supporting_items"] + extra_sup)
         )
         raw_pair_label = "–".join(_plain_country_label(p.strip()) for p in str(nc["label"]).split("–")) if "–" in str(nc["label"]) else _plain_country_label(nc["label"])
@@ -1147,7 +1238,16 @@ def build(
             for c in countries
             for sr in social_by_country.get(c, [])
             if not _is_offtopic_social_noise(sr.get("headline"))
-            and (c == tag or _is_bilateral_linked(sr.get("headline"), tag, row_countries=sr.get("countries")))
+            and (
+                c == tag
+                or _is_bilateral_linked(
+                    sr.get("headline"),
+                    tag,
+                    row_countries=sr.get("countries"),
+                    partner_country=c,
+                    collection_mode="social",
+                )
+            )
         )
         primary_area = tag.title() if tag in centers and len(countries) > 1 else nc["label"]
         partner_area = ""
@@ -1190,6 +1290,7 @@ def build(
         emergent_hypotheses.append({
             "id": f"emergent:{nc['id']}",
             "title": em_title,
+            "countries": list(countries) if has_bilateral_link else ([tag] if tag else []),
             "trigger_source": em_signals,
             "tier": tier_val,
             "tier_label": tier_lbl,
@@ -1348,9 +1449,14 @@ def build(
                 for sitem in sup_items:
                     sitem["origin"] = _plain_origin_label(sitem.get("origin"))
                     sitem["reason"] = _plain_evidence_reason(sitem.get("reason"))
+                linked_osint_countries = [country_norm]
+                for c_hit in match_countries_in_text(sc.get("headline")):
+                    if c_hit != country_norm and c_hit in centers and c_hit not in linked_osint_countries and len(linked_osint_countries) < 3:
+                        linked_osint_countries.append(c_hit)
                 emergent_hypotheses.append({
                     "id": f"emergent:osint:{country_norm}",
                     "title": osint_title,
+                    "countries": linked_osint_countries,
                     "trigger_source": osint_signals,
                     "tier": "high",
                     "tier_label": "Escalation",

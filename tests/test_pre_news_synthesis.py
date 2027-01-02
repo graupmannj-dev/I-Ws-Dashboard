@@ -379,6 +379,95 @@ class PreNewsSynthesisTests(unittest.TestCase):
         self.assertNotIn("Cuba", china["hypothesis_primary"])
         self.assertNotIn("emergent:osint:myanmar", em)
 
+    def test_bilateral_gdelt_links_related_corridor_and_direct_cross_mentions(self):
+        from dashboard.pre_news_synthesis import build
+
+        collected = {
+            "hotspots": [
+                {
+                    "id": "gdelt_BILAT_SAU_YEM",
+                    "name": "Saudi Arabia–Yemen",
+                    "scope": "Algorithmic lead",
+                    "summary": "Houthi strikes targeting Saudi infrastructure.",
+                    "metrics": {"recent": 45, "baseline": 12, "ratio": 3.75},
+                    "sample_article_urls": ["https://reuters.com/world/saudi-yemen-1"],
+                },
+            ]
+        }
+        registry = {
+            "source_health": {
+                "gpsjam": {"status": "current"},
+                "ooni": {"status": "current"},
+                "official": {"status": "current"},
+            },
+            "records": [
+                {
+                    "id": "sa-oil",
+                    "collection_mode": "commercial",
+                    "title": "Saudi civil defence confirms PIF Tower damage",
+                    "source_url": "https://example.com/sa-pif",
+                    "geography": {"key": "country:SA", "label": "SA"},
+                },
+                {
+                    "id": "ye-gps",
+                    "collection_mode": "gpsjam",
+                    "title": "GPSJam Red Sea / Bab el-Mandeb: GPS interference — 9.2% of flights affected (85 areas)",
+                    "source_url": "https://gpsjam.org/redsea",
+                    "geography": {"key": "corridor:red_sea_babelmandeb", "latitude": 13.5, "longitude": 42.8},
+                    "source_measurement": {"corridor_id": "red_sea_babelmandeb", "value": 9.2, "bad_aircraft": 85},
+                },
+                {
+                    "id": "ye-houthi",
+                    "collection_mode": "official",
+                    "title": "Houthis issue warning concerning Saudi Red Sea ports",
+                    "source_url": "https://example.com/ye-houthi-saudi",
+                    "geography": {"key": "country:YE", "label": "YE"},
+                },
+                {
+                    "id": "cn-ooni",
+                    "collection_mode": "ooni",
+                    "title": "OONI CN signal probe anomaly 99.0% (300/303)",
+                    "source_url": "https://explorer.ooni.org/country/CN",
+                    "geography": {"key": "country:CN", "label": "CN"},
+                    "source_measurement": {"value": 0.99, "measurement_count": 303},
+                },
+            ],
+        }
+        res = build(
+            collected=collected,
+            gdelt_trends={"cases": {}},
+            registry=registry,
+            descriptive_series={},
+            watchlist={},
+            globe_events=[],
+            country_centers={"saudi arabia": (24.04, 43.59), "yemen": (15.51, 46.47), "china": (35.8, 104.1)},
+            social_clusters={
+                "clusters": [
+                    {
+                        "id": "sc:ye:pipeline",
+                        "country": "yemen",
+                        "domain": "kinetic_escalation",
+                        "headline": "Houthis claim attacks on Saudi East-West oil pipeline",
+                        "lead_url": "https://example.com/houthi-pipeline",
+                        "platforms": ["bluesky", "telegram"],
+                        "independent_claims_count": 3,
+                        "raw_mentions_collapsed": 5,
+                        "platform_count": 2,
+                    }
+                ]
+            },
+            generated_at="2027-01-01T18:00:00Z",
+        )
+        em = {e["id"]: e for e in res["emergent_hypotheses"]}
+        sau_yem = em["emergent:gdelt_BILAT_SAU_YEM"]
+        blob = " ".join(s.get("title", "") for s in sau_yem["supporting_items"])
+        self.assertIn("Saudi", sau_yem["hypothesis_primary"])
+        self.assertIn("Yemen", sau_yem["hypothesis_primary"])
+        self.assertIn("Red Sea", blob)
+        self.assertIn("East-West oil pipeline", blob)
+        self.assertEqual(set(sau_yem["countries"]), {"saudi arabia", "yemen"})
+        self.assertNotIn("OONI CN", blob)
+
     def test_multi_signal_gdelt_and_osint_elevates_to_active_and_links_news(self):
         from dashboard.pre_news_synthesis import build
         social_clusters = {
