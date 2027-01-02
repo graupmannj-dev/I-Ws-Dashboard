@@ -20,19 +20,23 @@ try:
     from .feed_history import source_reports
     from .pre_news_synthesis import (
         ISO2_TO_COUNTRY as _ISO2_TO_COUNTRY,
+        _extract_countries_from_gdelt_label,
         _infer_plain_event_topic,
         _plain_country_label,
         _plain_signal_list,
     )
+    from .world_gazetteer import COUNTRY_ALIASES_FULL, ISO2_TO_COUNTRY_FULL, match_countries_in_text
 except ImportError:  # Direct CLI invocation: python dashboard/build_atlas.py
     from analyst_intake import load_history as load_analyst_history
     from feed_history import source_reports
     from pre_news_synthesis import (
         ISO2_TO_COUNTRY as _ISO2_TO_COUNTRY,
+        _extract_countries_from_gdelt_label,
         _infer_plain_event_topic,
         _plain_country_label,
         _plain_signal_list,
     )
+    from world_gazetteer import COUNTRY_ALIASES_FULL, ISO2_TO_COUNTRY_FULL, match_countries_in_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "dashboard"
@@ -85,8 +89,40 @@ def read(path, default):
 def sanitize_url(value):
     return value if isinstance(value, str) and value.startswith("https://") else None
 
+def _resolve_center(country, centers):
+    if not country or not isinstance(centers, dict):
+        return None
+    key = str(country).strip().lower()
+    key = _COUNTRY_NAME_ALIASES.get(key, key)
+    coords = centers.get(key)
+    if isinstance(coords, (list, tuple)) and len(coords) >= 2 and all(isinstance(v, (int, float)) for v in coords[:2]):
+        return key, (float(coords[0]), float(coords[1]))
+    return None
+
+
+def _extract_lead_countries(title, summary="", explicit=None, centers=None, limit=4):
+    """Resolve ordered primary countries mentioned in a lead using title/explicit tags first."""
+    out = []
+    for raw_c in (explicit or ()):
+        resolved = _resolve_center(raw_c, centers)
+        if resolved and resolved[0] not in out:
+            out.append(resolved[0])
+    if not out or len(out) == 1:
+        for raw_c in match_countries_in_text(title):
+            resolved = _resolve_center(raw_c, centers)
+            if resolved and resolved[0] not in out:
+                out.append(resolved[0])
+    if not out and summary:
+        for raw_c in match_countries_in_text(summary):
+            resolved = _resolve_center(raw_c, centers)
+            if resolved and resolved[0] not in out:
+                out.append(resolved[0])
+    return out[:limit]
+
+
 def generate(site, generated=None, state_dir=None):
     site = Path(site)
+    country_centers = _country_centroids()
     current = read(site / "hotspots.json", {})
     records = read(ROOT / "data/verified_hotspots.json", [])
     decision = read(site / "ops" / "decision_briefs.json", {})
@@ -112,17 +148,26 @@ def generate(site, generated=None, state_dir=None):
                {"records": [], "status": "not_connected", "run_count": 0,
                 "distinct_observations": 0, "latest_collected_at": None})
     by_case = defaultdict(list)
+    located_analyst_items = []
     unlocated_analyst = []
     for item in analyst["records"]:
         if item["case_id"] in ANCHORS:
             by_case[item["case_id"]].append(item)
         else:
-            unlocated_analyst.append({
-                "id": item["observation_id"], "case_id": item["case_id"],
-                "title": item["title"], "summary": item["summary"],
-                "published_at": item["published_at"], "source_url": item["source_url"],
-                "confidence": item["confidence"], "classification": "Unreviewed OSINT lead",
-            })
+            lead_countries = (
+                []
+                if item["case_id"] == "synthetic_unlocated"
+                else _extract_lead_countries(item.get("title"), item.get("summary"), centers=country_centers)
+            )
+            if lead_countries:
+                located_analyst_items.append((item, lead_countries))
+            else:
+                unlocated_analyst.append({
+                    "id": item["observation_id"], "case_id": item["case_id"],
+                    "title": item["title"], "summary": item["summary"],
+                    "published_at": item["published_at"], "source_url": item["source_url"],
+                    "confidence": item["confidence"], "classification": "Unreviewed OSINT lead",
+                })
     feed_reports, feed_stats = (source_reports(
         state_dir, read(ROOT / "data/decision_registry.json", {}), render_time)
         if state_dir else ([], {}))
@@ -509,7 +554,6 @@ def generate(site, generated=None, state_dir=None):
     watchlist_snapshot = (
         read(state_dir / "latest" / "watchlist.json", {})
         if state_dir else {})
-    country_centers = _country_centroids()
     globe_registry = _merge_registry_with_history(registry, state_dir, render_time, days=90)
     globe_events = _build_globe_events(
         registry=globe_registry,
@@ -548,23 +592,36 @@ def generate(site, generated=None, state_dir=None):
     for eh in synthesis.get("emergent_hypotheses") or []:
         if not isinstance(eh, dict) or eh.get("tier") not in ("critical", "active", "high"):
             continue
+        raw_countries = [c for c in (eh.get("countries") or []) if isinstance(c, str)]
+        resolved_points = []
+        seen_c = set()
         elat, elon = eh.get("lat"), eh.get("lon")
-        if not (isinstance(elat, (int, float)) and isinstance(elon, (int, float))):
+        if raw_countries:
+            for idx, cname in enumerate(raw_countries):
+                res = _resolve_center(cname, country_centers)
+                if res and res[0] not in seen_c:
+                    seen_c.add(res[0])
+                    coords = (float(elat), float(elon)) if (idx == 0 and isinstance(elat, (int, float)) and isinstance(elon, (int, float))) else res[1]
+                    resolved_points.append((res[0], coords[0], coords[1]))
+        elif isinstance(elat, (int, float)) and isinstance(elon, (int, float)):
+            resolved_points.append(("", float(elat), float(elon)))
+        if not resolved_points:
             continue
-        eid = f"emergent:{eh.get('id')}"
-        if eid in seen_ev_ids:
+        base_eid = f"emergent:{eh.get('id')}"
+        if base_eid in seen_ev_ids:
             continue
+        p0_lat, p0_lon = resolved_points[0][1], resolved_points[0][2]
         already_elevated = any(
             str(e.get("id") or "").startswith("emergent:")
+            and str(e.get("story_id") or "") != base_eid
             and isinstance(e.get("lat"), (int, float))
             and isinstance(e.get("lon"), (int, float))
-            and abs(float(e["lat"]) - float(elat)) <= 1.2
-            and abs(float(e["lon"]) - float(elon)) <= 1.2
+            and abs(float(e["lat"]) - p0_lat) <= 1.2
+            and abs(float(e["lon"]) - p0_lon) <= 1.2
             for e in globe_events
         )
         if already_elevated:
             continue
-        seen_ev_ids.add(eid)
         sev = eh["tier"]
         related_news = []
         seen_news_urls = set()
@@ -584,22 +641,109 @@ def generate(site, generated=None, state_dir=None):
         raw_detail = str(eh.get("event_bluf") or eh.get("hypothesis_primary") or "").strip()
         if len(raw_detail) > 420:
             raw_detail = raw_detail[:417].rsplit(" ", 1)[0] + "..."
-        globe_events.append({
-            "id": eid,
-            "title": str(eh.get("title") or "Regional activity update")[:180],
-            "lat": round(float(elat), 3),
-            "lon": round(float(elon), 3),
-            "severity": sev,
-            "tier_label": _TIER_LABELS.get(sev, "Escalation"),
-            "category": "",
-            "provider": str(eh.get("trigger_source") or "Unusual multi-source activity")[:90],
-            "observed_at": now,
-            "url": top_url,
-            "related_news": related_news,
-            "detail": raw_detail,
-            "coordinate_precision": str(eh.get("coordinate_precision") or "Source-declared country centroid; NOT incident GPS"),
-            "fresh": True,
-        })
+        linked_labels = [_plain_country_label(c.title()) for c, _, _ in resolved_points if c]
+        for idx, (cname, pt_lat, pt_lon) in enumerate(resolved_points):
+            eid = base_eid if idx == 0 else f"{base_eid}::loc{idx}"
+            if eid in seen_ev_ids:
+                continue
+            seen_ev_ids.add(eid)
+            globe_events.append({
+                "id": eid,
+                "story_id": base_eid,
+                "linked_countries": linked_labels,
+                "title": str(eh.get("title") or "Regional activity update")[:180],
+                "lat": round(float(pt_lat), 3),
+                "lon": round(float(pt_lon), 3),
+                "severity": sev,
+                "tier_label": _TIER_LABELS.get(sev, "Escalation"),
+                "category": "",
+                "provider": str(eh.get("trigger_source") or "Unusual multi-source activity")[:90],
+                "observed_at": now,
+                "url": top_url,
+                "related_news": related_news,
+                "detail": raw_detail,
+                "coordinate_precision": str(eh.get("coordinate_precision") or "Source-declared country centroid; NOT incident GPS"),
+                "fresh": True,
+            })
+
+    # Plot located multi-country / single-country analyst intake leads across all named primary countries.
+    for item, lead_countries in located_analyst_items:
+        story_id = f"analyst:{item['observation_id']}"
+        obs_date = item.get("published_at") or str(item.get("first_collected_at") or "")[:10]
+        obs_iso = f"{obs_date}T12:00:00Z" if obs_date and len(obs_date) == 10 else str(item.get("first_collected_at") or now)
+        sev = "high" if item.get("confidence") == "high" else "watch"
+        linked_labels = [_plain_country_label(c.title()) for c in lead_countries]
+        fresh_lead = is_recent_lead(item)
+        for idx, cname in enumerate(lead_countries):
+            res = _resolve_center(cname, country_centers)
+            if not res:
+                continue
+            _, (pt_lat, pt_lon) = res
+            eid = story_id if idx == 0 else f"{story_id}::loc{idx}"
+            if eid in seen_ev_ids:
+                continue
+            seen_ev_ids.add(eid)
+            globe_events.append({
+                "id": eid,
+                "story_id": story_id,
+                "linked_countries": linked_labels,
+                "title": str(item.get("title") or "Reported development")[:180],
+                "lat": round(pt_lat, 3),
+                "lon": round(pt_lon, 3),
+                "severity": sev,
+                "tier_label": _TIER_LABELS.get(sev, "Watch"),
+                "category": "Reported incident",
+                "provider": str(item.get("publisher") or "News & field reporting")[:80],
+                "observed_at": obs_iso,
+                "url": sanitize_url(item.get("source_url")),
+                "detail": str(item.get("summary") or "Unreviewed source report.")[:420],
+                "coordinate_precision": "Subject-country anchor(s) from reporting; NOT GPS coordinates",
+                "fresh": fresh_lead,
+            })
+
+    # Plot GDELT algorithmic country-pair leads across all resolved primary countries; leave unresolvable ones unlocated.
+    raw_provisional = [v for v in current.get("hotspots", []) if v.get("scope") == "Algorithmic lead"]
+    provisional = []
+    for x in raw_provisional:
+        g_countries = _extract_lead_countries(
+            x.get("name"),
+            x.get("summary"),
+            explicit=_extract_countries_from_gdelt_label(x.get("name")),
+            centers=country_centers,
+        )
+        if not g_countries:
+            provisional.append(x)
+            continue
+        story_id = f"gdelt:{x.get('id') or len(seen_ev_ids)}"
+        obs_day = safe_date(x.get("asof")) or asof
+        linked_labels = [_plain_country_label(c.title()) for c in g_countries]
+        for idx, cname in enumerate(g_countries):
+            res = _resolve_center(cname, country_centers)
+            if not res:
+                continue
+            _, (pt_lat, pt_lon) = res
+            eid = story_id if idx == 0 else f"{story_id}::loc{idx}"
+            if eid in seen_ev_ids:
+                continue
+            seen_ev_ids.add(eid)
+            globe_events.append({
+                "id": eid,
+                "story_id": story_id,
+                "linked_countries": linked_labels,
+                "title": str(x.get("name") or "News coverage surge")[:180],
+                "lat": round(pt_lat, 3),
+                "lon": round(pt_lon, 3),
+                "severity": "watch",
+                "tier_label": _TIER_LABELS["watch"],
+                "category": "News surge",
+                "provider": "Global news coverage",
+                "observed_at": f"{obs_day}T12:00:00Z",
+                "url": sanitize_url(((x.get("sample_article_urls") or [None])[0])),
+                "detail": str(x.get("summary") or "Unreviewed news surge across multiple sources.")[:420],
+                "coordinate_precision": "Subject-country anchor(s) from lead; NOT GPS coordinates",
+                "fresh": True,
+            })
+
     globe_events = _polish_globe_events(globe_events)
     globe_events = _select_90d_globe_events(globe_events, render_time)
     (site / "pre_news_synthesis.json").write_text(
@@ -638,10 +782,8 @@ def generate(site, generated=None, state_dir=None):
     # Stable IDs keep repeat collections from multiplying a report.
     reports = sorted({r["id"]: r for r in reports}.values(),
                      key=lambda v: (v["date"], v["id"]))[-MAX_POINTS:]
-    # Data source may nominate country-pair anomalies but without location
-    # coordinates. They are surfaced as a count, never plotted in fake places.
-    provisional = [v for v in current.get("hotspots", [])
-                   if v.get("scope") == "Algorithmic lead"]
+    # Data source may nominate country-pair anomalies without location
+    # coordinates; only entries without resolvable subject countries stay unplotted.
     dates = sorted({r["date"] for r in reports} | {asof})
     payload = {
         "version": 1, "generated_at": now, "asof": asof,
@@ -996,14 +1138,30 @@ def _select_90d_globe_events(events, render_time, max_per_day=28, mid_cap=38, re
             else mid_cap if (day != "undated" and day >= mid_iso)
             else max_per_day
         )
-        selected.extend(bucket[:cap])
+        head = bucket[:cap]
+        selected.extend(head)
+        head_stories = {str(e.get("story_id") or "") for e in head if e.get("story_id")}
+        if head_stories:
+            head_ids = {str(e.get("id") or "") for e in head}
+            for extra in bucket[cap:]:
+                if str(extra.get("story_id") or "") in head_stories and str(extra.get("id") or "") not in head_ids:
+                    selected.append(extra)
+                    head_ids.add(str(extra.get("id") or ""))
     selected.sort(key=lambda e: str(e.get("observed_at") or ""), reverse=True)
     selected.sort(key=lambda e: (
         tier_rank.get(e.get("severity"), 4),
         0 if str(e.get("id") or "").startswith("emergent:") else 1,
         0 if e.get("fresh") else 1,
     ))
-    return selected[:max_total]
+    final = selected[:max_total]
+    final_ids = {str(e.get("id") or "") for e in final}
+    final_stories = {str(e.get("story_id") or "") for e in final if e.get("story_id")}
+    if final_stories:
+        for extra in selected[max_total:]:
+            if str(extra.get("story_id") or "") in final_stories and str(extra.get("id") or "") not in final_ids:
+                final.append(extra)
+                final_ids.add(str(extra.get("id") or ""))
+    return final
 
 
 def _build_globe_events(*, registry, descriptive_series, friction, country_centers, render_time):

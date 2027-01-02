@@ -341,6 +341,33 @@ const assert = require("node:assert/strict");
   await page.reload({waitUntil:'networkidle'});
   await page.locator('#layer-airspace').check();
   assert.match(await page.locator('#watchlist').innerText(),/Feed unavailable/);
+  // Verify multi-country linked story grouping, badge, and clickable linked location pills.
+  await page.route('**/atlas.json',async route=>{
+    const res=await route.fetch();
+    const json=await res.json();
+    const nowIso=new Date().toISOString();
+    json.globe_events=[
+      {id:'analyst:linked-test',story_id:'analyst:linked-test',linked_countries:['Russia','Ukraine'],
+        title:'Russia and Ukraine linked multi-location test signal',severity:'high',tier_label:'Escalation',
+        lon:90.87,lat:59.1,observed_at:nowIso,provider:'Reuters',category:'Reported incident',
+        detail:'Synthetic dual-country item.',url:'https://example.org/linked'},
+      {id:'analyst:linked-test::loc1',story_id:'analyst:linked-test',linked_countries:['Russia','Ukraine'],
+        title:'Russia and Ukraine linked multi-location test signal',severity:'high',tier_label:'Escalation',
+        lon:30.45,lat:48.69,observed_at:nowIso,provider:'Reuters',category:'Reported incident',
+        detail:'Synthetic dual-country item.',url:'https://example.org/linked'}
+    ];
+    await route.fulfill({json});
+  });
+  await page.reload({waitUntil:'networkidle'});
+  await page.waitForSelector('.watch-card[data-story-id="analyst:linked-test"]');
+  assert.equal(await page.locator('.watch-card[data-story-id="analyst:linked-test"]').count(),1,
+    "Sibling pins sharing a story_id must collapse into one sidebar card");
+  assert.match(await page.locator('.watch-card[data-story-id="analyst:linked-test"] .linked-pin-badge').innerText(),/2 pins/);
+  await page.locator('.watch-card[data-story-id="analyst:linked-test"]').click();
+  await page.locator('#selectedDetail .linked-loc-pill').first().waitFor({state:'visible'});
+  assert.equal(await page.locator('#selectedDetail .linked-loc-pill').count(),2);
+  await page.locator('#selectedDetail .linked-loc-pill').nth(1).click();
+
   // The deliberate network failure is expected; JS runtime errors still fail.
   const unexpected=errors.filter(e=>!e.includes('503'));
   assert.equal(unexpected.length,0,"Console or page errors: "+unexpected.join(" | "));

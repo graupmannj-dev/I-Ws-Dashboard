@@ -275,5 +275,88 @@ class GlobeBuildTests(unittest.TestCase):
                 self.assertNotIn(bad, item["title"])
                 self.assertNotIn(bad, item["category"])
 
+    def test_multi_country_leads_plotted_across_countries_with_shared_story_id(self):
+        from dashboard.analyst_intake import store_batch
+
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            site = base / "site"
+            state = base / "state"
+            site.mkdir()
+            (site / "index.html").write_text("<html>Classic</html>")
+            (site / "hotspots.json").write_text(json.dumps({
+                "asof": "2026-11-12",
+                "hotspots": [
+                    {
+                        "id": "gdelt_BILAT_SAU_YEM",
+                        "name": "Saudi Arabia–Yemen",
+                        "scope": "Algorithmic lead",
+                        "summary": "Houthi strikes targeting Saudi facilities.",
+                        "asof": "2026-11-12",
+                        "sample_article_urls": ["https://reuters.com/world/sa-yem"],
+                    },
+                    {
+                        "id": "gdelt_BILAT_FOO_BAR",
+                        "name": "Unlocated synthetic",
+                        "scope": "Algorithmic lead",
+                        "summary": "No real country.",
+                        "asof": "2026-11-12",
+                    },
+                ],
+            }))
+            obs = [
+                {
+                    "observation_id": "fr-ir-cyber-01",
+                    "case_id": None,
+                    "published_at": "2026-11-09T12:00:00Z",
+                    "source_url": "https://reuters.com/world/france-iran-cyber",
+                    "publisher": "Reuters",
+                    "title": "France publicly attributes October refrigeration cyber sabotage to Iranian-linked unit",
+                    "summary": "French authorities blamed an Iranian unit.",
+                    "evidence_class": "source_observation",
+                    "confidence": "high",
+                    "information_root": "reuters-fr-ir",
+                    "independently_confirmed": False,
+                },
+                {
+                    "observation_id": "synthetic-unloc-01",
+                    "case_id": "synthetic_unlocated",
+                    "published_at": "2026-11-10T12:00:00Z",
+                    "source_url": "https://example.org/unloc",
+                    "publisher": "Synthetic",
+                    "title": "Global shipping abstract baseline notice",
+                    "summary": "Synthetic unlocated item.",
+                    "evidence_class": "source_observation",
+                    "confidence": "low",
+                    "information_root": "syn-unloc",
+                    "independently_confirmed": False,
+                },
+            ]
+            store_batch(
+                state,
+                {
+                    "schema_version": 1,
+                    "run_id": "test-multicountry-01",
+                    "collector": "six_hour_signal",
+                    "status": "completed",
+                    "collected_at": "2026-11-12T12:00:00Z",
+                    "observations": obs,
+                },
+                clock=dt.datetime(2026, 11, 12, 18, 0, tzinfo=dt.timezone.utc),
+            )
+            payload = generate(site, generated="2026-11-12T18:00:00+00:00", state_dir=state)
+            fr_ir_pins = [e for e in payload["globe_events"] if e.get("story_id") == "analyst:fr-ir-cyber-01"]
+            self.assertEqual(len(fr_ir_pins), 2)
+            self.assertEqual(set(fr_ir_pins[0]["linked_countries"]), {"France", "Iran"})
+            self.assertNotEqual(fr_ir_pins[0]["lat"], fr_ir_pins[1]["lat"])
+
+            sa_yem_pins = [e for e in payload["globe_events"] if e.get("story_id") == "gdelt:gdelt_BILAT_SAU_YEM"]
+            self.assertEqual(len(sa_yem_pins), 2)
+            self.assertEqual(set(sa_yem_pins[0]["linked_countries"]), {"Saudi Arabia", "Yemen"})
+
+            # Resolved France-Iran and Saudi-Yemen leads leave unlocated buckets; synthetic stays unlocated.
+            self.assertEqual(len(payload["unlocated_analyst_leads"]), 1)
+            self.assertEqual(payload["algorithmic_unlocated_count"], 1)
+
 if __name__=="__main__":
     unittest.main()
