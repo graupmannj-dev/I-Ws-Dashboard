@@ -966,6 +966,45 @@
         }
       }
     },
+    "6d352e85e635d870bef7532c1cff3af95d4cb33721c5bf2600393561dd2ebd59": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:4af12c2ff66f973e6aa160b10d77",
+      "members": {
+        "beh:92c28562a4410309a277f64f646f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T05:05:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:92c28562a4410309a277f64f646f",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:4af12c2ff66f973e6aa160b10d77",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-02T05:05:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CST20270102002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Sulawesi Tenggara"
+        }
+      }
+    },
     "6d36c2eb3674449dd01a0cf4e31c1c577640dd37c88d79031687261d95b301a2": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:8e35a3b2a2f98555c1cf633f00be",
       "members": {
@@ -3380,6 +3419,53 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-15T17%3A57%3A27&updatedTo=2026-12-17T17%3A57%3A27",
           "title": "Multi-Supplier Open Framework available to the National Network of Regional Coastal Monitoring Programmes for the Provision of Coastal Monitoring Services · New Forest District Council"
+        }
+      }
+    },
+    "6d8df99dd62a642b482083acd3a4c16947a599c07c59e162e5f4fa46fb48d3b5": {
+      "information_root": "cbp_wait:cbp_wait:340101:2027-01-02:00:39:03",
+      "members": {
+        "beh:7b4e48d97a28198840404c22d32a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:340101",
+          "geography_label": "Pembina",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:7b4e48d97a28198840404c22d32a",
+          "information_root": "cbp_wait:cbp_wait:340101:2027-01-02:00:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At Midnight CST",
+            "reported_local_date": "1/2/2027",
+            "reported_local_time": "00:39:03",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 0
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Pembina"
         }
       }
     },

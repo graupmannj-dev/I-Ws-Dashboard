@@ -414,6 +414,53 @@
         }
       }
     },
+    "4c13e5aaa234927a4d81ae3a931b87efc9e38d606b99025136b5ab6391ed9fda": {
+      "information_root": "cbp_wait:cbp_wait:230301:2027-01-02:00:39:03",
+      "members": {
+        "beh:a2d91a1449436a62c44abb9b9020": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:230301",
+          "geography_label": "Eagle Pass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:a2d91a1449436a62c44abb9b9020",
+          "information_root": "cbp_wait:cbp_wait:230301:2027-01-02:00:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Closed",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/2/2027",
+            "reported_local_time": "00:39:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Eagle Pass / Bridge I"
+        }
+      }
+    },
     "4c1433396670d258a2a46161e9468ed2226f9aa7d53ff2552e5e84aff9f50ee2": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:016007ca2e89a8e5721eb26c4aef",
       "members": {
@@ -2015,6 +2062,51 @@
           "source_updated_at": null,
           "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYzF5VkM3eWswdTRHOGVwdXd6Wl9Db0ZRVTlPLU1kdjZhai13UE13N3o1MnpUU3A4WHI4bWxvS1NHQVN4ZHY1Z2s4Vi1XYmhnNTE4WXRzVko0ZG9PRjBQalpPNGZ0eVpuRXFuczJkb0UzQnRVRUhVc0wwZmFmS1BoRFRvSk5QWnY5bmFEQmlnZDdoYTNySklQdWJhdkpyOEhMVTczN2hELVdRSG10SXVuSg?oc=5",
           "title": "TAIC: Oversight Failures and Vessel Limitations Behind NZ Barge Grounding - The Maritime Executive"
+        }
+      }
+    },
+    "4c7e7d98d5006c371b2be9f643d680043c709f2815a8a129fa1bc143c1e12853": {
+      "information_root": "gpsjam:gpsjam:corridor:levant_eastern_med:2027-01-01",
+      "members": {
+        "beh:f70a52fb86412239020986eb3d6b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:59:00Z",
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "corridor:levant_eastern_med",
+          "geography_label": "Eastern Mediterranean / Levant corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:f70a52fb86412239020986eb3d6b",
+          "information_root": "gpsjam:gpsjam:corridor:levant_eastern_med:2027-01-01",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2027-01-01T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 177,
+            "bad_aircraft": 173,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "levant_eastern_med",
+            "jam_hexes": 6,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2027-01-01",
+            "total_aircraft": 12164,
+            "unit": "percent",
+            "value": 1.42
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=34.0&lon=35.0&z=4&date=2027-01-01",
+          "title": "Eastern Mediterranean / Levant corridor: GPS interference — 1.4% of flights affected (6 areas)"
         }
       }
     },

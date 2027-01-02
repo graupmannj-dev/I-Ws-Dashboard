@@ -613,6 +613,53 @@
         }
       }
     },
+    "02171e9cb01563e6bfb298ed85aaa9b6cb55625e0c363f9925392bc200096d40": {
+      "information_root": "cbp_wait:cbp_wait:250201:2027-01-01:22:39:03",
+      "members": {
+        "beh:3543f6dc104833eb790b58adb022": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:250201",
+          "geography_label": "Andrade",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:3543f6dc104833eb790b58adb022",
+          "information_root": "cbp_wait:cbp_wait:250201:2027-01-01:22:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "22:39:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Andrade"
+        }
+      }
+    },
     "0218ed2cf0e828493a5a62c5b654564e6497a7e980ba1ab4cbe619515c918291": {
       "information_root": "bmkg_nowcast:bmkg_nowcast:786c904373c3ac72af654a6cf2d2",
       "members": {
@@ -3103,6 +3150,51 @@
           "source_updated_at": null,
           "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucv4",
           "title": "M 4.7 - 221 km NE of Bitung, Indonesia"
+        }
+      }
+    },
+    "02b7279fe00cb5f1d0bf020f5fa53a1c9fdefd7e20a0cff4418cff28fa4cbc86": {
+      "information_root": "gpsjam:gpsjam:corridor:black_sea:2027-01-01",
+      "members": {
+        "beh:eea0e40d41f4f2d9fd5a46d2845b": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:59:00Z",
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "corridor:black_sea",
+          "geography_label": "Black Sea / Crimea maritime corridor",
+          "geography_precision": "corridor_h3_centroid_not_incident",
+          "id": "beh:eea0e40d41f4f2d9fd5a46d2845b",
+          "information_root": "gpsjam:gpsjam:corridor:black_sea:2027-01-01",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2027-01-01T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_corridor_interference",
+          "source_measurement": {
+            "active_hexes": 204,
+            "bad_aircraft": 1313,
+            "baseline_status": "not_calibrated",
+            "case_id": null,
+            "corridor_id": "black_sea",
+            "jam_hexes": 68,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2027-01-01",
+            "total_aircraft": 12439,
+            "unit": "percent",
+            "value": 10.56
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=44.5&lon=34.0&z=4&date=2027-01-01",
+          "title": "Black Sea / Crimea maritime corridor: GPS interference — 10.6% of flights affected (68 areas)"
         }
       }
     },

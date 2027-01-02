@@ -328,6 +328,53 @@
         }
       }
     },
+    "070ee9979179696bcbb94bca894646125e79e408e491f51648ac2c290eaa94de": {
+      "information_root": "cbp_wait:cbp_wait:260301:2027-01-01:22:39:03",
+      "members": {
+        "beh:aa0d7a2bb83196a0aa24d617333f": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:260301",
+          "geography_label": "Naco",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:aa0d7a2bb83196a0aa24d617333f",
+          "information_root": "cbp_wait:cbp_wait:260301:2027-01-01:22:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Lanes Closed",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "22:39:03",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Naco"
+        }
+      }
+    },
     "07110fd76c343729f2eb903cd1e19600c456950b071e0fa829a0537c100dcdaa": {
       "information_root": "nws:edc5e815b0f1cd70467842ec",
       "members": {
@@ -1704,6 +1751,52 @@
         }
       }
     },
+    "0757e7c707229753b98ede0b31df52f8c3a4b899c9a5f435b81dd6b14faf38c6": {
+      "information_root": "ris_bgp:ris_bgp:AS9829:20270102T03",
+      "members": {
+        "beh:f4e0f5a83ef1844588749cdb4315": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "asn:9829",
+          "geography_label": "AS9829",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:f4e0f5a83ef1844588749cdb4315",
+          "information_root": "ris_bgp:ris_bgp:AS9829:20270102T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "IN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-02T03:00:00Z",
+            "target_asn": "AS9829",
+            "unit": "announcements",
+            "value": 201877,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS9829&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS9829"
+        }
+      }
+    },
     "0759841d70f3020133541e4c0d69dbd79357004bf949ffc1363420ef94930ae0": {
       "information_root": "cbp_wait:cbp_wait:380102:2026-12-17:17:15:13",
       "members": {
@@ -1951,6 +2044,39 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-11-28T13%3A57%3A39&updatedTo=2026-11-30T13%3A57%3A39",
           "title": "Events Management Framework (2027- 2031) · Greater London Authority (GLA)"
+        }
+      }
+    },
+    "075d6b8d2a09a97bb246571e9a27e3b8aa730211edac895d31fede7d1e6dfeae": {
+      "information_root": "nws:81c60885b40af8119972aa39",
+      "members": {
+        "beh:e6cda84ee16bdc8b2ada1e955048": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2027-01-02T03:01:00Z",
+          "first_observed_at": "2027-01-02T03:01:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:e6cda84ee16bdc8b2ada1e955048",
+          "information_root": "nws:81c60885b40af8119972aa39",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2027-01-02T03:01:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b07c80d4253a37469af98471197eff91a7e1087f.002.1",
+          "title": "Flood Warning - Columbia, FL; Gilchrist, FL"
         }
       }
     },

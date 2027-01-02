@@ -1596,6 +1596,53 @@
         }
       }
     },
+    "ac5938341694b905097a32c3b9e899d4fdf1ccdd00fd36728e9195037f70d4f1": {
+      "information_root": "cbp_wait:cbp_wait:231002:2027-01-02:00:39:04",
+      "members": {
+        "beh:1e4ae7906666b9e673542c320067": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:231002",
+          "geography_label": "ROMA TEXAS",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:1e4ae7906666b9e673542c320067",
+          "information_root": "cbp_wait:cbp_wait:231002:2027-01-02:00:39:04",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "Update Pending",
+            "lanes_open": null,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "",
+            "reported_local_date": "1/2/2027",
+            "reported_local_time": "00:39:04",
+            "source_declared_border": "Mexican Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": null
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — ROMA TEXAS / ROMA TEXAS"
+        }
+      }
+    },
     "ac5999f4b00bbc6e58ea23e33e3a015f63c0690cba8f061a0eb71afc510dcea1": {
       "information_root": "wiki_chokepoint_revs:wiki_chokepoint_revs:Bab-el-Mandeb:2026-12-14",
       "members": {
@@ -4494,6 +4541,57 @@
           "source_updated_at": "2026-11-25T00:21:52Z",
           "source_url": "https://niord.dma.dk/#/message/cdde2874-3d2b-4e2b-bb40-ddb508568dcc",
           "title": "Denmark. Kattegat. EK R 18 Jaegerspris. Firing exercises. Warning."
+        }
+      }
+    },
+    "acfffe7d4390dfa7f4f8cca228e5706954ad82fe813f75cee83fd74aa0c60a4b": {
+      "information_root": "voidly_censorship:voidly_censorship:CN:2027-01-02",
+      "members": {
+        "beh:00102760a8cd699d3771cffcedd5": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "voidly_censorship",
+          "direct_measurement": true,
+          "event_at": "2027-01-02T05:30:15Z",
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "country:CN",
+          "geography_label": "China (CN)",
+          "geography_precision": "country_level_probe_cohort",
+          "id": "beh:00102760a8cd699d3771cffcedd5",
+          "information_root": "voidly_censorship:voidly_censorship:CN:2027-01-02",
+          "origin": "behavioral_registry",
+          "provider": "voidly_censorship",
+          "published_at": "2027-01-02T05:30:15Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "station_physical_measurement",
+          "source_family": "information_controls",
+          "source_kind": "censorship_index_measurement_ooni_derived",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "blocked": [
+              "Web Access",
+              "Signal",
+              "Telegram",
+              "Tor",
+              "WhatsApp"
+            ],
+            "level": "medium",
+            "license": "CC BY 4.0",
+            "name": "voidly_censorship_index_score",
+            "samples": 234827,
+            "shared_lineage": "ooni",
+            "shrunk_rate": 0.4745,
+            "trend": "stable",
+            "unit": "score_0_100",
+            "value": 47.0
+          },
+          "source_scope": "Voidly Censorship Index (CC BY 4.0, OONI-derived): country-level internet blocking & censorship risk scores across 119+ countries; shares underlying OONI probe lineage",
+          "source_updated_at": null,
+          "source_url": "https://voidly.ai/censorship-index#CN",
+          "title": "Voidly Censorship Index: China (CN) score 47/100 (medium; Web Access, Signal, Telegram, Tor, WhatsApp)"
         }
       }
     }

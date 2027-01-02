@@ -651,6 +651,51 @@
         }
       }
     },
+    "bc2f7810574d7c49ad9c69baae8d2a5855e2139a5b04e3933940fd65f8cca16f": {
+      "information_root": "gpsjam:gpsjam:dyn_res1:813d3ffffffffff:2027-01-01",
+      "members": {
+        "beh:af8cd7d158e417ffbe02b5bc85f4": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "adsb_gnss_interference_ratio_not_military_intent",
+          "collection_mode": "gpsjam",
+          "direct_measurement": true,
+          "event_at": "2027-01-01T23:59:00Z",
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "h3res1:813d3ffffffffff",
+          "geography_label": "China (33.3, 79.1)",
+          "geography_precision": "h3_res1_cell_centroid_not_incident",
+          "id": "beh:af8cd7d158e417ffbe02b5bc85f4",
+          "information_root": "gpsjam:gpsjam:dyn_res1:813d3ffffffffff:2027-01-01",
+          "origin": "behavioral_registry",
+          "provider": "gpsjam",
+          "published_at": "2027-01-01T23:59:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "gpsjam_adsb_gnss_interference_telemetry",
+          "source_family": "gnss_interference",
+          "source_kind": "gnss_dynamic_global_cluster",
+          "source_measurement": {
+            "active_hexes": 8,
+            "bad_aircraft": 198,
+            "baseline_status": "dynamic_unmapped_excursion",
+            "country": "china",
+            "h3_res1": "813d3ffffffffff",
+            "jam_hexes": 8,
+            "name": "gpsjam_bad_aircraft_pct",
+            "period": "2027-01-01",
+            "total_aircraft": 525,
+            "unit": "percent",
+            "value": 37.71
+          },
+          "source_scope": "GPSJam daily H3-res4 ADS-B GNSS interference ratios across 12 strategic corridors and global daily manifest; aircraft-density dependent, not military intent",
+          "source_updated_at": null,
+          "source_url": "https://gpsjam.org/?lat=33.26&lon=79.12&z=5&date=2027-01-01",
+          "title": "China (33.3, 79.1): GPS interference — 37.7% of flights affected (8 areas)"
+        }
+      }
+    },
     "bc36e9edede32100a754e0563543b2e04fc4854dc6d81a9ee986b87519a3595b": {
       "information_root": "cbp_wait:cbp_wait:250401:2026-12-23:17:29:43",
       "members": {
@@ -1810,6 +1855,45 @@
         }
       }
     },
+    "bc814b61cad47b47163b524baab07225ca8334df400641c2ffe431eb8c55348c": {
+      "information_root": "inmet_br:inmet_br:45650baf0504c98649e424de5c4d",
+      "members": {
+        "beh:7375dc9edfa950b9c0b1e9a3b3fb": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "inmet_br",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T00:00:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:7375dc9edfa950b9c0b1e9a3b3fb",
+          "information_root": "inmet_br:inmet_br:45650baf0504c98649e424de5c4d",
+          "origin": "behavioral_registry",
+          "provider": "inmet_br",
+          "published_at": "2027-01-02T00:00:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Brazil INMET",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Brazil INMET official severe-weather RSS notices; provider-listed bounded sample",
+          "source_updated_at": null,
+          "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56952",
+          "title": "Aviso de Acumulado de Chuva. Severidade Grau: Perigo"
+        }
+      }
+    },
     "bc82603809c973d1b1747e03b0983b44578d9572d1199d5c2ef7576117854bf6": {
       "information_root": "niord:9e345aa9-0c3b-40a4-b93d-0509beaf3267:4:0:0",
       "members": {
@@ -1884,6 +1968,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — Calexico / East"
+        }
+      }
+    },
+    "bc8aa62e8d3c9baa2242d8331e1295806f79d767e51007d709d6190ea8091ec8": {
+      "information_root": "cbp_wait:cbp_wait:331001:2027-01-01:23:39:03",
+      "members": {
+        "beh:895ebb6e029e65225b3ca326bf55": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:331001",
+          "geography_label": "Sweetgrass",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:895ebb6e029e65225b3ca326bf55",
+          "information_root": "cbp_wait:cbp_wait:331001:2027-01-01:23:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 11:00 pm MST",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "23:39:03",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Sweetgrass"
         }
       }
     },

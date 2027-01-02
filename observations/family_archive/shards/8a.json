@@ -912,6 +912,39 @@
         }
       }
     },
+    "8a38f212f04fc501b17d29f5ddaf004dcc1d8592c192163709846492714c8984": {
+      "information_root": "nws:d888ee26a6cd44ab9ba0cdc9",
+      "members": {
+        "beh:f287761f9c944588cc9e21998dcc": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "environmental_context_not_threat_attribution",
+          "collection_mode": "nws",
+          "direct_measurement": false,
+          "event_at": "2027-01-02T03:51:00Z",
+          "first_observed_at": "2027-01-02T03:51:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:f287761f9c944588cc9e21998dcc",
+          "information_root": "nws:d888ee26a6cd44ab9ba0cdc9",
+          "origin": "behavioral_registry",
+          "provider": "nws",
+          "published_at": "2027-01-02T03:51:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "environmental_hazard_reporting",
+          "source_family": "environmental_context",
+          "source_kind": "official_weather_alert_context",
+          "source_measurement": null,
+          "source_scope": "Active NWS marine alerts; severity Severe",
+          "source_updated_at": null,
+          "source_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dbd73e64e21a3bd03da70809eba71e53b23b9370.001.1",
+          "title": "Flood Warning - Hamilton, FL; Madison, FL"
+        }
+      }
+    },
     "8a394abd7a22724fc2e01819b34f3e0ff7b21bfd38f0c87eb222ef5e8451f42d": {
       "information_root": "nws:becad689711a17dc8f4272be",
       "members": {
@@ -1014,6 +1047,45 @@
           "source_updated_at": null,
           "source_url": "https://apiprevmet3.inmet.gov.br/avisos/rss/56601",
           "title": "Aviso de Chuvas Intensas. Severidade Grau: Perigo"
+        }
+      }
+    },
+    "8a436d57033bfd52b2a247d3f8a54a7ce3d085e8050634d7ee737f8626ebee6b": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:febda4664b279f565ff7fb761051",
+      "members": {
+        "beh:9fa66c3b92cba8b1a7859dae2356": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T05:55:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:9fa66c3b92cba8b1a7859dae2356",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:febda4664b279f565ff7fb761051",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-02T05:55:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CKT20270102001_alert.xml",
+          "title": "Thunderstorm This Afternoon in Kalimantan Timur"
         }
       }
     },
@@ -2844,6 +2916,53 @@
           "source_updated_at": null,
           "source_url": "https://bwt.cbp.gov/api/waittimes",
           "title": "CBP estimated commercial border wait — International Falls"
+        }
+      }
+    },
+    "8aaa34b65656a5782061202732f4c04e4495c0b8d1ed1debd3fec27e184f3385": {
+      "information_root": "cbp_wait:cbp_wait:302301:2027-01-01:22:39:03",
+      "members": {
+        "beh:71c5ecda7327607d5b37938ffe38": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "border_delay_estimate_not_actual_vehicle_flow",
+          "collection_mode": "cbp_wait",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "us-border-port:302301",
+          "geography_label": "Lynden",
+          "geography_precision": "published_crossing_not_event_location",
+          "id": "beh:71c5ecda7327607d5b37938ffe38",
+          "information_root": "cbp_wait:cbp_wait:302301:2027-01-01:22:39:03",
+          "origin": "behavioral_registry",
+          "provider": "cbp_wait",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "government_border_wait_estimate",
+          "source_family": "border_transport_delay",
+          "source_kind": "published_commercial_wait_estimate_not_vehicle_volume",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "lane_status": "no delay",
+            "lanes_open": 1,
+            "name": "published_commercial_standard_lane_wait",
+            "not_a_vehicle_throughput_measurement": true,
+            "port_status": "Open",
+            "reported_lane_clock": "At 10:00 pm PST",
+            "reported_local_date": "1/1/2027",
+            "reported_local_time": "22:39:03",
+            "source_declared_border": "Canadian Border",
+            "source_timezone_resolved": false,
+            "unit": "minutes",
+            "value": 5
+          },
+          "source_scope": "CBP primary public U.S. Canadian/Mexican border estimated waits, port-local time; not actual traffic volume",
+          "source_updated_at": null,
+          "source_url": "https://bwt.cbp.gov/api/waittimes",
+          "title": "CBP estimated commercial border wait — Lynden"
         }
       }
     },

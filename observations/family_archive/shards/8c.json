@@ -1494,6 +1494,45 @@
         }
       }
     },
+    "8c4bc0c85397e68bf2bcc72dff27438bb55b8a88219a302bf07c98f0a15bcd31": {
+      "information_root": "bmkg_nowcast:bmkg_nowcast:9c13c5bcec53749590fac3b08979",
+      "members": {
+        "beh:0bc62ffeec23f1b219427deace9a": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "national_hazard_context_not_hostile_attribution",
+          "collection_mode": "bmkg_nowcast",
+          "direct_measurement": false,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:18:00+00:00",
+          "geography_key": null,
+          "geography_label": null,
+          "geography_precision": "no_source_verified_geography",
+          "id": "beh:0bc62ffeec23f1b219427deace9a",
+          "information_root": "bmkg_nowcast:bmkg_nowcast:9c13c5bcec53749590fac3b08979",
+          "origin": "behavioral_registry",
+          "provider": "bmkg_nowcast",
+          "published_at": "2027-01-02T06:18:00Z",
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "national_issued_weather_warning_not_independent_observation",
+          "source_family": "environmental_context",
+          "source_kind": "national_official_weather_notice_context",
+          "source_measurement": {
+            "calibration_status": "not_calibrated",
+            "issuer": "Indonesia BMKG",
+            "name": "issued_warning_document",
+            "unit": "notice",
+            "wmo_relay_not_independent_observer": false
+          },
+          "source_scope": "Indonesia BMKG active provincial nowcast RSS, source-reported only; not global",
+          "source_updated_at": null,
+          "source_url": "https://www.bmkg.go.id/alerts/nowcast/en/CJK20270102002_alert.xml",
+          "title": "Thunderstorm This Afternoon in Jakarta"
+        }
+      }
+    },
     "8c4c56c4109a644b9dd4d36adec80b9a57a408851642143817b886118c849a4a": {
       "information_root": "cbp_wait:cbp_wait:250602:2026-12-27:17:13:47",
       "members": {
@@ -3423,6 +3462,52 @@
           "source_updated_at": null,
           "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?limit=100&updatedFrom=2026-12-05T13%3A48%3A13&updatedTo=2026-12-07T13%3A48%3A13",
           "title": "5175.PS.LWM – Public Affairs and Media Agency services · The University of Sheffield"
+        }
+      }
+    },
+    "8caaf23bbb201299b0f21d07c69d826adacc48879414506bfbf50e81c7051cd8": {
+      "information_root": "ris_bgp:ris_bgp:AS3460:20270102T03",
+      "members": {
+        "beh:6a35098a4e6b814bbe029b59af77": {
+          "calibrated_metric": null,
+          "case_hint": null,
+          "claim_level": "public_routing_updates_not_country_outage",
+          "collection_mode": "ris_bgp",
+          "direct_measurement": true,
+          "event_at": null,
+          "first_observed_at": "2027-01-02T06:48:01+00:00",
+          "geography_key": "asn:3460",
+          "geography_label": "AS3460",
+          "geography_precision": "routing_target_not_country_incident",
+          "id": "beh:6a35098a4e6b814bbe029b59af77",
+          "information_root": "ris_bgp:ris_bgp:AS3460:20270102T03",
+          "origin": "behavioral_registry",
+          "provider": "ris_bgp",
+          "published_at": null,
+          "restriction_status": "",
+          "scheduled_valid_from": null,
+          "scheduled_valid_until": null,
+          "source_dependency_class": "routing_collector_sampled_asn_updates",
+          "source_family": "internet_routing",
+          "source_kind": "sampled_asn_bgp_route_updates_not_network_outage",
+          "source_measurement": {
+            "baseline_status": "not_calibrated",
+            "collector_peers_are_not_geo_deduplicated": true,
+            "country_impact_not_established": true,
+            "name": "sampled_6h_bgp_announcements",
+            "registered_network_country_hint": "CN",
+            "returned_sampling_buckets": 6,
+            "source_window_end": "2027-01-02T03:00:00Z",
+            "target_asn": "AS3460",
+            "unit": "announcements",
+            "value": 0,
+            "window_hours_requested": 6,
+            "withdrawals_unavailable_for_asn": true
+          },
+          "source_scope": "RIPE RIS public route-announcement update samples on six non-Western operated networks; ASNs not country-wide outage detection",
+          "source_updated_at": null,
+          "source_url": "https://stat.ripe.net/data/bgp-update-activity/data.json?resource=AS3460&num_hours=6&max_samples=24&hide_empty_samples=false",
+          "title": "RIPE RIS sampled BGP announcements: AS3460"
         }
       }
     },
