@@ -221,7 +221,8 @@ def resolve_country(text: str | None) -> str | None:
     return COUNTRY_ALIASES_FULL.get(raw)
 
 
-_US_ABBREV_RX = re.compile(r"\bU\.S\.|\bUS\s+(?=[A-Z]|military|navy|shipping|forces|embassy|officials|aid|strikes|troops)")
+_US_ABBREV_RX = re.compile(r"\bU\.S\.|\bFAA\b|\bUS\s+(?=[A-Z]|military|navy|shipping|forces|embassy|officials|aid|strikes|troops)")
+_UAE_ABBREV_RX = re.compile(r"\bU\.A\.E\.|\bUAE\b")
 
 
 def match_countries_in_text(text: str | None) -> list[str]:
@@ -234,4 +235,6 @@ def match_countries_in_text(text: str | None) -> list[str]:
             seen.append(canon)
     if "united states of america" not in seen and _US_ABBREV_RX.search(raw):
         seen.append("united states of america")
+    if "united arab emirates" not in seen and _UAE_ABBREV_RX.search(raw):
+        seen.append("united arab emirates")
     return seen

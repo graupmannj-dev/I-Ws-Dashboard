@@ -80,8 +80,12 @@ def _safe_url(value):
         return None
 
 
+_HTML_TAG_RX = re.compile(r"<[^>]+(?:>|$)")
+
+
 def _clean(value, cap=240):
-    return str(value or "").strip()[:cap]
+    txt = _HTML_TAG_RX.sub(" ", str(value or ""))
+    return re.sub(r"\s+", " ", txt).strip()[:cap]
 
 
 def _extract_countries_from_gdelt_label(label):
@@ -957,7 +961,7 @@ def build(
         is_high_sensor = prov in ("gpsjam", "ooni", "fx_stress") and ev.get("severity") == "high"
         if is_series and "singapore" in title.lower():
             country_norm = "singapore"
-        elif is_series and "br-ons" in ev_id.lower():
+        elif (is_series and "br-ons" in ev_id.lower()) or "brazil ons" in title.lower():
             country_norm = "brazil"
         elif prov == "gpsjam" and ":corridor:" in ev_id:
             zid = ev_id.split(":corridor:", 1)[1].split(":", 1)[0]
