@@ -607,7 +607,8 @@ def generate(site, generated=None, state_dir=None):
             resolved_points.append(("", float(elat), float(elon)))
         if not resolved_points:
             continue
-        base_eid = f"emergent:{eh.get('id')}"
+        raw_eh_id = str(eh.get("id") or "")
+        base_eid = raw_eh_id if raw_eh_id.startswith("emergent:") else f"emergent:{raw_eh_id}"
         if base_eid in seen_ev_ids:
             continue
         p0_lat, p0_lon = resolved_points[0][1], resolved_points[0][2]
