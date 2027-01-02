@@ -1,8 +1,8 @@
 {
   "schema": "cairn.phi-sidecar.v1",
   "model": "gemini-3.5-flash-lite",
-  "generated_at": "2027-01-02T11:31:25.948664Z",
-  "source_build_generated_at": "2027-01-02T11:05:24+00:00",
+  "generated_at": "2027-01-02T11:56:08.762596Z",
+  "source_build_generated_at": "2027-01-02T11:35:28+00:00",
   "provisional_only": true,
   "signed_evidence_modified": false,
   "cases": {
@@ -163,7 +163,7 @@
         }
       ],
       "input_sha256": "6ec3c40c89d03d7c38b13edfc06591533aea9510b777bd2a5e368be0b377fc4a",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "horn_ethiopia_sudan": {
@@ -553,7 +553,7 @@
       ],
       "input_sha256": "12d16ca120a91d9dfc3b6c40b402af460df5d3284d8577b84371751cbce9749a",
       "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "drc_rwanda": {
       "status": "provisional_complete",
@@ -1657,7 +1657,7 @@
         }
       ],
       "input_sha256": "c59f7da0967c96f0f7131bdb8cc1a16d79e0ff31ccc6ca66cecde1ab62cce266",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "taiwan": {
@@ -2287,7 +2287,7 @@
       ],
       "input_sha256": "c13ebfbdbe993c625b7bcbe4dd5851cc596f6c88f916a93142f85f46f1503226",
       "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
     "horn_ethiopia_kenya_moyale": {
       "status": "provisional_complete",
@@ -2423,34 +2423,40 @@
       ],
       "input_sha256": "ebcb4d6bc5a86f9f752e56c940c7c560f18260ca5de528b5b157f9d4429ff113",
       "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "cache_status": "reused_exact_input"
     },
-    "emergent:brazil ons north verified half-hourly system load": {
+    "emergent:brazil": {
       "status": "provisional_complete",
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "The verified half-hourly system load for the northern region of Brazil managed by ONS is exhibiting abnormal fluctuations that depart significantly from expected seasonal patterns.",
-          "discriminator": "Observation of sustained grid load anomalies unaccompanied by known meteorological or seasonal shifts."
+          "meaning": "Brazil is experiencing unusual regional activity that falls well outside expected seasonal norms.",
+          "discriminator": "A documented, statistically significant regional anomaly confirmed across multiple independent telemetry sources during the period in question."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The observed load variations are standard operational fluctuations, minor sensor or reporting glitches, or isolated local events rather than systemic regional anomalies.",
-          "discriminator": "Identification of localized equipment errors, routine demand spikes, or isolated metering corrections explaining the data."
+          "meaning": "The reported patterns are merely routine traffic swings, localized technical glitches, or isolated reporting discrepancies.",
+          "discriminator": "Evidence showing that reported metrics fall within historical operational variances or can be attributed to local sensor calibration issues."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
-          "evidence_key": "emergent:brazil ons north verified half-hourly system load:sup:0",
-          "observation": "Source title indicates a report on Brazil ONS North verified half-hourly system load.",
-          "verification_step": "Review the primary ONS half-hourly load dataset and metadata for the northern subsystem.",
+          "evidence_key": "emergent:brazil:ctr:2",
+          "observation": "Source title references recent solar storm activity.",
+          "verification_step": "Cross-reference space weather indices from official geomagnetic monitoring stations during the relevant timeframe.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "emergent:brazil ons north verified half-hourly system load:ctr:0",
-          "observation": "Source title references recent solar storm activity.",
-          "verification_step": "Check official space weather monitoring logs for geomagnetic indices during the timeframe in question.",
+          "evidence_key": "emergent:brazil:ctr:0",
+          "observation": "Source title mentions a green forest fire notification in Brazil from GDACS.",
+          "verification_step": "Check independent satellite-based thermal anomaly datasets for fire detections in the specified region.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:brazil:sup:0",
+          "observation": "Source title references Brazil ONS North verified half-hourly system load.",
+          "verification_step": "Examine official grid operator half-hourly load reports to verify whether power consumption departed from seasonal baselines.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -2464,7 +2470,7 @@
       "attempts": 1,
       "source_references": [
         {
-          "evidence_key": "emergent:brazil ons north verified half-hourly system load:sup:0",
+          "evidence_key": "emergent:brazil:sup:0",
           "family_title": "Brazil ONS North verified half-hourly system load",
           "family_mechanism": "Power grid usage",
           "source_health": "current",
@@ -2473,13 +2479,43 @@
               "url": "https://dados.ons.org.br/dataset/carga-energia-verificada",
               "title": "Brazil ONS North verified half-hourly system load",
               "provider": "Power grid usage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
-          "evidence_key": "emergent:brazil ons north verified half-hourly system load:ctr:0",
+          "evidence_key": "emergent:brazil:ctr:0",
+          "family_title": "GDACS Green WF: Green forest fire notification in Brazil",
+          "family_mechanism": "Disaster alerts",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gdacs.org/contentdata/resources/WF/1034816/cap_1034816.xml",
+              "title": "GDACS Green WF: Green forest fire notification in Brazil",
+              "provider": "Disaster alerts",
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "emergent:brazil:ctr:1",
+          "family_title": "GDACS Green WF: Green forest fire notification in Brazil",
+          "family_mechanism": "Disaster alerts",
+          "source_health": "current",
+          "sources": [
+            {
+              "url": "https://www.gdacs.org/contentdata/resources/WF/1034783/cap_1034783.xml",
+              "title": "GDACS Green WF: Green forest fire notification in Brazil",
+              "provider": "Disaster alerts",
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
+            }
+          ],
+          "reviewed_direction": "not_assessed"
+        },
+        {
+          "evidence_key": "emergent:brazil:ctr:2",
           "family_title": "Recent solar storm activity",
           "family_mechanism": "Space weather",
           "source_health": "current",
@@ -2488,14 +2524,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "8bdfbc403f6fddfbbb31eaed9abfb163b1e738e00388f8852ea1adb3f83a825b",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "cb660bacc1ce388532e90af220ad811bbb0ff615b7a4cacca9f9e771d91a41c2",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:singapore": {
@@ -2503,39 +2539,39 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Singapore is experiencing port vessel arrival numbers that significantly depart from expected historical seasonal patterns.",
-          "discriminator": "Observation of sustained, statistically anomalous multi-vessel throughput verified across independent port authorities over multiple quarters."
+          "meaning": "Vessel arrivals in Singapore ports diverge significantly from historical seasonal patterns.",
+          "discriminator": "Observation of multi-year baseline comparisons showing arrival numbers exceeding two standard deviations above seasonal norms."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The observed port data variations are normal fluctuations, minor system glitches, or single-point reporting anomalies.",
-          "discriminator": "Detection of localized sensor calibration errors or documentation showing standard cyclical variance matching prior years."
+          "meaning": "Fluctuations in port traffic are standard operational variance, reporting anomalies, or software errors.",
+          "discriminator": "Identification of administrative resubmissions or software logging updates coinciding with the traffic spike."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:singapore:sup:2",
-          "observation": "Source title indicates reporting on freighter vessel arrivals greater than 75 gross tonnage by the Singapore Maritime and Port Authority.",
-          "verification_step": "Obtain official port authority cargo manifests and cross-reference daily vessel berth logs for large freighters.",
+          "observation": "Source title references Singapore freighter vessel arrivals for November 2026.",
+          "verification_step": "Cross-reference monthly port authority data with historical volume baselines.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:singapore:sup:0",
-          "observation": "Source title indicates reporting regarding tug vessel arrivals greater than 75 gross tonnage in Singapore.",
-          "verification_step": "Audit port harbor master operational logs for tug deployment frequencies and movement records.",
+          "observation": "Source title references Singapore tug vessel arrivals for November 2026.",
+          "verification_step": "Review consecutive monthly reporting logs from the port authority.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:singapore:sup:1",
-          "observation": "Source title references reporting on barge vessel arrivals greater than 75 gross tonnage.",
-          "verification_step": "Review regional towage and lighterage tracking databases for consistency in barge transit counts.",
+          "observation": "Source title references Singapore barge vessel arrivals for November 2026.",
+          "verification_step": "Examine breakdown of barge activity by specific terminal operators.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:singapore:ctr:0",
-          "observation": "Source title mentions recent solar storm activity which could theoretically impact electronics or communications.",
-          "verification_step": "Check official space weather prediction center logs for geomagnetic indices corresponding to the reporting period.",
+          "observation": "Source title references recent solar storm activity.",
+          "verification_step": "Check space weather indices for potential impacts on electronic reporting systems.",
           "status": "unverified_source_title_lead"
         }
       ],
@@ -2558,7 +2594,7 @@
               "url": "https://data.gov.sg/datasets/d_8f264219109e61fffa87ac64dd5a9a65/view",
               "title": "Singapore MPA 2026-11 Tug vessel arrivals (>75 GT)",
               "provider": "Port shipping arrivals",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2573,7 +2609,7 @@
               "url": "https://data.gov.sg/datasets/d_8f264219109e61fffa87ac64dd5a9a65/view",
               "title": "Singapore MPA 2026-11 Barges vessel arrivals (>75 GT)",
               "provider": "Port shipping arrivals",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2588,7 +2624,7 @@
               "url": "https://data.gov.sg/datasets/d_8f264219109e61fffa87ac64dd5a9a65/view",
               "title": "Singapore MPA 2026-11 Freighter vessel arrivals (>75 GT)",
               "provider": "Port shipping arrivals",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2603,14 +2639,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "f99300bfc33454bca2337ef9acef57f4a9b89c723a18d762c03e7e121374a5b3",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "eff6b4e7db115cdd6e68234449306cb7322d121f6c7e3148657f0c084806a173",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:turkey": {
@@ -2618,56 +2654,50 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Systematic or widespread interference is affecting flight navigation systems alongside concurrent social media reporting.",
-          "discriminator": "Simultaneous confirmation of signal degradation across multiple independent aviation monitoring networks and official telecommunications logs."
+          "meaning": "Turkey is experiencing significant GPS interference affecting a notable percentage of flights across multiple areas.",
+          "discriminator": "A sudden increase in GPS interference affecting flights in Turkey, as reported by multiple sources, could indicate a coordinated effort to disrupt GPS signals."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Observed anomalies are ordinary statistical fluctuations, localized equipment errors, or uncoordinated reports.",
-          "discriminator": "Demonstration that reported flight metrics fall within normal baseline error margins and routine maintenance variations."
+          "meaning": "The observed GPS interference in Turkey could be attributed to routine traffic fluctuations, localized technical issues, or isolated incidents rather than a coordinated attack.",
+          "discriminator": "If GPS interference incidents in Turkey are sporadic and not concentrated in specific areas, it may suggest routine technical glitches or isolated events."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:turkey:sup:0",
-          "observation": "Source title references GPS interference affecting a percentage of flights across specified areas.",
-          "verification_step": "Review raw flight telemetry logs from regional aviation authorities for the corresponding timestamps.",
+          "observation": "A significant percentage of flights in Turkey are affected by GPS interference in multiple areas, suggesting a widespread issue rather than isolated incidents.",
+          "verification_step": "Monitor GPS interference patterns over time to determine if the interference is consistent and widespread or sporadic and localized.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:turkey:sup:1",
-          "observation": "Source title mentions GPS interference affecting flights in a different set of coordinates.",
-          "verification_step": "Cross-reference receiver logs from ground stations near the stated coordinates.",
+          "observation": "A smaller percentage of flights in Turkey are affected by GPS interference in fewer areas, which could indicate less severe or isolated incidents.",
+          "verification_step": "Compare the GPS interference data with other regions to see if the interference is unique to Turkey or part of a larger pattern.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:turkey:sup:2",
-          "observation": "Source title reports an updated percentage of flights affected by GPS interference.",
-          "verification_step": "Examine historical tracking data to establish whether the reported percentage deviates from standard operational baselines.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:turkey:sup:3",
-          "observation": "Source title refers to a political figure cutting short a stay in Istanbul due to an escalating crisis.",
-          "verification_step": "Check official government travel statements and public itinerary records for confirmation.",
+          "observation": "An increase in the percentage of flights affected by GPS interference in Turkey suggests a growing issue that could be indicative of a coordinated effort.",
+          "verification_step": "Investigate the correlation between solar storm activity and GPS interference incidents to determine if there is a causal relationship.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:turkey:ctr:0",
-          "observation": "Source title notes recent solar storm activity.",
-          "verification_step": "Consult space weather indices such as NOAA solar flare and geomagnetic storm reports for the relevant dates.",
+          "observation": "Recent solar storm activity could be a contributing factor to the GPS interference observed in Turkey.",
+          "verification_step": "Analyze space weather data to confirm if there is a correlation between solar storm activity and the timing of GPS interference incidents.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:turkey:sup:0",
@@ -2679,7 +2709,7 @@
               "url": "https://gpsjam.org/?lat=41.35&lon=34.37&z=5&date=2027-01-01",
               "title": "Turkey (41.4, 34.4): GPS interference — 19.5% of flights affected (24 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2694,7 +2724,7 @@
               "url": "https://gpsjam.org/?lat=39.64&lon=44.21&z=5&date=2027-01-01",
               "title": "Turkey (39.6, 44.2): GPS interference — 12.1% of flights affected (3 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2709,22 +2739,7 @@
               "url": "https://gpsjam.org/?lat=41.35&lon=34.37&z=5&date=2026-12-31",
               "title": "Turkey (41.4, 34.4): GPS interference — 19.7% of flights affected (29 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:turkey:sup:3",
-          "family_title": "Turkey (general geopolitical): Italian Prime Minister Giorgia Meloni is cutting short her New Year’s stay in Istanbul and returning to Italy due to the escalating crisis",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://t.me/clashreport/112710",
-              "title": "Turkey (general geopolitical): Italian Prime Minister Giorgia Meloni is cutting short her New Year’s stay in Istanbul and returning to Italy due to the escalating crisis",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2739,14 +2754,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "0a365bba6ec2fd44da8d669976853755d9a3dcfc42c7628a65c6f8ecfc531692",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "85f400d485cc2994d0d1ac5f64bdb2241e89ab0ab177a61678644cb10153d6c0",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:russia": {
@@ -2754,62 +2769,62 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Systematic jamming or spoofing of navigation signals and digital communication controls are actively deployed across multiple geographic zones.",
-          "discriminator": "Observation of synchronized multi-region timing patterns across independent aviation monitoring sensors."
+          "meaning": "Russia is showing flight GPS interference, alongside internet blocking, social media.",
+          "discriminator": "Independent verification step: Cross-reference the reported GPS interference percentages with flight tracking data from multiple independent aviation authorities or GPS service providers to confirm the reported interference rates."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The reported metrics reflect normal background noise, hardware wear, localized equipment faults, or statistical variance in data collection.",
-          "discriminator": "Identification of matching anomalies in non-operational testing equipment or calibration logs showing localized hardware faults."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Independent verification step: Analyze flight GPS data over a longer period to determine if the interference rates are consistent with normal traffic patterns or if they exhibit unusual spikes that could indicate intentional interference."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:russia:sup:1",
-          "observation": "Source title indicates GPS interference affecting a reported 29.1 percent of flights across 41 areas.",
-          "verification_step": "Cross-reference raw receiver logs from commercial airlines operating in the specified coordinate box.",
+          "observation": "Russia (60.7, 31.3): GPS interference — 29.1% of flights affected (41 areas)",
+          "verification_step": "Compare with flight tracking data from independent aviation authorities or GPS service providers.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:russia:sup:2",
-          "observation": "Source title reports GPS interference affecting 20.7 percent of flights across 25 areas.",
-          "verification_step": "Review independent aviation telemetry archives for signal-to-noise ratio drops in the region.",
+          "observation": "Russia (58.0, 59.5): GPS interference — 20.7% of flights affected (25 areas)",
+          "verification_step": "Compare with flight tracking data from independent aviation authorities or GPS service providers.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:russia:sup:3",
+          "observation": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
+          "verification_step": "Compare with flight tracking data from independent aviation authorities or GPS service providers.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:russia:sup:4",
-          "observation": "Source title states GPS interference affecting 22.4 percent of flights across 25 areas.",
-          "verification_step": "Compare consecutive reporting intervals to determine if metrics reflect persistent degradation or transient spikes.",
+          "observation": "Russia (58.0, 59.5): GPS interference — 22.4% of flights affected (25 areas)",
+          "verification_step": "Compare with flight tracking data from independent aviation authorities or GPS service providers.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:russia:sup:5",
-          "observation": "Source title notes GPS interference affecting 29.7 percent of flights across 38 areas.",
-          "verification_step": "Check ground-station monitoring reports for concurrent timing discrepancies.",
+          "observation": "Russia (60.7, 31.3): GPS interference — 29.7% of flights affected (38 areas)",
+          "verification_step": "Compare with flight tracking data from independent aviation authorities or GPS service providers.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:russia:sup:7",
-          "observation": "Source title mentions geopolitical context involving Russian tourists in the UAE amid external strikes.",
-          "verification_step": "Verify consular registration records and commercial flight manifest data for the stated period.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:russia:sup:0",
-          "observation": "Source title reports GPS interference affecting 9.4 percent of flights across 129 areas in the Baltic or Kaliningrad corridor.",
-          "verification_step": "Audit regional air navigation service provider incident logs for interference reports.",
+          "observation": "Russia (general geopolitical): В результате российских ударов без света остался Кривой Рог Кривой Рог полностью остался без света, сообщил глава Совета обороны города Але",
+          "verification_step": "Cross-reference with social media platforms to verify the claim of internet blocking and social media interference.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:russia:sup:0",
@@ -2821,7 +2836,7 @@
               "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2027-01-01",
               "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.4% of flights affected (129 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2836,7 +2851,7 @@
               "url": "https://gpsjam.org/?lat=60.71&lon=31.28&z=5&date=2026-12-31",
               "title": "Russia (60.7, 31.3): GPS interference — 29.1% of flights affected (41 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2851,7 +2866,7 @@
               "url": "https://gpsjam.org/?lat=58.02&lon=59.48&z=5&date=2026-12-31",
               "title": "Russia (58.0, 59.5): GPS interference — 20.7% of flights affected (25 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2866,7 +2881,7 @@
               "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-31",
               "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2881,7 +2896,7 @@
               "url": "https://gpsjam.org/?lat=58.02&lon=59.48&z=5&date=2027-01-01",
               "title": "Russia (58.0, 59.5): GPS interference — 22.4% of flights affected (25 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2896,7 +2911,7 @@
               "url": "https://gpsjam.org/?lat=60.71&lon=31.28&z=5&date=2027-01-01",
               "title": "Russia (60.7, 31.3): GPS interference — 29.7% of flights affected (38 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2911,22 +2926,22 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=RU&test_name=whatsapp",
               "title": "OONI RU whatsapp probe anomaly 83.8% (9021/10767)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
           "evidence_key": "emergent:russia:sup:7",
-          "family_title": "Russia (general geopolitical): Несколько тысяч российских туристов находятся в ОАЭ — страна подвергается ударам Ирана Около 23 000 россиян, которые купили туры через туро",
+          "family_title": "Russia (general geopolitical): В результате российских ударов без света остался Кривой Рог Кривой Рог полностью остался без света, сообщил глава Совета обороны города Але",
           "family_mechanism": "Social media",
           "source_health": "current",
           "sources": [
             {
-              "url": "https://t.me/astrapress/135559",
-              "title": "Russia (general geopolitical): Несколько тысяч российских туристов находятся в ОАЭ — страна подвергается ударам Ирана Около 23 000 россиян, которые купили туры через туро",
+              "url": "https://t.me/astrapress/135560",
+              "title": "Russia (general geopolitical): В результате российских ударов без света остался Кривой Рог Кривой Рог полностью остался без света, сообщил глава Совета обороны города Але",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2941,7 +2956,7 @@
               "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9sx",
               "title": "M 4.5 - 92 km SE of Vilyuchinsk, Russia",
               "provider": "Earthquake monitors",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -2956,14 +2971,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "8ceb36e6b107269137792074c30a16b8c9180464a0e9fe404cdc89f536f8b67c",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "0890f9651577ec65f71e32035b5e5be936e4bcab9d943144a13cf84867cc44cb",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:iran": {
@@ -2971,44 +2986,56 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Iran is experiencing systematic flight GPS interference combined with widespread internet blocking, outages, and social media anomalies.",
-          "discriminator": "Observation of coordinated government-level electronic countermeasures across multiple independent infrastructure sectors simultaneously."
+          "meaning": "Iran is showing flight GPS interference, alongside internet blocking, internet outages, social media.",
+          "discriminator": "Independent verification of GPS interference in flights over the Strait of Hormuz or Persian Gulf corridor."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The observed anomalies are merely routine traffic swings, localized technical glitches, or isolated reporting discrepancies without systemic coordination.",
-          "discriminator": "Confirmation that anomalies remain confined to specific isolated nodes or routine maintenance periods without broader infrastructural correlation."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Analysis of OONI signal probe anomalies for internet blocking across different platforms (WhatsApp, Telegram, etc.) to determine if the issue is widespread or localized."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:iran:sup:0",
-          "observation": "A title indicates GPS interference affecting a specific percentage of flights in the Strait of Hormuz and Persian Gulf corridor.",
-          "verification_step": "Cross-reference aviation navigation logs and independent flight tracking aggregators for reported GPS spoofing or jamming incidents in the region.",
+          "observation": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 8.7% of flights affected (63 areas)",
+          "verification_step": "Monitor flight GPS signals over the Strait of Hormuz or Persian Gulf corridor to confirm the percentage of flights affected by GPS interference.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:iran:sup:1",
+          "observation": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.6% of flights affected (27 areas)",
+          "verification_step": "Monitor flight GPS signals over the Strait of Hormuz or Persian Gulf corridor to confirm the percentage of flights affected by GPS interference.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:iran:sup:3",
-          "observation": "A title reports signal probe anomalies detected via OONI probes in Iran.",
-          "verification_step": "Review raw OONI network measurement datasets and methodology logs for the specified time window.",
+          "observation": "OONI IR signal probe anomaly 85.0% (1007/1185)",
+          "verification_step": "Conduct an OONI signal probe to measure the percentage of internet signal anomalies in Iran.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "emergent:iran:sup:5",
-          "observation": "A title mentions an internet connectivity anomaly detected by IODA for country code IR.",
-          "verification_step": "Examine IODA BGP routing tables and active probe metrics for Iran to verify traffic drop patterns.",
+          "evidence_key": "emergent:iran:sup:2",
+          "observation": "OONI IR whatsapp probe anomaly 79.8% (947/1186)",
+          "verification_step": "Conduct an OONI signal probe to measure the percentage of internet signal anomalies in Iran.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:iran:sup:4",
+          "observation": "OONI IR telegram probe anomaly 88.1% (1048/1189)",
+          "verification_step": "Conduct an OONI signal probe to measure the percentage of internet signal anomalies in Iran.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:iran:sup:0",
@@ -3020,7 +3047,7 @@
               "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2027-01-01",
               "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 8.7% of flights affected (63 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3035,7 +3062,7 @@
               "url": "https://gpsjam.org/?lat=26.6&lon=56.3&z=4&date=2026-12-31",
               "title": "Strait of Hormuz / Persian Gulf corridor: GPS interference — 5.6% of flights affected (27 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3050,7 +3077,7 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=IR&test_name=whatsapp",
               "title": "OONI IR whatsapp probe anomaly 79.8% (947/1186)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3065,7 +3092,7 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=IR&test_name=signal",
               "title": "OONI IR signal probe anomaly 85.0% (1007/1185)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3080,7 +3107,7 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=IR&test_name=telegram",
               "title": "OONI IR telegram probe anomaly 88.1% (1048/1189)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3095,37 +3122,37 @@
               "url": "https://ioda.inetintel.cc.gatech.edu/",
               "title": "IODA detected connectivity anomaly: country IR",
               "provider": "Internet outages",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
           "evidence_key": "emergent:iran:sup:6",
-          "family_title": "Iran (general geopolitical): BREAKING: Israel’s N12 reports, citing Israeli sources, that IRGC Commander-in-Chief Ahmad Vahidi was also likely killed.",
+          "family_title": "Iran (general geopolitical): The IDF said at 1:28 p.m. Israel time that it had identified missiles launched from Iran toward Israel. The public is urged to follow the Hom",
           "family_mechanism": "Social media",
           "source_health": "current",
           "sources": [
             {
-              "url": "https://t.me/clashreport/112713",
-              "title": "Iran (general geopolitical): BREAKING: Israel’s N12 reports, citing Israeli sources, that IRGC Commander-in-Chief Ahmad Vahidi was also likely killed.",
+              "url": "https://t.me/liveuamap/13017",
+              "title": "Iran (general geopolitical): The IDF said at 1:28 p.m. Israel time that it had identified missiles launched from Iran toward Israel. The public is urged to follow the Hom",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
           "evidence_key": "emergent:iran:sup:7",
-          "family_title": "Iran (kinetic escalation): BREAKING: Israeli sources claim Iran's Supreme Leader Mojtaba Khamenei was killed in a strike. Source: N12 READ MORE",
+          "family_title": "Iran (kinetic escalation): WATCH: Nighttime Iranian attack on Dubai and air defenses in action, filmed from a departing passenger plane.",
           "family_mechanism": "Social media",
           "source_health": "current",
           "sources": [
             {
-              "url": "https://t.me/clashreport/112708",
-              "title": "Iran (kinetic escalation): BREAKING: Israeli sources claim Iran's Supreme Leader Mojtaba Khamenei was killed in a strike. Source: N12 READ MORE",
+              "url": "https://t.me/clashreport/112718",
+              "title": "Iran (kinetic escalation): WATCH: Nighttime Iranian attack on Dubai and air defenses in action, filmed from a departing passenger plane.",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3140,14 +3167,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "9bf3471fa0e9baf8873306fc15e7156b26df9c17eaaf2c3d5bb2e258f1a270f2",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "3f9962bb91aa0dfc3ed7755e9d2b227599129d74114ea0c355db82e9365cdf9c",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:ukraine": {
@@ -3155,62 +3182,62 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Systemic disruptions such as widespread GPS interference, elevated travel warnings, and public reporting reflect broad geopolitical or electronic warfare phenomena.",
-          "discriminator": "Observation of concurrent, multi-region electronic jamming logs matching known military emitter footprints."
+          "meaning": "Ukraine is showing flight GPS interference, alongside travel advisories, social media.",
+          "discriminator": "Observe the percentage of flights affected by GPS interference in the Black Sea / Crimea maritime corridor. Compare this with the general travel advisories issued for Ukraine."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "Reported fluctuations are ordinary variations, standard equipment glitches, or uncoordinated local incidents rather than coordinated systemic events.",
-          "discriminator": "Identification of localized hardware maintenance logs or standard civilian equipment calibration errors explaining the signal drops."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Monitor the frequency and distribution of GPS interference reports over time. If the interference is widespread and consistent, it may indicate a coordinated effort rather than isolated incidents."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:ukraine:sup:2",
-          "observation": "Source title references a Level 4 travel advisory for Ukraine.",
-          "verification_step": "Review official diplomatic travel advisory publication records for issuance date and criteria.",
+          "observation": "Travel advisories issued for Ukraine may correlate with the reported GPS interference in the Black Sea / Crimea maritime corridor, suggesting a potential link between the two phenomena.",
+          "verification_step": "Compare the timing and content of travel advisories with the GPS interference reports to see if there is a correlation.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:ukraine:sup:0",
-          "observation": "Source title notes percentage and area metrics for flight GPS interference around the Black Sea and Crimea corridor.",
-          "verification_step": "Cross-reference aviation navigation logs and NOTAM databases for reported GPS anomalies.",
+          "observation": "A significant percentage of flights (10.6%) are affected by GPS interference in the Black Sea / Crimea maritime corridor, which may indicate a systematic issue rather than isolated incidents.",
+          "verification_step": "Collect data on GPS interference incidents over a period of time to determine if there is a pattern or trend that suggests a coordinated effort.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:ukraine:sup:1",
-          "observation": "Source title indicates a separate metric of flight GPS interference affecting a specific percentage of flights in the region.",
-          "verification_step": "Compare historical flight telemetry datasets to verify reported interference percentages.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:ukraine:sup:4",
-          "observation": "Source title references asset recovery management actions concerning seized ships in Ukraine.",
-          "verification_step": "Check official agency asset disposal notices and public auction registries.",
+          "observation": "A lower percentage of flights (9.0%) are affected by GPS interference in the Black Sea / Crimea maritime corridor compared to the previous report. This could suggest a fluctuating pattern of interference.",
+          "verification_step": "Analyze the GPS interference data over time to identify any fluctuations or patterns that could indicate routine technical issues or isolated incidents.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:ukraine:sup:3",
-          "observation": "Source title reports power outages across multiple regions in Ukraine attributed to infrastructure impacts.",
-          "verification_step": "Inspect regional grid operator outage reports and independent energy monitoring feeds.",
+          "observation": "Social media reports of power outages in Kyiv may not be directly related to GPS interference but could indicate broader geopolitical tensions affecting Ukraine.",
+          "verification_step": "Investigate the correlation between social media reports of power outages and GPS interference incidents to determine if there is a connection.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:ukraine:sup:4",
+          "observation": "Social media reports of Ukraine's efforts to sell seized ships may not be directly related to GPS interference but could indicate broader geopolitical tensions affecting Ukraine.",
+          "verification_step": "Investigate the correlation between social media reports of Ukraine's maritime activities and GPS interference incidents to determine if there is a connection.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:ukraine:ctr:0",
-          "observation": "Source title mentions recent solar storm activity.",
-          "verification_step": "Examine space weather observatory geomagnetic indices and solar flare telemetry for the relevant timeframe.",
+          "observation": "Recent solar storm activity could potentially affect GPS systems. Monitoring this activity could help determine if there is a correlation with the reported GPS interference in Ukraine.",
+          "verification_step": "Compare the timing of reported GPS interference incidents with solar storm activity data to see if there is a correlation.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:ukraine:sup:0",
@@ -3222,7 +3249,7 @@
               "url": "https://gpsjam.org/?lat=44.5&lon=34.0&z=4&date=2027-01-01",
               "title": "Black Sea / Crimea maritime corridor: GPS interference — 10.6% of flights affected (68 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3237,7 +3264,7 @@
               "url": "https://gpsjam.org/?lat=44.5&lon=34.0&z=4&date=2026-12-31",
               "title": "Black Sea / Crimea maritime corridor: GPS interference — 9.0% of flights affected (58 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3252,22 +3279,22 @@
               "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ukr.html",
               "title": "Ukraine - Level 4: Do Not Travel",
               "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
           "evidence_key": "emergent:ukraine:sup:3",
-          "family_title": "Ukraine (general geopolitical): Ukrenergo reported power outages in the Sumy, Poltava, Kharkiv, Kirovohrad, Dnipropetrovsk, Donetsk, and Zaporizhzhia regions following Ru",
+          "family_title": "Ukraine (general geopolitical): В результате российских ударов без света остался Кривой Рог Кривой Рог полностью остался без света, сообщил глава Совета обороны города Ал",
           "family_mechanism": "Social media",
           "source_health": "current",
           "sources": [
             {
-              "url": "https://bsky.app/profile/noelreports.com/post/3n64kknomw22d",
-              "title": "Ukraine (general geopolitical): Ukrenergo reported power outages in the Sumy, Poltava, Kharkiv, Kirovohrad, Dnipropetrovsk, Donetsk, and Zaporizhzhia regions following Ru",
+              "url": "https://t.me/astrapress/135560",
+              "title": "Ukraine (general geopolitical): В результате российских ударов без света остался Кривой Рог Кривой Рог полностью остался без света, сообщил глава Совета обороны города Ал",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3282,7 +3309,7 @@
               "url": "https://maritime-executive.com/article/ukraine-continues-efforts-to-sell-ragtag-fleet-of-seized-ships",
               "title": "Ukraine (maritime naval): Ukraine Continues Efforts to Sell Ragtag Fleet of Seized Ships. Ukraine’s National Agency for Asset Recovery and Management (ARMA) has released",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3297,14 +3324,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "7b8b460a25b888dda2ff42822666842c0e73fa0907be720a61fc871d8ea618fa",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "5ef2041852824f3b20adf61b055f0ca8fec9ddec88e5855c83cff20db053a15d",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:pakistan": {
@@ -3312,62 +3339,62 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Pakistan is experiencing deliberate or widespread electronic interference affecting flight GPS systems, concurrent with internet blocking and social media restrictions.",
-          "discriminator": "Observation of synchronized multi-region signal degradation patterns across distinct aviation corridors and telecommunications networks."
+          "meaning": "Pakistan is showing flight GPS interference, alongside internet blocking, social media.",
+          "discriminator": "Independent verification step: Cross-reference the reported GPS interference percentages with flight tracking data from multiple independent aviation authorities or GPS service providers to confirm the reported interference levels."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The observed fluctuations represent standard traffic variations, localized hardware glitches, or scattered reporting artifacts rather than coordinated interference.",
-          "discriminator": "Identification of localized hardware failure logs or intermittent, non-systemic anomalies restricted to specific routine technical maintenance periods."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Independent verification step: Analyze flight GPS data over a longer period to determine if the reported GPS interference is consistent and widespread or if it fluctuates, indicating potential localized technical issues or isolated incidents."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:pakistan:sup:0",
-          "observation": "Source title reports GPS interference affecting 18.1% of flights across 13 areas at coordinates (29.9, 70.6) in Pakistan.",
-          "verification_step": "Cross-reference aviation logs and independent flight tracking datasets for the specified coordinates.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:pakistan:sup:2",
-          "observation": "Source title reports GPS interference affecting 10.7% of flights across 2 areas at coordinates (26.3, 63.0) in Pakistan.",
-          "verification_step": "Verify raw navigation sensor telemetry from commercial aircraft operating in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:pakistan:sup:4",
-          "observation": "Source title reports GPS interference affecting 13.2% of flights across 11 areas at coordinates (26.3, 63.0) in Pakistan.",
-          "verification_step": "Examine historical frequency interference logs for the same geographic coordinates.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:pakistan:sup:5",
-          "observation": "Source title reports GPS interference affecting 17.4% of flights across 8 areas at coordinates (29.9, 70.6) in Pakistan.",
-          "verification_step": "Compare multi-date sensor reports from the same location to check for persistence.",
+          "observation": "Pakistan (29.9, 70.6): GPS interference — 18.1% of flights affected (13 areas)",
+          "verification_step": "Compare with independent flight tracking data to confirm GPS interference levels.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:pakistan:sup:1",
-          "observation": "Source title reports GPS interference affecting 7.8% of flights across 57 areas along the Afghanistan-Pakistan border corridor.",
-          "verification_step": "Analyze cross-border signal propagation data and ground-station reports.",
+          "observation": "Afghanistan-Pakistan border corridor: GPS interference — 7.8% of flights affected (57 areas)",
+          "verification_step": "Compare with independent flight tracking data to confirm GPS interference levels.",
           "status": "unverified_source_title_lead"
         },
         {
-          "evidence_key": "emergent:pakistan:sup:6",
-          "observation": "Source title reports an OONI PK signal probe anomaly rate of 98.4% across 437 of 444 probes.",
-          "verification_step": "Inspect open network measurement telemetry and independent internet outage databases for Pakistan.",
+          "evidence_key": "emergent:pakistan:sup:2",
+          "observation": "Pakistan (26.3, 63.0): GPS interference — 10.7% of flights affected (2 areas)",
+          "verification_step": "Compare with independent flight tracking data to confirm GPS interference levels.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:pakistan:sup:3",
+          "observation": "Afghanistan-Pakistan border corridor: GPS interference — 7.2% of flights affected (54 areas)",
+          "verification_step": "Compare with independent flight tracking data to confirm GPS interference levels.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:pakistan:sup:4",
+          "observation": "Pakistan (26.3, 63.0): GPS interference — 13.2% of flights affected (11 areas)",
+          "verification_step": "Compare with independent flight tracking data to confirm GPS interference levels.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:pakistan:sup:5",
+          "observation": "Pakistan (29.9, 70.6): GPS interference — 17.4% of flights affected (8 areas)",
+          "verification_step": "Compare with independent flight tracking data to confirm GPS interference levels.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:pakistan:sup:0",
@@ -3379,7 +3406,7 @@
               "url": "https://gpsjam.org/?lat=29.95&lon=70.6&z=5&date=2026-12-31",
               "title": "Pakistan (29.9, 70.6): GPS interference — 18.1% of flights affected (13 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3394,7 +3421,7 @@
               "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2027-01-01",
               "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.8% of flights affected (57 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3409,7 +3436,7 @@
               "url": "https://gpsjam.org/?lat=26.28&lon=62.95&z=5&date=2026-12-31",
               "title": "Pakistan (26.3, 63.0): GPS interference — 10.7% of flights affected (2 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3424,7 +3451,7 @@
               "url": "https://gpsjam.org/?lat=33.5&lon=70.5&z=4&date=2026-12-31",
               "title": "Afghanistan-Pakistan border corridor: GPS interference — 7.2% of flights affected (54 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3439,7 +3466,7 @@
               "url": "https://gpsjam.org/?lat=26.28&lon=62.95&z=5&date=2027-01-01",
               "title": "Pakistan (26.3, 63.0): GPS interference — 13.2% of flights affected (11 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3454,7 +3481,7 @@
               "url": "https://gpsjam.org/?lat=29.95&lon=70.6&z=5&date=2027-01-01",
               "title": "Pakistan (29.9, 70.6): GPS interference — 17.4% of flights affected (8 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3469,7 +3496,7 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=PK&test_name=signal",
               "title": "OONI PK signal probe anomaly 98.4% (437/444)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3484,7 +3511,7 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=PK&test_name=telegram",
               "title": "OONI PK telegram probe anomaly 100.0% (443/443)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3499,14 +3526,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "e595697e07a7d60c3482c132ce36ed89e382a8aeab0f01697b411e09de847393",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "cffa6b0ab21356ed0d5ba18acbda6a2ef3c0c28f2faad925b833d5f3432193d4",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:bulgaria": {
@@ -3514,44 +3541,44 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Bulgaria is experiencing heightened interference affecting flight global positioning systems across multiple designated areas.",
-          "discriminator": "Detailed logs of aviation navigation systems showing widespread, synchronized jamming signatures distinct from localized equipment failures."
+          "meaning": "Bulgaria is showing elevated flight GPS interference.",
+          "discriminator": "A significant percentage of flights are affected by GPS interference in Bulgaria, indicating a potential systematic issue rather than isolated incidents."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The reported metrics are simply the result of standard air traffic fluctuations, minor technical malfunctions, or separate localized reporting anomalies.",
-          "discriminator": "Maintenance records and air traffic controllers confirming that navigation anomalies remain isolated, sporadic, and within normal operational error margins."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Travel advisories suggest normal precautions, implying that any GPS interference is not widespread or severe enough to warrant extraordinary measures."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:bulgaria:sup:0",
-          "observation": "Source title references Bulgaria GPS interference affecting a specific percentage of flights across multiple areas.",
-          "verification_step": "Cross-reference aviation reporting data with independent flight tracking logs for the cited geographic coordinates.",
+          "observation": "11.5% of flights affected in Bulgaria, suggesting a widespread issue rather than isolated incidents.",
+          "verification_step": "Monitor flight GPS systems in Bulgaria for a statistically significant increase in interference over a defined period.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:bulgaria:ctr:1",
-          "observation": "Source title indicates a standard Level 1 travel advisory status for Bulgaria.",
-          "verification_step": "Check official consular update histories to determine whether the advisory level reflects recent changes in safety conditions.",
+          "observation": "Travel advisories recommend normal precautions, indicating that any GPS interference is not severe.",
+          "verification_step": "Assess the frequency and severity of reported GPS interference incidents in Bulgaria over time.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:bulgaria:ctr:0",
-          "observation": "Source title mentions recent solar storm activity.",
-          "verification_step": "Review space weather monitoring logs from international solar observatories to confirm ionospheric disturbance timings.",
+          "observation": "Recent solar storm activity could be a contributing factor to GPS interference.",
+          "verification_step": "Correlate the timing of reported GPS interference incidents with solar storm activity data.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:bulgaria:sup:0",
@@ -3563,7 +3590,7 @@
               "url": "https://gpsjam.org/?lat=42.2&lon=23.73&z=5&date=2026-12-30",
               "title": "Bulgaria (42.2, 23.7): GPS interference — 11.5% of flights affected (19 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3578,7 +3605,7 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3593,14 +3620,14 @@
               "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bgr.html",
               "title": "Bulgaria - Level 1: Exercise Normal Precautions",
               "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "9429423e08ac84fa63e6abb0e42cb0e486d01ab7089a848cd199f05df2b255ba",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "e4fe5123fed0ed0c166524cf8fc0ac23e025a49f4a6bff22b65691c829becf80",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:oman": {
@@ -3608,62 +3635,62 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Oman is experiencing coordinated systemic disruptions including flight GPS interference, internet signal anomalies, travel advisories, and social media reports of operational suspensions.",
-          "discriminator": "Observation of concurrent nationwide anomalies across multiple unrelated technical and official reporting channels."
+          "meaning": "Oman is showing flight GPS interference, alongside internet blocking, travel advisories, social media.",
+          "discriminator": "Monitor the percentage of flights affected by GPS interference in Oman over time. A consistent increase would support this hypothesis."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The observed metrics reflect routine traffic fluctuations, localized technical glitches, or independent reporting variations rather than a systemic event.",
-          "discriminator": "Identification of localized equipment failures or standard maintenance cycles explaining individual data points without broader coordination."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Investigate the consistency and geographic spread of reported GPS interference incidents. A scattered pattern with no clear trend would support this hypothesis."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:oman:sup:0",
-          "observation": "Title references Oman GPS interference affecting 10.5% of flights.",
-          "verification_step": "Cross-reference aviation telemetry data for flights operating within Omani airspace.",
+          "observation": "Oman (22.5, 56.3): GPS interference — 10.5% of flights affected (13 areas)",
+          "verification_step": "Compare the reported GPS interference percentage with other regions to see if the pattern is localized or widespread.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:oman:sup:1",
-          "observation": "Title references Oman GPS interference affecting 12.7% of flights.",
-          "verification_step": "Review independent longitudinal tracking of flight navigation error rates in the region.",
+          "observation": "Oman (22.5, 56.3): GPS interference — 12.7% of flights affected (11 areas)",
+          "verification_step": "Assess the change in GPS interference percentage over time to determine if there is a trend or increase.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:oman:sup:2",
-          "observation": "Title references Oman GPS interference affecting 13.5% of flights.",
-          "verification_step": "Analyze raw receiver logs from commercial airliners transiting through the designated coordinates.",
+          "observation": "Oman (22.5, 56.3): GPS interference — 13.5% of flights affected (12 areas)",
+          "verification_step": "Examine the correlation between reported GPS interference and other factors such as travel advisories or social media activity.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:oman:sup:4",
-          "observation": "Title references a Level 4 Do Not Travel advisory for Oman.",
-          "verification_step": "Check official diplomatic or consular publishing histories for the timing of advisory updates.",
+          "observation": "Oman - Level 4: Do Not Travel",
+          "verification_step": "Investigate the timing and reasons behind the issuance of travel advisories to see if they correlate with reported GPS interference.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:oman:sup:3",
-          "observation": "Title references an OONI signal probe anomaly in Oman at 100.0%.",
-          "verification_step": "Examine raw OONI measurement datasets and probe health metadata for the relevant ASN networks.",
+          "observation": "OONI OM signal probe anomaly 100.0% (84/84)",
+          "verification_step": "Analyze the data from OONI signal probes to determine if there is a consistent pattern of internet blocking in Oman.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:oman:sup:5",
-          "observation": "Title references oil and gas company port operation suspensions in Kuwait and Oman.",
-          "verification_step": "Verify operational status directly through official corporate press releases or port authority notices.",
+          "observation": "Oman (maritime naval): ⛽‼️ Oil and gas companies in Kuwait and Oman have suspended port operations following Iranian threats to target Persian Gulf energy terminals. Kuwa",
+          "verification_step": "Examine the impact of social media reporting on the suspension of port operations and its relation to other reported incidents.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:oman:sup:0",
@@ -3675,7 +3702,7 @@
               "url": "https://gpsjam.org/?lat=22.53&lon=56.28&z=5&date=2026-12-30",
               "title": "Oman (22.5, 56.3): GPS interference — 10.5% of flights affected (13 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3690,7 +3717,7 @@
               "url": "https://gpsjam.org/?lat=22.53&lon=56.28&z=5&date=2026-12-31",
               "title": "Oman (22.5, 56.3): GPS interference — 12.7% of flights affected (11 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3705,7 +3732,7 @@
               "url": "https://gpsjam.org/?lat=22.53&lon=56.28&z=5&date=2027-01-01",
               "title": "Oman (22.5, 56.3): GPS interference — 13.5% of flights affected (12 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3720,7 +3747,7 @@
               "url": "https://explorer.ooni.org/chart/mat?probe_cc=OM&test_name=signal",
               "title": "OONI OM signal probe anomaly 100.0% (84/84)",
               "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3735,7 +3762,7 @@
               "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
               "title": "Oman - Level 4: Do Not Travel",
               "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3750,7 +3777,7 @@
               "url": "https://bsky.app/profile/noelreports.com/post/3n64izu73y22d",
               "title": "Oman (maritime naval): ⛽‼️ Oil and gas companies in Kuwait and Oman have suspended port operations following Iranian threats to target Persian Gulf energy terminals. Kuwa",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3765,14 +3792,14 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "ebe532ddefc23be438d0433bdfb1c8ed82887145c6e86c8fd91e90a7618326e9",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "6947cabada365090f58e289af093d921cabaf12b6147d9a54fab5fe11250762d",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:sudan": {
@@ -3780,44 +3807,62 @@
       "interpretations": [
         {
           "hypothesis_index": 0,
-          "meaning": "Sudan is experiencing genuine regional GPS interference for flights, accompanied by official travel advisories and social media reports.",
-          "discriminator": "Consistent, multi-source reporting of sustained navigation anomalies across distinct commercial flight paths in the region."
+          "meaning": "Sudan is showing flight GPS interference, alongside travel advisories, social media.",
+          "discriminator": "Monitor the percentage of flights affected by GPS interference in the Horn of Africa/Sudan-Ethiopia corridor over time. A consistent increase in interference would support this hypothesis."
         },
         {
           "hypothesis_index": 1,
-          "meaning": "The reported fluctuations represent normal baseline variations in traffic data, temporary local technical glitches, or unrelated isolated reports rather than systematic interference.",
-          "discriminator": "Data showing that navigation metrics return to baseline levels without active jamming equipment or regional coordination."
+          "meaning": "Routine traffic swings, localized technical glitches, or isolated reporting.",
+          "discriminator": "Investigate the correlation between reported GPS interference incidents and actual flight GPS disruptions. If disruptions are not consistent with reported incidents, this hypothesis may be more plausible."
         }
       ],
       "evaluations": [],
       "evidence_notes": [
         {
           "evidence_key": "emergent:sudan:sup:0",
-          "observation": "Source title references GPS interference affecting 17.7% of flights across 22 areas in the Horn of Africa and Sudan-Ethiopia corridor.",
-          "verification_step": "Cross-reference raw aviation telemetry logs for the cited corridor to verify navigation error rates.",
+          "observation": "17.7% of flights affected (22 areas) in the Horn of Africa/Sudan-Ethiopia corridor due to GPS interference.",
+          "verification_step": "Track the percentage of flights affected by GPS interference in the Horn of Africa/Sudan-Ethiopia corridor over time.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:sudan:sup:1",
+          "observation": "15.0% of flights affected (16 areas) in the Horn of Africa/Sudan-Ethiopia corridor due to GPS interference.",
+          "verification_step": "Track the percentage of flights affected by GPS interference in the Horn of Africa/Sudan-Ethiopia corridor over time.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:sudan:sup:2",
+          "observation": "14.2% of flights affected (20 areas) in the Horn of Africa/Sudan-Ethiopia corridor due to GPS interference.",
+          "verification_step": "Track the percentage of flights affected by GPS interference in the Horn of Africa/Sudan-Ethiopia corridor over time.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:sudan:sup:3",
-          "observation": "Source title indicates a Level 4 Do Not Travel advisory for Sudan.",
-          "verification_step": "Check official government consular databases to confirm the active advisory level.",
+          "observation": "Sudan - Level 4: Do Not Travel.",
+          "verification_step": "Monitor the issuance and adherence to travel advisories in Sudan over time.",
+          "status": "unverified_source_title_lead"
+        },
+        {
+          "evidence_key": "emergent:sudan:sup:4",
+          "observation": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia.",
+          "verification_step": "Investigate the correlation between reported GPS interference incidents and actual flight GPS disruptions.",
           "status": "unverified_source_title_lead"
         },
         {
           "evidence_key": "emergent:sudan:ctr:0",
-          "observation": "Source title mentions recent solar storm activity which can cause atmospheric GPS disruption.",
-          "verification_step": "Review space weather indices from official solar observation centers for the corresponding dates.",
+          "observation": "Recent solar storm activity.",
+          "verification_step": "Monitor space weather conditions and correlate with GPS interference incidents.",
           "status": "unverified_source_title_lead"
         }
       ],
       "grounding_mode": "title_only",
       "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
+      "model_family": "phi-4-mini-instruct-q4km-local",
       "interpretation_only": true,
       "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
       "attempts": 1,
+      "format_retry_succeeded": false,
       "source_references": [
         {
           "evidence_key": "emergent:sudan:sup:0",
@@ -3829,7 +3874,7 @@
               "url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2026-12-23",
               "title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 17.7% of flights affected (22 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3844,7 +3889,7 @@
               "url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2026-12-31",
               "title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 15.0% of flights affected (16 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3859,7 +3904,7 @@
               "url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2027-01-01",
               "title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 14.2% of flights affected (20 areas)",
               "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3874,22 +3919,22 @@
               "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html",
               "title": "Sudan - Level 4: Do Not Travel",
               "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         },
         {
           "evidence_key": "emergent:sudan:sup:4",
-          "family_title": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia. <img width=\"300\" height=\"177\" src=\"h",
+          "family_title": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia.",
           "family_mechanism": "Social media",
           "source_health": "current",
           "sources": [
             {
               "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
-              "title": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia. <img width=\"300\" height=\"177\" src=\"h",
+              "title": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia.",
               "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
@@ -3904,1648 +3949,115 @@
               "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
               "title": "Recent solar storm activity",
               "provider": "Space weather",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
+              "first_observed_at": "2027-01-02T11:35:28+00:00"
             }
           ],
           "reviewed_direction": "not_assessed"
         }
       ],
-      "input_sha256": "a855a84d13f016ff4c8033b4257a03db148792d27aa5c06a9ea5e0b3f3b8d47f",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
+      "input_sha256": "06e84f9b4781cca21281278ccf856a4db20f380db10600f6ff4722d38a276b33",
+      "model_generated_at": "2027-01-02T11:36:05.335182Z",
       "cache_status": "fresh_inference"
     },
     "emergent:gdelt_BILAT_CHN_CUB": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "News reporting on China indicates flight GPS interference, backed by real-world signals such as news coverage, flight GPS data, internet blocking, and social media.",
-          "discriminator": "Consistent presence of widespread, multi-source anomaly reports regarding aviation navigation systems over multiple reporting intervals."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The reports represent a short-lived media cycle or a localized dispute without wider escalation or systemic impact.",
-          "discriminator": "Subsequent monitoring revealing isolated anomalies that quickly return to baseline without persistent regional disruption."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:0",
-          "observation": "Source title references GPS interference affecting a percentage of flights across specific areas in China.",
-          "verification_step": "Review raw flight telemetry logs and independent aviation tracking feeds for the stated geographic coordinates.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:1",
-          "observation": "Source title references subsequent or differing percentages of flights affected by GPS interference.",
-          "verification_step": "Cross-reference multiple aviation monitoring databases for consistency in reported navigation error rates.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:7",
-          "observation": "Source title indicates general news reporting concerning China.",
-          "verification_step": "Inspect the full text of the referenced news report to identify specific claims and attribution.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:ctr:0",
-          "observation": "Source title indicates an alternative data feed showing zero percent of flights affected in the South China Sea / Spratly Shoals corridor.",
-          "verification_step": "Compare regional telemetry datasets from independent tracking stations to check for discrepancies.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
-      "attempts": 1,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:0",
-          "family_title": "China (33.3, 79.1): GPS interference — 26.7% of flights affected (10 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.26&lon=79.12&z=5&date=2026-12-31",
-              "title": "China (33.3, 79.1): GPS interference — 26.7% of flights affected (10 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:1",
-          "family_title": "China (33.3, 79.1): GPS interference — 37.7% of flights affected (8 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=33.26&lon=79.12&z=5&date=2027-01-01",
-              "title": "China (33.3, 79.1): GPS interference — 37.7% of flights affected (8 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:2",
-          "family_title": "OONI CN signal probe anomaly 99.4% (329/331)",
-          "family_mechanism": "Internet blocking",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://explorer.ooni.org/chart/mat?probe_cc=CN&test_name=signal",
-              "title": "OONI CN signal probe anomaly 99.4% (329/331)",
-              "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:3",
-          "family_title": "OONI CN whatsapp probe anomaly 99.4% (334/336)",
-          "family_mechanism": "Internet blocking",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://explorer.ooni.org/chart/mat?probe_cc=CN&test_name=whatsapp",
-              "title": "OONI CN whatsapp probe anomaly 99.4% (334/336)",
-              "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:4",
-          "family_title": "OONI CN telegram probe anomaly 99.7% (337/338)",
-          "family_mechanism": "Internet blocking",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://explorer.ooni.org/chart/mat?probe_cc=CN&test_name=telegram",
-              "title": "OONI CN telegram probe anomaly 99.7% (337/338)",
-              "provider": "Internet blocking",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:5",
-          "family_title": "China (general geopolitical): China’s Foreign Ministry condemned U.S.-Israeli strikes on Iran and urged all parties to immediately halt military operations.",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://t.me/clashreport/112695",
-              "title": "China (general geopolitical): China’s Foreign Ministry condemned U.S.-Israeli strikes on Iran and urged all parties to immediately halt military operations.",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:6",
-          "family_title": "China (maritime naval): China’s LNG Imports Set For Eight-Year Low as War Curbs Demand. Chinese liquefied natural gas imports are poised to fall to the lowest in eight ye",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gcaptain.com/chinas-lng-imports-set-for-eight-year-low-as-war-curbs-demand/",
-              "title": "China (maritime naval): China’s LNG Imports Set For Eight-Year Low as War Curbs Demand. Chinese liquefied natural gas imports are poised to fall to the lowest in eight ye",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:7",
-          "family_title": "News report: China",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.cubaheadlines.com/articles/346909",
-              "title": "News report: China",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:8",
-          "family_title": "News report: China",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.cubaheadlines.com/articles/346909",
-              "title": "News report: China",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:sup:9",
-          "family_title": "News report: China",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.cubaheadlines.com/articles/346909",
-              "title": "News report: China",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:ctr:0",
-          "family_title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)",
-          "family_mechanism": "Alternative feed (gpsjam)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=11.5&lon=115.0&z=4&date=2026-12-31",
-              "title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)",
-              "provider": "Alternative feed (gpsjam)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:ctr:1",
-          "family_title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)",
-          "family_mechanism": "Alternative feed (gpsjam)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=11.5&lon=115.0&z=4&date=2027-01-01",
-              "title": "South China Sea / Spratly Shoals corridor: GPS interference — 0.0% of flights affected (0 areas)",
-              "provider": "Alternative feed (gpsjam)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:ctr:2",
-          "family_title": "M 4.9 - 19 km NNE of Nanxi, China",
-          "family_mechanism": "Hazard confounder (usgs)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tz",
-              "title": "M 4.9 - 19 km NNE of Nanxi, China",
-              "provider": "Hazard confounder (usgs)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CHN_CUB:ctr:3",
-          "family_title": "M 4.9 - 202 km NW of Oula Xiuma, China",
-          "family_mechanism": "Hazard confounder (usgs)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9td",
-              "title": "M 4.9 - 202 km NW of Oula Xiuma, China",
-              "provider": "Hazard confounder (usgs)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "a6c0a8e1440c2eb4cde1adaa43926c4734c0478c391f59a646f132f6e3cbdc8b",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "8a1e644f717442e4163ccbebc9a1a13d1d4b293ee82b6a1c599949ef7dde4558",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_ETH_SDN": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "The reported events reflect sustained armed activity and genuine security risks between Ethiopia and Sudan, as corroborated by diverse indicators such as travel advisories, flight disruptions, and official statements.",
-          "discriminator": "Observation of persistent, multi-source reporting of military clashes and official diplomatic or military acknowledgments over an extended duration."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The current reporting represents a temporary flare-up in media attention or a localized border friction that will not develop into broader interstate escalation.",
-          "discriminator": "Observation of a rapid decline in news coverage volume and a return to standard diplomatic engagement without subsequent military build-up."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:0",
-          "observation": "Title references an official travel advisory level for Ethiopia.",
-          "verification_step": "Review the issuing government's official website for the complete text and publishing date of the travel advisory.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:1",
-          "observation": "Title indicates GPS interference affecting a specific percentage of flights in the Sudan-Ethiopia corridor.",
-          "verification_step": "Consult aviation authority logs or independent flight tracking anomaly databases for the corridor.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:4",
-          "observation": "Title mentions a statement by Field Marshal El Burhan alleging attacks originating from Ethiopia.",
-          "verification_step": "Locate official government transcripts or primary video releases of the stated press conference.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "gemini-3.5-flash-lite",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "format_retry_succeeded": false,
-      "attempts": 1,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:0",
-          "family_title": "Ethiopia - Level 3: Reconsider Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eth.html",
-              "title": "Ethiopia - Level 3: Reconsider Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:1",
-          "family_title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 15.0% of flights affected (16 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2026-12-31",
-              "title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 15.0% of flights affected (16 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:2",
-          "family_title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 14.2% of flights affected (20 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=13.5&lon=37.5&z=4&date=2027-01-01",
-              "title": "Horn of Africa / Sudan-Ethiopia corridor: GPS interference — 14.2% of flights affected (20 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:3",
-          "family_title": "Ethiopia (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia. <img width=\"300\" height=\"177\" src",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
-              "title": "Ethiopia (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia. <img width=\"300\" height=\"177\" src",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:4",
-          "family_title": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia. <img width=\"300\" height=\"177\" src=\"h",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
-              "title": "Sudan (general geopolitical): Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia. <img width=\"300\" height=\"177\" src=\"h",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:5",
-          "family_title": "News report: Ethiopia–Sudan",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.middleeasteye.net/news/uae-used-somalilands-berbera-port-supply-rsf-hundreds-military-vehicles-report",
-              "title": "News report: Ethiopia–Sudan",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:6",
-          "family_title": "News report: Ethiopia–Sudan",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.middleeasteye.net/news/uae-used-somalilands-berbera-port-supply-rsf-hundreds-military-vehicles-report",
-              "title": "News report: Ethiopia–Sudan",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ETH_SDN:sup:7",
-          "family_title": "News report: Ethiopia–Sudan",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.riotimesonline.com/sudan-gedaref-governor-warns-attack-gallabat-ethiopia-border/",
-              "title": "News report: Ethiopia–Sudan",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "9659d6aadb3185f0318c56fe67ca3f7791c14e389cc8ae9e65e43f66dd74a733",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "44820d2b87980f8e9a49fe39d26c2a7643d6822ad596a7ac4eb9cebb2bc920bb",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_FIN_RUS": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "News reporting on Finland–Russia indicates flight gps interference, backed by real-world signals (news coverage, flight gps, social media).",
-          "discriminator": "Monitor the consistency and spread of GPS interference reports across different news outlets and social media platforms over time."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "A short-lived media cycle or localized dispute without wider escalation.",
-          "discriminator": "Assess the duration and geographical spread of the reported GPS interference incidents."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:0",
-          "observation": "Finland (66.5, 23.8): GPS interference — 24.3% of flights affected (15 areas)",
-          "verification_step": "Compare the reported GPS interference in Finland with flight GPS data from other countries to see if there's a correlation.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:1",
-          "observation": "Russia (60.7, 31.3): GPS interference — 29.1% of flights affected (41 areas)",
-          "verification_step": "Investigate the reported GPS interference in Russia and cross-reference with Finland's data to check for a pattern.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:2",
-          "observation": "Russia (58.0, 59.5): GPS interference — 20.7% of flights affected (25 areas)",
-          "verification_step": "Examine the GPS interference reports in Russia and compare them with Finland's data for consistency.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:5",
-          "observation": "Russia (58.0, 59.5): GPS interference — 22.4% of flights affected (25 areas)",
-          "verification_step": "Look for a pattern in the GPS interference reports between Russia and Finland.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:6",
-          "observation": "Russia (60.7, 31.3): GPS interference — 29.7% of flights affected (38 areas)",
-          "verification_step": "Analyze the GPS interference reports in Russia and compare them with Finland's data for a correlation.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:0",
-          "family_title": "Finland (66.5, 23.8): GPS interference — 24.3% of flights affected (15 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=66.47&lon=23.79&z=5&date=2026-12-31",
-              "title": "Finland (66.5, 23.8): GPS interference — 24.3% of flights affected (15 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:1",
-          "family_title": "Russia (60.7, 31.3): GPS interference — 29.1% of flights affected (41 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=60.71&lon=31.28&z=5&date=2026-12-31",
-              "title": "Russia (60.7, 31.3): GPS interference — 29.1% of flights affected (41 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:2",
-          "family_title": "Russia (58.0, 59.5): GPS interference — 20.7% of flights affected (25 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=58.02&lon=59.48&z=5&date=2026-12-31",
-              "title": "Russia (58.0, 59.5): GPS interference — 20.7% of flights affected (25 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:3",
-          "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.4% of flights affected (129 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2027-01-01",
-              "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 9.4% of flights affected (129 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:4",
-          "family_title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=54.7&lon=20.5&z=4&date=2026-12-31",
-              "title": "Baltic / Kaliningrad / Suwalki corridor: GPS interference — 8.8% of flights affected (105 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:5",
-          "family_title": "Russia (58.0, 59.5): GPS interference — 22.4% of flights affected (25 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=58.02&lon=59.48&z=5&date=2027-01-01",
-              "title": "Russia (58.0, 59.5): GPS interference — 22.4% of flights affected (25 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:6",
-          "family_title": "Russia (60.7, 31.3): GPS interference — 29.7% of flights affected (38 areas)",
-          "family_mechanism": "Flight GPS",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://gpsjam.org/?lat=60.71&lon=31.28&z=5&date=2027-01-01",
-              "title": "Russia (60.7, 31.3): GPS interference — 29.7% of flights affected (38 areas)",
-              "provider": "Flight GPS",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:7",
-          "family_title": "Russia (maritime naval): Novorossiysk Port Gives Owner One Full Year to Refloat Grounded Freighter. The grounded cargo ship Shelekhov appears set for an extended stay jus",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://maritime-executive.com/article/novorossiysk-port-gives-owner-one-full-year-to-refloat-grounded-freighter",
-              "title": "Russia (maritime naval): Novorossiysk Port Gives Owner One Full Year to Refloat Grounded Freighter. The grounded cargo ship Shelekhov appears set for an extended stay jus",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:8",
-          "family_title": "News report: Finland–Russia",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.eurasiareview.com/28112026-the-uneven-scale-bose-ryti-and-the-politics-of-moral-memory-oped/",
-              "title": "News report: Finland–Russia",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:sup:9",
-          "family_title": "News report: Finland–Russia",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.eurasiareview.com/28112026-the-uneven-scale-bose-ryti-and-the-politics-of-moral-memory-oped/",
-              "title": "News report: Finland–Russia",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:ctr:0",
-          "family_title": "Finland - Level 1: Exercise Normal Precautions",
-          "family_mechanism": "Alternative feed (official)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.fin.html",
-              "title": "Finland - Level 1: Exercise Normal Precautions",
-              "provider": "Alternative feed (official)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_FIN_RUS:ctr:1",
-          "family_title": "M 4.5 - 92 km SE of Vilyuchinsk, Russia",
-          "family_mechanism": "Hazard confounder (usgs)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9sx",
-              "title": "M 4.5 - 92 km SE of Vilyuchinsk, Russia",
-              "provider": "Hazard confounder (usgs)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "2ff0371f5d722f7487ef85e1705d742eadb885a85c2c7cdffb8d888836c7a7ff",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "409ba6491aa3db87525c5a5c55a51bc35dd5011360b67f7e96a5b3c9840c3228",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_CUB_IRN": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "Breaking reporting and social media posts point to military strikes & shipping risk in Cuba–Iran, though physical monitors remain partial.",
-          "discriminator": "Monitor the frequency and content of official statements from military and shipping authorities regarding Cuba and Iran."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "A short-lived media cycle or localized dispute without wider escalation.",
-          "discriminator": "Observe the duration and spread of media coverage and social media posts related to Cuba and Iran."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:3",
-          "observation": "US Shipping Was Threatened Says Trump Justifying Attack on Cuba",
-          "verification_step": "Monitor official US shipping and military communications for any mention of Cuba or Iran.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:2",
-          "observation": "Cuba (kinetic escalation): David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'. The former foreign secretary says \"a world without policemen\"",
-          "verification_step": "Monitor official UK government statements and international relations forums for any mention of Cuba or Iran.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:4",
-          "observation": "News report: Cuba–Iran",
-          "verification_step": "Monitor international news agencies for any mention of Cuba or Iran.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:5",
-          "observation": "News report: Cuba–Iran",
-          "verification_step": "Monitor international news agencies for any mention of Cuba or Iran.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:6",
-          "observation": "News report: Cuba–Iran",
-          "verification_step": "Monitor international news agencies for any mention of Cuba or Iran.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:1",
-          "observation": "Cuba (general geopolitical): 📝 Куба на паузе 📝 Иран – в приоритете В контексте ударов по Ирану очень интересно то, что для поддержки атак стратегических бомбардировщиков",
-          "verification_step": "Monitor social media platforms for any mention of Cuba or Iran.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:0",
-          "family_title": "Cuba - Level 3: Reconsider Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html",
-              "title": "Cuba - Level 3: Reconsider Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:1",
-          "family_title": "Cuba (general geopolitical): 📝 Куба на паузе 📝 Иран – в приоритете В контексте ударов по Ирану очень интересно то, что для поддержки атак стратегических бомбардировщиков",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://t.me/rybar/85839",
-              "title": "Cuba (general geopolitical): 📝 Куба на паузе 📝 Иран – в приоритете В контексте ударов по Ирану очень интересно то, что для поддержки атак стратегических бомбардировщиков",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:2",
-          "family_title": "Cuba (kinetic escalation): David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'. The former foreign secretary says \"a world without policemen",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
-              "title": "Cuba (kinetic escalation): David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'. The former foreign secretary says \"a world without policemen",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:3",
-          "family_title": "US Shipping Was Threatened Says Trump Justifying Attack on Cuba",
-          "family_mechanism": "Trade & shipping news",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://maritime-executive.com/article/us-shipping-was-threatened-says-trump-justifying-attack-on-cuba",
-              "title": "US Shipping Was Threatened Says Trump Justifying Attack on Cuba",
-              "provider": "Trade & shipping news",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:4",
-          "family_title": "News report: Cuba–Iran",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://thenewamerican.com/us/former-counterterrorism-chief-kent-says-wife-targeted-has-havana-syndrome/",
-              "title": "News report: Cuba–Iran",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:5",
-          "family_title": "News report: Cuba–Iran",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.therecord.com/opinion/columnists/trump-s-cuba-threats-may-be-canada-s-saving-grace/article_dc03aadf-0023-527a-a70c-e1071349cf7e.html",
-              "title": "News report: Cuba–Iran",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_CUB_IRN:sup:6",
-          "family_title": "News report: Cuba–Iran",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.therecord.com/opinion/columnists/trump-s-cuba-threats-may-be-canada-s-saving-grace/article_dc03aadf-0023-527a-a70c-e1071349cf7e.html",
-              "title": "News report: Cuba–Iran",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "bf2f5e9103641d2317108737fb9c4eacb894d115f06ac264a8557fb9f213720d",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "011a4ec1eef4b252793285e967a07fcf58b8237430e196fe93d3fff0384195cb",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_ARE_ISR": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "There has been a significant increase in news coverage related to the United Arab Emirates, suggesting heightened interest or concern, but this is not yet substantiated by physical evidence.",
-          "discriminator": "Monitor for a decrease in news coverage over time as the situation stabilizes or resolves."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The surge in news coverage may be due to a brief media focus on a localized issue within the United Arab Emirates, which has not escalated into a broader conflict.",
-          "discriminator": "Investigate the duration and spread of news coverage to determine if it is indeed localized and short-lived."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:1",
-          "observation": "Increased news reporting on the United Arab Emirates, indicating a rise in media attention or public interest in the region.",
-          "verification_step": "Track the volume of news reports over time to see if there is a sustained increase or if it diminishes as the situation evolves.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:2",
-          "observation": "A spike in news coverage related to the United Arab Emirates, possibly indicating a short-lived media cycle focused on a specific event or dispute.",
-          "verification_step": "Analyze the content of news reports to identify if the coverage is centered on a single incident or if it encompasses a broader range of topics.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:3",
-          "observation": "A notable increase in news stories about the United Arab Emirates, which may reflect growing public interest or concern.",
-          "verification_step": "Examine the geographic distribution of news reports to determine if the coverage is localized or widespread.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:0",
-          "observation": "Travel advisories issued for the United Arab Emirates, suggesting a perceived risk that may not be directly related to the news coverage.",
-          "verification_step": "Correlate the timing and content of travel advisories with the news coverage to assess if there is a connection between the two.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:0",
-          "family_title": "United Arab Emirates - Level 4: Do Not Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
-              "title": "United Arab Emirates - Level 4: Do Not Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:1",
-          "family_title": "News report: United Arab Emirates",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.theyeshivaworld.com/news/israel-news/2630189/secret-uae-visit-bennett-consulted-emirati-leaders-about-unity-government-with-netanyahu-and-eisenkot.html",
-              "title": "News report: United Arab Emirates",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:2",
-          "family_title": "News report: United Arab Emirates",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.theyeshivaworld.com/news/israel-news/2632060/flying-again-flydubai-resumes-flights-to-israel-more-than-two-months-after-foiled-terror-attack.html",
-              "title": "News report: United Arab Emirates",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ARE_ISR:sup:3",
-          "family_title": "News report: United Arab Emirates",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.jns.org/news/u-s-news/kushner-sues-simon-schuster-over-book-alleging-emirati-ruler-put-1-billion-in-secret-israel-bank-account-for-him",
-              "title": "News report: United Arab Emirates",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "b64d9529e862b40060e983f61758bc4a37c95920d523359d1027e0cebac2b3a4",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "061c25c93a1f78b21e439c214749e1eac22b06c8e79238945c08b398c32df6ea",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_ISR_LBN": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "Breaking reporting and social media posts point to armed strikes & security risk in Israel–Lebanon, though physical monitors remain partial.",
-          "discriminator": "Monitor the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon. Compare with the presence or absence of physical monitors in the region."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "A short-lived media cycle or localized dispute without wider escalation.",
-          "discriminator": "Assess the duration and spread of media coverage related to the Israel–Lebanon situation. Determine if the coverage is short-lived and localized without wider escalation."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:4",
-          "observation": "Monitor the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon. Compare with the presence or absence of physical monitors in the region.",
-          "verification_step": "Compare the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon with the presence or absence of physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:1",
-          "observation": "Monitor the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon. Compare with the presence or absence of physical monitors in the region.",
-          "verification_step": "Compare the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon with the presence or absence of physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:3",
-          "observation": "Monitor the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon. Compare with the presence or absence of physical monitors in the region.",
-          "verification_step": "Compare the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon with the presence or absence of physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:2",
-          "observation": "Monitor the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon. Compare with the presence or absence of physical monitors in the region.",
-          "verification_step": "Compare the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon with the presence or absence of physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:0",
-          "observation": "Monitor the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon. Compare with the presence or absence of physical monitors in the region.",
-          "verification_step": "Compare the frequency and content of breaking news reports and social media posts related to armed strikes and security risks in Israel–Lebanon with the presence or absence of physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:0",
-          "family_title": "Israel - Level 3: Reconsider Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.isr.html",
-              "title": "Israel - Level 3: Reconsider Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:1",
-          "family_title": "Israel (general geopolitical): BREAKING: Israel’s N12 reports, citing Israeli sources, that IRGC Commander-in-Chief Ahmad Vahidi was also likely killed.",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://t.me/clashreport/112713",
-              "title": "Israel (general geopolitical): BREAKING: Israel’s N12 reports, citing Israeli sources, that IRGC Commander-in-Chief Ahmad Vahidi was also likely killed.",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:2",
-          "family_title": "Israel (kinetic escalation): Israel launches a public campaign urging citizens not to film or share real-time footage of missile interceptions and impacts. “Don’t coopera",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://t.me/clashreport/112709",
-              "title": "Israel (kinetic escalation): Israel launches a public campaign urging citizens not to film or share real-time footage of missile interceptions and impacts. “Don’t coopera",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:3",
-          "family_title": "Israel (comms blackout): Iran pledges military response after new US-Israel attacks on key officials. Senior officials, facilities and civilian infrastructure are being a",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
-              "title": "Israel (comms blackout): Iran pledges military response after new US-Israel attacks on key officials. Senior officials, facilities and civilian infrastructure are being a",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:4",
-          "family_title": "News report: Israel–Lebanon",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.arabnews.com/middle-east/lebanon-fears-israel-may-impose-maritime-buffer-zone-in-southern-waters-3014349",
-              "title": "News report: Israel–Lebanon",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:5",
-          "family_title": "News report: Israel–Lebanon",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.arabnews.com/middle-east/lebanon-fears-israel-may-impose-maritime-buffer-zone-in-southern-waters-3014349",
-              "title": "News report: Israel–Lebanon",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_ISR_LBN:sup:6",
-          "family_title": "News report: Israel–Lebanon",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.middleeasteye.net/live-blog/live-blog-update/morning-update-683",
-              "title": "News report: Israel–Lebanon",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "8647236b644ef921b153b2016b1667de2ab1c33dfc1449f932a1d1e736658ce1",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "d10b0a934e06b2bfb0ca1b845fa58a06671b4fde2a4c92476dfa7a010185005b",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_QAT_SDN": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "Breaking reporting and social media posts point to armed strikes & security risk in Qatar, though physical monitors remain partial.",
-          "discriminator": "Monitor the frequency and content of breaking news and social media posts related to armed strikes and security risks in Qatar over a specified period. Compare this with the presence and reports from physical monitors in the region."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "A short-lived media cycle or localized dispute without wider escalation.",
-          "discriminator": "Analyze the duration and spread of media coverage related to any disputes or conflicts in Qatar. Determine if the coverage is short-lived and localized without evidence of wider escalation."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:1",
-          "observation": "Syria’s Foreign Ministry strongly condemned Iranian attacks on Saudi Arabia, Jordan, the UAE, Qatar, Bahrain, Oman and Kuwait, calling them",
-          "verification_step": "Monitor the frequency and content of breaking news and social media posts related to armed strikes and security risks in Qatar over a specified period. Compare this with the presence and reports from physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:2",
-          "observation": "News report: Qatar",
-          "verification_step": "Analyze the duration and spread of media coverage related to any disputes or conflicts in Qatar. Determine if the coverage is short-lived and localized without evidence of wider escalation.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:3",
-          "observation": "News report: Qatar",
-          "verification_step": "Analyze the duration and spread of media coverage related to any disputes or conflicts in Qatar. Determine if the coverage is short-lived and localized without evidence of wider escalation.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:4",
-          "observation": "News report: Qatar",
-          "verification_step": "Analyze the duration and spread of media coverage related to any disputes or conflicts in Qatar. Determine if the coverage is short-lived and localized without evidence of wider escalation.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:0",
-          "observation": "Qatar - Level 4: Do Not Travel",
-          "verification_step": "Monitor the frequency and content of breaking news and social media posts related to armed strikes and security risks in Qatar over a specified period. Compare this with the presence and reports from physical monitors in the region.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:0",
-          "family_title": "Qatar - Level 4: Do Not Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
-              "title": "Qatar - Level 4: Do Not Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:1",
-          "family_title": "Qatar (general geopolitical): Syria’s Foreign Ministry strongly condemned Iranian attacks on Saudi Arabia, Jordan, the UAE, Qatar, Bahrain, Oman and Kuwait, calling them",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://t.me/clashreport/112711",
-              "title": "Qatar (general geopolitical): Syria’s Foreign Ministry strongly condemned Iranian attacks on Saudi Arabia, Jordan, the UAE, Qatar, Bahrain, Oman and Kuwait, calling them",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:2",
-          "family_title": "News report: Qatar",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.dabangasudan.org/en/all-news/article/doha-forum-un-s-g-warns-of-10-countries-meddling-in-sudan-war-amid-famine-fears",
-              "title": "News report: Qatar",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:3",
-          "family_title": "News report: Qatar",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.dabangasudan.org/en/all-news/article/doha-forum-un-s-g-warns-of-10-countries-meddling-in-sudan-war-amid-famine-fears",
-              "title": "News report: Qatar",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_QAT_SDN:sup:4",
-          "family_title": "News report: Qatar",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.dabangasudan.org/en/all-news/article/doha-forum-un-s-g-warns-of-10-countries-meddling-in-sudan-war-amid-famine-fears",
-              "title": "News report: Qatar",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "cc584575712ab8fb39c938cb6d06e29cb04b79b94375eb884172c48b4a392eb1",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "2b4dfd66aa7124c5a8f42f0cfeba96480a0c8e643b3c091a40f62a832fce8f9a",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_BILAT_NGA_TCD": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "Breaking reporting and social media posts point to disease outbreak & public strain in Nigeria, though physical monitors remain partial.",
-          "discriminator": "Monitor the spread of disease-related information on social media platforms and compare it with official health sector reports. If the social media posts are significantly more frequent or detailed than official reports, it could indicate a partial monitoring situation."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "A short-lived media cycle or localized dispute without wider escalation.",
-          "discriminator": "Track the duration and spread of news reports related to Nigeria. If the news cycle is short-lived and localized disputes are mentioned without evidence of wider escalation, this hypothesis may be supported."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:1",
-          "observation": "Health sector leaders' concerns about funding shifts, disease outbreaks, and labor disputes could indicate a strain on Nigeria's health sector, supporting the first hypothesis if these concerns are reflected in social media and breaking news reports more than official statements.",
-          "verification_step": "Compare the frequency and content of social media posts and breaking news reports with official health sector communications.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:0",
-          "observation": "Travel advisories may reflect concerns about disease outbreaks or other public strains, supporting the first hypothesis if the advisories are issued in response to social media and news reports rather than official health sector communications.",
-          "verification_step": "Assess the timing and content of travel advisories in relation to social media and news reports.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:ctr:0",
-          "observation": "Green forest fire notifications could be a hazard confounder, but if they are mentioned alongside disease outbreaks in social media and news reports, it could indicate a broader public strain, supporting the first hypothesis.",
-          "verification_step": "Examine the context in which green forest fire notifications are mentioned in relation to disease outbreaks in social media and news reports.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:ctr:1",
-          "observation": "Similar to the previous note, the context of green forest fire notifications could support the first hypothesis if they are mentioned alongside disease outbreaks in social media and news reports.",
-          "verification_step": "Examine the context in which green forest fire notifications are mentioned in relation to disease outbreaks in social media and news reports.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:2",
-          "observation": "News reports may reflect the media cycle or localized disputes, supporting the second hypothesis if the reports are short-lived and do not indicate wider escalation.",
-          "verification_step": "Analyze the duration and spread of news reports related to Nigeria.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:3",
-          "observation": "Similar to the previous note, the context of news reports may support the second hypothesis if they are short-lived and do not indicate wider escalation.",
-          "verification_step": "Analyze the duration and spread of news reports related to Nigeria.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:0",
-          "family_title": "Nigeria - Level 3: Reconsider Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.nga.html",
-              "title": "Nigeria - Level 3: Reconsider Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:1",
-          "family_title": "Nigeria (general geopolitical): Nigeria: Funding Shifts, Disease Outbreaks, Labour Disputes Shape Nigeria's Health Sector in 2026. [Premium Times] Health sector leaders w",
-          "family_mechanism": "Social media",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://allafrica.com/stories/202701010014.html",
-              "title": "Nigeria (general geopolitical): Nigeria: Funding Shifts, Disease Outbreaks, Labour Disputes Shape Nigeria's Health Sector in 2026. [Premium Times] Health sector leaders w",
-              "provider": "Social media",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:2",
-          "family_title": "News report: Nigeria",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ict.org.il/the-dynamics-of-combating-the-spread-of-radical-islamist-organizations-in-the-sahel-a-situational-overview/",
-              "title": "News report: Nigeria",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:3",
-          "family_title": "News report: Nigeria",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ict.org.il/the-dynamics-of-combating-the-spread-of-radical-islamist-organizations-in-the-sahel-a-situational-overview/",
-              "title": "News report: Nigeria",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:sup:4",
-          "family_title": "News report: Nigeria",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://ict.org.il/the-dynamics-of-combating-the-spread-of-radical-islamist-organizations-in-the-sahel-a-situational-overview/",
-              "title": "News report: Nigeria",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:ctr:0",
-          "family_title": "GDACS Green WF: Green forest fire notification in Nigeria",
-          "family_mechanism": "Hazard confounder (gdacs)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gdacs.org/contentdata/resources/WF/1034780/cap_1034780.xml",
-              "title": "GDACS Green WF: Green forest fire notification in Nigeria",
-              "provider": "Hazard confounder (gdacs)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_BILAT_NGA_TCD:ctr:1",
-          "family_title": "GDACS Green WF: Green forest fire notification in Nigeria",
-          "family_mechanism": "Hazard confounder (gdacs)",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.gdacs.org/contentdata/resources/WF/1034779/cap_1034779.xml",
-              "title": "GDACS Green WF: Green forest fire notification in Nigeria",
-              "provider": "Hazard confounder (gdacs)",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "09e3266db287f4b72277f8baab847a0313903ca79689daa1c3ec9508ad1e837c",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "f882585e5f2cf81c0bac898d5edd8241ad7681e6b201541b1f9d010fcc0128ce",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_DOMESTIC_TCD": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "There has been a significant increase in news coverage about Chad, suggesting heightened interest or concern, but this is not yet substantiated by physical evidence.",
-          "discriminator": "Monitor for a decrease in news coverage over time as the situation stabilizes or resolves."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The surge in news coverage may be due to a brief media focus on a localized issue in Chad that did not escalate into a larger conflict.",
-          "discriminator": "Investigate the duration and spread of news coverage to determine if it is confined to a short period and limited geographic scope."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_TCD:sup:1",
-          "observation": "The frequency of news reports about Chad has increased significantly compared to the baseline level of reporting for this region or topic.",
-          "verification_step": "Track the number of news reports over time to see if there is a sustained increase or if it diminishes, indicating a temporary spike in interest.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_TCD:sup:0",
-          "observation": "A travel advisory has been issued for Chad, indicating a perceived risk that may not yet be substantiated by physical events.",
-          "verification_step": "Compare the issuance of travel advisories with the actual occurrence of events in Chad to assess the accuracy of the perceived risk.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_TCD:sup:0",
-          "family_title": "Chad - Level 4: Do Not Travel",
-          "family_mechanism": "Travel advisories",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tcd.html",
-              "title": "Chad - Level 4: Do Not Travel",
-              "provider": "Travel advisories",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_TCD:sup:1",
-          "family_title": "News report: Chad",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://eturbonews.com/middle-east-airline-passenger-numbers-projected-climb-7-2018/",
-              "title": "News report: Chad",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_TCD:sup:2",
-          "family_title": "News report: Chad",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.celebdirtylaundry.com/2026/days-of-our-lives-week-of-november-30-preview-orpheus-cryptic-warning-for-marlena-big-confessions-rock-salem/",
-              "title": "News report: Chad",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_TCD:sup:3",
-          "family_title": "News report: Chad",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://whbl.com/2026/11/29/libyas-southern-security-seizes-thousands-of-lyrica-drug-pills/",
-              "title": "News report: Chad",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "74f7bfa9e2ecbe9ed78e9e296d48fc6a17117976b3178923843ab18f1f08070f",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "0e3055ddc3a3142e598b503634d318ea08bda4ba0759d1c3fb8d8e2d1e99f002",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_DOMESTIC_MOZ": {
-      "status": "provisional_complete",
-      "interpretations": [
-        {
-          "hypothesis_index": 0,
-          "meaning": "There has been a significant increase in news coverage related to conflicts in Mozambique, but this is not yet confirmed by physical evidence.",
-          "discriminator": "A sudden spike in news reports about Mozambique without corresponding physical events or verified reports."
-        },
-        {
-          "hypothesis_index": 1,
-          "meaning": "The rise in news coverage about Mozambique may be due to a brief media focus on a localized issue that did not escalate into a larger conflict.",
-          "discriminator": "A brief increase in news reports that quickly dissipates without any sustained media attention or escalation."
-        }
-      ],
+      "status": "model_or_validation_failed",
+      "error_code": "phi_runtime_unavailable",
+      "interpretations": [],
       "evaluations": [],
-      "evidence_notes": [
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_MOZ:sup:0",
-          "observation": "A sudden increase in news reports about Mozambique without corresponding physical events or verified reports.",
-          "verification_step": "Monitor for a sustained increase in news reports over time and cross-reference with physical events or verified reports.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_MOZ:sup:1",
-          "observation": "A brief increase in news reports about Mozambique that quickly dissipates without any sustained media attention or escalation.",
-          "verification_step": "Track the duration and intensity of news coverage over time to determine if it is a short-lived media cycle.",
-          "status": "unverified_source_title_lead"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_MOZ:sup:2",
-          "observation": "A sudden increase in news reports about Mozambique without corresponding physical events or verified reports.",
-          "verification_step": "Monitor for a sustained increase in news reports over time and cross-reference with physical events or verified reports.",
-          "status": "unverified_source_title_lead"
-        }
-      ],
-      "grounding_mode": "title_only",
-      "grounding_passages_inspected": 0,
-      "model_family": "phi-4-mini-instruct-q4km-local",
-      "interpretation_only": true,
-      "source_truth_not_verified": true,
       "analyst_approved": false,
-      "attempts": 1,
-      "format_retry_succeeded": false,
-      "source_references": [
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_MOZ:sup:0",
-          "family_title": "News report: Mozambique",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.aol.com/articles/coastal-african-escapes-elephants-beach-135500000.html",
-              "title": "News report: Mozambique",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_MOZ:sup:1",
-          "family_title": "News report: Mozambique",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.aol.com/articles/coastal-african-escapes-elephants-beach-135500000.html",
-              "title": "News report: Mozambique",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        },
-        {
-          "evidence_key": "emergent:gdelt_DOMESTIC_MOZ:sup:2",
-          "family_title": "News report: Mozambique",
-          "family_mechanism": "News coverage",
-          "source_health": "current",
-          "sources": [
-            {
-              "url": "https://www.aol.com/articles/coastal-african-escapes-elephants-beach-135500000.html",
-              "title": "News report: Mozambique",
-              "provider": "News coverage",
-              "first_observed_at": "2027-01-02T11:05:24+00:00"
-            }
-          ],
-          "reviewed_direction": "not_assessed"
-        }
-      ],
-      "input_sha256": "c6ddc28b9c795c1dc5a92b6e319a2cda87e748d4e20a82ed990cc74e5ea4127c",
-      "model_generated_at": "2027-01-02T11:06:04.408059Z",
-      "cache_status": "fresh_inference"
+      "input_sha256": "85d017700d74ad39d93de54f6373149ced091ce7dd770f7ef0e76d2fd4442195",
+      "model_generated_at": null,
+      "cache_status": "unavailable"
     },
     "emergent:gdelt_DOMESTIC_BGD": {
       "status": "model_or_validation_failed",
@@ -5553,7 +4065,7 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "a4fac4addfd1cab083c20075a1dedb4c5154ee8e2503cee0cab7ecb625e9d63e",
+      "input_sha256": "4ec20a8008d8cde677737827e28315b726b687321a7a53295bf46d5cad53b9ac",
       "model_generated_at": null,
       "cache_status": "unavailable"
     },
@@ -5563,15 +4075,15 @@
       "interpretations": [],
       "evaluations": [],
       "analyst_approved": false,
-      "input_sha256": "115621d9dd90b0c37eb4d56cd21710dd2e9761150de931cf2fbc850d566853cd",
+      "input_sha256": "6539f968fa0ed8184ec1bc3b62470cf5b7f8ce1abcb8adc20b77ef1e49170820",
       "model_generated_at": null,
       "cache_status": "unavailable"
     }
   },
   "summary": {
     "cases": 32,
-    "reused": 5,
-    "new_provisional": 25,
-    "failed": 2
+    "reused": 8,
+    "new_provisional": 12,
+    "failed": 12
   }
 }
